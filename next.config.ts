@@ -14,6 +14,18 @@ const nextConfig: NextConfig = {
   // Book slugs are derived from titles. When a newly imported award supplies a
   // fuller title than the record previously had, the slug changes and the old URL
   // 404s. Keep a redirect for each such rename so existing links survive.
+  // /books, /publishers, and the LoC shelf read searchParams, so Next renders
+  // them per request with no-store. Crawlers hammer them, so let Vercel's CDN
+  // cache each URL (query string included) for a day; the output only depends
+  // on the URL and changes only on deploy, which purges the cache.
+  async headers() {
+    const cdnCache = [{ key: "Vercel-CDN-Cache-Control", value: "s-maxage=86400, stale-while-revalidate=604800" }];
+    return [
+      { source: "/books", headers: cdnCache },
+      { source: "/publishers", headers: cdnCache },
+      { source: "/fun/library-of-congress-shelf", headers: cdnCache },
+    ];
+  },
   async redirects() {
     return [
       {
