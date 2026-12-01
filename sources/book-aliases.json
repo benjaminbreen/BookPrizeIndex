@@ -3,6 +3,20 @@
   "notes": "Reviewed book identity aliases. Build uses these to merge duplicate book records and repoint award appearances. Add aliases only after inspecting data/public/book-duplicate-review.json or source records.",
   "aliases": [
     {
+      "canonicalBookId": "book-the-collected-stories-of-jean-stafford-jean-stafford",
+      "duplicateBookIds": [
+        "book-collected-stories-jean-stafford"
+      ],
+      "reason": "Same 1969 Jean Stafford collection: the 1970 Pulitzer for Fiction source shortens the title to 'Collected Stories'; the National Book Award source uses the published title."
+    },
+    {
+      "canonicalBookId": "book-the-collected-stories-of-katherine-anne-porter-katherine-anne-porter",
+      "duplicateBookIds": [
+        "book-the-collected-stories-katherine-anne-porter"
+      ],
+      "reason": "Same 1965 Katherine Anne Porter collection, which won both the 1966 Pulitzer for Fiction (source title 'The Collected Stories') and the 1966 National Book Award (published title)."
+    },
+    {
       "canonicalBookId": "book-1606-william-shakespeare-and-the-year-of-lear-james-shapiro",
       "duplicateBookIds": [
         "book-1606-william-shakespeare-and-the-year-of-lear-james-s-shapiro"
@@ -836,6 +850,13 @@
         "book-matisse-the-master-the-conquest-of-colour-1909-1954-hilary-spurling"
       ],
       "reason": "Same book, UK subtitle omits 'A Life of Henri Matisse'; detected by shared title prefix."
+    },
+    {
+      "canonicalBookId": "book-the-unknown-matisse-volume-1-the-early-years-1869-1908-hilary-spurling",
+      "duplicateBookIds": [
+        "book-matisse-hilary-spurling"
+      ],
+      "reason": "The 1999 Costa Biography finalist listed simply as 'Matisse' is Volume 1 (The Unknown Matisse), distinct from Volume 2 (Matisse the Master, 2005)."
     },
     {
       "canonicalBookId": "book-means-of-ascent-volume-2-of-the-years-of-lyndon-johnson-robert-a-caro",
