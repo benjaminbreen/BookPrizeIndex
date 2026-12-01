@@ -432,18 +432,19 @@ function positiveNumber(value: string | undefined, fallback = 25) {
   return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
 }
 
-const EVALUATION_QUERY_MODELS: readonly SemanticQueryExpansionModel[] = [
-  DEFAULT_REASONING_MODEL,
-  ALTERNATE_REASONING_MODEL,
-  CANDIDATE_REASONING_MODEL,
-  "gemini-3.5-flash",
-];
-
 function queryModelArg(value: string | undefined): SemanticQueryExpansionModel {
+  // Declared here, not at module level: this runs while the module is still
+  // initialising, before later top-level constants exist.
+  const evaluationQueryModels: readonly SemanticQueryExpansionModel[] = [
+    DEFAULT_REASONING_MODEL,
+    ALTERNATE_REASONING_MODEL,
+    CANDIDATE_REASONING_MODEL,
+    "gemini-3.5-flash",
+  ];
   if (value === undefined) return DEFAULT_REASONING_MODEL;
-  const model = EVALUATION_QUERY_MODELS.find((candidate) => candidate === value);
+  const model = evaluationQueryModels.find((candidate) => candidate === value);
   // Fail on a typo rather than quietly evaluating the default model under another name.
-  if (!model) throw new Error(`Unknown --query-model "${value}". Expected one of: ${EVALUATION_QUERY_MODELS.join(", ")}.`);
+  if (!model) throw new Error(`Unknown --query-model "${value}". Expected one of: ${evaluationQueryModels.join(", ")}.`);
   return model;
 }
 

@@ -60,6 +60,9 @@ GB_KEY, OPENAI_KEY = env("GOOGLE_BOOKS_API_KEY"), env("OPENAI_API_KEY")
 gb_cache = json.loads(GB_CACHE.read_text()) if GB_CACHE.exists() else {}
 llm_cache = json.loads(LLM_CACHE.read_text()) if LLM_CACHE.exists() else {}
 spend = [0.0]
+# Authors whose Google Books lookup failed. A failed lookup looks exactly like
+# "no English edition", so validation must refuse to score a run with any.
+gb_failures = set()
 
 
 def norm(s):
@@ -106,8 +109,11 @@ def gb_author(author):
     # translation never surfaces. The plain pass catches what the biased one misses.
     for restrict in ("en", None):
         try:
-            p = {"q": f'inauthor:"{author}"', "key": GB_KEY, "maxResults": 40,
-                 "printType": "books"}
+            p = {"q": f'inauthor:"{author}"', "maxResults": 40, "printType": "books"}
+            # Google Books accepts keyless requests at a lower quota; sending
+            # key=None (urlencoded as "None") makes every request a 400.
+            if GB_KEY:
+                p["key"] = GB_KEY
             if restrict:
                 p["langRestrict"] = restrict
             r = http_json("https://www.googleapis.com/books/v1/volumes?" + urllib.parse.urlencode(p))
@@ -122,6 +128,7 @@ def gb_author(author):
                                             if x.get("type") == "ISBN_13"), None)})
         except Exception as e:
             failed = True
+            gb_failures.add(author)
             print(f"  ! google books failed for {author!r}: {e}", file=sys.stderr)
         time.sleep(0.35)
     if failed:
@@ -266,6 +273,10 @@ def validate(budget):
     if tp + fp: print(f"  precision = {tp/(tp+fp):.0%}")
     if tp + fn: print(f"  recall    = {tp/(tp+fn):.0%}")
     print(f"  accuracy  = {(tp+tn)/len(truth):.0%}   spend=${spend[0]:.4f}")
+    if gb_failures:
+        raise SystemExit(
+            f"\n  INVALID: Google Books lookups failed for {len(gb_failures)} author(s), so those cases were "
+            "scored without candidates. Fix the lookup (quota, network, GOOGLE_BOOKS_API_KEY) and rerun.")
 
 
 def main():
