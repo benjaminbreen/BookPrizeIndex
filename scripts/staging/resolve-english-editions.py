@@ -40,6 +40,8 @@ WINDOW_BEFORE, WINDOW_AFTER = 1, 15
 PRICING = {
     "gpt-5.4-nano": (0.20, 1.25),
     "gpt-5.6-luna": (0.20, 1.20),
+    # Third-party listing, December 2026; confirm on OpenAI's pricing page.
+    "gpt-6-luna": (0.10, 0.50),
 }
 MODEL = "gpt-5.4-nano"
 if "--model" in sys.argv:

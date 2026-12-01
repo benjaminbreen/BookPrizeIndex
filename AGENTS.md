@@ -24,6 +24,7 @@ Key individual commands:
 - `npm run data:build`: Rebuild `data/public/`, `data/cache/catalog.full.generated.json`, and compact `data/reports/`.
 - `npm run data:release`: Build `public/data/latest/` CSV/JSON/manifest release artifacts.
 - `npm run report:quality`: Run duplicate detection and catalog hard-issue checks.
+- `npm run models:compare`: Compare query-interpretation models on the semantic search evaluation set (defaults to the current default vs. `CANDIDATE_REASONING_MODEL` in `lib/llm-models.ts`). Run before changing any model default.
 - `npm run build`: Full production build (`data:build` -> `data:release` -> `report:quality` -> `reports:compact` -> `next build`).
 
 ## Repository Map

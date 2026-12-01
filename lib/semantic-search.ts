@@ -111,7 +111,7 @@ export type SemanticPublicationPreference = {
   mode: "soft" | "filter" | "none";
 };
 
-export type SemanticQueryExpansionModel = "gpt-5.4-nano" | "gpt-5.6-luna" | "gemini-3.5-flash";
+export type SemanticQueryExpansionModel = "gpt-5.4-nano" | "gpt-5.6-luna" | "gpt-6-luna" | "gemini-3.5-flash";
 export type SemanticRetrievalMode = "expanded" | "direct";
 
 export function semanticRetrievalModeForQuery(query: string): SemanticRetrievalMode {

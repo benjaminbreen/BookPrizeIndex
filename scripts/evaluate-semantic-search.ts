@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL } from "../lib/llm-models";
+import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL, CANDIDATE_REASONING_MODEL } from "../lib/llm-models";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -432,8 +432,19 @@ function positiveNumber(value: string | undefined, fallback = 25) {
   return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
 }
 
+const EVALUATION_QUERY_MODELS: readonly SemanticQueryExpansionModel[] = [
+  DEFAULT_REASONING_MODEL,
+  ALTERNATE_REASONING_MODEL,
+  CANDIDATE_REASONING_MODEL,
+  "gemini-3.5-flash",
+];
+
 function queryModelArg(value: string | undefined): SemanticQueryExpansionModel {
-  return value === ALTERNATE_REASONING_MODEL || value === "gemini-3.5-flash" ? value : DEFAULT_REASONING_MODEL;
+  if (value === undefined) return DEFAULT_REASONING_MODEL;
+  const model = EVALUATION_QUERY_MODELS.find((candidate) => candidate === value);
+  // Fail on a typo rather than quietly evaluating the default model under another name.
+  if (!model) throw new Error(`Unknown --query-model "${value}". Expected one of: ${EVALUATION_QUERY_MODELS.join(", ")}.`);
+  return model;
 }
 
 function strategyArg(value: string | undefined): EvaluationStrategy {

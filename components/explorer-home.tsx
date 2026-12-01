@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ALTERNATE_REASONING_MODEL, DEFAULT_REASONING_MODEL } from "@/lib/llm-models";
+import { ALTERNATE_REASONING_MODEL, DEFAULT_REASONING_MODEL, llmDisplayName } from "@/lib/llm-models";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronDown, ChevronUp, ChevronsUpDown, CornerDownLeft, Filter, Search } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -599,8 +599,7 @@ const QUERY_EXPANSION_CYCLE: readonly SemanticQueryExpansionModel[] = [
 ];
 
 function queryExpansionModelLabel(model: SemanticQueryExpansionModel) {
-  if (model === "gemini-3.5-flash") return "Gemini 3.5 Flash";
-  return model === ALTERNATE_REASONING_MODEL ? "GPT-5.6 Luna" : "GPT-5.4 Nano";
+  return llmDisplayName(model);
 }
 
 function Stat({ label, value }: { label: string; value: number }) {

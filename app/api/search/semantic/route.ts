@@ -434,7 +434,7 @@ async function interpretSemanticQueryUncached(
 async function interpretQueryWithOpenAI(
   query: string,
   fallback: SemanticQueryInterpretation,
-  requestedModel: "gpt-5.4-nano" | "gpt-5.6-luna" = DEFAULT_REASONING_MODEL,
+  requestedModel: Exclude<SemanticQueryExpansionModel, "gemini-3.5-flash"> = DEFAULT_REASONING_MODEL,
 ): Promise<{ interpretation: SemanticQueryInterpretation; model: string; usedModelInterpretation: boolean; warning?: string }> {
   const model = process.env.OPENAI_SEMANTIC_QUERY_MODEL ?? requestedModel;
   try {
