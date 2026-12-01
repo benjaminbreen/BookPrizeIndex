@@ -10,6 +10,7 @@ import { SaveBookControl } from "@/components/save-book-control";
 import { useSupportPrompt } from "@/components/support-prompt";
 import type { BookDrawerAppearance, BookDrawerPayload } from "@/lib/book-drawer-types";
 import { ShelfNeighborhood } from "@/components/shelf-neighborhood";
+import { bookDetailUrl } from "@/lib/book-detail-url";
 import { rollupSubjectName, rollupSubjectSlug } from "@/lib/subject-rollup";
 import { savedBookInputFromBook } from "@/lib/saved-library-types";
 import type { Book, WikipediaBookEvidence } from "@/lib/types";
@@ -53,7 +54,7 @@ export function BookDrawer({
     }
     const controller = new AbortController();
     setLoadError(null);
-    void fetch(`/api/books/detail?id=${encodeURIComponent(bookId)}`, { signal: controller.signal })
+    void fetch(bookDetailUrl(bookId), { signal: controller.signal })
       .then(async (response) => {
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error ?? `Book request failed (${response.status}).`);

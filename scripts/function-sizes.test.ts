@@ -64,6 +64,7 @@ test("measureFunctionSizes returns null without a production build", async () =>
 
 test("groupForTracedFile collapses per-book files into one group", () => {
   assert.equal(groupForTracedFile("data/public/book-details/book-x.json"), "data/public/book-details/");
+  assert.equal(groupForTracedFile("public/book-details/book-x.json"), "public/book-details/");
   assert.equal(groupForTracedFile("data/public/browse.json"), "data/public/browse.json");
   assert.equal(groupForTracedFile("node_modules/next/dist/server.js"), "node_modules");
 });

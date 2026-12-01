@@ -34,8 +34,8 @@ Key individual commands:
 - **Generated enrichment patches (owned by specific scripts — do not hand-edit):**
   - `sources/enrichment/*.json`: Separate per-pass patches (`books`, `summaries`, `isbn`, `covers`, `imprints.normalized`, `wikipedia`, `subjects`, `topics`, `reader-traits`, `semantic-profiles`, `renown`, `nyt-bestsellers`, `library-classifications`, `people`).
 - **Generated app artifacts (rebuilt by `data:build`, `semantic:index`, `fun:build`, `data:release`):**
-  - `data/public/`: `catalog-books.json`, `catalog-entities.json`, `browse.json`, `book-details/*.json`, `book-semantic-index.{json,f32,experience.f32}`, `library-shelf.json`, `nyt-bestsellers.json`.
-  - `public/data/latest/`, `public/book-covers/`, `public/fun/`: Static downloadable releases, cached cover thumbnails, and visualization datasets.
+  - `data/public/`: `catalog-books.json`, `catalog-entities.json`, `browse.json`, `book-semantic-index.{json,f32,experience.f32}`, `library-shelf.json`, `nyt-bestsellers.json`.
+  - `public/data/latest/`, `public/book-covers/`, `public/book-details/`, `public/fun/`: Static downloadable releases, cached cover thumbnails, per-book detail payloads (served by the CDN, never bundled into server functions), and visualization datasets.
   - `data/reports/`: Compact committed QA summaries (full row-level QA output goes to gitignored `data/reports/ci-artifacts/`).
   - `data/cache/`: Gitignored provider caches, attempt ledgers, and `catalog.full.generated.json` (see `data/cache/README.md`).
 - **Application & pipeline code:**

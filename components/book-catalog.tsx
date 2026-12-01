@@ -31,6 +31,7 @@ import {
   type SemanticQueryInterpretation,
   type SemanticRetrievalMode,
 } from "@/lib/semantic-search";
+import { bookDetailUrl } from "@/lib/book-detail-url";
 import { rollupSubjectName, rollupSubjectSlug } from "@/lib/subject-rollup";
 
 type BookSortKey = "score" | "year" | "title" | "author" | "wins" | "lists" | "imprint" | "publisher" | "subject";
@@ -337,7 +338,7 @@ export function BookCatalog({
     if (shelfNeighborhoods[book.id] !== undefined) return;
     setShelfLoadingBookId(book.id);
     try {
-      const response = await fetch(`/api/books/detail?id=${encodeURIComponent(book.id)}`);
+      const response = await fetch(bookDetailUrl(book.id));
       const payload = await response.json() as { shelfNeighborhood?: LibraryShelfNeighborhood };
       setShelfNeighborhoods((current) => ({ ...current, [book.id]: payload.shelfNeighborhood ?? null }));
     } catch {

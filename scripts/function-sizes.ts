@@ -39,6 +39,7 @@ async function findNftFiles(dir: string, acc: string[] = []): Promise<string[]> 
 export function groupForTracedFile(relativePath: string): string {
   const normalized = relativePath.split(path.sep).join("/");
   if (normalized.startsWith("data/public/book-details/")) return "data/public/book-details/";
+  if (normalized.startsWith("public/book-details/")) return "public/book-details/";
   if (normalized.startsWith("node_modules/")) return "node_modules";
   if (normalized.startsWith(".next/")) return ".next chunks (includes bundled JSON imports)";
   return normalized;

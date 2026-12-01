@@ -9,6 +9,9 @@ type BookDetailArtifact = BookDrawerPayload & {
   sources: SourceRef[];
 };
 
+/** Fields the book drawer needs that are not part of the catalog itself. */
+export type BookDetailExtras = Pick<BookDrawerPayload, "authorPlatforms" | "shelfNeighborhood">;
+
 const statusLabels: Record<AwardStatus, string> = {
   winner: "Winner",
   co_winner: "Co-winner",
@@ -21,16 +24,24 @@ const statusLabels: Record<AwardStatus, string> = {
   unknown: "Listed",
 };
 
+/**
+ * Write the catalog JSON the app imports and one detail file per book.
+ * Detail files are complete drawer payloads, so the browser can load them as
+ * static files with no server function in between.
+ */
 export async function writePublicCatalogArtifacts({
   cacheDir,
   data,
   publicDir,
+  detailDir,
+  detailExtrasFor,
 }: {
   cacheDir: string;
   data: PublicData;
   publicDir: string;
+  detailDir: string;
+  detailExtrasFor?: (book: Book) => BookDetailExtras;
 }) {
-  const detailDir = path.join(publicDir, "book-details");
   await Promise.all([
     fs.mkdir(cacheDir, { recursive: true }),
     fs.mkdir(detailDir, { recursive: true }),
@@ -93,6 +104,7 @@ export async function writePublicCatalogArtifacts({
         publisher: book.publisherId ? publishersById.get(book.publisherId)?.name : undefined,
         stats: statsByBookId.get(book.id) ?? emptyBookStats(book.id),
         wikipediaEvidence: evidenceByBookId.get(book.id),
+        ...withoutEmptyExtras(detailExtrasFor?.(book)),
         sources: [...sourceIds].map((sourceId) => sourcesById.get(sourceId)).filter((source): source is SourceRef => Boolean(source)),
       };
       await fs.writeFile(path.join(detailDir, `${book.id}.json`), `${JSON.stringify(artifact)}\n`);
@@ -114,6 +126,14 @@ function compactBook(book: Book): Book {
     ...compact
   } = book;
   return compact;
+}
+
+function withoutEmptyExtras(extras: BookDetailExtras | undefined): BookDetailExtras {
+  if (!extras) return {};
+  return {
+    ...(extras.authorPlatforms?.length ? { authorPlatforms: extras.authorPlatforms } : {}),
+    ...(extras.shelfNeighborhood ? { shelfNeighborhood: extras.shelfNeighborhood } : {}),
+  };
 }
 
 function groupBy<T>(items: T[], keyForItem: (item: T) => string) {

@@ -15,7 +15,7 @@ sources/prizes.json + data/raw/award-records/*.json + sources/manifest.json
      - data/cache/catalog.full.generated.json      (gitignored; used by enrichment & QA scripts)
      - data/public/catalog-books.json              (compact shared book index + stats)
      - data/public/catalog-entities.json           (programs, awards, editions, appearances, publishers, imprints, subjects)
-     - data/public/book-details/<bookId>.json      (per-book full payload + provenance sources, loaded on demand)
+     - public/book-details/<bookId>.json           (per-book drawer payload + provenance sources; static files served by the CDN)
      - data/public/browse.json                     (precomputed rows for /, /books, /awards, /subjects)
      - data/public/library-shelf.json              (Library of Congress shelf view)
      - data/reports/*.json                         (compact committed QA summaries)
@@ -33,7 +33,7 @@ Secondary build stages read from `data/cache/catalog.full.generated.json` or `da
 - `lib/types.ts`: Public catalog types (`Book`, `Award`, `AwardProgram`, `AwardAppearance`, `Publisher`, `Imprint`, `SubjectDecision`, `BookReaderProfile`, `BookRenownProfile`, `ExperimentalSemanticProfile`, `PublicData`).
 - `lib/award-records.ts`: Raw award record and `sources/prizes.json` registry types.
 - `lib/data.ts`: Loads `catalog-books.json` and `catalog-entities.json` and builds lookup maps (`booksById`, `booksBySlug`, `awardsById`, `appearancesByBookId`, etc.).
-- `lib/book-detail-artifacts.ts`: Reads `data/public/book-details/<bookId>.json` on demand for book pages and drawers. Never import the full catalog into drawer request paths.
+- `lib/book-detail-artifacts.ts`: Reads `public/book-details/<bookId>.json` for server-rendered book pages: from disk in dev and during the build, and from the CDN in production functions, which `next.config.ts` keeps free of these files. The drawer fetches the same static files directly (`lib/book-detail-url.ts`). Never import the full catalog into drawer request paths.
 - `lib/browse-data.ts` & `lib/browse-types.ts`: Typed access to `data/public/browse.json`.
 - `lib/book-type.ts`: First-class `BookType` (`"nonfiction" | "fiction" | "poetry" | "drama" | "young_people" | "mixed"`) and `BookTypeFilter` helpers. Absent `bookType` defaults safely to `"nonfiction"` for V1 backward compatibility.
 - `lib/book-catalog-query.ts`: Shared filtering (`bookType`, `language`, `region`, `subject`, `topic`, `awardIds`, `publisherId`, `metadata`), sorting, and pagination used by `/books` and `/api/books/search`. Must stay aligned with `semanticRowMatchesFilters` in `lib/semantic-search.ts` (asserted in `lib/semantic-index-storage.test.ts`).
@@ -57,6 +57,6 @@ Secondary build stages read from `data/cache/catalog.full.generated.json` or `da
 - `npm run status`: Prints live corpus counts, metadata coverage, quality status, and semantic index status.
 - `npm run verify:fast`: Runs `npm run lint` (`tsc --noEmit`), `npm test` (all `*.test.ts`), and `npm run data:validate:raw:check` (raw record + `sources/prizes.json` validation without mutating `import-report.json`).
 - `npm run verify`: Runs `verify:fast` followed by `npm run data:build` and `npm run report:quality`.
-- `npm run size:check`: Lists the largest committed and generated files, and, when a production build exists in `.next/server`, the size of every server function from its Next.js trace file. Vercel rejects any single function over 250 MB uncompressed; the check warns at 200 MB and fails at 240 MB. `npm run build` and CI run it with `--require-build` after `next build`. A function's size includes every file it reads from disk (for example all of `data/public/book-details/` for `/books/[slug]`) and every JSON file it imports, so moving or slimming those files is what keeps functions under the limit.
+- `npm run size:check`: Lists the largest committed and generated files, and, when a production build exists in `.next/server`, the size of every server function from its Next.js trace file. Vercel rejects any single function over 250 MB uncompressed; the check warns at 200 MB and fails at 240 MB. `npm run build` and CI run it with `--require-build` after `next build`. A function's size includes every file it reads from disk (book-detail files are excluded from every trace for this reason; see `lib/book-detail-artifacts.ts`) and every JSON file it imports, so moving or slimming those files is what keeps functions under the limit.
 - `npm run payload:check`: Checks rendered HTML payload budgets against a running local server (`http://localhost:3000` by default, or `--base-url=...`).
 - `.github/workflows/data-quality.yml`: Runs `verify` (`lint`, `test`, `data:validate:raw:check`) followed by `reports` (`data:build`, `report:quality`, `reports:compact`, `next build`, `size:check -- --require-build`, uploading `data/reports/ci-artifacts/`).

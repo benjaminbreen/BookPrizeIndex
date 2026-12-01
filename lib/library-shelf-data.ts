@@ -5,22 +5,16 @@ import type {
   LibraryShelfWindow,
 } from "@/lib/library-shelf-types";
 import { stableFilingKey } from "@/lib/library-call-number";
+import { createShelfNeighborhoodLookup } from "@/lib/library-shelf-neighborhood";
 
 export const libraryShelf = rawShelf as LibraryShelfArtifact;
 
 const positionByBookId = new Map(libraryShelf.rows.map((row, index) => [row.id, index]));
 const positionBySlug = new Map(libraryShelf.rows.map((row, index) => [row.slug, index]));
+const neighborhoodLookup = createShelfNeighborhoodLookup(libraryShelf);
 
 export function libraryShelfNeighborhoodFor(bookId: string, radius = 3): LibraryShelfNeighborhood | undefined {
-  const position = positionByBookId.get(bookId);
-  if (position === undefined) return undefined;
-  return {
-    selected: libraryShelf.rows[position],
-    before: libraryShelf.rows.slice(Math.max(0, position - radius), position),
-    after: libraryShelf.rows.slice(position + 1, Math.min(libraryShelf.rows.length, position + radius + 1)),
-    position,
-    total: libraryShelf.rows.length,
-  };
+  return neighborhoodLookup(bookId, radius);
 }
 
 export function getLibraryShelfWindow({

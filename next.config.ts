@@ -53,6 +53,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return loadBookRedirects();
   },
+  // Book detail files are served as static assets from the CDN. Keep them out
+  // of every server function: /books/[slug] reads them from disk during the
+  // build and fetches them at runtime (lib/book-detail-artifacts.ts).
+  outputFileTracingExcludes: {
+    "/**": ["./public/book-details/**/*", "./data/public/book-details/**/*"],
+  },
   outputFileTracingIncludes: {
     "/api/v1/books": ["./public/data/latest/book-prize-index.json"],
     "/api/v1/books/[id]": ["./public/data/latest/book-prize-index.json"],

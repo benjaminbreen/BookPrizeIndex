@@ -7,6 +7,12 @@ export const root = path.resolve(__dirname, "..", "..");
 export const sourcesDir = path.join(root, "sources");
 /** App-consumed dataset artifacts (catalog, browse, semantic index). */
 export const publicDataDir = path.join(root, "data", "public");
+/**
+ * Per-book detail payloads, served as static files at /book-details/<bookId>.json.
+ * They live under public/ so the CDN serves them and no server function has to
+ * carry all of them (see lib/book-detail-artifacts.ts).
+ */
+export const staticBookDetailsDir = path.join(root, "public", "book-details");
 /** Pipeline provider caches and attempt ledgers; gitignored, safe to regenerate. */
 export const cacheDataDir = path.join(root, "data", "cache");
 /** Generated QA reports and review queues. */
