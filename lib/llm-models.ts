@@ -26,8 +26,6 @@ export const LLM_PRICING: Record<string, LlmPricing> = {
   "gpt-4o-mini": { input: 0.15, cachedInput: 0.075, output: 0.6 },
   "gpt-5.4-nano": { input: 0.2, cachedInput: 0.02, output: 1.25 },
   "gpt-5.6-luna": { input: 0.2, output: 1.2 },
-  // December 2026, from third-party listings; not yet confirmed on OpenAI's own
-  // pricing page. Confirm before a large run, since this drives the budget guards.
   "gpt-6-luna": { input: 0.1, cachedInput: 0.01, output: 0.5 },
   "text-embedding-3-small": { input: 0.02, output: 0 },
   "text-embedding-3-large": { input: 0.13, output: 0 },
