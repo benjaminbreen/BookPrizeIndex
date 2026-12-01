@@ -8,7 +8,7 @@ Do **not** rely on hardcoded corpus counts in documentation; check live metrics 
 
 ```bash
 npm run status              # Live corpus counts, metadata coverage, quality & semantic index status
-npm run size:check          # Artifact & serverless runtime bundle size audit
+npm run size:check          # Large-file audit, plus per-function sizes after `npx next build` (Vercel limit: 250 MB per function)
 npm run verify:fast         # Typecheck + all unit tests + raw corpus & prizes.json validation (no file writes)
 npm run verify              # verify:fast + full data:build + report:quality
 npm run award:import -- <prize-id>   # Run any prize importer by ID (or `-- --list`)

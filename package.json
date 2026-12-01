@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run data:build && npm run data:release && npm run report:quality && npm run reports:compact && next build",
+    "build": "npm run data:build && npm run data:release && npm run report:quality && npm run reports:compact && next build && npm run size:check -- --require-build",
     "start": "next start",
     "data:build": "tsx scripts/build-data.ts",
     "data:release": "tsx scripts/build-public-release.ts",
