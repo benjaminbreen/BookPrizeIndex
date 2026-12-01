@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL } from "@/lib/llm-models";
+import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL, QUERY_REASONING_EFFORT, type LlmModelId, type ReasoningEffort } from "@/lib/llm-models";
 import path from "node:path";
 import { bookAuthorsMatchIntent, fallbackAuthorIntent } from "@/lib/author-discovery";
 import type { BookCatalogQuery } from "@/lib/book-catalog-query";
@@ -406,6 +406,17 @@ async function embedSemanticQueryUncached(input: string, index: SemanticBookInde
   return json.data[0]?.embedding ?? [];
 }
 
+/**
+ * Reasoning effort sent with an OpenAI interpretation call. Set
+ * OPENAI_SEMANTIC_QUERY_REASONING_EFFORT to override it when evaluating.
+ */
+export function queryReasoningEffort(model: string): ReasoningEffort | undefined {
+  const override = process.env.OPENAI_SEMANTIC_QUERY_REASONING_EFFORT;
+  if (override === "none" || override === "low" || override === "medium" || override === "high") return override;
+  if (override === "default") return undefined;
+  return QUERY_REASONING_EFFORT[model as LlmModelId];
+}
+
 export async function interpretSemanticQuery(
   query: string,
   queryExpansionModel: SemanticQueryExpansionModel,
@@ -437,6 +448,7 @@ async function interpretQueryWithOpenAI(
   requestedModel: Exclude<SemanticQueryExpansionModel, "gemini-3.5-flash"> = DEFAULT_REASONING_MODEL,
 ): Promise<{ interpretation: SemanticQueryInterpretation; model: string; usedModelInterpretation: boolean; warning?: string }> {
   const model = process.env.OPENAI_SEMANTIC_QUERY_MODEL ?? requestedModel;
+  const effort = queryReasoningEffort(model);
   try {
     const response = await fetchWithRetry("https://api.openai.com/v1/responses", {
       method: "POST",
@@ -464,6 +476,7 @@ async function interpretQueryWithOpenAI(
           },
         },
         max_output_tokens: 800,
+        ...(effort ? { reasoning: { effort } } : {}),
       }),
     }, 2, 12000);
     if (!response.ok) return { interpretation: fallback, model, usedModelInterpretation: false, warning: `Query expansion unavailable (${response.status}); used local interpretation.` };

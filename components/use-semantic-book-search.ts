@@ -9,6 +9,7 @@ import type {
   SemanticSearchResult,
 } from "@/lib/semantic-search";
 import { semanticRetrievalModeForQuery } from "@/lib/semantic-search";
+import { DEFAULT_REASONING_MODEL } from "@/lib/llm-models";
 
 type SemanticCandidateFilters = Pick<BookCatalogQuery, "awardIds" | "bookType" | "language" | "metadata" | "publisherId" | "region" | "subject" | "topic">;
 
@@ -53,7 +54,7 @@ export function useSemanticBookSearch({
   filters,
   limit = 250,
   query,
-  queryExpansionModel = "gpt-5.4-nano",
+  queryExpansionModel = DEFAULT_REASONING_MODEL,
   retrievalMode,
 }: {
   candidateBookIds: string[];

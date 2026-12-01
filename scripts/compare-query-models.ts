@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { CANDIDATE_REASONING_MODEL, DEFAULT_REASONING_MODEL, llmDisplayName } from "../lib/llm-models";
+import { BASELINE_REASONING_MODEL, DEFAULT_REASONING_MODEL, llmDisplayName } from "../lib/llm-models";
 
 /**
  * Compare query-interpretation models on the semantic search evaluation set.
@@ -12,7 +12,7 @@ import { CANDIDATE_REASONING_MODEL, DEFAULT_REASONING_MODEL, llmDisplayName } fr
  * averages side by side and the queries where the models differ most.
  *
  * Usage:
- *   npm run models:compare
+ *   npm run models:compare               (previous default vs. current default)
  *   npm run models:compare -- --models gpt-5.4-nano,gpt-6-luna,gpt-5.6-luna
  *   npm run models:compare -- --limit 25 --strategy multi
  *
@@ -87,7 +87,7 @@ function runEvaluation(model: string, reportPath: string, passthrough: string[])
 }
 
 async function main() {
-  const models = (readArg("--models") ?? `${DEFAULT_REASONING_MODEL},${CANDIDATE_REASONING_MODEL}`)
+  const models = (readArg("--models") ?? `${BASELINE_REASONING_MODEL},${DEFAULT_REASONING_MODEL}`)
     .split(",")
     .map((model) => model.trim())
     .filter(Boolean);

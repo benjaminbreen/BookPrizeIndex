@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL, CANDIDATE_REASONING_MODEL } from "../lib/llm-models";
+import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL, BASELINE_REASONING_MODEL } from "../lib/llm-models";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -20,6 +20,7 @@ import {
   SEMANTIC_QUERY_INTERPRETATION_VERSION,
   embedSemanticQuery,
   interpretSemanticQuery,
+  queryReasoningEffort,
 } from "../app/api/search/semantic/route";
 
 type EvaluationQuery = {
@@ -360,7 +361,9 @@ async function interpretAndCache(
 }
 
 function interpretationCacheKey(query: string, model: SemanticQueryExpansionModel) {
-  return `${SEMANTIC_QUERY_INTERPRETATION_VERSION}:${model}:${query.trim().toLowerCase().replace(/\s+/g, " ")}`;
+  // Interpretations differ by reasoning effort, so a run at another effort must not reuse them.
+  const effort = queryReasoningEffort(model);
+  return `${SEMANTIC_QUERY_INTERPRETATION_VERSION}:${model}${effort ? `@${effort}` : ""}:${query.trim().toLowerCase().replace(/\s+/g, " ")}`;
 }
 
 function buildJudgmentPool(report: {
@@ -438,7 +441,7 @@ function queryModelArg(value: string | undefined): SemanticQueryExpansionModel {
   const evaluationQueryModels: readonly SemanticQueryExpansionModel[] = [
     DEFAULT_REASONING_MODEL,
     ALTERNATE_REASONING_MODEL,
-    CANDIDATE_REASONING_MODEL,
+    BASELINE_REASONING_MODEL,
     "gemini-3.5-flash",
   ];
   if (value === undefined) return DEFAULT_REASONING_MODEL;

@@ -43,7 +43,7 @@ PRICING = {
     # Third-party listing, December 2026; confirm on OpenAI's pricing page.
     "gpt-6-luna": (0.10, 0.50),
 }
-MODEL = "gpt-5.4-nano"
+MODEL = "gpt-6-luna"
 if "--model" in sys.argv:
     MODEL = sys.argv[sys.argv.index("--model") + 1]
 if MODEL not in PRICING:
@@ -75,6 +75,10 @@ def looks_english(title):
     # which rejects almost every English title.
     t = (title or "").lower()
     if re.search(r"[ćčšžđłńśźżęąğıøæåõäöüßéèêàùâîôûñ]", t):
+        return False
+    # Slavic one-letter prepositions standing alone mid-title ("Vatra u vatri").
+    # Requiring a space on both sides leaves "U.S." and "George W. Bush" alone.
+    if re.search(r"\s[uwzv]\s", t):
         return False
     stop = {"i", "u", "na", "za", "od", "je", "se", "og", "av", "til", "der", "die",
             "das", "und", "den", "det", "en", "et", "le", "la", "les", "de", "du",

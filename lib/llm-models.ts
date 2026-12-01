@@ -40,29 +40,43 @@ export const LLM_PRICING: Record<string, LlmPricing> = {
  */
 export const CLASSIFICATION_MODEL = "gpt-4o-mini" as const satisfies LlmModelId;
 
-/** Default model for query interpretation and staging enrichment. */
-export const DEFAULT_REASONING_MODEL = "gpt-5.4-nano" as const satisfies LlmModelId;
+/**
+ * Default model for query interpretation and staging enrichment.
+ *
+ * Moved from gpt-5.4-nano in December 2026. On the 24-query search set, with
+ * reasoning off (see QUERY_REASONING_EFFORT), it scored NDCG@10 0.282 against
+ * nano's 0.266, at the same speed. On the English-edition resolver's 23
+ * hand-checked cases it had 100% precision against nano's 86%, with the same recall.
+ * Both sets are small, so read this as "at least as good, and cheaper".
+ */
+export const DEFAULT_REASONING_MODEL = "gpt-6-luna" as const satisfies LlmModelId;
 
 /**
- * Selectable alternative tier for query interpretation. Replaced gpt-5.4-mini
- * ($0.75/$4.50), which it beats on 6 published benchmarks to 0 at a quarter of the
- * price -- so as a replacement for that tier it is strictly better value.
- *
- * It is NOT an upgrade over the default. Measured on this project's own evals it is
- * slightly worse than gpt-5.4-nano: NDCG@10 0.252 vs 0.296 on the 16-query search
- * set, and 86% vs 100% precision on the resolver's 23 labelled cases, where it
- * accepted a Croatian-language title as an English translation. Keep the default on
- * nano unless a future eval says otherwise.
+ * Selectable alternative for query interpretation on the site. On the 24-query
+ * search set (December 2026) it scored NDCG@10 0.273, close to gpt-6-luna, but its
+ * default reasoning makes it about twice as slow, and it costs more.
  */
 export const ALTERNATE_REASONING_MODEL = "gpt-5.6-luna" as const satisfies LlmModelId;
 
 /**
- * Under evaluation, not offered on the site. Listed at half gpt-5.4-nano's input
- * price and 40% of its output price. Run `npm run models:compare` (search
- * ranking) and the English-edition resolver's --validate before promoting it to
- * DEFAULT_REASONING_MODEL or CLASSIFICATION_MODEL.
+ * The previous default, kept as the baseline that `npm run models:compare`
+ * measures new models against. To try a new model, add it to LlmModelId and
+ * LLM_PRICING, then pass it with --models.
  */
-export const CANDIDATE_REASONING_MODEL = "gpt-6-luna" as const satisfies LlmModelId;
+export const BASELINE_REASONING_MODEL = "gpt-5.4-nano" as const satisfies LlmModelId;
+
+export type ReasoningEffort = "none" | "low" | "medium" | "high";
+
+/**
+ * Reasoning effort for live query interpretation, where a person is waiting.
+ * gpt-5.4-nano does no reasoning by default. gpt-6-luna reasons by default, which
+ * took its median interpretation from about 0.9 s to 3.9 s in December 2026
+ * without a clear gain in ranking quality, so it runs with reasoning off.
+ * Models not listed use the provider's default.
+ */
+export const QUERY_REASONING_EFFORT: Partial<Record<LlmModelId, ReasoningEffort>> = {
+  "gpt-6-luna": "none",
+};
 
 /**
  * Human-facing names for the model ids, so user-visible credits stay tied to the id
