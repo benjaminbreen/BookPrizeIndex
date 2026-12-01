@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Book, BookStats, SourceRef } from "../lib/types";
+import { isbn10ToIsbn13 } from "../lib/isbn";
 import {
   enrichmentLaneForBook,
   parseLane,
@@ -364,7 +365,8 @@ async function fetchOpenLibraryEditions(workKey: string) {
 }
 
 function candidateFromEdition(book: Book, work: OpenLibrarySearchDoc, edition: OpenLibraryEdition, firstRecognitionYear?: number): Candidate | undefined {
-  const isbn13 = firstIsbn13(edition.isbn_13 ?? []);
+  // Pre-2007 editions, often the first edition, may list only an ISBN-10.
+  const isbn13 = firstIsbn13(edition.isbn_13 ?? []) ?? (edition.isbn_10 ?? []).map(isbn10ToIsbn13).find(Boolean);
   if (!isbn13) return undefined;
   const title = [edition.title, edition.subtitle].filter(Boolean).join(": ");
   const titleScore = Math.max(similarity(book.title, title || work.title), similarity(titleWithoutSubtitle(book.title), title || work.title));
@@ -378,6 +380,14 @@ function candidateFromEdition(book: Book, work: OpenLibrarySearchDoc, edition: O
   const baselineYear = book.publicationYear;
   if (baselineYear && publishYear && publishYear > baselineYear + 5) return undefined;
   if (firstRecognitionYear && publishYear && publishYear > firstRecognitionYear + 1) return undefined;
+  // Open Library sometimes misdates reprints (a Pocket Books "The Color Purple"
+  // dated 1976, six years before the novel), and the earliest-edition rule then
+  // prefers them. An edition cannot predate the book. Without a known publication
+  // year, allow five years before the first recognition: prizes honour recent
+  // books. A prize that honours old books (a retrospective category) would need
+  // the book's publication year set first.
+  const earliestPlausibleYear = baselineYear ? baselineYear - 1 : firstRecognitionYear ? firstRecognitionYear - 5 : undefined;
+  if (earliestPlausibleYear && publishYear && publishYear < earliestPlausibleYear) return undefined;
 
   let score = titleScore * 0.45;
   const reasons = [`title_match:${titleScore.toFixed(2)}`];
