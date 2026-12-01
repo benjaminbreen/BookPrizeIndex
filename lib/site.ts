@@ -1,5 +1,5 @@
 export const SITE_NAME = "The Book Prize Index";
-export const SITE_DESCRIPTION = "A sourced index of nonfiction book awards, publishers, imprints, subjects, and prize records.";
+export const SITE_DESCRIPTION = "A sourced index of fiction and nonfiction book awards, publishers, imprints, subjects, and prize records.";
 
 export function getSiteUrl() {
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL;

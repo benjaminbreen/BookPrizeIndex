@@ -53,6 +53,20 @@
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "2023-present",
         "coverageNotes": "Newer Pulitzer category split from Biography or Autobiography."
+      },
+      {
+        "id": "pulitzer-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://www.pulitzer.org/prize-winners-by-category/219",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_Fiction",
+        "sourceLabel": "Wikipedia: Pulitzer Prize for Fiction",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1918-present",
+        "publicDescription": "The Pulitzer Prize for Fiction recognizes distinguished fiction by an American author, preferably dealing with American life.",
+        "coverageNotes": "Winners from 1918 onward (awarded as the Pulitzer Prize for the Novel through 1947); Pulitzer finalists are generally available beginning in 1980."
       }
     ]
   },
@@ -72,6 +86,7 @@
     ],
     "officialUrl": "https://www.nationalbook.org/national-book-awards/",
     "notes": "Initial nonfiction importer uses the Wikipedia National Book Award for Nonfiction page as a deterministic secondary source. The official archive should be used for later verification, publisher enrichment, and annual-page source links.",
+    "allowDynamicCategories": true,
     "categories": [
       {
         "id": "national-book-awards-nonfiction",
@@ -83,6 +98,20 @@
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "1935-1940; 1950-present; multiple nonfiction subcategories 1964-1983",
         "coverageNotes": "Covers winners and finalists listed in the National Book Award for Nonfiction tables, including historical nonfiction subcategories when the award was divided."
+      },
+      {
+        "id": "national-book-awards-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://www.nationalbook.org/national-book-awards/search/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/National_Book_Award_for_Fiction",
+        "sourceLabel": "Wikipedia: National Book Award for Fiction",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1950-present",
+        "publicDescription": "The National Book Award for Fiction recognizes outstanding novels and short-story collections published in the United States.",
+        "coverageNotes": "Covers winners and finalists listed on the Wikipedia National Book Award for Fiction tables (including 1980-1983 hardcover/paperback divisions)."
       }
     ]
   },
@@ -140,6 +169,20 @@
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "1975-present",
         "coverageNotes": "Covers winners and finalists listed in the NBCC Criticism table, plus official 2024 and 2025 longlists. Books retain only their highest status."
+      },
+      {
+        "id": "nbcc-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://www.bookcritics.org/awards/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/National_Book_Critics_Circle_Award_for_Fiction",
+        "sourceLabel": "Wikipedia: National Book Critics Circle Award for Fiction",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1975-present",
+        "publicDescription": "The National Book Critics Circle Award for Fiction honors the finest work of fiction published in English in the United States each year.",
+        "coverageNotes": "Covers winners and finalists listed in the Wikipedia NBCC Fiction table from 1975 onward."
       }
     ]
   },
@@ -330,6 +373,7 @@
     "foundedYear": 1976,
     "officialUrl": "https://proseawards.com/",
     "notes": "Importer uses the official PROSE Awards winners archive and keeps book-like nonfiction categories relevant to a broad public nonfiction index, including Outstanding Work by a Trade Publisher. It excludes technical, professional, education, reference, journal, and narrow scholarly categories that would otherwise over-weight specialist publishing; finalist PDFs should be imported in a later pass.",
+    "allowDynamicCategories": true,
     "categories": []
   },
   {
@@ -2738,6 +2782,119 @@
         "importStrategy": "mediawiki-year-bullet-list",
         "activeYears": "2025-present",
         "coverageNotes": "Winners only. The section launched in 2025; one edition so far."
+      }
+    ]
+  },
+  {
+    "id": "booker-prize",
+    "name": "Booker Prize",
+    "awardType": "major_award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Booker Prize Foundation",
+    "geography": "United Kingdom / International",
+    "foundedYear": 1969,
+    "officialUrl": "https://thebookerprizes.com/",
+    "publicDescription": "The Booker Prize recognizes the best original novel written in the English language and published in the United Kingdom or Ireland.",
+    "categories": [
+      {
+        "id": "booker-prize-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://thebookerprizes.com/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_winners_and_nominated_authors_of_the_Booker_Prize",
+        "sourceLabel": "Wikipedia: List of winners and nominated authors of the Booker Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1969-present",
+        "publicDescription": "The Booker Prize recognizes the best original novel written in the English language and published in the United Kingdom or Ireland.",
+        "coverageNotes": "Winners and shortlisted novels from 1969 onward (including the 1970 Lost Man Booker Prize and 1974, 1992, and 2019 co-winners)."
+      }
+    ]
+  },
+  {
+    "id": "womens-prize-for-fiction",
+    "name": "Women's Prize for Fiction",
+    "awardType": "major_award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Women's Prize Trust",
+    "geography": "United Kingdom / International",
+    "foundedYear": 1996,
+    "officialUrl": "https://womensprize.com/the-womens-prize-for-fiction/",
+    "publicDescription": "The Women's Prize for Fiction (formerly the Orange Prize and Baileys Women's Prize) celebrates excellence, originality, and accessibility in fiction written in English by women from throughout the world.",
+    "categories": [
+      {
+        "id": "womens-prize-for-fiction",
+        "name": "Women's Prize for Fiction",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://womensprize.com/the-womens-prize-for-fiction/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Women%27s_Prize_for_Fiction_winners",
+        "sourceLabel": "Wikipedia: List of Women's Prize for Fiction winners",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1996-present",
+        "publicDescription": "The Women's Prize for Fiction celebrates excellence, originality, and accessibility in fiction written in English by women from throughout the world.",
+        "coverageNotes": "Covers winners and shortlisted novels from 1996 onward from the Wikipedia winners and shortlisted nominees tables."
+      }
+    ]
+  },
+  {
+    "id": "international-booker-prize",
+    "name": "International Booker Prize",
+    "awardType": "major_award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Booker Prize Foundation",
+    "geography": "United Kingdom / International",
+    "foundedYear": 2005,
+    "officialUrl": "https://thebookerprizes.com/the-international-booker-prize",
+    "publicDescription": "The International Booker Prize honors the finest single work of fiction from around the world that has been translated into English and published in the UK or Ireland.",
+    "notes": "From 2005 to 2015 the prize was awarded biennially for a writer's overall body of work rather than a single book; single-book records begin with the 2016 relaunch.",
+    "categories": [
+      {
+        "id": "international-booker-prize",
+        "name": "International Booker Prize",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://thebookerprizes.com/the-international-booker-prize",
+        "sourceUrl": "https://en.wikipedia.org/wiki/International_Booker_Prize",
+        "sourceLabel": "Wikipedia: International Booker Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2016-present",
+        "publicDescription": "The International Booker Prize honors the finest single work of fiction from around the world that has been translated into English and published in the UK or Ireland.",
+        "coverageNotes": "Covers annual winners, shortlists, and longlists since the 2016 single-book format relaunch. Biennial lifetime-achievement years (2005–2015) are omitted because they did not recognize single books."
+      }
+    ]
+  },
+  {
+    "id": "hugo-award",
+    "name": "Hugo Award",
+    "awardType": "major_award",
+    "scope": "subject",
+    "bookType": "fiction",
+    "organization": "World Science Fiction Society",
+    "geography": "International",
+    "foundedYear": 1953,
+    "officialUrl": "https://www.thehugoawards.org/",
+    "publicDescription": "The Hugo Awards are an annual set of literary awards honoring the best science fiction and fantasy works, voted on by members of the World Science Fiction Convention (Worldcon).",
+    "categories": [
+      {
+        "id": "hugo-best-novel",
+        "name": "Best Novel",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://www.thehugoawards.org/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hugo_Award_for_Best_Novel",
+        "sourceLabel": "Wikipedia: Hugo Award for Best Novel",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1953-present",
+        "publicDescription": "The Hugo Award for Best Novel is awarded annually by the World Science Fiction Society for the best science fiction or fantasy novel published in English or translated into English.",
+        "coverageNotes": "Covers annual Hugo Award for Best Novel winners and finalists from 1953 onward (excluding retrospective Retro-Hugo editions)."
       }
     ]
   }

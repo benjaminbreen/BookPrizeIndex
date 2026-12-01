@@ -10,6 +10,7 @@ import {
   sourcesById,
 } from "./build/pipeline-data";
 import type { Book, BookReaderProfile, SourceRef } from "../lib/types";
+import { LLM_PRICING } from "../lib/llm-models";
 import { writeAggregateQaArtifact } from "./build/qa-artifacts";
 
 type Lane = "central_figures" | "central_places" | "argument" | "null_control" | "mixed";
@@ -114,17 +115,15 @@ const DEFAULT_ESTIMATED_COST_PER_REQUEST = 0.0006;
 const MAX_RESERVED_COST_PER_REQUEST_USD = 0.0015;
 const SPEND_GUARD_BUFFER_USD = 0.01;
 
-// Per-model list price. Previously hardcoded to gpt-5.4-nano's rates, which
-// silently mis-reported spend (and the --max-spend-usd guard) for any other model.
-const PRICING_BY_MODEL: Record<string, { input: number; cachedInput: number; output: number }> = {
-  "gpt-5.4-nano": { input: 0.2, cachedInput: 0.02, output: 1.25 },
-  "gpt-5.6-luna": { input: 0.2, cachedInput: 0.02, output: 1.2 },
-};
-
 function pricingForModel(model: string) {
-  const key = Object.keys(PRICING_BY_MODEL).find((id) => model.startsWith(id));
-  if (!key) throw new Error(`No pricing recorded for model ${model}; add it to PRICING_BY_MODEL.`);
-  return PRICING_BY_MODEL[key];
+  const key = Object.keys(LLM_PRICING).find((id) => model.startsWith(id));
+  if (!key) throw new Error(`No pricing recorded for model ${model}; add it to lib/llm-models.ts.`);
+  const price = LLM_PRICING[key];
+  return {
+    input: price.input,
+    cachedInput: price.cachedInput ?? price.input * 0.1,
+    output: price.output,
+  };
 }
 
 const OUTPUT_SCHEMA = {

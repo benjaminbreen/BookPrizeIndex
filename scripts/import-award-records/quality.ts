@@ -1,10 +1,15 @@
 import type { RawAwardRecord } from "../../lib/award-records";
+import { isSupportedLanguageCode } from "../../lib/book-language";
+import { isBookType } from "../../lib/book-type";
 
 export type RawRecordQualityIssueCode =
   | "missing_title"
   | "missing_author"
   | "invalid_source_url"
   | "invalid_year"
+  | "invalid_book_type"
+  | "invalid_language_code"
+  | "invalid_translator"
   | "wiki_markup"
   | "table_markup"
   | "html_markup"
@@ -73,6 +78,21 @@ export function inspectRawRecord(record: RawAwardRecord, recordIndex = 0): RawRe
     add("invalid_year", "year", `Year ${record.year} is outside the supported range.`);
   }
   if (!isHttpUrl(record.sourceUrl)) add("invalid_source_url", "sourceUrl", "Source URL must be HTTP(S).");
+  if (record.bookType !== undefined && !isBookType(record.bookType)) {
+    add("invalid_book_type", "record", `Unsupported bookType: ${JSON.stringify(record.bookType)}.`);
+  }
+  if (record.originalLanguage !== undefined && !isSupportedLanguageCode(record.originalLanguage)) {
+    add(
+      "invalid_language_code",
+      "record",
+      `originalLanguage must be an ISO 639-1 code listed in lib/book-language.ts (or "und"), not ${JSON.stringify(record.originalLanguage)}.`,
+    );
+  }
+  for (const translator of record.translators ?? []) {
+    if (!translator.trim() || INVALID_AUTHOR.test(translator.trim())) {
+      add("invalid_translator", "authors", `Translator entry is empty or a placeholder: ${JSON.stringify(translator)}.`);
+    }
+  }
 
   const textFields = [record.title, ...record.authors];
   if (textFields.some((value) => WIKI_MARKUP.test(value))) {

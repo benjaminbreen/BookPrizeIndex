@@ -10,7 +10,7 @@ import type {
 } from "@/lib/semantic-search";
 import { semanticRetrievalModeForQuery } from "@/lib/semantic-search";
 
-type SemanticCandidateFilters = Pick<BookCatalogQuery, "awardIds" | "metadata" | "publisherId" | "region" | "subject" | "topic">;
+type SemanticCandidateFilters = Pick<BookCatalogQuery, "awardIds" | "bookType" | "language" | "metadata" | "publisherId" | "region" | "subject" | "topic">;
 
 export type SemanticBookSearchState = {
   diagnostics: SemanticSearchDiagnostics | null;

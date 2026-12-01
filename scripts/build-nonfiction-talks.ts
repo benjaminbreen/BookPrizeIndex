@@ -15,6 +15,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Book } from "../lib/types";
+import { matchesBookTypeFilter } from "../lib/book-type";
 import type { NonfictionTalksClaim, NonfictionTalksData, NonfictionTalksYear } from "../lib/nonfiction-talks-types";
 
 const ROOT = process.cwd();
@@ -49,6 +50,7 @@ async function main() {
   const maxYear = new Date().getFullYear();
 
   for (const book of catalog.books) {
+    if (!matchesBookTypeFilter(book, "nonfiction")) continue;
     const year = book.publicationYear;
     if (!year || year < MIN_YEAR || year > maxYear) continue;
     const row = byYear.get(year) ?? { claims: [], unclaimed: 0 };

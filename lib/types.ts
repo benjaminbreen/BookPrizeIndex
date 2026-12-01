@@ -1,6 +1,8 @@
 import type { AwardSubmission } from "./award-submission";
+import type { BookType } from "./book-type";
 
 export type { AwardSubmission } from "./award-submission";
+export type { BookType } from "./book-type";
 
 export type AwardStatus =
   | "winner"
@@ -244,6 +246,15 @@ export type Book = {
     publisher?: string;
     isbn13?: string;
   };
+  /** Translators credited by award sources for the English edition. */
+  translators?: string[];
+  /**
+   * Primary literary form/medium (`"nonfiction"`, `"fiction"`, `"poetry"`, etc.).
+   * Absent defaults to `"nonfiction"` for V1 nonfiction-only records.
+   */
+  bookType?: BookType;
+  /** All book types associated with this work across its award appearances. */
+  bookTypes?: BookType[];
   libraryShelf?: LibraryShelfPlacement;
   primarySubject?: string;
   subjects: string[];
@@ -303,6 +314,8 @@ export type Award = {
   shortName?: string;
   awardType?: "major_award" | "award";
   scope?: "general" | "subject" | "discipline";
+  /** Literary form/medium recognized by this award category. Absent defaults to "nonfiction". */
+  bookType?: BookType;
   organization?: string;
   description?: string;
   geography?: string;
@@ -328,6 +341,7 @@ export type AwardProgram = {
   id: string;
   slug: string;
   name: string;
+  bookTypes?: BookType[];
   organization?: string;
   description?: string;
   geography?: string;
@@ -364,6 +378,7 @@ export type SubjectSummary = {
   id: string;
   slug: string;
   name: string;
+  bookType?: BookType;
   bookCount: number;
   description?: string;
   sortOrder?: number;
@@ -374,6 +389,7 @@ export type SubjectSummary = {
 export type SubjectDefinition = {
   id: string;
   name: string;
+  bookType?: BookType;
   description: string;
   sortOrder: number;
   fallback?: boolean;

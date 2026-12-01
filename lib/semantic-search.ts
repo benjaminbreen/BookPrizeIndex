@@ -3,6 +3,7 @@ import type { SemanticAuthorFacet, SemanticAuthorIntent } from "@/lib/author-dis
 import type { AwardRegionFilter } from "@/lib/award-region";
 import type { BookCatalogMetadataFilter } from "@/lib/book-catalog-query";
 import type { LanguageFilter } from "@/lib/book-language";
+import { matchesBookTypeFilter, type BookType, type BookTypeFilter } from "@/lib/book-type";
 import { rollupSubjectName } from "@/lib/subject-rollup";
 
 export const DEFAULT_SEMANTIC_EMBEDDING_MODEL = "text-embedding-3-small";
@@ -12,6 +13,8 @@ export type SemanticVector = number[] | Float32Array;
 
 export type SemanticBookFilterMetadata = {
   awardIds: string[];
+  bookType?: BookType;
+  bookTypes?: BookType[];
   publisherId?: string;
   /** ISO 639-1 code of the language the work was written in. Absent means English. */
   originalLanguage?: string;
@@ -490,6 +493,7 @@ export function semanticRowMatchesFilters(
   row: SemanticBookIndexRow,
   filters: {
     awardIds?: string[];
+    bookType?: BookTypeFilter;
     metadata?: BookCatalogMetadataFilter;
     publisherId?: string;
     region?: AwardRegionFilter;
@@ -501,6 +505,7 @@ export function semanticRowMatchesFilters(
   const region = filters.region ?? "us";
   const recognition = row.filter.recognitionByRegion[region];
   if (!recognition || recognition.lists === 0) return false;
+  if (!matchesBookTypeFilter(row.filter, filters.bookType)) return false;
 
   // Defaults to English-only. Untranslated books stay in the catalog and on award
   // pages, but withholding them here keeps a query like "histories of architecture"

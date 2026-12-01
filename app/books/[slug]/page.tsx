@@ -128,7 +128,12 @@ export default async function BookPage({ params }: PageProps) {
           </div>
           <dl className="mt-3 grid text-[0.72rem]">
             <RailMeta label="Author" value={<AuthorRailValue authors={book.authors} platforms={authorPlatforms} />} />
-            <RailMeta label="Publisher" value={metadataValue(publisher?.name, wikipediaInfobox?.publisher, "Not yet sourced")} />
+            <RailMeta
+              label="Publisher"
+              value={publisher
+                ? <Link className="book-detail-text-link" href={`/publishers/${publisher.id.replace(/^publisher-/, "")}`}>{publisher.name}</Link>
+                : metadataValue(undefined, wikipediaInfobox?.publisher, "Not yet sourced")}
+            />
             <RailMeta
               label="Imprint"
               value={imprint ? <Link className="book-detail-text-link" href={`/imprints/${imprint.id.replace(/^imprint-/, "")}`}>{imprint.name}</Link> : "Unknown"}
@@ -141,6 +146,9 @@ export default async function BookPage({ params }: PageProps) {
                 label="Original language"
                 value={languageName(book.originalLanguage)}
               />
+            ) : null}
+            {book.translators?.length ? (
+              <RailMeta label="Translated by" value={book.translators.join(", ")} />
             ) : null}
             {book.englishEdition?.title ? (
               <RailMeta

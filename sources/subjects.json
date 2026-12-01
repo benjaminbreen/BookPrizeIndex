@@ -132,5 +132,72 @@
     "description": "Nonfiction works that do not yet have enough signal for a more specific subject.",
     "sortOrder": 210,
     "fallback": true
+  },
+  {
+    "id": "literary-fiction",
+    "name": "Literary Fiction",
+    "bookType": "fiction",
+    "description": "Character- and language-driven novels and literary works recognized by major fiction prizes.",
+    "sortOrder": 310
+  },
+  {
+    "id": "historical-fiction",
+    "name": "Historical Fiction",
+    "bookType": "fiction",
+    "description": "Fiction set in past eras that engages with historical periods, events, or worlds.",
+    "sortOrder": 320
+  },
+  {
+    "id": "speculative-fiction",
+    "name": "Speculative Fiction",
+    "bookType": "fiction",
+    "description": "Science fiction, fantasy, dystopian, and speculative works imagining alternate or future worlds.",
+    "sortOrder": 330
+  },
+  {
+    "id": "mystery-crime-and-thriller",
+    "name": "Mystery, Crime & Thriller",
+    "bookType": "fiction",
+    "description": "Detective fiction, crime novels, noir, espionage, and suspense.",
+    "sortOrder": 340
+  },
+  {
+    "id": "short-stories-and-novellas",
+    "name": "Short Stories & Novellas",
+    "bookType": "fiction",
+    "description": "Short-story collections, linked stories, and standalone novellas.",
+    "sortOrder": 350
+  },
+  {
+    "id": "general-fiction",
+    "name": "General Fiction",
+    "bookType": "fiction",
+    "description": "Fiction works that do not yet have enough signal for a more specific genre or form.",
+    "sortOrder": 390,
+    "fallback": true
+  },
+  {
+    "id": "poetry",
+    "name": "Poetry",
+    "bookType": "poetry",
+    "description": "Poetry collections, verse narratives, and poetic works recognized by literary prizes.",
+    "sortOrder": 410,
+    "fallback": true
+  },
+  {
+    "id": "drama",
+    "name": "Drama",
+    "bookType": "drama",
+    "description": "Plays and dramatic works recognized by literary prizes.",
+    "sortOrder": 420,
+    "fallback": true
+  },
+  {
+    "id": "young-people-s-literature",
+    "name": "Young People's Literature",
+    "bookType": "young_people",
+    "description": "Children's, middle-grade, and young-adult books recognized by literary prizes.",
+    "sortOrder": 430,
+    "fallback": true
   }
 ]

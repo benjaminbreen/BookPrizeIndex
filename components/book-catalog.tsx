@@ -11,10 +11,12 @@ import { BrowseTrailWriter } from "@/components/browse-trail-writer";
 import { SemanticListActions } from "@/components/semantic-list-actions";
 import { ShelfNeighborhood } from "@/components/shelf-neighborhood";
 import { SearchModeSelect } from "@/components/ui/design-primitives";
+import { SearchableSelect } from "@/components/ui/searchable-select";
 import { useSemanticBookSearch, type SemanticSearchDiagnostics } from "@/components/use-semantic-book-search";
 import { useAwardRegion } from "@/components/use-award-region";
 import { languageFilterLabel, useLanguageFilter } from "@/components/use-language-filter";
 import { bookDisplayTitle, bookOriginalTitleAside } from "@/lib/book-language";
+import { bookTypeLabel, matchesBookTypeFilter, normalizeBookTypeFilter, type BookTypeFilter } from "@/lib/book-type";
 import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL } from "@/lib/llm-models";
 import { type AwardRegionFilter, regionLabel } from "@/lib/award-region";
 import { bookRecognition, compareBrowseBookRecognition } from "@/lib/browse-ranking";
@@ -99,6 +101,7 @@ export function BookCatalog({
   const [queryExpansionModel, setQueryExpansionModel] = useState<SemanticQueryExpansionModel>(() => routeQueryExpansionModel);
   const [retrievalOverride, setRetrievalOverride] = useState<SemanticRetrievalMode | null>(() => routeRetrievalOverride);
   const [subjectFilter, setSubjectFilter] = useState("");
+  const [bookTypeFilter, setBookTypeFilter] = useState<BookTypeFilter>(() => normalizeBookTypeFilter(searchParams.get("type")));
   const [awardFilter, setAwardFilter] = useState("");
   const [publisherFilter, setPublisherFilter] = useState("");
   const [metadataFilter, setMetadataFilter] = useState<MetadataFilter>("all");
@@ -142,10 +145,11 @@ export function BookCatalog({
     [...new Map(books.filter((book) => book.publisherId && book.publisher).map((book) => [book.publisherId!, { id: book.publisherId!, name: book.publisher! }])).values()]
       .sort((a, b) => a.name.localeCompare(b.name)), [books, remote?.publisherOptions]);
   const catalogSubjectOptions = useMemo(() => remote?.subjectOptions ?? subjectOptions(books), [books, remote?.subjectOptions]);
-  const hasActiveFilters = Boolean(query || topicFilter || subjectFilter || awardFilter || publisherFilter || metadataFilter !== "all");
+  const hasActiveFilters = Boolean(query || topicFilter || subjectFilter || awardFilter || publisherFilter || bookTypeFilter !== "all" || metadataFilter !== "all");
   const structuredRows = useMemo(() => {
     return books.filter((book) => {
       if (bookRecognition(book, region).lists === 0) return false;
+      if (!matchesBookTypeFilter(book, bookTypeFilter)) return false;
       // Untranslated books stay in the catalog and on award pages; this only
       // withholds them from browse and retrieval until the reader opts in.
       if (language === "english" && !book.readableInEnglish) return false;
@@ -156,17 +160,18 @@ export function BookCatalog({
       if (!matchesMetadataFilter(book, metadataFilter)) return false;
       return true;
     });
-  }, [awardBookIds, books, language, metadataFilter, publisherFilter, region, subjectFilter, topicFilter]);
+  }, [awardBookIds, bookTypeFilter, books, language, metadataFilter, publisherFilter, region, subjectFilter, topicFilter]);
   const semanticCandidateBookIds = useMemo(() => remote ? [] : structuredRows.map((book) => book.id), [remote, structuredRows]);
   const semanticCandidateFilters = useMemo(() => remote ? ({
     awardIds: selectedAwardIds.length ? selectedAwardIds : undefined,
+    bookType: bookTypeFilter,
     metadata: metadataFilter,
     publisherId: publisherFilter || undefined,
     region,
     subject: subjectFilter || undefined,
     topic: topicFilter || undefined,
     language: language === "all" ? ("all" as const) : ("english" as const),
-  }) : undefined, [language, metadataFilter, publisherFilter, region, remote, selectedAwardIds, subjectFilter, topicFilter]);
+  }) : undefined, [bookTypeFilter, language, metadataFilter, publisherFilter, region, remote, selectedAwardIds, subjectFilter, topicFilter]);
   const semanticSearch = useSemanticBookSearch({
     candidateBookIds: semanticCandidateBookIds,
     enabled: mode === "semantic",
@@ -220,7 +225,7 @@ export function BookCatalog({
   // At tablet widths, prioritize the columns needed to identify and compare a book.
   // The secondary bibliographic columns return on larger screens, where they no
   // longer take space from titles.
-  const tableMinWidth = wideLayout ? "min-w-[760px] xl:min-w-[1320px]" : "min-w-[760px] xl:min-w-[1180px]";
+  const tableMinWidth = wideLayout ? "min-w-[760px] 2xl:min-w-[1320px]" : "min-w-[760px] 2xl:min-w-[1180px]";
   const showDenseCatalogControls = wideLayout && !compactHeader;
   const activeBookIndex = activeBookId ? rows.findIndex((book) => book.id === activeBookId) : -1;
   useEffect(() => {
@@ -276,6 +281,8 @@ export function BookCatalog({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             awardIds: selectedAwardIds.length ? selectedAwardIds : undefined,
+            bookType: bookTypeFilter,
+            language: language === "all" ? "all" : "english",
             metadata: metadataFilter,
             page,
             pageSize,
@@ -306,7 +313,7 @@ export function BookCatalog({
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [activeQuery, metadataFilter, mode, page, publisherFilter, region, remote, remoteSemanticBookIds, remoteSemanticKey, remoteSemanticReady, selectedAwardIds, semanticQuery, semanticSearch.error, sortKey, subjectFilter, topicFilter]);
+  }, [activeQuery, bookTypeFilter, language, metadataFilter, mode, page, publisherFilter, region, remote, remoteSemanticBookIds, remoteSemanticKey, remoteSemanticReady, selectedAwardIds, semanticQuery, semanticSearch.error, sortKey, subjectFilter, topicFilter]);
 
   function openBook(book: BrowseBookRow) {
     setActiveBookId(book.id);
@@ -343,12 +350,13 @@ export function BookCatalog({
   function resetFilters() {
     setQuery("");
     setSemanticQuery("");
+    setBookTypeFilter("all");
     setSubjectFilter("");
     setAwardFilter("");
     setPublisherFilter("");
     setMetadataFilter("all");
     setPage(1);
-    if (topicFilter || urlQuery) router.replace(pathname, { scroll: false });
+    if (topicFilter || urlQuery || searchParams.get("type")) router.replace(pathname, { scroll: false });
   }
 
   function setMode(nextMode: "keyword" | "semantic") {
@@ -433,6 +441,16 @@ export function BookCatalog({
           id: "topic",
           label: `Topic: ${titleCaseLabel(topicFilter)}`,
           onRemove: clearTopicFilter,
+        }
+      : null,
+    bookTypeFilter !== "all"
+      ? {
+          id: "bookType",
+          label: `Type: ${bookTypeLabel(bookTypeFilter)}`,
+          onRemove: () => {
+            setBookTypeFilter("all");
+            setPage(1);
+          },
         }
       : null,
     subjectFilter
@@ -785,12 +803,6 @@ export function BookCatalog({
             ) : null}
             {semanticListDraft ? <SemanticListActions draft={semanticListDraft} /> : null}
             <SearchModeSelect className="semantic-mode-select" onChange={setMode} value={mode} />
-            {hasActiveFilters ? (
-              <button className="filter-chip focus-ring inline-flex items-center gap-2 px-3 py-1.5 text-[var(--ink)]" onClick={resetFilters} type="button">
-                Clear
-                <X size={12} />
-              </button>
-            ) : null}
             <button
               aria-expanded={showOptions}
               className="filter-action focus-ring inline-flex items-center gap-2 px-3 py-1.5"
@@ -817,24 +829,41 @@ export function BookCatalog({
       {showOptions && showDenseCatalogControls ? (
         <div className="panel mx-auto mb-4 hidden max-w-7xl border hairline p-4 shadow-[0_14px_32px_color-mix(in_srgb,var(--ink)_4%,transparent)] min-[1345px]:px-5 md:block">
           <div className="grid gap-3 font-[var(--font-mono)] text-xs sm:grid-cols-2 xl:grid-cols-3">
-            <FilterSelect
+            <SearchableSelect
+              allLabel="All awards"
               label="Award"
-              value={awardFilter}
               onChange={(value) => {
                 setAwardFilter(value);
                 setPage(1);
               }}
               options={awardOptions.map((award) => ({ value: award.id, label: award.shortName ?? award.name }))}
+              value={awardFilter}
             />
-            <FilterSelect
+            <SearchableSelect
+              allLabel="All publishers"
               label="Publisher"
-              value={publisherFilter}
               onChange={(value) => {
                 setPublisherFilter(value);
                 setPage(1);
               }}
               options={publisherOptions.map((publisher) => ({ value: publisher.id, label: publisher.name }))}
+              value={publisherFilter}
             />
+            <label className="grid gap-1.5">
+              <span className="uppercase tracking-[0.16em] muted">Book Type</span>
+              <select
+                className="filter-select focus-ring font-sans normal-case tracking-normal"
+                onChange={(event) => {
+                  setBookTypeFilter(normalizeBookTypeFilter(event.target.value));
+                  setPage(1);
+                }}
+                value={bookTypeFilter}
+              >
+                <option value="all">All book types</option>
+                <option value="nonfiction">Nonfiction</option>
+                <option value="fiction">Fiction</option>
+              </select>
+            </label>
             <label className="grid gap-1.5">
               <span className="uppercase tracking-[0.16em] muted">Language</span>
               <select
@@ -850,10 +879,11 @@ export function BookCatalog({
               </select>
             </label>
             <FilterSelect
+              allLabel="All metadata"
               label="Metadata"
               value={metadataFilter}
               onChange={(value) => {
-                setMetadataFilter(value as MetadataFilter);
+                setMetadataFilter((value || "all") as MetadataFilter);
                 setPage(1);
               }}
               options={[
@@ -1536,11 +1566,13 @@ function MobileCatalogFilterSheet({
 }
 
 function FilterSelect({
+  allLabel,
   label,
   value,
   onChange,
   options,
 }: {
+  allLabel?: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -1554,7 +1586,7 @@ function FilterSelect({
         onChange={(event) => onChange(event.target.value)}
         value={value}
       >
-        <option value="">All {label.toLowerCase()}</option>
+        <option value="">{allLabel ?? defaultAllOptionLabel(label)}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -1566,11 +1598,13 @@ function FilterSelect({
 }
 
 function InlineFilterSelect({
+  allLabel,
   label,
   value,
   onChange,
   options,
 }: {
+  allLabel?: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -1584,7 +1618,7 @@ function InlineFilterSelect({
         onChange={(event) => onChange(event.target.value)}
         value={value}
       >
-        <option value="">All {label.toLowerCase()}</option>
+        <option value="">{allLabel ?? defaultAllOptionLabel(label)}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -1593,6 +1627,12 @@ function InlineFilterSelect({
       </select>
     </label>
   );
+}
+
+function defaultAllOptionLabel(label: string) {
+  const lower = label.toLowerCase();
+  if (lower === "metadata") return "All metadata";
+  return lower.endsWith("s") ? `All ${lower}` : `All ${lower}s`;
 }
 
 function SemanticDetailsModal({

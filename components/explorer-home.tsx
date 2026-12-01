@@ -10,13 +10,15 @@ import { BrowseTrailWriter } from "@/components/browse-trail-writer";
 import type { SearchMode } from "@/components/ui/design-primitives";
 import { useAwardRegion } from "@/components/use-award-region";
 import { type AwardRegionFilter, regionLabel } from "@/lib/award-region";
+import { bookTypeLabel, matchesBookTypeFilter } from "@/lib/book-type";
 import { bookRecognition, compareBrowseBookRecognition } from "@/lib/browse-ranking";
 import type { BrowseData, BrowseLinkRow } from "@/lib/browse-types";
 import type { SemanticQueryExpansionModel } from "@/lib/semantic-search";
 
 type SortKey = "score" | "year" | "title" | "author" | "wins" | "lists" | "imprint" | "publisher";
 type SortDirection = "asc" | "desc";
-type RankedSubjectFilter = "all" | "biography" | "history" | "science" | "politics";
+type HomeBookTypeFilter = "all" | "fiction" | "nonfiction";
+type RankedSubjectFilter = "all" | "fiction" | "biography" | "history" | "science" | "politics";
 
 export type HomeBookRow = Pick<
   BrowseData["books"][number],
@@ -30,6 +32,8 @@ export type HomeBookRow = Pick<
   | "publisher"
   | "imprint"
   | "thumbnailUrl"
+  | "bookType"
+  | "bookTypes"
   | "subjects"
   | "awardIds"
   | "wins"
@@ -51,6 +55,18 @@ export type HomeBrowseData = Pick<BrowseData, "generatedAt" | "stats"> & {
 
 const rankedSubjectFilters: Array<{ key: RankedSubjectFilter; label: string; subjects: string[] }> = [
   { key: "all", label: "All", subjects: [] },
+  {
+    key: "fiction",
+    label: "Fiction",
+    subjects: [
+      "General Fiction",
+      "Literary Fiction",
+      "Historical Fiction",
+      "Speculative Fiction",
+      "Mystery, Crime & Thriller",
+      "Short Stories & Novellas",
+    ],
+  },
   { key: "biography", label: "Biography", subjects: ["Biography"] },
   { key: "history", label: "History", subjects: ["History", "American History", "World History"] },
   { key: "science", label: "Science", subjects: ["Science"] },
@@ -61,6 +77,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [region, setRegion] = useAwardRegion(defaultRegion);
+  const [bookType, setBookType] = useState<HomeBookTypeFilter>("all");
   const [searchMode, setSearchMode] = useState<SearchMode>("semantic");
   const [queryExpansionModel, setQueryExpansionModel] = useState<SemanticQueryExpansionModel>(DEFAULT_REASONING_MODEL);
   const [tooltipMode, setTooltipMode] = useState<SearchMode | null>(null);
@@ -68,12 +85,19 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   const [rankedSubject, setRankedSubject] = useState<RankedSubjectFilter>("all");
 
+  const visibleSubjectFilters = useMemo(() => {
+    if (bookType === "fiction") return [];
+    if (bookType === "nonfiction") return rankedSubjectFilters.filter((filter) => filter.key !== "fiction");
+    return rankedSubjectFilters;
+  }, [bookType]);
+
   const rankedBooks = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const subjectFilter = rankedSubjectFilters.find((filter) => filter.key === rankedSubject);
+    const subjectFilter = visibleSubjectFilters.find((filter) => filter.key === rankedSubject);
     const subjectSet = new Set(subjectFilter?.subjects ?? []);
     const filtered = data.books.filter((book) => {
       if (bookRecognition(book, region).lists === 0) return false;
+      if (!matchesBookTypeFilter(book, bookType)) return false;
       if (q && !book.searchText.includes(q)) return false;
       if (subjectSet.size && !book.subjects.some((subject) => subjectSet.has(subject))) return false;
       return true;
@@ -83,11 +107,18 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
       if (primary) return sortDirection === "asc" ? primary : -primary;
       return compareBrowseBookRecognition(a, b, region);
     });
-  }, [data.books, query, rankedSubject, region, sortDirection, sortKey]);
+  }, [bookType, data.books, query, rankedSubject, region, sortDirection, sortKey, visibleSubjectFilters]);
 
   const topBooks = rankedBooks.slice(0, 12);
-  const browseData = useMemo(() => getBrowseData(data, region), [data, region]);
-  const showingLabel = `${regionLabel(region)} awards`;
+  const browseData = useMemo(() => getBrowseData(data, region, bookType), [bookType, data, region]);
+  const showingLabel = bookType === "all"
+    ? `${regionLabel(region)} awards`
+    : `${regionLabel(region)} · ${bookTypeLabel(bookType)} awards`;
+
+  function selectBookType(nextBookType: HomeBookTypeFilter) {
+    setBookType(nextBookType);
+    setRankedSubject("all");
+  }
 
   function submitSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -96,7 +127,8 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
     const mode = searchMode === "semantic"
       ? `&queryModel=${encodeURIComponent(queryExpansionModel)}`
       : "&mode=keyword";
-    router.push(`/books?q=${encodeURIComponent(q)}${mode}`);
+    const typeParam = bookType !== "all" ? `&type=${encodeURIComponent(bookType)}` : "";
+    router.push(`/books?q=${encodeURIComponent(q)}${mode}${typeParam}`);
   }
 
   function selectSemanticMode() {
@@ -130,10 +162,10 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
         <div className="home-hero-inner mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-14 sm:px-6 lg:grid-cols-[0.96fr_1.04fr] lg:px-8 lg:pb-12 lg:pt-20">
           <div className="home-hero-copy">
             <h1 className="max-w-2xl font-[var(--font-serif)] text-4xl font-light leading-[1.02] sm:text-5xl lg:text-5xl">
-              A searchable index of nonfiction book prizes.
+              A searchable index of major book prizes.
             </h1>
             <p className="mt-6 max-w-2xl font-[var(--font-serif)] text-xl font-light leading-8 muted">
-              A free resource for browsing major nonfiction prizes and the books they recognize.
+              A free resource for browsing major fiction and nonfiction prizes and the books they recognize.
             </p>
           </div>
 
@@ -178,7 +210,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
                 </button>
                 <button
                   aria-describedby="home-search-mode-help"
-                  aria-label="Semantic search"
+                  aria-label="Meaning search"
                   className={`home-search-mode-button focus-ring ${searchMode === "semantic" ? "home-search-mode-button-active" : ""}`}
                   onBlur={() => setTooltipMode(null)}
                   onClick={selectSemanticMode}
@@ -186,7 +218,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
                   onMouseEnter={() => setTooltipMode("semantic")}
                   type="button"
                 >
-                  Semantic
+                  Meaning
                 </button>
                 <span
                   className={`home-mode-tooltip home-mode-tooltip-${tooltipMode ?? searchMode} ${tooltipMode ? "home-mode-tooltip-visible" : ""}`}
@@ -195,9 +227,9 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
                 >
                   {tooltipMode === "semantic" ? (
                     <>
-                      <span className="home-mode-tooltip-label">Semantic</span>
+                      <span className="home-mode-tooltip-label">Meaning (Semantic)</span>
                       <span>Uses machine learning to find books, awards, and subjects related to what you describe, even when the exact words do not appear.</span>
-                      <span className="home-mode-tooltip-note">{`Query expander: ${queryExpansionModelLabel(queryExpansionModel)}. Click Semantic again to switch.`}</span>
+                      <span className="home-mode-tooltip-note">{`Query expander: ${queryExpansionModelLabel(queryExpansionModel)}. Click Meaning again to switch.`}</span>
                     </>
                   ) : (
                     <>
@@ -209,11 +241,18 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
               </div>
             </form>
             <div className="home-search-controls">
-              <div className="grid gap-4 lg:items-end">
+              <div className="flex flex-wrap items-end gap-4">
                 <FilterGroup label="Region">
                   {(["all", "us", "international"] as const).map((item) => (
                     <FilterButton key={item} active={region === item} onClick={() => setRegion(item)}>
                       {regionLabel(item)}
+                    </FilterButton>
+                  ))}
+                </FilterGroup>
+                <FilterGroup label="Book type">
+                  {(["all", "fiction", "nonfiction"] as const).map((item) => (
+                    <FilterButton key={item} active={bookType === item} onClick={() => selectBookType(item)}>
+                      {bookTypeLabel(item)}
                     </FilterButton>
                   ))}
                 </FilterGroup>
@@ -269,20 +308,22 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
               </Link>.
             </p>
           </div>
-          <div className="grid justify-items-start gap-2 font-[var(--font-mono)] text-xs sm:justify-items-end">
-            <div className="home-ranked-subjects flex max-w-full gap-2">
-              {rankedSubjectFilters.map((filter) => (
-                <button
-                  key={filter.key}
-                  className={`home-subject-pill home-subject-pill-${filter.key} focus-ring ${rankedSubject === filter.key ? "home-subject-pill-active" : ""}`}
-                  onClick={() => setRankedSubject(filter.key)}
-                  type="button"
-                >
-                  {filter.label}
-                </button>
-              ))}
+          {visibleSubjectFilters.length ? (
+            <div className="grid justify-items-start gap-2 font-[var(--font-mono)] text-xs sm:justify-items-end">
+              <div className="home-ranked-subjects flex max-w-full gap-2">
+                {visibleSubjectFilters.map((filter) => (
+                  <button
+                    key={filter.key}
+                    className={`home-subject-pill home-subject-pill-${filter.key} focus-ring ${rankedSubject === filter.key ? "home-subject-pill-active" : ""}`}
+                    onClick={() => setRankedSubject(filter.key)}
+                    type="button"
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
 
         <label className="home-ranked-mobile-sort mb-3 flex items-center justify-between gap-3 border-y hairline py-2.5 text-sm lg:hidden">
@@ -547,8 +588,8 @@ function defaultSortDirection(sortKey: SortKey): SortDirection {
   return sortKey === "year" || sortKey === "wins" || sortKey === "lists" || sortKey === "score" ? "desc" : "asc";
 }
 
-function getBrowseData(data: HomeBrowseData, region: AwardRegionFilter) {
-  return data.home[`${region}:all`];
+function getBrowseData(data: HomeBrowseData, region: AwardRegionFilter, bookType: HomeBookTypeFilter) {
+  return data.home[`${region}:${bookType}`] ?? data.home[`${region}:all`];
 }
 
 const QUERY_EXPANSION_CYCLE: readonly SemanticQueryExpansionModel[] = [

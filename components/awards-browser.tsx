@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAwardRegion } from "@/components/use-award-region";
 import { type AwardRegionFilter, regionLabel } from "@/lib/award-region";
 import { type AwardSubmissionDisplay, describeAwardSubmission, todayIso } from "@/lib/award-submission";
+import { matchesBookTypeFilter } from "@/lib/book-type";
 import type { BrowseAwardRow, BrowseData } from "@/lib/browse-types";
 
 type AwardSort = "name" | "records" | "subject" | "deadline";
@@ -25,7 +26,7 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
     return data.awards
       .filter((row) => row.records > 0)
       .filter((row) => matchesRegion(row.geography, geography))
-      .filter((row) => matchesBookType(row.subjects, bookType))
+      .filter((row) => matchesBookTypeFilter(row, bookType))
       .filter((row) => row.searchText.includes(q))
       .map((row) => ({ row, submission: describeAwardSubmission(row.submission, today) }))
       .sort((a, b) => {
@@ -51,7 +52,7 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
           <p className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em] muted">Awards</p>
           <h1 className="mt-1.5 font-[var(--font-serif)] text-[2rem] font-light leading-tight sm:text-[2.6rem]">Browse awards.</h1>
           <p className="mt-2 max-w-2xl font-[var(--font-serif)] text-[1rem] font-light leading-6 muted sm:text-lg sm:leading-7">
-            Nonfiction prizes by subject, eligibility, and entry deadline. Click an award for its records.
+            Fiction and nonfiction prizes by subject, eligibility, and entry deadline. Click an award for its records.
           </p>
         </div>
 
@@ -270,13 +271,6 @@ function SegmentButton({ active, children, onClick }: { active: boolean; childre
       {children}
     </button>
   );
-}
-
-function matchesBookType(subjects: BrowseAwardRow["subjects"], filter: BookTypeFilter) {
-  if (filter === "all") return true;
-  const normalized = subjects.map((subject) => subject.toLowerCase());
-  if (filter === "fiction") return normalized.some((subject) => subject === "fiction" || subject.includes(" fiction"));
-  return normalized.some((subject) => subject === "nonfiction" || subject.includes("nonfiction"));
 }
 
 function isUsGeography(geography?: string) {

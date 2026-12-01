@@ -169,10 +169,22 @@ export function wikiToPlainText(input: string) {
   });
   output = output.replace(/\{\{nowrap\|([^{}]+)\}\}/g, "$1");
   output = output.replace(/\{\{small\|([^{}]+)\}\}/g, "$1");
-  output = output.replace(/\{\{efn\|[^{}]*\}\}/g, "");
-  output = output.replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, "");
-  output = output.replace(/<ref[^/>]*\/>/g, "");
+  output = output.replace(/\{\{(?:ill|interlanguage link)\|([^{}]+)\}\}/gi, (_match, body: string) => {
+    const parts = splitWikiTemplateParameters(body).map((part) => part.trim()).filter(Boolean);
+    const params = new Map<string, string>();
+    const positional: string[] = [];
+    for (const part of parts) {
+      const eq = part.indexOf("=");
+      if (eq > 0) params.set(part.slice(0, eq).trim(), part.slice(eq + 1).trim());
+      else positional.push(part);
+    }
+    return cleanText(params.get("lt") ?? positional[0] ?? "");
+  });
+  output = output.replace(/\{\{efn\|[^{}]*\}\}/gi, "");
+  output = output.replace(/<ref\b[^>]*\/>/gi, "");
+  output = output.replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi, "");
   output = output.replace(/<br\s*\/?>/gi, " ");
+  output = output.replace(/<\/?(?:small|span|sup|sub|b|i|em|strong)[^>]*>/gi, "");
   output = output.replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1");
   output = output.replace(/\[\[([^\]]+)\]\]/g, "$1");
   output = output.replace(/\[https?:\/\/[^\s\]]+\s+([^\]]+)\]/g, "$1");

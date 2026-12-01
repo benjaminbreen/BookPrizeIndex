@@ -1,7 +1,9 @@
 import { isReadableInEnglish } from "@/lib/book-language";
+import { effectiveBookType, matchesBookTypeFilter } from "@/lib/book-type";
 import type { Award, AwardAppearance, AwardProgram, Book, BookStats, PublicData, SubjectSummary } from "../../lib/types";
 import type { BrowseAwardRow, BrowseBookRecognitionStats, BrowseData, BrowseFilterKey, BrowseSubjectRow } from "../../lib/browse-types";
 import { HISTORY_SUBJECT, HISTORY_SUBJECTS, rollupSubjectName, rollupSubjectSlug } from "../../lib/subject-rollup";
+import { PROGRAM_PUBLIC_DESCRIPTIONS } from "./award-descriptions";
 
 type TypeFilter = "all" | "fiction" | "nonfiction";
 type RegionFilter = "us" | "international" | "all";
@@ -52,6 +54,8 @@ export function buildBrowseData(data: PublicData): BrowseData {
           name: author.name,
           slug: author.id.replace(/^person-/, ""),
         })),
+        ...(book.bookType ? { bookType: book.bookType } : {}),
+        ...(book.bookTypes?.length ? { bookTypes: book.bookTypes } : {}),
         publicationYear: book.publicationYear,
         firstRecognitionYear: years.length ? Math.min(...years) : undefined,
         publisherId: book.publisherId,
@@ -192,6 +196,7 @@ function buildAwardRows(data: PublicData, appearancesByAwardId: Map<string, Awar
       const appearances = data.appearances.filter((appearance) => awardIds.has(appearance.awardId));
       const years = appearances.map((appearance) => appearance.year);
       const subjects = unique(awards.flatMap((award) => award.subjectAreas));
+      const bookTypes = [...new Set(awards.map((award) => effectiveBookType(award.bookType)))];
       const categories = awards.map((award) => award.categoryName ?? award.name).sort((a, b) => a.localeCompare(b));
       const description = `${awards.length} categories represented: ${categories.slice(0, 3).join(", ")}${categories.length > 3 ? ", ..." : ""}`;
       return {
@@ -201,6 +206,8 @@ function buildAwardRows(data: PublicData, appearancesByAwardId: Map<string, Awar
         name: program.name,
         description,
         geography: program.geography,
+        bookType: bookTypes.length === 1 ? bookTypes[0] : "mixed",
+        bookTypes,
         subjects,
         submission: program.submission ?? awards.find((award) => award.submission)?.submission,
         typeLabel: `${awards.length} categories`,
@@ -217,7 +224,9 @@ function buildAwardRows(data: PublicData, appearancesByAwardId: Map<string, Awar
     .map((award) => {
       const appearances = appearancesByAwardId.get(award.id) ?? [];
       const years = appearances.map((appearance) => appearance.year);
-      const description = award.criteria ?? award.description ?? awardBrowseDescription(award);
+      // Prefer public-facing description over `criteria` (which carries internal
+      // coverageNotes / scraper caveats meant for provenance sections, not cards).
+      const description = award.description ?? awardBrowseDescription(award);
       return {
         id: award.id,
         awardIds: [award.id],
@@ -226,6 +235,8 @@ function buildAwardRows(data: PublicData, appearancesByAwardId: Map<string, Awar
         shortName: award.shortName,
         description,
         geography: award.geography,
+        ...(award.bookType ? { bookType: award.bookType } : {}),
+        bookTypes: [effectiveBookType(award.bookType)],
         subjects: award.subjectAreas,
         submission: award.submission,
         typeLabel: award.awardType === "award" ? "Award" : "Major award",
@@ -279,6 +290,7 @@ function subjectRow(
     id: subject.id,
     slug: subject.slug,
     name: subject.name,
+    ...(subject.bookType ? { bookType: subject.bookType } : {}),
     description: subject.description ?? subjectDeck(subject.name),
     bookCount: subjectBooks.length,
     topBook: topBook ? {
@@ -317,20 +329,14 @@ function matchesAward(award: Award, region: RegionFilter, type: TypeFilter, prog
   const isUs = isUsAward(award, programsById);
   if (region === "us" && !isUs) return false;
   if (region === "international" && isUs) return false;
-  if (type === "all") return true;
-  const normalized = award.subjectAreas.map((subject) => subject.toLowerCase());
-  if (type === "fiction") return normalized.some((subject) => subject === "fiction" || subject.includes(" fiction"));
-  return normalized.some((subject) => subject === "nonfiction" || subject.includes("nonfiction"));
+  return matchesBookTypeFilter(award, type);
 }
 
 function matchesAwardRow(award: BrowseAwardRow, region: RegionFilter, type: TypeFilter) {
   const isUs = isUsGeography(award.geography);
   if (region === "us" && !isUs) return false;
   if (region === "international" && isUs) return false;
-  if (type === "all") return true;
-  const normalized = award.subjects.map((subject) => subject.toLowerCase());
-  if (type === "fiction") return normalized.some((subject) => subject === "fiction" || subject.includes(" fiction"));
-  return normalized.some((subject) => subject === "nonfiction" || subject.includes("nonfiction"));
+  return matchesBookTypeFilter(award, type);
 }
 
 function isUsAward(award: Award, programsById: Map<string, AwardProgram>) {
@@ -386,30 +392,11 @@ function unique(values: string[]) {
 }
 
 function awardBrowseDescription(award: Award) {
-  const programDescriptions: Record<string, string> = {
-    "baillie-gifford-prize": "Recognizes outstanding nonfiction books published in English, with an emphasis on ambitious, well-researched writing for general readers.",
-    "new-york-historical-american-history-book-prize": "Recognizes distinguished books on American history, including works that bring new scholarship to a broad readership.",
-    "british-academy-book-prize": "Recognizes nonfiction that deepens public understanding of people, cultures, and societies across the world.",
-    "costa-book-awards": "The Biography category recognized life-writing published for a general readership as part of the former Costa Book Awards.",
-    "duff-cooper-prize": "Recognizes nonfiction in history, biography, politics, and related fields, with an emphasis on literary distinction and public interest.",
-    "ft-business-book-of-the-year": "Recognizes books that offer compelling and significant insight into business, finance, economics, and management.",
-    "helen-bernstein-book-award": "Recognizes works of journalism that bring clarity, depth, and public value to important contemporary issues.",
-    "hillman-prize-book-journalism": "Recognizes book-length journalism in the public interest, especially reporting connected to social justice and public affairs.",
-    "j-anthony-lukas-book-prize": "Recognizes nonfiction on an American topic that combines serious research, literary quality, and social or political insight.",
-    "lionel-gelber-prize": "Recognizes major English-language books on international affairs and global public policy.",
-    "orwell-prize": "Recognizes political writing that turns public issues into compelling, clear, and artful nonfiction.",
-    "pen-diamonstein-spielvogel-award": "Recognizes essay collections distinguished by literary craft, originality, and sustained critical or personal insight.",
-    "pen-eo-wilson-award": "Recognizes literary nonfiction that communicates scientific ideas with clarity, narrative power, and broad appeal.",
-    "pen-weld-biography-award": "Recognizes biographies of exceptional literary, narrative, and research quality.",
-    "plutarch-award": "Recognizes biographies selected by biographers, honoring excellence in life-writing and biographical craft.",
-    "rachel-carson-environment-book-award": "Recognizes books that illuminate environmental issues through reporting, research, and public-facing nonfiction.",
-    "ridenhour-book-prize": "Recognizes books that advance truth-telling, civic courage, and public accountability.",
-    "royal-society-science-book-prize": "Recognizes science books written for non-specialist readers that make scientific ideas accessible and engaging.",
-  };
-  if (award.programId && programDescriptions[award.programId]) return programDescriptions[award.programId];
+  if (award.programId && PROGRAM_PUBLIC_DESCRIPTIONS[award.programId]) return PROGRAM_PUBLIC_DESCRIPTIONS[award.programId];
 
-  const subjects = award.subjectAreas.filter((subject) => subject !== "Nonfiction").slice(0, 2);
-  const scope = subjects.length ? subjects.join(" and ").toLowerCase() : "nonfiction";
+  const subjects = award.subjectAreas.filter((subject) => subject !== "Nonfiction" && subject !== "Fiction").slice(0, 2);
+  const defaultScope = effectiveBookType(award.bookType) === "fiction" ? "fiction" : "nonfiction";
+  const scope = subjects.length ? subjects.join(" and ").toLowerCase() : defaultScope;
   return `${award.name} recognizes award-listed ${scope} books in the current prize corpus.`;
 }
 

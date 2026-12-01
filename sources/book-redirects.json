@@ -1,0 +1,15 @@
+{
+  "notes": "Permanent book slug redirects loaded by next.config.ts. Add an entry whenever a book's canonical slug changes (for example, when a newly imported award supplies a fuller subtitle) so existing URLs and shared links keep resolving.",
+  "redirects": [
+    {
+      "fromSlug": "mandela-anthony-sampson",
+      "toSlug": "mandela-the-authorised-biography-anthony-sampson",
+      "reason": "Fuller subtitle supplied by subsequent award import."
+    },
+    {
+      "fromSlug": "nature-boy-sean-ronayne",
+      "toSlug": "nature-boy-a-journey-of-birdsong-and-belonging-sean-ronayne",
+      "reason": "Fuller subtitle supplied by subsequent award import."
+    }
+  ]
+}

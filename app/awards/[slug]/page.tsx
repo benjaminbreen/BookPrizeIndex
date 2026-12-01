@@ -5,6 +5,7 @@ import { AwardBookList } from "@/components/award-book-list";
 import { ReportCorrectionLink } from "@/components/report-correction-link";
 import { appearancesByAwardId, awardProgramsBySlug, awardsBySlug, booksById, data, getBookStats, imprintsById, publishersById } from "@/lib/data";
 import { type AwardSubmission, formatDay, submissionRouteLabel } from "@/lib/award-submission";
+import { bookTypeLabel, effectiveBookType } from "@/lib/book-type";
 import { pageMetadata } from "@/lib/site-metadata";
 
 export function generateStaticParams() {
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps) {
   });
   if (award) return pageMetadata({
     title: `${award.name} / The Book Prize Index`,
-    description: award.description ?? `Explore sourced ${award.name} winners, finalists, shortlists, longlists, and related nonfiction books.`,
+    description: award.description ?? `Explore sourced ${award.name} winners, finalists, shortlists, longlists, and recognized books.`,
     canonical: `/awards/${award.slug}`,
   });
   return { title: "Award / The Book Prize Index", robots: { index: false, follow: false } };
@@ -73,6 +74,7 @@ export default async function AwardPage({ params }: PageProps) {
             <dl className="mt-4 grid text-[0.78rem]">
               <RailMeta label="Organization" value={award.organization ?? "Not yet sourced"} />
               <RailMeta label="Region" value={formatAwardGeography(award.geography)} />
+              <RailMeta label="Book type" value={bookTypeLabel(effectiveBookType(award.bookType))} />
               <RailMeta label="Type" value={award.awardType === "award" ? "Award" : "Major award"} />
               <RailMeta label="Subject" value={award.subjectAreas.join(", ")} />
               <RailMeta label="Records" value={String(appearances.length)} />
@@ -274,6 +276,7 @@ function AwardProgramPage({ program }: { program: NonNullable<typeof data.awardP
                 <thead className="font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.12em] muted">
                   <tr className="border-b hairline">
                     <th className="py-2 pr-4 font-normal">Category</th>
+                    <th className="px-4 py-2 font-normal">Book type</th>
                     <th className="px-4 py-2 font-normal">Years</th>
                     <th className="px-4 py-2 font-normal">Subject</th>
                     <th className="px-4 py-2 text-right font-normal">Records</th>
@@ -288,6 +291,7 @@ function AwardProgramPage({ program }: { program: NonNullable<typeof data.awardP
                           {award.categoryName ?? award.name}
                         </Link>
                       </td>
+                      <td className="px-4 py-3 text-xs muted">{bookTypeLabel(effectiveBookType(award.bookType))}</td>
                       <td className="plain-number px-4 py-3 text-xs muted">{yearRange}</td>
                       <td className="px-4 py-3 muted">{award.subjectAreas.join(", ")}</td>
                       <td className="plain-number px-4 py-3 text-right">{records}</td>

@@ -1,9 +1,24 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { data, getBookStats, imprintsById, publishersById } from "./build/pipeline-data";
 import { writeAggregateQaArtifact } from "./build/qa-artifacts";
-import type { Book, BookReaderProfile, BookReaderTrait, SourceRef } from "../lib/types";
+import type { Award, AwardAppearance, Book, BookReaderProfile, BookReaderTrait, BookStats, Imprint, Publisher, SourceRef } from "../lib/types";
+
+export type ReaderTraitCatalogContext = {
+  appearances: AwardAppearance[];
+  awards: Award[];
+  imprintsById: Map<string, Imprint>;
+  publishersById: Map<string, Publisher>;
+  getBookStats: (bookId: string) => Pick<BookStats, "majorWins" | "majorShortlists">;
+};
+
+const emptyCatalogContext: ReaderTraitCatalogContext = {
+  appearances: [],
+  awards: [],
+  imprintsById: new Map(),
+  publishersById: new Map(),
+  getBookStats: () => ({ majorWins: 0, majorShortlists: 0 }),
+};
 
 type TraitDefinition = {
   id: string;
@@ -35,9 +50,17 @@ const root = path.resolve(__dirname, "..");
 const taxonomyPath = path.join(root, "sources", "reader-traits.json");
 const outputPath = path.join(root, "sources", "enrichment", "reader-traits.generated.json");
 const reportPath = path.join(root, "data", "reports", "reader-traits-report.json");
-const limit = positiveNumber(readArg("--limit"), data.books.length);
 
 async function main() {
+  const { data, getBookStats, imprintsById, publishersById } = await import("./build/pipeline-data");
+  const catalogContext: ReaderTraitCatalogContext = {
+    appearances: data.appearances,
+    awards: data.awards,
+    imprintsById,
+    publishersById,
+    getBookStats,
+  };
+  const limit = positiveNumber(readArg("--limit"), data.books.length);
   const generatedAt = new Date().toISOString();
   const definitions = JSON.parse(await fs.readFile(taxonomyPath, "utf8")) as TraitDefinition[];
   const allowed = new Set(definitions.map((definition) => definition.id));
@@ -54,7 +77,7 @@ async function main() {
   const report: ReportRow[] = [];
 
   for (const book of books) {
-    const profile = classifyBook(book, allowed);
+    const profile = classifyBook(book, allowed, catalogContext);
     output.books[book.id] = { readerProfile: profile };
     report.push({
       bookId: book.id,
@@ -101,8 +124,12 @@ async function main() {
   console.log(`Reader traits classified for ${books.length} books.`);
 }
 
-export function classifyBook(book: Book, allowed: Set<string>): BookReaderProfile {
-  const context = bookContext(book);
+export function classifyBook(
+  book: Book,
+  allowed: Set<string>,
+  catalog: ReaderTraitCatalogContext = emptyCatalogContext,
+): BookReaderProfile {
+  const context = bookContext(book, catalog);
   const scores = new Map<string, { score: number; evidence: string[] }>();
   const add = (id: string, score: number, evidence: string) => {
     if (!allowed.has(id) || score <= 0) return;
@@ -115,7 +142,7 @@ export function classifyBook(book: Book, allowed: Set<string>): BookReaderProfil
   addPatternScores(context, add);
   addTopicScores(book, add);
   addPublisherScores(book, context, add);
-  addAwardScores(book, context, add);
+  addAwardScores(book, context, catalog, add);
   applyContextAdjustments(context, scores);
 
   const trait = (id: string) => Math.min(1, scores.get(id)?.score ?? 0);
@@ -372,23 +399,28 @@ function addPublisherScores(book: Book, context: ReturnType<typeof bookContext>,
   }
 }
 
-function addAwardScores(book: Book, context: ReturnType<typeof bookContext>, add: (id: string, score: number, evidence: string) => void) {
+function addAwardScores(
+  book: Book,
+  context: ReturnType<typeof bookContext>,
+  catalog: ReaderTraitCatalogContext,
+  add: (id: string, score: number, evidence: string) => void,
+) {
   const awards = context.awards;
   if (/\bbiography\b/.test(awards)) add("biographical", 0.24, "biography award category");
   if (/\bcriticism\b/.test(awards)) add("essayistic", 0.18, "criticism award category");
   if (/\bhistory\b/.test(awards) && /\bamerican historical association|bancroft|cundill|wolfson\b/.test(awards)) {
     add("scholarly", 0.12, "history award recognition");
   }
-  const stats = getBookStats(book.id);
+  const stats = catalog.getBookStats(book.id);
   if (stats.majorWins || stats.majorShortlists) add("popular", 0.12, "major-award recognition");
 }
 
-function bookContext(book: Book) {
-  const publisher = book.publisherId ? publishersById.get(book.publisherId)?.name ?? "" : "";
-  const imprint = book.imprintId ? imprintsById.get(book.imprintId)?.name ?? "" : "";
-  const awards = data.appearances
+function bookContext(book: Book, catalog: ReaderTraitCatalogContext) {
+  const publisher = book.publisherId ? catalog.publishersById.get(book.publisherId)?.name ?? "" : "";
+  const imprint = book.imprintId ? catalog.imprintsById.get(book.imprintId)?.name ?? "" : "";
+  const awards = catalog.appearances
     .filter((appearance) => appearance.bookId === book.id)
-    .map((appearance) => data.awards.find((award) => award.id === appearance.awardId))
+    .map((appearance) => catalog.awards.find((award) => award.id === appearance.awardId))
     .filter(Boolean)
     .map((award) => [award?.name, award?.categoryName, award?.subjectAreas.join(" ")].filter(Boolean).join(" "))
     .join(" ");

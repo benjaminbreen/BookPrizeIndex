@@ -40,7 +40,7 @@ export const dynamic = "force-dynamic";
 
 type SemanticSearchRequest = {
   candidateBookIds?: string[];
-  filters?: Pick<BookCatalogQuery, "awardIds" | "metadata" | "publisherId" | "region" | "subject" | "topic" | "language">;
+  filters?: Pick<BookCatalogQuery, "awardIds" | "bookType" | "metadata" | "publisherId" | "region" | "subject" | "topic" | "language">;
   limit?: number;
   query?: string;
   queryExpansionModel?: SemanticQueryExpansionModel;
@@ -87,7 +87,7 @@ const DEFAULT_QUERY_EXPANSION_MODEL: SemanticQueryExpansionModel = DEFAULT_REASO
 export const SEMANTIC_QUERY_INTERPRETATION_VERSION = 12;
 const QUERY_INTERPRETATION_PROMPT =
   [
-    "Rewrite a reader's natural-language book discovery query into compact nonfiction search intent.",
+    "Rewrite a reader's natural-language book discovery query into compact search intent for award-recognized books (both nonfiction and fiction).",
     "Keep expandedQuery to 20-45 words. Prefer three to six short core concepts; use at most three adventurous concepts.",
     "Do not enumerate every possible subtopic, system, example, failure mode, or synonym. The expansion must stay narrower than a research outline.",
     "Preserve important dates, periods, themes, disciplines, people, and places. Put people in namedFigures and geographic entities in namedPlaces so exact entity matches can be ranked separately.",
@@ -105,7 +105,7 @@ const QUERY_INTERPRETATION_PROMPT =
     "Distinguish a requested writing method or reading experience from subject matter. For a query asking for reported, narrative, lyrical, accessible, or scholarly writing without naming a topic, keep subjects empty and express the method or style in coreConcepts.",
     "Describe only desired attributes in expandedQuery and concept arrays. Do not restate exclusions as phrases such as 'rather than memoir' or 'not academic'; simply omit the excluded concept.",
     "Set concepts to the compact union of coreConcepts and adventurousConcepts.",
-    "For taste or persona queries about a public figure, online handle, community, publication, movement, or cultural reference, infer broadly recognizable nonfiction themes, styles, and adjacent domains when supported.",
+    "For taste or persona queries about a public figure, online handle, community, publication, movement, or cultural reference, infer broadly recognizable literary and nonfiction themes, styles, and adjacent domains when supported.",
     "For persona/taste queries, prioritize taste signals over biographical facts or books literally about that person. Include canonical interests and surprising long-tail interests when culturally recognizable.",
     "Separate the intended audience from the desired content. Put audience labels such as parents, students, beginners, or professionals in audienceTerms; do not repeat them in coreConcepts, subjects, or expandedQuery unless the reader explicitly wants books about that group.",
     "Use authorIntent only for public author facets: country connections, living/deceased status, and public platforms such as Substack.",

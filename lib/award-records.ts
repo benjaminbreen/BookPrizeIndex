@@ -1,3 +1,7 @@
+import type { BookType } from "./book-type";
+
+export type { BookType } from "./book-type";
+
 export type RawAwardRecordStatus =
   | "winner"
   | "co_winner"
@@ -36,6 +40,12 @@ export type RawAwardRecord = {
   status: RawAwardRecordStatus;
   title: string;
   authors: string[];
+  /**
+   * Translators credited by the source for this recognition. Some prizes
+   * (the International Booker, for one) are awarded jointly to author and
+   * translator, so they belong on the award record, not only in enrichment.
+   */
+  translators?: string[];
   publisher?: string;
   imprint?: string;
   sourceUrl: string;
@@ -46,18 +56,25 @@ export type RawAwardRecord = {
   originalLanguage?: string;
   /** Only meaningful when originalLanguage is set and not "en". */
   englishEdition?: RawEnglishEdition;
+  /** Literary form/medium of the award category. Absent defaults to "nonfiction". */
+  bookType?: BookType;
 };
 
 export type PrizeCategoryRegistryEntry = {
   id: string;
   name: string;
   awardType?: AwardRegistryType;
+  /** Literary form/medium of this category. Absent defaults to prize.bookType or "nonfiction". */
+  bookType?: BookType;
   officialUrl?: string;
   sourceUrl: string;
   sourceLabel: string;
   sourceConfidence: RawAwardRecordSourceConfidence;
   importStrategy: string;
   activeYears?: string;
+  /** Optional reader-facing description shown on public cards/pages. */
+  publicDescription?: string;
+  /** Internal/provenance coverage caveats (shown in provenance details, not primary cards). */
   coverageNotes?: string;
 };
 
@@ -66,6 +83,8 @@ export type PrizeRegistryEntry = {
   name: string;
   awardType?: AwardRegistryType;
   scope?: PrizeScope;
+  /** Default literary form/medium for this prize's categories. Absent defaults to "nonfiction". */
+  bookType?: BookType;
   organization: string;
   geography: string;
   /** First year the prize was awarded (real-world founding, which may predate corpus coverage). */
@@ -75,6 +94,14 @@ export type PrizeRegistryEntry = {
   /** Inclusive [start, end] year ranges when the prize was not awarded (e.g. wartime hiatus). */
   dormantYears?: Array<[number, number]>;
   officialUrl?: string;
+  /** Optional reader-facing description shown on public award/program pages. */
+  publicDescription?: string;
+  /** Internal/provenance notes about source archives and importer strategy. */
   notes?: string;
+  /**
+   * True when an importer emits historical or discipline subcategories dynamically
+   * rather than enumerating every category ID upfront in `categories`.
+   */
+  allowDynamicCategories?: boolean;
   categories: PrizeCategoryRegistryEntry[];
 };

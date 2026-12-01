@@ -69,6 +69,7 @@ const reportOutputPath = path.join(root, "data", "reports", "nyt-bestseller-enri
 const sourceId = "source-new-york-times-books-api-bestsellers";
 const researchSourceId = "source-barabasi-lab-nyt-bestsellers-2008-2016";
 const defaultList = "hardcover-nonfiction";
+const defaultFictionList = "hardcover-fiction";
 const defaultStartDate = "2008-06-15";
 const postResearchStartDate = "2016-04-17";
 const researchDownloadUrl = "https://bestsellers.barabasilab.com/nytb2008-2016.zip";
@@ -79,7 +80,10 @@ await loadEnvLocal();
 const apiKey = process.env.NYT_BOOKS_API_KEY?.trim();
 if (!apiKey) throw new Error("NYT_BOOKS_API_KEY is required. Set it in .env.local before running bestsellers:enrich.");
 
-const listNames = (readArg("--lists") ?? defaultList).split(",").map((value) => value.trim()).filter(Boolean);
+const listNames = (readArg("--lists") ?? (hasArg("--fiction") ? defaultFictionList : defaultList))
+  .split(",")
+  .map((value) => value.trim())
+  .filter(Boolean);
 const historicalOnly = hasArg("--historical-only");
 const apiOnly = hasArg("--api-only");
 const startDate = readArg("--start-date") ?? (apiOnly ? defaultStartDate : postResearchStartDate);

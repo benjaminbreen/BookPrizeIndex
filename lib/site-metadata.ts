@@ -5,7 +5,7 @@ export const DEFAULT_SOCIAL_IMAGE = {
   url: "/social-card.png",
   width: 1200,
   height: 630,
-  alt: "The Book Prize Index — a source-backed index of nonfiction book prizes",
+  alt: "The Book Prize Index — a source-backed index of fiction and nonfiction book prizes",
 };
 
 export function pageMetadata({

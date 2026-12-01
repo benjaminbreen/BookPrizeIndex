@@ -8,17 +8,20 @@ import { type AwardRegionFilter, regionLabel } from "@/lib/award-region";
 import type { BrowseData, BrowseSubjectRow } from "@/lib/browse-types";
 
 type SortKey = "books-desc" | "books-asc" | "subject-asc" | "subject-desc";
+type SubjectBookTypeFilter = "all" | "fiction" | "nonfiction";
 
 export function SubjectsBrowser({ data, defaultRegion }: { data: BrowseData; defaultRegion: AwardRegionFilter }) {
   const [query, setQuery] = useState("");
   const [geography, setGeography] = useAwardRegion(defaultRegion);
+  const [bookType, setBookType] = useState<SubjectBookTypeFilter>("all");
   const [sortKey, setSortKey] = useState<SortKey>("books-desc");
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const rows = data.subjects[`${geography}:all`].filter((subject) => !q || subject.searchText.includes(q));
+    const bucket = data.subjects[`${geography}:${bookType}`] ?? data.subjects[`${geography}:all`] ?? [];
+    const rows = bucket.filter((subject) => !q || subject.searchText.includes(q));
     return sortSubjectRows(rows, sortKey);
-  }, [data, geography, query, sortKey]);
+  }, [bookType, data, geography, query, sortKey]);
 
   return (
     <main className="subjects-page mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
@@ -54,11 +57,18 @@ export function SubjectsBrowser({ data, defaultRegion }: { data: BrowseData; def
 
       <section className="subjects-table-panel mt-4 border hairline sm:mt-6">
         <div className="filter-toolbar flex flex-col gap-3 border-b hairline px-5 py-3 md:flex-row md:items-center md:justify-between">
-          <FilterGroup label="Prize region">
-            {(["all", "us", "international"] as const).map((item) => (
-              <SegmentButton active={geography === item} key={item} onClick={() => setGeography(item)}>{regionLabel(item)}</SegmentButton>
-            ))}
-          </FilterGroup>
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
+            <FilterGroup label="Prize region">
+              {(["all", "us", "international"] as const).map((item) => (
+                <SegmentButton active={geography === item} key={item} onClick={() => setGeography(item)}>{regionLabel(item)}</SegmentButton>
+              ))}
+            </FilterGroup>
+            <FilterGroup label="Book type">
+              <SegmentButton active={bookType === "all"} onClick={() => setBookType("all")}>All</SegmentButton>
+              <SegmentButton active={bookType === "fiction"} onClick={() => setBookType("fiction")}>Fiction</SegmentButton>
+              <SegmentButton active={bookType === "nonfiction"} onClick={() => setBookType("nonfiction")}>Nonfiction</SegmentButton>
+            </FilterGroup>
+          </div>
 
           <p className="max-w-xl text-xs leading-5 muted">
             Filters by where the recognizing prize is based—not by a book&apos;s setting or an author&apos;s nationality.
@@ -255,6 +265,15 @@ function subjectDeck(name: string) {
     Sports: "Athletes, competition, sporting cultures, and institutions.",
     "True Crime & Justice": "Crime, courts, policing, prisons, and legal systems.",
     "General Nonfiction": "Broad nonfiction not yet assigned to a more specific subject.",
+    "Literary Fiction": "Literary novels and contemporary fiction.",
+    "Historical Fiction": "Fiction set in historical eras and past worlds.",
+    "Speculative Fiction": "Science fiction, fantasy, dystopian, and speculative novels.",
+    "Mystery, Crime & Thriller": "Detective fiction, crime novels, espionage, and thrillers.",
+    "Short Stories & Novellas": "Short story collections and novellas.",
+    "General Fiction": "Broad fiction not yet assigned to a more specific genre.",
+    Poetry: "Poetry collections and verse.",
+    Drama: "Plays and dramatic works.",
+    "Young People's Literature": "Young adult and children's books.",
   };
   return decks[name] ?? nameToSentence(name);
 }

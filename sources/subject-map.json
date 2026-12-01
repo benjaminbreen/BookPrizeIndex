@@ -132,6 +132,42 @@
       "subject": "General Nonfiction",
       "weight": 1,
       "confidence": "low"
+    },
+    {
+      "match": "Hugo Award|Nebula Award|Science Fiction|Speculative Fiction|Fantasy Fiction|Dystopian|Cyberpunk|Space Opera",
+      "subject": "Speculative Fiction",
+      "weight": 6,
+      "confidence": "high"
+    },
+    {
+      "match": "Historical Fiction|Historical Novel|FICTION\\s*/\\s*Historical",
+      "subject": "Historical Fiction",
+      "weight": 6,
+      "confidence": "high"
+    },
+    {
+      "match": "Short Stories|Short Story Collection|Novellas?|FICTION\\s*/\\s*Short Stories",
+      "subject": "Short Stories & Novellas",
+      "weight": 6,
+      "confidence": "high"
+    },
+    {
+      "match": "Mystery Fiction|Detective Fiction|Crime Fiction|Thriller|Espionage Fiction|Suspense Fiction|FICTION\\s*/\\s*(?:Mystery|Thrillers|Crime)",
+      "subject": "Mystery, Crime & Thriller",
+      "weight": 6,
+      "confidence": "high"
+    },
+    {
+      "match": "Literary Fiction|FICTION\\s*/\\s*Literary",
+      "subject": "Literary Fiction",
+      "weight": 5,
+      "confidence": "high"
+    },
+    {
+      "match": "\\bFiction\\b|General Fiction",
+      "subject": "General Fiction",
+      "weight": 1,
+      "confidence": "low"
     }
   ]
 }

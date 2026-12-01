@@ -1,5 +1,6 @@
 import type { AwardRegionFilter } from "@/lib/award-region";
 import type { LanguageFilter } from "@/lib/book-language";
+import { matchesBookTypeFilter, type BookTypeFilter } from "@/lib/book-type";
 import { bookRecognition, compareBrowseBookRecognition } from "@/lib/browse-ranking";
 import type { BrowseBookRow } from "@/lib/browse-types";
 import { rollupSubjectName } from "@/lib/subject-rollup";
@@ -11,6 +12,7 @@ export type BookCatalogMetadataFilter = "all" | "complete" | "missing" | "has_co
 
 export type BookCatalogQuery = {
   awardIds?: string[];
+  bookType?: BookTypeFilter;
   metadata?: BookCatalogMetadataFilter;
   page?: number;
   pageSize?: number;
@@ -66,6 +68,7 @@ export function filterBookCatalogRows(books: BrowseBookRow[], query: BookCatalog
     if (recognition.lists === 0) return false;
     // Must mirror semanticRowMatchesFilters exactly: the two paths are asserted
     // to agree in lib/semantic-index-storage.test.ts.
+    if (!matchesBookTypeFilter(book, query.bookType)) return false;
     if (language === "english") {
       if (!book.readableInEnglish) return false;
     } else if (language !== "all") {

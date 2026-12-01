@@ -1,5 +1,6 @@
 import type { AwardRegionFilter } from "@/lib/award-region";
 import type { AwardSubmission } from "@/lib/award-submission";
+import type { BookType } from "@/lib/book-type";
 
 export type BrowseBookRow = {
   id: string;
@@ -11,6 +12,8 @@ export type BrowseBookRow = {
     name: string;
     slug: string;
   }>;
+  bookType?: BookType;
+  bookTypes?: BookType[];
   publicationYear?: number;
   firstRecognitionYear?: number;
   publisherId?: string;
@@ -75,6 +78,8 @@ export type BrowseAwardRow = {
   shortName?: string;
   description: string;
   geography?: string;
+  bookType?: BookType;
+  bookTypes?: BookType[];
   subjects: string[];
   submission?: AwardSubmission;
   typeLabel: string;
@@ -87,6 +92,7 @@ export type BrowseSubjectRow = {
   id: string;
   slug: string;
   name: string;
+  bookType?: BookType;
   description: string;
   bookCount: number;
   topBook?: {

@@ -49,7 +49,7 @@ export function isTrustedWikipediaBookEvidence(evidence: WikipediaBookEvidence |
   if (evidence.infobox && Object.values(evidence.infobox).some(Boolean)) return true;
   if (evidence.confidence !== "high") return false;
   const lead = evidence.extract?.slice(0, 520).toLowerCase() ?? "";
-  return /\b(?:is|was|are|were)\s+(?:an?\s+|the\s+)?(?:\d{4}\s+)?(?:non[- ]fiction\s+|history\s+|graphic\s+)?(?:book|memoir|biography|autobiography|essay collection)\b/.test(lead);
+  return /\b(?:is|was|are|were)\s+(?:an?\s+|the\s+)?(?:\d{4}\s+)?(?:(?:non[- ]?fiction|historical|history|science[- ]fiction|sci[- ]fi|fantasy|speculative|detective|crime|mystery|satirical|epistolary|autobiographical|biographical|debut|short|graphic|comic|illustrated|children'?s|young[- ]adult)\s+){0,3}(?:book|novel|novella|memoir|biography|autobiography|essay collection|short[- ]story collection|story collection|poetry collection|collection of (?:short )?stories|collection of (?:poems|essays)|play|verse novel)\b/.test(lead);
 }
 
 export function mergeCurationRecords<T>(target: Record<string, Partial<T>>, incoming?: Record<string, Partial<T>>) {

@@ -298,6 +298,9 @@ export function BookDrawer({
                 missing={!renderedBook.englishEdition?.title}
               />
             ) : null}
+            {renderedBook.translators?.length ? (
+              <Meta label="Translated by" value={renderedBook.translators.join(", ")} />
+            ) : null}
             <div className="grid gap-2 border-b hairline py-2.5">
               <dt className="font-[var(--font-mono)] text-xs uppercase tracking-[0.14em] muted">Primary subject</dt>
               <dd className="flex flex-wrap gap-2">

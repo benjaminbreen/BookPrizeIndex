@@ -2,7 +2,9 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Award, AwardAppearance, Book, PublicData } from "../lib/types";
+import type { Award, AwardAppearance, Book, BookType, PublicData } from "../lib/types";
+import { effectiveBookType } from "../lib/book-type";
+import { CLASSIFICATION_MODEL, LLM_PRICING } from "../lib/llm-models";
 
 type Args = {
   limit?: number;
@@ -17,6 +19,7 @@ type Args = {
 type SubjectDefinitionEntry = {
   id: string;
   name: string;
+  bookType?: BookType;
   description: string;
   fallback?: boolean;
 };
@@ -57,10 +60,13 @@ const subjectsPath = path.join(root, "sources", "subjects.json");
 const generatedPath = path.join(root, "sources", "enrichment", "subjects.generated.json");
 const reportPath = path.join(root, "data", "reports", "subject-llm-classification-report.json");
 
-const INPUT_PRICE_PER_MILLION = 0.15;
-const OUTPUT_PRICE_PER_MILLION = 0.6;
 const ESTIMATED_OUTPUT_TOKENS = 160;
 const BUDGET_HARD_CEILING_USD = 5;
+
+function modelPricing(model: string) {
+  const key = Object.keys(LLM_PRICING).find((id) => model.startsWith(id));
+  return key ? LLM_PRICING[key] : LLM_PRICING[CLASSIFICATION_MODEL];
+}
 
 function parseArgs(): Args {
   const args = process.argv.slice(2);
@@ -73,7 +79,7 @@ function parseArgs(): Args {
     budgetUsd: value("budget-usd") ? Number(value("budget-usd")) : 4,
     force: args.includes("--force"),
     dryRun: args.includes("--dry-run"),
-    model: value("model") ?? "gpt-4o-mini",
+    model: value("model") ?? CLASSIFICATION_MODEL,
     concurrency: value("concurrency") ? Number(value("concurrency")) : 6,
     bookQuery: value("book-query")?.toLowerCase(),
   };
@@ -92,10 +98,15 @@ async function main() {
     throw new Error("OPENAI_API_KEY is required for subject classification. Set it in .env.local before running subjects:classify.");
   }
   const data = JSON.parse(await fs.readFile(catalogPath, "utf8")) as PublicData;
-  const subjectDefinitions = (JSON.parse(await fs.readFile(subjectsPath, "utf8")) as SubjectDefinitionEntry[]).filter(
-    (subject) => subject.name !== "General Nonfiction",
+  const allSubjectDefinitions = (JSON.parse(await fs.readFile(subjectsPath, "utf8")) as SubjectDefinitionEntry[]).filter(
+    (subject) => !subject.fallback,
   );
-  const allowedSubjects = new Set(subjectDefinitions.map((subject) => subject.name));
+  const subjectsByBookType = (bookType?: BookType) => {
+    const resolved = effectiveBookType(bookType);
+    const matching = allSubjectDefinitions.filter((subject) => effectiveBookType(subject.bookType) === resolved);
+    return matching.length ? matching : allSubjectDefinitions.filter((subject) => effectiveBookType(subject.bookType) === "nonfiction");
+  };
+  const subjectDefinitions = subjectsByBookType("nonfiction");
   const generated = await readGeneratedSubjects();
   const awardText = awardsByBook(data.appearances, data.awards);
 
@@ -112,7 +123,7 @@ async function main() {
 
   const promptOverheadTokens = estimateTokens(systemPrompt() + subjectListJson(subjectDefinitions));
   const estimatedFullCost = inputs.reduce(
-    (sum, item) => sum + costCall(promptOverheadTokens + estimateTokens(item.text), ESTIMATED_OUTPUT_TOKENS),
+    (sum, item) => sum + costCall(promptOverheadTokens + estimateTokens(item.text), ESTIMATED_OUTPUT_TOKENS, args.model),
     0,
   );
   console.log(
@@ -142,7 +153,7 @@ async function main() {
       cursor += 1;
       if (index >= inputs.length) return;
       const { book, text, inputHash } = inputs[index];
-      const callCost = costCall(promptOverheadTokens + estimateTokens(text), ESTIMATED_OUTPUT_TOKENS);
+      const callCost = costCall(promptOverheadTokens + estimateTokens(text), ESTIMATED_OUTPUT_TOKENS, args.model);
       if (estimatedSpendUsd + callCost > args.budgetUsd) {
         stoppedForBudget = true;
         reportRows.push(reportRow(book, { status: "skipped_budget" }));
@@ -150,7 +161,15 @@ async function main() {
       }
       estimatedSpendUsd += callCost;
       try {
-        const result = await classifyWithLlm({ book, text, subjectDefinitions, allowedSubjects, args });
+        const bookSubjects = subjectsByBookType(book.bookType);
+        const bookAllowedSubjects = new Set(bookSubjects.map((subject) => subject.name));
+        const result = await classifyWithLlm({
+          book,
+          text,
+          subjectDefinitions: bookSubjects,
+          allowedSubjects: bookAllowedSubjects,
+          args,
+        });
         generated.books[book.id] = { ...result, method: "llm", model: args.model, reviewStatus: "generated", inputHash };
         reportRows.push(reportRow(book, { status: "classified", ...result }));
         completed += 1;
@@ -204,8 +223,8 @@ function reportRow(book: Book, fields: Partial<BookReport> & { status: BookRepor
 
 function systemPrompt() {
   return [
-    "You classify nonfiction books into a fixed subject taxonomy for a book prize index.",
-    "Choose exactly one primarySubject from the provided subject list, plus up to two secondarySubjects when the book genuinely spans subjects. Never invent subjects.",
+    "You classify award-recognized books into a fixed subject/genre taxonomy for a book prize index.",
+    "Choose exactly one primarySubject from the provided subject list, plus up to two secondarySubjects when the book genuinely spans categories. Never invent categories.",
     "Classify by the book's dominant frame, not incidental content.",
     "Disambiguation rules:",
     "- Memoir & Autobiography: the author writes about their own life or experience. Biography: a life story of someone other than the author. A surgeon's or soldier's first-person account is Memoir & Autobiography, not Biography.",
@@ -388,8 +407,9 @@ function estimateTokens(input: string) {
   return Math.ceil(input.length / 4);
 }
 
-function costCall(inputTokens: number, outputTokens: number) {
-  return (inputTokens / 1_000_000) * INPUT_PRICE_PER_MILLION + (outputTokens / 1_000_000) * OUTPUT_PRICE_PER_MILLION;
+function costCall(inputTokens: number, outputTokens: number, model: string) {
+  const price = modelPricing(model);
+  return (inputTokens / 1_000_000) * price.input + (outputTokens / 1_000_000) * price.output;
 }
 
 function sortObject<T>(value: Record<string, T>) {

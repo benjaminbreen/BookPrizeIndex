@@ -1,6 +1,7 @@
 import { ExplorerHome } from "@/components/explorer-home";
 import { browseData } from "@/lib/browse-data";
 import { compareBrowseBookRecognition } from "@/lib/browse-ranking";
+import { matchesBookTypeFilter } from "@/lib/book-type";
 import type { HomeBrowseData } from "@/components/explorer-home";
 import { Suspense } from "react";
 
@@ -17,11 +18,13 @@ export default async function Home() {
 }
 
 const homeCandidateRegions = ["all", "us", "international"] as const;
+const homeCandidateBookTypes = ["fiction", "nonfiction"] as const;
 const homeCandidateSubjects: string[][] = [
   ["Biography"],
   ["History", "American History", "World History"],
   ["Science"],
   ["Politics & Government"],
+  ["General Fiction", "Literary Fiction", "Historical Fiction", "Speculative Fiction", "Mystery, Crime & Thriller", "Short Stories & Novellas"],
 ];
 
 const homeBookCandidates = [...new Map(
@@ -32,6 +35,9 @@ const homeBookCandidates = [...new Map(
         .sort((a, b) => compareBrowseBookRecognition(a, b, region));
       return [
         ...ranked.slice(0, 60),
+        ...homeCandidateBookTypes.flatMap((bookType) => ranked
+          .filter((book) => matchesBookTypeFilter(book, bookType))
+          .slice(0, 24)),
         ...homeCandidateSubjects.flatMap((subjects) => ranked
           .filter((book) => book.subjects.some((subject) => subjects.includes(subject)))
           .slice(0, 18)),
@@ -56,6 +62,8 @@ const homeBrowseData = {
       publisher: book.publisher,
       imprint: book.imprint,
       thumbnailUrl: book.thumbnailUrl,
+      bookType: book.bookType,
+      bookTypes: book.bookTypes,
       subjects: book.subjects,
       awardIds: book.awardIds,
       wins: book.wins,

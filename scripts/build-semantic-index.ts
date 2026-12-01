@@ -275,6 +275,8 @@ function prepareBookRow(
     experienceInputHash: hash(experienceText),
     filter: {
       awardIds: browseRow.awardIds,
+      ...(book.bookType ? { bookType: book.bookType } : {}),
+      ...(book.bookTypes?.length ? { bookTypes: book.bookTypes } : {}),
       publisherId: browseRow.publisherId,
       recognitionByRegion: Object.fromEntries(
         Object.entries(browseRow.recognitionByRegion ?? {}).map(([region, recognition]) => [region, {

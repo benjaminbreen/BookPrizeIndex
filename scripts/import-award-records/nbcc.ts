@@ -221,6 +221,7 @@ export function parseNbccCategory(prize: PrizeRegistryEntry, category: PrizeCate
       awardName: prize.name,
       categoryId: category.id,
       categoryName: category.name,
+      bookType: category.bookType ?? prize.bookType,
       year: currentYear,
       status: getRowStatus(row, mapped.result),
       title,
@@ -247,7 +248,10 @@ function extractWikitables(wikitext: string) {
   return tables;
 }
 
-function parseWikiTableRows(table: string): ParsedRow[] {
+function parseWikiTableRows(rawTable: string): ParsedRow[] {
+  const table = rawTable
+    .replace(/<ref\b[^>]*\/>/gi, "")
+    .replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi, "");
   const headerLines: string[] = [];
   let sawHeader = false;
   for (const line of table.split("\n")) {
@@ -351,7 +355,12 @@ function getRowStatus(row: ParsedRow, result?: string): "winner" | "finalist" {
 }
 
 function cleanAuthorCell(input: string) {
-  return cleanText(input.replace(/\s*\([^)]*\)\s*$/g, ""));
+  return cleanText(
+    input
+      .replace(/\s+with\s+.+?\(trans\.\)\s*$/i, "")
+      .replace(/,\s*translated\s+by\s+.+$/i, "")
+      .replace(/\s*\([^)]*\)\s*$/g, ""),
+  );
 }
 
 function cleanTitle(input: string) {

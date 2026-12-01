@@ -77,7 +77,7 @@ export function parseNationalBookAwards(prize: PrizeRegistryEntry, baseCategory:
     if (!currentYear) continue;
 
     const rowCategory = mapped.category;
-    if (rowCategory && !/^category$/i.test(rowCategory)) currentCategory = normalizeCategoryName(rowCategory, row.section);
+    if (rowCategory && !/^category$/i.test(rowCategory)) currentCategory = normalizeCategoryName(rowCategory, row.section, baseCategory.name);
     const categoryName = currentCategory;
     const categoryId = categoryIdFor(categoryName);
 
@@ -97,6 +97,7 @@ export function parseNationalBookAwards(prize: PrizeRegistryEntry, baseCategory:
       awardName: prize.name,
       categoryId,
       categoryName,
+      ...(baseCategory.bookType ? { bookType: baseCategory.bookType } : {}),
       year: currentYear,
       status,
       title,
@@ -290,16 +291,18 @@ function getRawCellByHeader(row: ParsedRow, pattern: string) {
 }
 
 function inferCategory(row: ParsedRow, fallback: string) {
-  if (/nonfiction/i.test(row.caption)) return fallback;
+  if (/nonfiction/i.test(row.caption) && /nonfiction/i.test(fallback)) return fallback;
+  if (/\bfiction\b/i.test(row.caption) && !/nonfiction/i.test(row.caption) && /\bfiction\b/i.test(fallback)) return fallback;
   if (row.section && !/^\d{4}/.test(row.section) && !/recipients|multiple nonfiction categories/i.test(row.section)) return cleanCategory(row.section);
   return fallback;
 }
 
-function normalizeCategoryName(input: string, section: string) {
+function normalizeCategoryName(input: string, section: string, fallback = "") {
   const category = cleanCategory(input);
   const cleanSection = cleanCategory(section);
-  if (/^(?:hardcover|paperback)$/i.test(category) && cleanSection && !/^\d{4}/.test(cleanSection)) {
-    return `${cleanSection} ${category}`;
+  if (/^(?:hardcover|paperback)$/i.test(category)) {
+    if (cleanSection && !/^\d{4}/.test(cleanSection)) return `${cleanSection} ${category}`;
+    if (fallback) return `${fallback} ${category}`;
   }
   return category;
 }

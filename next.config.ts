@@ -1,5 +1,29 @@
+import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+
+type BookRedirectFile = {
+  redirects?: Array<{
+    fromSlug: string;
+    toSlug: string;
+  }>;
+};
+
+function loadBookRedirects() {
+  const filePath = path.resolve(process.cwd(), "sources", "book-redirects.json");
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as BookRedirectFile;
+    return (parsed.redirects ?? [])
+      .filter((entry) => entry.fromSlug && entry.toSlug && entry.fromSlug !== entry.toSlug)
+      .map((entry) => ({
+        source: `/books/${entry.fromSlug}`,
+        destination: `/books/${entry.toSlug}`,
+        permanent: true,
+      }));
+  } catch {
+    return [];
+  }
+}
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["localhost", "127.0.0.1", "192.168.4.34", "192.168.4.42", "192.168.4.47", "169.233.133.216"],
@@ -27,18 +51,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [
-      {
-        source: "/books/mandela-anthony-sampson",
-        destination: "/books/mandela-the-authorised-biography-anthony-sampson",
-        permanent: true,
-      },
-      {
-        source: "/books/nature-boy-sean-ronayne",
-        destination: "/books/nature-boy-a-journey-of-birdsong-and-belonging-sean-ronayne",
-        permanent: true,
-      },
-    ];
+    return loadBookRedirects();
   },
   outputFileTracingIncludes: {
     "/api/v1/books": ["./public/data/latest/book-prize-index.json"],

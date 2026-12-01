@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Award, AwardAppearance, Book, PublicData, TopicDefinition } from "../lib/types";
+import { usesKeywordTopicClassifier } from "./build/taxonomy";
 
 type Args = {
   limit?: number;
@@ -404,6 +405,9 @@ async function main() {
   const topicDefinitions = new Map(topics.map((topic) => [topic.name, topicText(topic)]));
   const awardText = awardsByBook(data.appearances, data.awards);
   const books = data.books
+    // The topic list, subject allowlists and fallbacks here are nonfiction-shaped.
+    // Fiction needs its own pass designed against summaries before it is classified.
+    .filter((book) => usesKeywordTopicClassifier(book))
     .filter((book) => classificationText(book, awardText.get(book.id) ?? "").length >= 40)
     .filter((book) => !args.bookQuery || [book.title, book.subtitle, ...book.authors.map((author) => author.name)].filter(Boolean).join(" ").toLowerCase().includes(args.bookQuery))
     .filter((book) => args.force || !generated.books[book.id])

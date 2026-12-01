@@ -1,29 +1,54 @@
-name: Data quality
+name: CI & Data quality
 
 on:
   pull_request:
     paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
       - "data/raw/**"
       - "scripts/**"
       - "sources/**"
-      - "lib/types.ts"
+      - "next.config.ts"
+      - "tsconfig.json"
       - "package.json"
       - "package-lock.json"
+      - ".github/workflows/**"
   push:
     branches: [main]
     paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
       - "data/raw/**"
       - "scripts/**"
       - "sources/**"
-      - "lib/types.ts"
+      - "next.config.ts"
+      - "tsconfig.json"
       - "package.json"
       - "package-lock.json"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run data:validate:raw:check
+
   reports:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    needs: verify
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
