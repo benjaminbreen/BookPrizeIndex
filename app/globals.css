@@ -9627,13 +9627,13 @@ a.fun-idea-card:focus-visible {
 .surprise-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--panel) 72%, var(--paper));
   color: var(--ink);
-  font-size: 0.92rem;
-  padding: 0.62rem 1.1rem 0.62rem 0.9rem;
+  font-size: 0.84rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.78rem;
   transition:
     background-color 160ms ease,
     border-color 160ms ease,
@@ -9715,12 +9715,92 @@ a.fun-idea-card:focus-visible {
   text-decoration-color: var(--ink);
 }
 
-.home-hero-copy .home-hero-byline {
-  margin-top: 0.9rem;
+/* The byline ends the subhead, in smaller type, and never splits across lines. */
+.home-hero-byline {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  line-height: 1.4;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/*
+ * Homepage hero layout. Phones: headline, subhead, Surprise me, search.
+ * 640-1023px: Surprise me moves to the right of the headline.
+ * 1024px and up: two columns, with Surprise me above the search panel, level with the headline.
+ * Below 1024px the two wrappers use display: contents, so their children sit in the grid directly.
+ */
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "lede" "surprise" "search";
+  gap: 0 2.5rem;
+}
+
+.home-hero-copy,
+.home-hero-side {
+  display: contents;
+}
+
+.home-hero-title {
+  grid-area: title;
+}
+
+.home-hero-lede {
+  grid-area: lede;
+}
+
+.home-hero-surprise {
+  grid-area: surprise;
+  justify-self: start;
+  margin-top: 1.4rem;
+}
+
+.home-hero-grid .home-hero-search {
+  grid-area: search;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title surprise" "lede lede" "search search";
+  }
+
+  .home-hero-surprise {
+    align-self: start;
+    justify-self: end;
+    margin-top: 0.45rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    grid-template-areas: none;
+    align-items: start;
+  }
+
+  .home-hero-copy {
+    display: block;
+  }
+
+  .home-hero-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.1rem;
+  }
+
+  .home-hero-surprise {
+    align-self: flex-end;
+    margin-top: 0.45rem;
+  }
+
+  .home-hero-grid .home-hero-search {
+    align-self: stretch;
+    margin-top: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

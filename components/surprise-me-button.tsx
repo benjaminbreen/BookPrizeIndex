@@ -58,7 +58,7 @@ export function SurpriseMeButton({ className = "" }: { className?: string }) {
       title="Open a random prize winner"
       type="button"
     >
-      <Dices aria-hidden="true" className="surprise-button-dice" size={17} />
+      <Dices aria-hidden="true" className="surprise-button-dice" size={15} />
       Surprise me
     </button>
   );
