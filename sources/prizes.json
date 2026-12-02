@@ -207,6 +207,19 @@
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "2012-present",
         "coverageNotes": "Covers nonfiction winners and finalists listed in the Carnegie Medals nonfiction table."
+      },
+      {
+        "id": "carnegie-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://www.ala.org/rusa/awards/carnegie-medals",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Andrew_Carnegie_Medals_for_Excellence_in_Fiction_and_Nonfiction",
+        "sourceLabel": "Wikipedia: Andrew Carnegie Medals for Excellence in Fiction and Nonfiction",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2012-present",
+        "publicDescription": "The Andrew Carnegie Medal for Excellence in Fiction is given each year by the American Library Association for the best fiction book for adult readers published in the United States in the previous year.",
+        "coverageNotes": "Winners and finalists from 2012 onward come from the Wikipedia fiction table. Fiction longlists come from the official ALA annual pages (2012 onward) and carry those pages as their source. Longlisted books that went on to win or reach the shortlist keep only their higher status. The 2015 ALA page omits one longlisted author's surname; that entry (the 2015 winner) is covered by the Wikipedia table instead."
       }
     ]
   },
@@ -1217,6 +1230,19 @@
         "importStrategy": "official-html-paginated-table",
         "activeYears": "1948-present",
         "coverageNotes": "Official database winners and nominees from 1948 onward. Non-winning nominated works are normalized as finalists; years without a category record remain explicit gaps."
+      },
+      {
+        "id": "edgar-best-novel",
+        "name": "Best Novel",
+        "bookType": "fiction",
+        "officialUrl": "https://edgarawards.com/category-list-best-novel/",
+        "sourceUrl": "https://edgarawards.com/category-list-best-novel/",
+        "sourceLabel": "Edgar Awards official Best Novel database",
+        "sourceConfidence": "official",
+        "importStrategy": "official-html-paginated-table",
+        "activeYears": "1954-present",
+        "publicDescription": "The Edgar Award for Best Novel is given each year by the Mystery Writers of America for the best mystery novel published in the United States.",
+        "coverageNotes": "Official database winners and nominees from 1954 onward. Non-winning nominated works are normalized as finalists. Early years list fewer nominees (1954 and 1955 show only the winner). Years are award years."
       }
     ]
   },
@@ -3154,5 +3180,118 @@
     ],
     "publicDescription": "The Desmond Elliott Prize was an annual UK award for the best debut novel by an author living in the UK or Ireland, last awarded in 2022.",
     "notes": "Launched in 2007 and first awarded in 2008. The Desmond Elliott Charitable Trust was wound up in 2019 and its funds passed to the National Centre for Writing, which awarded the prize in 2020, 2021 and 2022, then put it on hold for lack of sponsors and ran debut-writer residencies in its place in 2023."
+  },
+  {
+    "id": "pen-faulkner-award",
+    "name": "PEN/Faulkner Award for Fiction",
+    "awardType": "major_award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "PEN/Faulkner Foundation",
+    "geography": "United States",
+    "foundedYear": 1981,
+    "officialUrl": "https://www.penfaulkner.org/our-awards/pen-faulkner-award/",
+    "publicDescription": "The PEN/Faulkner Award for Fiction is given each year by the PEN/Faulkner Foundation for the year's best work of fiction by a living American citizen or permanent resident.",
+    "categories": [
+      {
+        "id": "pen-faulkner-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://www.penfaulkner.org/our-awards/pen-faulkner-award/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/PEN/Faulkner_Award_for_Fiction",
+        "sourceLabel": "Wikipedia: PEN/Faulkner Award for Fiction",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1981-present",
+        "publicDescription": "The PEN/Faulkner Award for Fiction is given each year by the PEN/Faulkner Foundation for the year's best work of fiction by a living American citizen or permanent resident.",
+        "coverageNotes": "Winners and shortlisted books from 1981 onward, parsed from the Wikipedia decade tables. One 1993 shortlist row has a blank Result cell; it is recorded as shortlisted because the tables list only winners and shortlists. Years are award years."
+      }
+    ]
+  },
+  {
+    "id": "nebula-award",
+    "name": "Nebula Award",
+    "awardType": "major_award",
+    "scope": "subject",
+    "bookType": "fiction",
+    "organization": "Science Fiction and Fantasy Writers Association",
+    "geography": "United States",
+    "foundedYear": 1966,
+    "officialUrl": "https://nebulas.sfwa.org/",
+    "publicDescription": "The Nebula Awards are given each year by the Science Fiction and Fantasy Writers Association, whose members nominate and vote on the best science fiction and fantasy works.",
+    "categories": [
+      {
+        "id": "nebula-best-novel",
+        "name": "Best Novel",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://nebulas.sfwa.org/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nebula_Award_for_Best_Novel",
+        "sourceLabel": "Wikipedia: Nebula Award for Best Novel",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1965-present",
+        "publicDescription": "The Nebula Award for Best Novel is given by the Science Fiction and Fantasy Writers Association for the best science fiction or fantasy novel of the year.",
+        "coverageNotes": "Winners and final-ballot nominees from 1965 onward. Years follow SFWA's own labels, which name the publication year; each award is presented the following spring (the 1965 award was given in 1966). The 1966 award was a tie and both books are recorded as co-winners. Nominees are recorded as finalists."
+      }
+    ]
+  },
+  {
+    "id": "arthur-c-clarke-award",
+    "name": "Arthur C. Clarke Award",
+    "awardType": "award",
+    "scope": "subject",
+    "bookType": "fiction",
+    "organization": "British Science Fiction Association / Science Fiction Foundation / Sci-Fi-London",
+    "geography": "United Kingdom",
+    "foundedYear": 1987,
+    "officialUrl": "https://www.clarkeaward.com/",
+    "publicDescription": "The Arthur C. Clarke Award is given each year for the best science fiction novel first published in the United Kingdom during the previous year.",
+    "categories": [
+      {
+        "id": "arthur-c-clarke-award-novel",
+        "name": "Science Fiction Novel",
+        "bookType": "fiction",
+        "awardType": "award",
+        "officialUrl": "https://www.clarkeaward.com/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Arthur_C._Clarke_Award",
+        "sourceLabel": "Wikipedia: Arthur C. Clarke Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1987-present",
+        "publicDescription": "The Arthur C. Clarke Award is given each year for the best science fiction novel first published in the United Kingdom during the previous year.",
+        "coverageNotes": "Winners and shortlisted novels from 1987 onward. Years are the year the award was presented. The source table lists the shortlist only; submitted titles are not covered."
+      }
+    ]
+  },
+  {
+    "id": "giller-prize",
+    "name": "Giller Prize",
+    "awardType": "major_award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Giller Prize Foundation",
+    "geography": "Canada",
+    "foundedYear": 1994,
+    "officialUrl": "https://gillerprize.ca/",
+    "publicDescription": "The Giller Prize is given each year to a Canadian author for the best novel or short story collection published in English, including translations.",
+    "notes": "Known as the Scotiabank Giller Prize from 2005 to 2025.",
+    "categories": [
+      {
+        "id": "giller-prize-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "awardType": "major_award",
+        "officialUrl": "https://gillerprize.ca/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Giller_Prize",
+        "sourceLabel": "Wikipedia: Giller Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1994-present",
+        "publicDescription": "The Giller Prize is given each year to a Canadian author for the best novel or short story collection published in English, including translations.",
+        "coverageNotes": "Winners and shortlists from 1994 onward and longlists from 2006, when the prize introduced them. The 2000 prize was shared, so both books are recorded as co-winners. Years are award years."
+      }
+    ]
   }
 ]
