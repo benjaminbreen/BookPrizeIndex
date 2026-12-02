@@ -4,6 +4,7 @@ import type { PrizeCategoryRegistryEntry, PrizeRegistryEntry } from "../../lib/a
 import {
   buildJamesTaitBlackFictionRecords,
   LATEST_WINNER,
+  lowercaseMinorTitleWords,
   parseJamesTaitBlackFictionShortlists,
   parseJamesTaitBlackFictionWinners,
   SHORTLIST_SOURCE_URL,
@@ -39,7 +40,7 @@ const winnersHtml = `
 <li>Joint Award: Graham Swift - <em>Last Orders</em> (Picador Macmillan) and Alice Thompson - <em>Justine</em> (Canongate) - 1996</li>
 <li>Joint Award: Christine Brooke-Rose - Such and Aidan Higgins - Langrishe, Go Down - 1966</li>
 <li>Arthur Whaley - Monkey By Wu Ch'eng-en - 1942</li>
-<li>Robert Graves - I, Claudius and Claudius The God - 1934</li>
+<li>Robert Graves - I, Claudius and Claudius the God - 1934</li>
 </ul>
 <ul><li>Terms &amp; conditions</li></ul>
 `;
@@ -73,7 +74,7 @@ test("parseJamesTaitBlackFictionWinners handles year formats, joint awards, tran
       [1966, "Langrishe, Go Down", "Aidan Higgins", "", ""],
       [1942, "Monkey", "Wu Ch'eng-en", "Arthur Waley", ""],
       [1934, "I, Claudius", "Robert Graves", "", ""],
-      [1934, "Claudius The God", "Robert Graves", "", ""],
+      [1934, "Claudius the God", "Robert Graves", "", ""],
     ],
   );
 });
@@ -102,7 +103,7 @@ test("buildJamesTaitBlackFictionRecords merges archive winners, guide shortlists
       [1966, "co_winner", "Langrishe, Go Down", "Aidan Higgins"],
       [1966, "co_winner", "Such", "Christine Brooke-Rose"],
       [1942, "winner", "Monkey", "Wu Ch'eng-en"],
-      [1934, "winner", "Claudius The God", "Robert Graves"],
+      [1934, "winner", "Claudius the God", "Robert Graves"],
       [1934, "winner", "I, Claudius", "Robert Graves"],
     ],
   );
@@ -122,4 +123,10 @@ test("buildJamesTaitBlackFictionRecords merges archive winners, guide shortlists
     assert.equal(record.sourceConfidence, "official");
     assert.doesNotMatch(`${record.title} ${record.authors.join(" ")}`, /[<>&]|translated|\(|Joint Award/);
   }
+});
+
+test("archive titles lose title-case function words but keep a leading article", () => {
+  assert.equal(lowercaseMinorTitleWords("The Heart Of The Matter"), "The Heart of the Matter");
+  assert.equal(lowercaseMinorTitleWords("After Many A Summer Dies The Swan"), "After Many a Summer Dies the Swan");
+  assert.equal(lowercaseMinorTitleWords("Monkey: A Folk Novel"), "Monkey: A Folk Novel");
 });

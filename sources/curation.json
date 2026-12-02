@@ -2270,6 +2270,12 @@
       "sourceIds": [
         "source-isbn-repair-keynes-economist-as-saviour"
       ]
+    },
+    "book-october-light-john-gardner": {
+      "isbn13": [],
+      "sourceIds": [
+        "source-isbn-repair-october-light"
+      ]
     }
   },
   "awards": {},
@@ -3561,6 +3567,13 @@
       "confidence": "manual",
       "field": "book",
       "note": "Google Books matched this volume to 9780143036159, which Open Library confirms is the one-volume abridgement John Maynard Keynes 1883-1946. Cleared until a volume-2 ISBN is verified."
+    },
+    "source-isbn-repair-october-light": {
+      "id": "source-isbn-repair-october-light",
+      "label": "ISBN 9780394499123 belongs to Gail Godwin's Violet Clay (1978), not October Light",
+      "url": "https://openlibrary.org/isbn/9780394499123",
+      "confidence": "manual",
+      "field": "book"
     }
   }
 }

@@ -41,9 +41,10 @@ export const LATEST_WINNER = {
  * silently changing records.
  */
 const TWO_BOOK_AWARDS: Record<string, string[]> = {
-  "1934:Robert Graves:I, Claudius and Claudius The God": ["I, Claudius", "Claudius The God"],
-  "1938:C. S. Forester:A Ship Of The Line and Flying Colours": ["A Ship Of The Line", "Flying Colours"],
-  "1954:C. P. Snow:The New Men and The Masters in sequence": ["The New Men", "The Masters"],
+  // Keyed by title after lowercaseMinorTitleWords.
+  "1934:Robert Graves:I, Claudius and Claudius the God": ["I, Claudius", "Claudius the God"],
+  "1938:C. S. Forester:A Ship of the Line and Flying Colours": ["A Ship of the Line", "Flying Colours"],
+  "1954:C. P. Snow:The New Men and the Masters in sequence": ["The New Men", "The Masters"],
 };
 
 /**
@@ -54,7 +55,39 @@ const TWO_BOOK_AWARDS: Record<string, string[]> = {
 const NAME_CORRECTIONS: Record<string, { value: string; note: string }> = {
   "Tatjani Soli": { value: "Tatjana Soli", note: "The winners archive spells the author \"Tatjani Soli\"; the University library guide spells it \"Tatjana Soli\"." },
   IanMcEwan: { value: "Ian McEwan", note: "The library guide runs the author's name together as \"IanMcEwan\"." },
+  "Michael Faber": { value: "Michel Faber", note: "The source spells the author \"Michael Faber\"; the author is Michel Faber." },
+  "Rose Macauley": { value: "Rose Macaulay", note: "The source spells the author \"Rose Macauley\"; the author is Rose Macaulay." },
 };
+
+/** Title misspellings in the sources, keyed to the exact source string. */
+const TITLE_CORRECTIONS: Record<string, { value: string; note: string }> = {
+  "Sputnic Caledonia": { value: "Sputnik Caledonia", note: "The source spells the title \"Sputnic Caledonia\"; the published title is Sputnik Caledonia." },
+  Nocturners: { value: "Nocturnes", note: "The source spells the title \"Nocturners\"; the published title is Nocturnes." },
+};
+
+const MINOR_TITLE_WORDS = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "nor", "of", "on", "or", "the", "to", "with"]);
+
+/**
+ * The winners archive capitalizes every word ("The Heart Of The Matter").
+ * Lowercases short function words except at the start or after a colon, which
+ * matches how the other prize sources print the same titles.
+ */
+export function lowercaseMinorTitleWords(title: string) {
+  return title
+    .split(" ")
+    .map((word, index, words) => {
+      const afterColon = index > 0 && words[index - 1].endsWith(":");
+      return index > 0 && !afterColon && MINOR_TITLE_WORDS.has(word.toLowerCase()) ? word.toLowerCase() : word;
+    })
+    .join(" ");
+}
+
+function correctTitle(title: string, notes: string[]) {
+  const correction = TITLE_CORRECTIONS[title];
+  if (!correction) return title;
+  notes.push(correction.note);
+  return correction.value;
+}
 
 type ParsedEntry = {
   year: number;
@@ -122,7 +155,7 @@ function parseAuthorDashTitle(year: number, input: string): ParsedEntry | undefi
   }
 
   const publisherMatch = titleText.match(/^(.*)\s+\(([^()]*)\)$/);
-  const title = cleanText(publisherMatch ? publisherMatch[1] : titleText);
+  const title = correctTitle(lowercaseMinorTitleWords(cleanText(publisherMatch ? publisherMatch[1] : titleText)), notes);
   const publisher = publisherMatch ? cleanText(publisherMatch[2]) : undefined;
   const authors = normalizeAuthorList(authorText).map((author) => correctName(author, notes));
   if (!authors.length || !title) return undefined;
@@ -164,7 +197,7 @@ export function parseJamesTaitBlackFictionShortlists(html: string): ParsedEntry[
         translators.push(...normalizeAuthorList(translated[3]));
       }
       const authors = normalizeAuthorList(rest).map((author) => correctName(author, notes));
-      entries.push({ year, title: cleanText(match[1]), authors, translators, publisher, notes: language ? [...notes, `Translated from ${language}.`] : notes });
+      entries.push({ year, title: correctTitle(cleanText(match[1]), notes), authors, translators, publisher, notes: language ? [...notes, `Translated from ${language}.`] : notes });
     }
   }
   return entries;
