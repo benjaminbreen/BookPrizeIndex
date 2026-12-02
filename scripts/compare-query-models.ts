@@ -34,11 +34,14 @@ type EvaluationReport = {
   averageAnchorRecallAt25: number;
   expectedInTop10: number;
   expectedCount: number;
+  groups?: Record<string, { averageNdcgAt10: number }>;
   rows: Array<{ query: string; ndcgAt10?: number; metrics?: { ndcgAt10: number } }>;
 };
 
 const METRICS: Array<[label: string, read: (report: EvaluationReport) => string]> = [
   ["NDCG@10", (report) => report.averageNdcgAt10.toFixed(3)],
+  ["  nonfiction", (report) => report.groups?.nonfiction?.averageNdcgAt10.toFixed(3) ?? "-"],
+  ["  fiction", (report) => report.groups?.fiction?.averageNdcgAt10.toFixed(3) ?? "-"],
   ["Precision@10", (report) => report.averagePrecisionAt10.toFixed(3)],
   ["Excellent@10", (report) => report.averageExcellentAt10.toFixed(3)],
   ["Anchor recall@25", (report) => report.averageAnchorRecallAt25.toFixed(3)],

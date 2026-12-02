@@ -222,6 +222,9 @@ function sanitizeInterpretation(input: unknown): SemanticQueryInterpretation | n
       ? input.publicationYearCutoff
       : null;
   const authorIntent = sanitizeAuthorIntent(input.authorIntent);
+  const bookTypeIntent = ["fiction", "nonfiction", "any"].includes(String(input.bookTypeIntent))
+    ? input.bookTypeIntent as SemanticQueryInterpretation["bookTypeIntent"]
+    : undefined;
   return {
     expandedQuery,
     audienceTerms: cleanStringArray(input.audienceTerms, 4, 60),
@@ -235,6 +238,7 @@ function sanitizeInterpretation(input: unknown): SemanticQueryInterpretation | n
     publicationDateIntent,
     publicationDateMode,
     publicationYearCutoff,
+    bookTypeIntent,
     eras: cleanStringArray(input.eras, 3, 60) ?? [],
     subjects: cleanStringArray(input.subjects, 4, 60) ?? [],
     authorIntent,

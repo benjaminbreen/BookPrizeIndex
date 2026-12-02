@@ -14,8 +14,10 @@ import {
   createSemanticQueryContext,
   inferPeriodRanges,
   inferPublicationPreference,
+  inferBookTypeIntent,
   inferRenownIntent,
   semanticAdventurousConcepts,
+  semanticBookTypeIntent,
   semanticCoreConcepts,
   semanticDirectScore,
   semanticExpandedQueryText,
@@ -24,6 +26,7 @@ import {
   semanticRawQueryText,
   semanticRankFusion,
   semanticRetrievalModeForQuery,
+  semanticRowMatchesBookTypeIntent,
   semanticRowMatchesPublicationPreference,
   semanticRowMatchesFilters,
   semanticTermWeights,
@@ -84,7 +87,7 @@ type PromiseCacheEntry<T> = { expiresAt: number; promise: Promise<T> };
 type ValueCacheEntry<T> = { expiresAt: number; value: T };
 
 const DEFAULT_QUERY_EXPANSION_MODEL: SemanticQueryExpansionModel = DEFAULT_REASONING_MODEL;
-export const SEMANTIC_QUERY_INTERPRETATION_VERSION = 12;
+export const SEMANTIC_QUERY_INTERPRETATION_VERSION = 14;
 const QUERY_INTERPRETATION_PROMPT =
   [
     "Rewrite a reader's natural-language book discovery query into compact search intent for award-recognized books (both nonfiction and fiction).",
@@ -100,6 +103,8 @@ const QUERY_INTERPRETATION_PROMPT =
     "renownIntent is independent of publicationDateIntent. 'Classic histories' is both older and canonical. 'Recent overlooked books' is newer and obscure. 'Lesser known books about Rome' has no date intent at all.",
     "Set renownIntent only when the obscurity or fame word describes the BOOK. When it describes the subject the book is about, use none: 'histories of forgotten wars', 'books about overlooked communities', and 'the forgotten war in Korea' are all renownIntent none, because it is the wars and communities that are forgotten, not the books.",
     "Do not put obscurity or fame words such as lesser known, underrated, famous, classic, overlooked, or acclaimed into coreConcepts, requiredConcepts, subjects, or expandedQuery. They describe how well known a book is, not what it is about, and they are handled by renownIntent alone.",
+    "Set bookTypeIntent to fiction when the reader asks for novels, novellas, short stories, or fiction, including genre fiction such as science fiction, fantasy, Westerns, or mysteries. Set it to nonfiction when they ask for nonfiction or for a nonfiction form such as history, biography, memoir, essays, or reportage. Otherwise use any.",
+    "When the novel or fiction is the subject of a nonfiction book, as in 'a history of the novel' or 'criticism of science fiction', bookTypeIntent is nonfiction.",
     "This is semantic query expansion, not keyword extraction. Add only adjacent domains that materially improve retrieval.",
     "Core concepts are central meanings. Adventurous concepts are optional, surprising adjacent taste signals; omit them for straightforward topical queries.",
     "Distinguish a requested writing method or reading experience from subject matter. For a query asking for reported, narrative, lyrical, accessible, or scholarly writing without naming a topic, keep subjects empty and express the method or style in coreConcepts.",
@@ -145,6 +150,7 @@ const QUERY_INTERPRETATION_JSON_SCHEMA = {
     publicationDateMode: { type: "string", enum: ["soft", "filter", "none"] },
     publicationYearCutoff: { type: "integer", minimum: 0, maximum: 2100 },
     renownIntent: { type: "string", enum: ["obscure", "canonical", "none"] },
+    bookTypeIntent: { type: "string", enum: ["fiction", "nonfiction", "any"] },
     eras: { type: "array", items: { type: "string", maxLength: 60 }, maxItems: 3 },
     subjects: { type: "array", items: { type: "string", maxLength: 60 }, maxItems: 4 },
     authorIntent: {
@@ -159,7 +165,7 @@ const QUERY_INTERPRETATION_JSON_SCHEMA = {
       required: ["countries", "lifeStatus", "platforms", "mode"],
     },
   },
-  required: ["expandedQuery", "audienceTerms", "culturalReferences", "concepts", "coreConcepts", "adventurousConcepts", "requiredConcepts", "namedFigures", "namedPlaces", "publicationDateIntent", "publicationDateMode", "publicationYearCutoff", "renownIntent", "eras", "subjects", "authorIntent"],
+  required: ["expandedQuery", "audienceTerms", "culturalReferences", "concepts", "coreConcepts", "adventurousConcepts", "requiredConcepts", "namedFigures", "namedPlaces", "publicationDateIntent", "publicationDateMode", "publicationYearCutoff", "renownIntent", "bookTypeIntent", "eras", "subjects", "authorIntent"],
 };
 
 export async function POST(request: Request) {
@@ -235,7 +241,16 @@ export async function POST(request: Request) {
       ? { interpretation: null, model: undefined, usedModelInterpretation: false, warning: undefined }
       : await interpretSemanticQuery(query, queryExpansionModel);
     const interpretationMs = elapsedMs(interpretationStartedAt);
-    const publicationCandidates = candidates.filter((row) => semanticRowMatchesPublicationPreference(row, interpretation));
+    // An explicit Fiction/Nonfiction filter from the page outranks what the query implies.
+    const requestedBookType = body?.filters?.bookType;
+    // Short queries skip the model, so "cyberpunk novels" relies on the regex floor.
+    const bookTypeIntent = requestedBookType && requestedBookType !== "all" ? "any" : semanticBookTypeIntent(query, interpretation);
+    const bookTypeCandidates = bookTypeIntent === "any"
+      ? candidates
+      : candidates.filter((row) => semanticRowMatchesBookTypeIntent(row, bookTypeIntent));
+    const bookTypeFallback = bookTypeIntent !== "any" && bookTypeCandidates.length < 5;
+    const publicationCandidates = (bookTypeFallback ? candidates : bookTypeCandidates)
+      .filter((row) => semanticRowMatchesPublicationPreference(row, interpretation));
     const requestedAuthorIntent = interpretation?.authorIntent;
     const authorFilteredCandidates = requestedAuthorIntent?.mode === "filter"
       ? publicationCandidates.filter((row) => bookAuthorsMatchIntent(row.authors, requestedAuthorIntent))
@@ -249,6 +264,9 @@ export async function POST(request: Request) {
       warning,
       authorFilterFallback
         ? `Only ${authorFilteredCandidates.length} ${authorFilteredCandidates.length === 1 ? "book has" : "books have"} complete matching author metadata, so author attributes were treated as preferences instead of excluding the rest of the catalog.`
+        : "",
+      bookTypeFallback
+        ? `Fewer than five ${bookTypeIntent} books match the current filters, so nonfiction and fiction are both shown.`
         : "",
       interpretation?.publicationDateMode === "filter" && !publicationCandidates.length
         ? "No books with a known publication year met the requested publication-date requirement."
@@ -312,6 +330,7 @@ export async function POST(request: Request) {
         authorFacetMode: authorFilterFallback ? "boost_fallback" : authorIntent?.mode ?? "none",
         authorFacetMatchCount: authorFilteredCandidates.length,
         publicationDateMode: interpretation?.publicationDateMode ?? "none",
+        bookTypeIntent: bookTypeFallback ? "any_fallback" : bookTypeIntent,
         embeddingInput,
         expandedEmbeddingInput,
         embeddingModel: index.embeddingModel || DEFAULT_SEMANTIC_EMBEDDING_MODEL,
@@ -628,6 +647,7 @@ function fallbackInterpretation(query: string): SemanticQueryInterpretation {
     publicationDateMode: publicationPreference.mode,
     publicationYearCutoff: publicationPreference.cutoff,
     renownIntent: inferRenownIntent(query),
+    bookTypeIntent: inferBookTypeIntent(query),
     eras: unique(eras),
     subjects: [],
     authorIntent: fallbackAuthorIntent(query),
@@ -701,6 +721,9 @@ function sanitizeInterpretation(parsed: SemanticQueryInterpretation, fallback: S
       : ["obscure", "canonical", "none"].includes(parsed.renownIntent ?? "")
         ? parsed.renownIntent
         : "none",
+    bookTypeIntent: ["fiction", "nonfiction", "any"].includes(parsed.bookTypeIntent ?? "")
+      ? parsed.bookTypeIntent
+      : fallback.bookTypeIntent ?? "any",
     eras,
     subjects: cleanPhrases(parsedSubjects.length ? parsedSubjects : fallback.subjects, 4, 60),
     authorIntent,

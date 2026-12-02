@@ -518,6 +518,9 @@ export function BookCatalog({
         semanticSearch.interpretation.publicationDateIntent && semanticSearch.interpretation.publicationDateIntent !== "none"
           ? `${semanticSearch.interpretation.publicationDateMode === "filter" ? "required" : "favored"} ${semanticSearch.interpretation.publicationDateIntent} publications${semanticSearch.interpretation.publicationYearCutoff ? ` (${semanticSearch.interpretation.publicationDateIntent === "older" ? "before" : "after"} ${semanticSearch.interpretation.publicationYearCutoff})` : ""}`
           : "",
+        semanticSearch.interpretation.bookTypeIntent === "fiction" || semanticSearch.interpretation.bookTypeIntent === "nonfiction"
+          ? `${semanticSearch.interpretation.bookTypeIntent} only`
+          : "",
         semanticSearch.interpretation.subjects.slice(0, 2).join(", "),
       ].filter(Boolean).join(" · ")
     : "";
@@ -1730,6 +1733,16 @@ function SemanticDetailsModal({
               <p className="semantic-details-box">
                 {interpretation.publicationDateMode === "filter" ? "Require" : "Favor"} {interpretation.publicationDateIntent} publications
                 {interpretation.publicationYearCutoff ? ` ${interpretation.publicationDateIntent === "older" ? "before" : "after"} ${interpretation.publicationYearCutoff}` : ""}.
+              </p>
+            </div>
+          ) : null}
+          {interpretation?.bookTypeIntent === "fiction" || interpretation?.bookTypeIntent === "nonfiction" ? (
+            <div className="grid gap-2">
+              <p className="filter-label">Book Type</p>
+              <p className="semantic-details-box">
+                {diagnostics.bookTypeIntent === "any_fallback"
+                  ? `Asked for ${interpretation.bookTypeIntent}, but too few matched the filters, so both are shown.`
+                  : `Only ${interpretation.bookTypeIntent}.`}
               </p>
             </div>
           ) : null}

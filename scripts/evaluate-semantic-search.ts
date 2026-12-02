@@ -10,6 +10,8 @@ import {
   semanticQueryText,
   semanticRawQueryText,
   semanticRankFusion,
+  semanticBookTypeIntent,
+  semanticRowMatchesBookTypeIntent,
   semanticTermWeights,
   type SemanticBookIndex,
   type SemanticQueryExpansionModel,
@@ -25,6 +27,8 @@ import {
 
 type EvaluationQuery = {
   query: string;
+  /** Reported as a separate average, e.g. "fiction". Ungrouped queries are nonfiction. */
+  group?: string;
   description?: string;
   relevantTitles?: RelevanceJudgment[];
   expectedTitles?: string[];
@@ -108,7 +112,9 @@ async function main() {
     const queryContext = createSemanticQueryContext(item.query, interpretation);
     const rankingTerms = queryContext.terms;
     const termWeights = semanticTermWeights(item.query, interpretation, index.books);
-    const results = semanticRankFusion(index.books.map((row) => ({
+    // Mirrors the route: a fiction or nonfiction request narrows the candidates.
+    const candidateRows = index.books.filter((row) => semanticRowMatchesBookTypeIntent(row, semanticBookTypeIntent(item.query, interpretation)));
+    const results = semanticRankFusion(candidateRows.map((row) => ({
       bookId: row.bookId,
       ...semanticHybridScore({
         context: queryContext,
@@ -181,6 +187,7 @@ async function main() {
     aggregate.anchorRecallAt25 += metrics.anchorRecallAt25;
     rows.push({
       query: item.query,
+      group: item.group ?? "nonfiction",
       description: item.description,
       rankingTerms,
       embeddingInputs: {
@@ -216,6 +223,7 @@ async function main() {
     averageExcellentAt10: round(aggregate.excellentAt10 / queryCount),
     averageJudgedAt10: round(aggregate.judgedAt10 / queryCount),
     averageAnchorRecallAt25: round(aggregate.anchorRecallAt25 / queryCount),
+    groups: groupAverages(rows),
     expectedInTop10: expectedRows.filter((row) => row.inTop10).length,
     expectedInTop25: expectedRows.filter((row) => row.inTop25).length,
     expectedMissingDescription: expectedRows.filter((row) => row.bookId && !row.hasDescription).length,
@@ -234,7 +242,27 @@ async function main() {
     }, null, 2)}\n`,
   );
   await fs.writeFile(poolReportPath, `${JSON.stringify(buildJudgmentPool(report), null, 2)}\n`);
+  for (const [group, averages] of Object.entries(report.groups)) {
+    console.log(`${group} (${averages.queryCount} queries): NDCG@10 ${averages.averageNdcgAt10}, precision@10 ${averages.averagePrecisionAt10}`);
+  }
+  console.log(`All ${report.queryCount} queries: NDCG@10 ${report.averageNdcgAt10}`);
   console.log(`Semantic evaluation report written to ${path.relative(root, reportPath)}.`);
+}
+
+function groupAverages(rows: Array<{ group: string; metrics: ReturnType<typeof metricsForQuery> }>) {
+  const groups: Record<string, { queryCount: number; averageNdcgAt10: number; averagePrecisionAt10: number; averageAnchorRecallAt25: number }> = {};
+  for (const group of [...new Set(rows.map((row) => row.group))].sort()) {
+    const members = rows.filter((row) => row.group === group);
+    const mean = (pick: (metrics: ReturnType<typeof metricsForQuery>) => number) =>
+      round(members.reduce((sum, row) => sum + pick(row.metrics), 0) / members.length);
+    groups[group] = {
+      queryCount: members.length,
+      averageNdcgAt10: mean((metrics) => metrics.ndcgAt10),
+      averagePrecisionAt10: mean((metrics) => metrics.precisionAt10),
+      averageAnchorRecallAt25: mean((metrics) => metrics.anchorRecallAt25),
+    };
+  }
+  return groups;
 }
 
 function normalizedJudgments(item: EvaluationQuery): RelevanceJudgment[] {

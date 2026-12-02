@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-05-21",
-  "notes": "Graded semantic-search evaluation set. Ratings: 3 = canonical/excellent result for the query, 2 = clearly relevant result, 1 = adjacent or acceptable but not central. The evaluator reports graded top-result quality and anchor recall; this is not an exhaustive relevance set.",
+  "notes": "Graded semantic-search evaluation set. Ratings: 3 = canonical/excellent result for the query, 2 = clearly relevant result, 1 = adjacent or acceptable but not central. The evaluator reports graded top-result quality and anchor recall; this is not an exhaustive relevance set. Queries with group 'fiction' test fiction retrieval; the evaluator reports their average separately.",
   "queries": [
     {
       "query": "narrative histories that are fun to read",
@@ -1149,6 +1149,418 @@
           "title": "Dust Bowl: The Southern Plains in the 1930s",
           "rating": 3,
           "rationale": "Standard environmental history of the Dust Bowl."
+        }
+      ]
+    },
+    {
+      "query": "historical novel set in Tudor England",
+      "group": "fiction",
+      "description": "Explicit fiction request. Mantel's Cromwell trilogy should lead; nonfiction about the Tudors should not appear.",
+      "relevantTitles": [
+        {
+          "title": "Wolf Hall",
+          "rating": 3
+        },
+        {
+          "title": "Bring Up the Bodies",
+          "rating": 3
+        },
+        {
+          "title": "The Mirror & the Light",
+          "rating": 3
+        }
+      ]
+    },
+    {
+      "query": "science fiction about first contact with aliens",
+      "group": "fiction",
+      "description": "Genre fiction about meeting an alien intelligence.",
+      "relevantTitles": [
+        {
+          "title": "A Deepness in the Sky",
+          "rating": 3
+        },
+        {
+          "title": "The Mote in God's Eye",
+          "rating": 3
+        },
+        {
+          "title": "Rendezvous with Rama",
+          "rating": 3
+        },
+        {
+          "title": "Embassytown",
+          "rating": 3
+        },
+        {
+          "title": "The Three-Body Problem",
+          "rating": 3
+        },
+        {
+          "title": "Blindsight",
+          "rating": 3
+        },
+        {
+          "title": "Speaker for the Dead",
+          "rating": 2
+        },
+        {
+          "title": "Calculating God",
+          "rating": 2
+        },
+        {
+          "title": "Alien Clay",
+          "rating": 2
+        }
+      ]
+    },
+    {
+      "query": "novels about slavery in America",
+      "group": "fiction",
+      "description": "Literary fiction about American slavery and its aftermath.",
+      "relevantTitles": [
+        {
+          "title": "Beloved",
+          "rating": 3
+        },
+        {
+          "title": "The Underground Railroad",
+          "rating": 3
+        },
+        {
+          "title": "The Known World",
+          "rating": 3
+        },
+        {
+          "title": "The Confessions of Nat Turner",
+          "rating": 3
+        },
+        {
+          "title": "The Prophets",
+          "rating": 3
+        },
+        {
+          "title": "Middle Passage",
+          "rating": 2
+        },
+        {
+          "title": "Washington Black",
+          "rating": 2
+        },
+        {
+          "title": "Sacred Hunger",
+          "rating": 1
+        },
+        {
+          "title": "The Long Song",
+          "rating": 1
+        }
+      ]
+    },
+    {
+      "query": "comic novels that make you laugh out loud",
+      "group": "fiction",
+      "description": "Reader-experience query for funny fiction.",
+      "relevantTitles": [
+        {
+          "title": "A Confederacy of Dunces",
+          "rating": 3
+        },
+        {
+          "title": "The Sellout",
+          "rating": 3
+        },
+        {
+          "title": "The Finkler Question",
+          "rating": 2
+        },
+        {
+          "title": "Paddy Clarke Ha Ha Ha",
+          "rating": 2
+        },
+        {
+          "title": "Redshirts",
+          "rating": 2
+        },
+        {
+          "title": "Me Cheeta",
+          "rating": 2
+        }
+      ]
+    },
+    {
+      "query": "short story collections",
+      "group": "fiction",
+      "description": "Form query: collections of stories rather than novels.",
+      "relevantTitles": [
+        {
+          "title": "Interpreter of Maladies",
+          "rating": 3
+        },
+        {
+          "title": "Cathedral",
+          "rating": 3
+        },
+        {
+          "title": "Enormous Changes at the Last Minute",
+          "rating": 3
+        },
+        {
+          "title": "The Old Forest and Other Stories",
+          "rating": 3
+        },
+        {
+          "title": "Short Friday and Other Stories",
+          "rating": 3
+        },
+        {
+          "title": "Tenth of December",
+          "rating": 3
+        },
+        {
+          "title": "Collected Stories of William Faulkner",
+          "rating": 3
+        },
+        {
+          "title": "Bear and His Daughter",
+          "rating": 2
+        },
+        {
+          "title": "Orsinian Tales",
+          "rating": 2
+        },
+        {
+          "title": "Ghostroots",
+          "rating": 2
+        },
+        {
+          "title": "Happy Stories, Mostly",
+          "rating": 2
+        },
+        {
+          "title": "Olive Kitteridge",
+          "rating": 1
+        }
+      ]
+    },
+    {
+      "query": "dystopian novels about authoritarian governments",
+      "group": "fiction",
+      "description": "Political dystopian fiction.",
+      "relevantTitles": [
+        {
+          "title": "The Handmaid's Tale",
+          "rating": 3
+        },
+        {
+          "title": "Prophet Song",
+          "rating": 3
+        },
+        {
+          "title": "The Testaments",
+          "rating": 3
+        },
+        {
+          "title": "The Man in the High Castle",
+          "rating": 2
+        },
+        {
+          "title": "The Power",
+          "rating": 2
+        },
+        {
+          "title": "Never Let Me Go",
+          "rating": 1
+        },
+        {
+          "title": "Oryx and Crake",
+          "rating": 1
+        }
+      ]
+    },
+    {
+      "query": "novels about immigrants in America",
+      "group": "fiction",
+      "description": "Immigrant experience in the United States, told as fiction.",
+      "relevantTitles": [
+        {
+          "title": "Americanah",
+          "rating": 3
+        },
+        {
+          "title": "The Brief Wondrous Life of Oscar Wao",
+          "rating": 3
+        },
+        {
+          "title": "Dominicana",
+          "rating": 3
+        },
+        {
+          "title": "The Mambo Kings Play Songs of Love",
+          "rating": 3
+        },
+        {
+          "title": "The Lowland",
+          "rating": 2
+        },
+        {
+          "title": "Exit West",
+          "rating": 1
+        },
+        {
+          "title": "The Reluctant Fundamentalist",
+          "rating": 1
+        }
+      ]
+    },
+    {
+      "query": "cyberpunk novels",
+      "group": "fiction",
+      "description": "Genre query.",
+      "relevantTitles": [
+        {
+          "title": "Neuromancer",
+          "rating": 3
+        },
+        {
+          "title": "Count Zero",
+          "rating": 3
+        },
+        {
+          "title": "Mona Lisa Overdrive",
+          "rating": 3
+        },
+        {
+          "title": "Virtual Light",
+          "rating": 3
+        },
+        {
+          "title": "Islands in the Net",
+          "rating": 2
+        },
+        {
+          "title": "Accelerando",
+          "rating": 1
+        }
+      ]
+    },
+    {
+      "query": "novels set during the American Civil War",
+      "group": "fiction",
+      "description": "Historical fiction set in the Civil War years.",
+      "relevantTitles": [
+        {
+          "title": "The Killer Angels",
+          "rating": 3
+        },
+        {
+          "title": "Cold Mountain",
+          "rating": 3
+        },
+        {
+          "title": "Lincoln in the Bardo",
+          "rating": 3
+        },
+        {
+          "title": "The March",
+          "rating": 3
+        },
+        {
+          "title": "Andersonville",
+          "rating": 3
+        },
+        {
+          "title": "Gone with the Wind",
+          "rating": 3
+        },
+        {
+          "title": "Days without End",
+          "rating": 2
+        }
+      ]
+    },
+    {
+      "query": "Irish family novels",
+      "group": "fiction",
+      "description": "Fiction about Irish families.",
+      "relevantTitles": [
+        {
+          "title": "The Gathering",
+          "rating": 3
+        },
+        {
+          "title": "The Green Road",
+          "rating": 3
+        },
+        {
+          "title": "Small Things like These",
+          "rating": 2
+        },
+        {
+          "title": "History of the Rain",
+          "rating": 2
+        },
+        {
+          "title": "Paddy Clarke Ha Ha Ha",
+          "rating": 2
+        },
+        {
+          "title": "Love and Summer",
+          "rating": 1
+        },
+        {
+          "title": "Normal People",
+          "rating": 1
+        },
+        {
+          "title": "Prophet Song",
+          "rating": 2
+        }
+      ]
+    },
+    {
+      "query": "Westerns about the American frontier",
+      "group": "fiction",
+      "description": "Western fiction.",
+      "relevantTitles": [
+        {
+          "title": "Lonesome Dove",
+          "rating": 3
+        },
+        {
+          "title": "The Sisters Brothers",
+          "rating": 3
+        },
+        {
+          "title": "News of the World",
+          "rating": 3
+        },
+        {
+          "title": "All the Pretty Horses",
+          "rating": 3
+        },
+        {
+          "title": "Days without End",
+          "rating": 3
+        },
+        {
+          "title": "Winds of Morning",
+          "rating": 2
+        }
+      ]
+    },
+    {
+      "query": "Japanese novels in translation",
+      "group": "fiction",
+      "description": "Translated fiction from Japan.",
+      "relevantTitles": [
+        {
+          "title": "The Memory Police",
+          "rating": 3
+        },
+        {
+          "title": "Heaven",
+          "rating": 3
         }
       ]
     }

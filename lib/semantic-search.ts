@@ -100,10 +100,18 @@ export type SemanticQueryInterpretation = {
    * monographs.
    */
   renownIntent?: "obscure" | "canonical" | "none";
+  /**
+   * Whether the reader asked for novels and stories or for nonfiction. "any" when
+   * the query names neither, or names the novel only as a subject ("histories of
+   * the novel"). The search route treats fiction and nonfiction as a filter.
+   */
+  bookTypeIntent?: SemanticBookTypeIntent;
   eras: string[];
   subjects: string[];
   authorIntent?: SemanticAuthorIntent;
 };
+
+export type SemanticBookTypeIntent = "fiction" | "nonfiction" | "any";
 
 export type SemanticPublicationPreference = {
   intent: "older" | "newer" | "none";
@@ -744,6 +752,31 @@ export function inferRenownIntent(query: string): NonNullable<SemanticQueryInter
   if (canonical.test(normalized)) return "canonical";
   if (/\bhidden gems?\b|\bdeep cuts?\b|\bunderrated\b/.test(normalized)) return "obscure";
   return "none";
+}
+
+/**
+ * Regex floor for bookTypeIntent, used only when the model interpretation fails.
+ * It cannot tell "novels about Paris" from "a history of the novel", so the
+ * model's answer wins whenever there is one.
+ */
+export function inferBookTypeIntent(query: string): SemanticBookTypeIntent {
+  const normalized = normalizeForSearch(query);
+  const nonfiction = /\bnon[ -]?fiction\b/.test(normalized);
+  const fiction = /\b(?:novels?|novellas?|short stor(?:y|ies)|sci[ -]?fi)\b/.test(normalized) ||
+    /\bfiction\b/.test(normalized.replace(/\bnon[ -]?fiction\b/g, ""));
+  if (nonfiction && !fiction) return "nonfiction";
+  if (fiction && !nonfiction) return "fiction";
+  return "any";
+}
+
+/** The book type a query asks for: the model's reading, else the regex floor. */
+export function semanticBookTypeIntent(query: string, interpretation: SemanticQueryInterpretation | null | undefined) {
+  return interpretation?.bookTypeIntent ?? inferBookTypeIntent(query);
+}
+
+export function semanticRowMatchesBookTypeIntent(row: SemanticBookIndexRow, intent: SemanticBookTypeIntent | undefined) {
+  if (intent !== "fiction" && intent !== "nonfiction") return true;
+  return matchesBookTypeFilter(row.filter, intent);
 }
 
 export function inferBookLengthIntent(query: string): "short" | "long" | "none" {

@@ -4,6 +4,7 @@ import {
   containsSearchPhrase,
   createSemanticQueryContext,
   inferBookLengthIntent,
+  inferBookTypeIntent,
   inferPublicationPreference,
   inferRenownIntent,
   semanticDirectScore,
@@ -12,6 +13,8 @@ import {
   semanticRankingTerms,
   semanticHybridScore,
   semanticRankFusion,
+  semanticBookTypeIntent,
+  semanticRowMatchesBookTypeIntent,
   semanticRowMatchesPublicationPreference,
   renownPreferenceScore,
   type SemanticBookIndexRow,
@@ -524,4 +527,31 @@ test("renown intent is inferred only when the adjective describes the book, not 
   ]) {
     assert.equal(inferRenownIntent(query), "none", query);
   }
+});
+
+test("fiction and nonfiction words in a query set the book-type fallback", () => {
+  assert.equal(inferBookTypeIntent("historical novel set in Tudor England"), "fiction");
+  assert.equal(inferBookTypeIntent("short story collections"), "fiction");
+  assert.equal(inferBookTypeIntent("sci-fi about first contact"), "fiction");
+  assert.equal(inferBookTypeIntent("narrative non-fiction about whaling"), "nonfiction");
+  assert.equal(inferBookTypeIntent("nonfiction about the Tudors"), "nonfiction");
+  assert.equal(inferBookTypeIntent("fiction and nonfiction about Ireland"), "any");
+  assert.equal(inferBookTypeIntent("histories of the Roman empire"), "any");
+});
+
+test("a book-type intent keeps only matching rows, and mixed books match both", () => {
+  const typed = (bookId: string, bookType?: "fiction" | "mixed") => {
+    const row = semanticTestRow(bookId, "text");
+    return { ...row, filter: { ...row.filter, bookType } };
+  };
+  const novel = typed("novel", "fiction");
+  const history = typed("history");
+  const mixed = typed("mixed", "mixed");
+  assert.deepEqual([novel, history, mixed].filter((row) => semanticRowMatchesBookTypeIntent(row, "fiction")).map((row) => row.bookId), ["novel", "mixed"]);
+  assert.deepEqual([novel, history, mixed].filter((row) => semanticRowMatchesBookTypeIntent(row, "nonfiction")).map((row) => row.bookId), ["history", "mixed"]);
+  assert.equal([novel, history, mixed].filter((row) => semanticRowMatchesBookTypeIntent(row, "any")).length, 3);
+  assert.equal(semanticRowMatchesBookTypeIntent(novel, undefined), true);
+  // A failed or skipped interpretation falls back to the query's own words.
+  assert.equal(semanticBookTypeIntent("cyberpunk novels", null), "fiction");
+  assert.equal(semanticBookTypeIntent("novels about Paris", { expandedQuery: "q", concepts: [], eras: [], subjects: [], bookTypeIntent: "any" }), "any");
 });

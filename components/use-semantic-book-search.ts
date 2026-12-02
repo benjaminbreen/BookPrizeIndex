@@ -26,6 +26,7 @@ export type SemanticBookSearchState = {
 export type SemanticSearchDiagnostics = {
   authorFacetMatchCount?: number;
   authorFacetMode?: "none" | "filter" | "boost" | "boost_fallback";
+  bookTypeIntent?: "any" | "fiction" | "nonfiction" | "any_fallback";
   cacheHit?: boolean;
   candidateBookCount?: number;
   embeddingInput?: string;
