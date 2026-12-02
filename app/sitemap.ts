@@ -3,6 +3,7 @@ import { authors } from "@/lib/authors";
 import { data } from "@/lib/data";
 import { getSiteUrl } from "@/lib/site";
 import { topicSummaries } from "@/lib/topics";
+import { winnerYears } from "@/lib/winner-cards";
 
 const STATIC_ROUTES = [
   "/about",
@@ -27,6 +28,7 @@ const DATA_ROUTES = [
   "/publishers",
   "/subjects",
   "/topics",
+  "/winners",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -43,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...authors.map((author) => `/authors/${author.id.replace(/^person-/, "")}`),
     ...data.awards.map((award) => `/awards/${award.slug}`),
     ...awardProgramSlugs.map((slug) => `/awards/${slug}`),
+    ...winnerYears(data.appearances).map((year) => `/winners/${year}`),
     ...data.subjects.map((subject) => `/subjects/${subject.slug}`),
     ...topicSummaries().map((topic) => `/topics/${topic.slug}`),
     ...data.publishers

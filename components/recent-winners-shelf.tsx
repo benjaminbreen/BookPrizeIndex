@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CoverImg, TypographicCover } from "@/components/cover-image";
+import { WinnerCard } from "@/components/winner-card";
 import type { RecentWinner } from "@/lib/browse-types";
 
 /**
@@ -35,6 +35,7 @@ export function RecentWinnersShelf({ winners }: { winners: RecentWinner[] }) {
   if (!winners.length) return null;
 
   const years = [...new Set(winners.map((winner) => winner.year))].sort((a, b) => a - b);
+  const latestYear = years.at(-1);
   const yearLabel = years.length === 1 ? String(years[0]) : `${years[0]}–${String(years.at(-1)).slice(-2)}`;
 
   function scrollShelf(direction: -1 | 1) {
@@ -83,40 +84,17 @@ export function RecentWinnersShelf({ winners }: { winners: RecentWinner[] }) {
               <WinnerCard winner={winner} />
             </li>
           ))}
+          <li className="winners-shelf-item" style={{ "--shelf-index": Math.min(winners.length, 8) } as React.CSSProperties}>
+            <Link className="winners-shelf-more focus-ring" href={`/winners/${latestYear}`}>
+              <span className="winners-shelf-more-face">
+                <span className="winners-shelf-more-year">{latestYear}</span>
+                <span className="winners-shelf-more-label">See all {latestYear} winners</span>
+                <ArrowRight aria-hidden="true" className="winners-shelf-more-arrow" size={18} />
+              </span>
+            </Link>
+          </li>
         </ol>
       </div>
     </section>
-  );
-}
-
-function WinnerCard({ winner }: { winner: RecentWinner }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const hasImage = Boolean(winner.thumbnailUrl) && !imageFailed;
-
-  return (
-    <Link className="winner-card focus-ring" href={`/books/${winner.slug}`}>
-      <span className="winner-card-cover">
-        {hasImage ? (
-          <CoverImg
-            alt=""
-            decoding="async"
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-            src={winner.thumbnailUrl}
-          />
-        ) : (
-          <TypographicCover author={winner.author} size="medium" title={winner.title} />
-        )}
-        <span aria-hidden="true" className="winner-card-seal">
-          {winner.year}
-        </span>
-      </span>
-      <span className="winner-card-prize">
-        <span className="sr-only">Winner, </span>
-        {winner.prize}
-      </span>
-      <span className="winner-card-title">{winner.title}</span>
-      <span className="winner-card-author">{winner.author}</span>
-    </Link>
   );
 }
