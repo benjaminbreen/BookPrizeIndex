@@ -1,7 +1,7 @@
 import { isReadableInEnglish } from "@/lib/book-language";
 import { effectiveBookType, matchesBookTypeFilter } from "@/lib/book-type";
 import type { Award, AwardAppearance, AwardProgram, Book, BookStats, PublicData, SubjectSummary } from "../../lib/types";
-import type { BrowseAwardRow, BrowseBookRecognitionStats, BrowseData, BrowseFilterKey, BrowseSubjectRow } from "../../lib/browse-types";
+import type { BrowseAwardRow, BrowseBookRecognitionStats, BrowseData, BrowseFilterKey, BrowseSubjectRow, RecentWinner, SurpriseWinners } from "../../lib/browse-types";
 import { HISTORY_SUBJECT, HISTORY_SUBJECTS, rollupSubjectName, rollupSubjectSlug } from "../../lib/subject-rollup";
 import { PROGRAM_PUBLIC_DESCRIPTIONS } from "./award-descriptions";
 
@@ -91,7 +91,7 @@ export function buildBrowseData(data: PublicData): BrowseData {
         recognitionByRegion,
       };
     }),
-    home: Object.fromEntries(filterKeys.map((key) => [key, buildHomeFilterData(key, data, awardsById, programsById, awardRows)])) as BrowseData["home"],
+    home: Object.fromEntries(filterKeys.map((key) => [key, buildHomeFilterData(key, data, awardsById, programsById, awardRows, booksById, appearancesByAwardId)])) as BrowseData["home"],
     awards: awardRows,
     subjects: Object.fromEntries(filterKeys.map((key) => [key, buildSubjectRows(key, data, booksById, statsByBookId, awardsById, programsById)])) as BrowseData["subjects"],
   };
@@ -155,6 +155,8 @@ function buildHomeFilterData(
   awardsById: Map<string, Award>,
   programsById: Map<string, AwardProgram>,
   awardRows: BrowseAwardRow[],
+  booksById: Map<string, Book>,
+  appearancesByAwardId: Map<string, AwardAppearance[]>,
 ) {
   const [region, type] = key.split(":") as [RegionFilter, TypeFilter];
   const awards = data.awards.filter((award) => matchesAward(award, region, type, programsById));
@@ -191,6 +193,91 @@ function buildHomeFilterData(
       }))
       .filter((award) => award.count > 0)
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+    recentWinners: buildRecentWinners(appearances, awardsById, booksById, appearancesByAwardId),
+  };
+}
+
+const RECENT_WINNER_LIMIT = 24;
+const RECENT_WINNER_MINIMUM = 8;
+
+function isWin(appearance: AwardAppearance) {
+  return appearance.status === "winner" || appearance.status === "co_winner";
+}
+
+/**
+ * Winners from the latest year with any winners. Major prizes come first, then
+ * prizes with longer histories in the index, which stands in for how well known
+ * they are. If the latest year has only a few winners (early in the year), the
+ * year before fills the shelf.
+ */
+export function buildRecentWinners(
+  appearances: AwardAppearance[],
+  awardsById: Map<string, Award>,
+  booksById: Map<string, Book>,
+  appearancesByAwardId: Map<string, AwardAppearance[]>,
+): RecentWinner[] {
+  const prizeSize = (awardId: string) => appearancesByAwardId.get(awardId)?.length ?? 0;
+  const wins = appearances.filter((appearance) => isWin(appearance) && booksById.has(appearance.bookId));
+  if (!wins.length) return [];
+  const latestYear = Math.max(...wins.map((appearance) => appearance.year));
+  const latest = wins.filter((appearance) => appearance.year === latestYear);
+  const pool = latest.length >= RECENT_WINNER_MINIMUM
+    ? latest
+    : wins.filter((appearance) => appearance.year >= latestYear - 1);
+  const rows = pool
+    .map((appearance) => ({ appearance, award: awardsById.get(appearance.awardId) }))
+    .filter((row): row is { appearance: AwardAppearance; award: Award } => Boolean(row.award))
+    .sort((a, b) =>
+      b.appearance.year - a.appearance.year
+      || Number(b.award.awardType === "major_award") - Number(a.award.awardType === "major_award")
+      || prizeSize(b.award.id) - prizeSize(a.award.id)
+      || a.award.name.localeCompare(b.award.name));
+  const seen = new Set<string>();
+  const winners: RecentWinner[] = [];
+  for (const { appearance, award } of rows) {
+    if (seen.has(appearance.bookId)) continue;
+    const book = booksById.get(appearance.bookId);
+    if (!book) continue;
+    seen.add(book.id);
+    winners.push({
+      bookId: book.id,
+      slug: book.slug,
+      title: book.title,
+      author: book.authors.map((author) => author.name).join(", "),
+      ...(book.thumbnailUrl ? { thumbnailUrl: book.thumbnailUrl } : {}),
+      prize: award.name,
+      year: appearance.year,
+      major: award.awardType === "major_award",
+    });
+    if (winners.length >= RECENT_WINNER_LIMIT) break;
+  }
+  return winners;
+}
+
+/**
+ * Every winner grouped by prize program (all PROSE categories together, for example),
+ * so "Surprise me" can pick a prize first and smaller prizes get a fair turn.
+ */
+export function buildSurpriseWinners(data: PublicData): SurpriseWinners {
+  const booksById = new Map(data.books.map((book) => [book.id, book]));
+  const awardsById = new Map(data.awards.map((award) => [award.id, award]));
+  const programsById = new Map((data.awardPrograms ?? []).map((program) => [program.id, program]));
+  const byPrize = new Map<string, Map<string, number>>();
+  for (const appearance of data.appearances) {
+    if (!isWin(appearance)) continue;
+    const book = booksById.get(appearance.bookId);
+    const award = awardsById.get(appearance.awardId);
+    if (!book || !award) continue;
+    const prizeName = (award.programId ? programsById.get(award.programId)?.name : undefined) ?? award.name;
+    const winners = byPrize.get(prizeName) ?? new Map<string, number>();
+    if (!winners.has(book.slug)) winners.set(book.slug, appearance.year);
+    byPrize.set(prizeName, winners);
+  }
+  return {
+    generatedAt: data.generatedAt,
+    prizes: [...byPrize.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, winners]) => ({ name, winners: [...winners.entries()] })),
   };
 }
 

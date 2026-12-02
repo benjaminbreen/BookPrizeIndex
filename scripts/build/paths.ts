@@ -13,6 +13,8 @@ export const publicDataDir = path.join(root, "data", "public");
  * carry all of them (see lib/book-detail-artifacts.ts).
  */
 export const staticBookDetailsDir = path.join(root, "public", "book-details");
+/** Small static files fetched by the browser, such as the "Surprise me" winner list. */
+export const staticDataDir = path.join(root, "public", "data");
 /** Pipeline provider caches and attempt ledgers; gitignored, safe to regenerate. */
 export const cacheDataDir = path.join(root, "data", "cache");
 /** Generated QA reports and review queues. */

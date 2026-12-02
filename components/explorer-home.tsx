@@ -9,12 +9,14 @@ import { ArrowRight, ChevronDown, ChevronUp, ChevronsUpDown, CornerDownLeft, Fil
 import { useMemo, useState } from "react";
 import { AuthorLinks } from "@/components/author-links";
 import { BrowseTrailWriter } from "@/components/browse-trail-writer";
+import { RecentWinnersShelf } from "@/components/recent-winners-shelf";
+import { SurpriseMeButton } from "@/components/surprise-me-button";
 import type { SearchMode } from "@/components/ui/design-primitives";
 import { useAwardRegion } from "@/components/use-award-region";
 import { type AwardRegionFilter, regionLabel } from "@/lib/award-region";
 import { bookTypeLabel, matchesBookTypeFilter } from "@/lib/book-type";
 import { bookRecognition, compareBrowseBookRecognition } from "@/lib/browse-ranking";
-import type { BrowseData, BrowseLinkRow } from "@/lib/browse-types";
+import type { BrowseData, BrowseLinkRow, RecentWinner } from "@/lib/browse-types";
 import type { SemanticQueryExpansionModel } from "@/lib/semantic-search";
 
 type SortKey = "score" | "year" | "title" | "author" | "wins" | "lists" | "imprint" | "publisher";
@@ -52,7 +54,7 @@ export type HomeBookRow = Pick<
 
 export type HomeBrowseData = Pick<BrowseData, "generatedAt" | "stats"> & {
   books: HomeBookRow[];
-  home: Record<string, { subjects: BrowseLinkRow[]; awards: BrowseLinkRow[] }>;
+  home: Record<string, { subjects: BrowseLinkRow[]; awards: BrowseLinkRow[]; recentWinners: RecentWinner[] }>;
 };
 
 const rankedSubjectFilters: Array<{ key: RankedSubjectFilter; label: string; subjects: string[] }> = [
@@ -169,8 +171,10 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
               A searchable index of major book prizes.
             </h1>
             <p className="mt-6 max-w-2xl font-[var(--font-serif)] text-xl font-light leading-8 muted">
-              A free resource for browsing major fiction and nonfiction prizes and the books they recognize.
+              The Book Prize Index is a free resource for browsing major fiction and nonfiction prizes and the books they
+              recognize. There are currently {data.stats.books.toLocaleString("en-US")} books listed.
             </p>
+            <SurpriseMeButton className="mt-6" />
           </div>
 
           <div className="home-search-panel self-end">
@@ -266,6 +270,8 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
         </div>
       </section>
 
+      <RecentWinnersShelf winners={browseData.recentWinners ?? []} />
+
       <section className="home-browse-section border-y hairline" id="subjects">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="home-browse-status flex items-center gap-3 border-b hairline py-4 text-sm muted">
@@ -288,7 +294,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
             ) : null}
           </div>
         </div>
-        <div className="home-browse-grid mx-auto grid max-w-7xl gap-0 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div className="home-browse-grid mx-auto grid max-w-7xl gap-0 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <BrowseList
             title="Browse by subject"
             seeAllHref="/subjects"
@@ -444,7 +450,7 @@ function BrowseList({
   seeAllHref: string;
 }) {
   return (
-    <div className="home-browse-list py-8 lg:px-8 lg:[&:first-child]:border-r lg:[&:first-child]:pl-0 lg:[&:last-child]:pr-0 hairline" id={id}>
+    <div className="home-browse-list min-w-0 py-8 md:px-6 md:[&:first-child]:border-r md:[&:first-child]:pl-0 md:[&:last-child]:pr-0 lg:px-8 hairline" id={id}>
       <h2 className="mb-5 font-[var(--font-mono)] text-xs uppercase tracking-[0.22em] muted">{title}</h2>
       <div className="border-t hairline">
         {items.map((item) => (

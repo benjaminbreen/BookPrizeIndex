@@ -70,6 +70,24 @@ export type BrowseLinkRow = {
   count: number;
 };
 
+/** A book that won a prize in the most recent year, shown on the homepage shelf. */
+export type RecentWinner = {
+  bookId: string;
+  slug: string;
+  title: string;
+  author: string;
+  thumbnailUrl?: string;
+  prize: string;
+  year: number;
+  major: boolean;
+};
+
+/** Every prize winner, grouped by prize, for the homepage "Surprise me" button. */
+export type SurpriseWinners = {
+  generatedAt: string;
+  prizes: Array<{ name: string; winners: Array<[slug: string, year: number]> }>;
+};
+
 export type BrowseAwardRow = {
   id: string;
   awardIds: string[];
@@ -120,6 +138,7 @@ export type BrowseData = {
   home: Record<BrowseFilterKey, {
     subjects: BrowseLinkRow[];
     awards: BrowseLinkRow[];
+    recentWinners: RecentWinner[];
   }>;
   awards: BrowseAwardRow[];
   subjects: Record<BrowseFilterKey, BrowseSubjectRow[]>;

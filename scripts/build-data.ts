@@ -16,12 +16,12 @@ import {
   type PrizeRegistryFileEntry,
 } from "./build/award-programs";
 import { applyAwardSubmissions, readAwardSubmissions } from "./build/award-submissions";
-import { buildBrowseData } from "./build/browse-data";
+import { buildBrowseData, buildSurpriseWinners } from "./build/browse-data";
 import { buildLibraryShelf, type LibraryClassDefinition } from "./build/library-shelf";
 import { writePublicCatalogArtifacts } from "./build/public-catalog-artifacts";
 import { writeAggregateQaArtifact, writeRowQaArtifact } from "./build/qa-artifacts";
 import { applyCuration, applySourcePatches, isTrustedWikipediaBookEvidence, mergeObject, readCuration, readEnrichment, type CurationFile } from "./build/curation";
-import { cacheDataDir, publicDataDir, rawAwardRecordsDir, reportsDataDir, sourcesDir, staticBookDetailsDir } from "./build/paths";
+import { cacheDataDir, publicDataDir, rawAwardRecordsDir, reportsDataDir, sourcesDir, staticBookDetailsDir, staticDataDir } from "./build/paths";
 import { authorPlatformLinksFor } from "../lib/author-platform-links";
 import { createShelfNeighborhoodLookup } from "../lib/library-shelf-neighborhood";
 import { cleanCatalogSummary, cleanDisplaySummary } from "./build/summary-cleaning";
@@ -909,6 +909,8 @@ async function main() {
   // are not served or traced into server functions.
   await fs.rm(path.join(publicDataDir, "book-details"), { recursive: true, force: true });
   await fs.writeFile(path.join(publicDataDir, "browse.json"), `${JSON.stringify(buildBrowseData(publicData))}\n`);
+  // Served from the CDN and fetched only when someone clicks "Surprise me".
+  await fs.writeFile(path.join(staticDataDir, "surprise-winners.json"), `${JSON.stringify(buildSurpriseWinners(publicData))}\n`);
   await fs.writeFile(path.join(publicDataDir, "library-shelf.json"), `${JSON.stringify(libraryShelf)}\n`);
   await fs.writeFile(
     path.join(reportsDataDir, "taxonomy-validation-report.json"),
