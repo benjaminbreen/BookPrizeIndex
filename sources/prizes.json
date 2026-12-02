@@ -2700,7 +2700,7 @@
     "geography": "Ireland",
     "foundedYear": 2006,
     "officialUrl": "https://www.irishbookawards.ie/",
-    "notes": "Anglophone nonfiction prize outside the US/UK/Canada. Ireland's national book awards; several nonfiction categories.",
+    "notes": "Ireland's national book awards. Nonfiction categories come from the anglophone staging pipeline; the Novel of the Year category is imported separately.",
     "categories": [
       {
         "id": "irish-biography",
@@ -2734,6 +2734,19 @@
         "importStrategy": "mediawiki-year-sections",
         "activeYears": "2015-present",
         "coverageNotes": "6 records, 2015-2020."
+      },
+      {
+        "id": "irish-novel",
+        "name": "Novel of the Year",
+        "bookType": "fiction",
+        "officialUrl": "https://www.irishbookawards.ie/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Irish_Book_Awards",
+        "sourceLabel": "Wikipedia: An Post Irish Book Awards",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2006-present",
+        "publicDescription": "Novel of the Year is one of the book categories of the An Post Irish Book Awards, Ireland's annual national book awards.",
+        "coverageNotes": "Winners only, 2006-2025, as listed on Wikipedia; the source gives no shortlists. The 2003-2005 Hughes & Hughes Irish Novel of the Year awards, which preceded this category, are not included. Imported by scripts/import-award-records/irish-book-awards-fiction.ts into irish-book-awards-fiction.json, separately from the nonfiction categories."
       }
     ]
   },
@@ -2897,5 +2910,127 @@
         "coverageNotes": "Covers annual Hugo Award for Best Novel winners and finalists from 1953 onward (excluding retrospective Retro-Hugo editions)."
       }
     ]
+  },
+  {
+    "id": "miles-franklin-award",
+    "name": "Miles Franklin Literary Award",
+    "awardType": "major_award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Estate of Miles Franklin (administered by Perpetual)",
+    "geography": "Australia",
+    "foundedYear": 1957,
+    "dormantYears": [
+      [
+        1973,
+        1973
+      ],
+      [
+        1983,
+        1983
+      ]
+    ],
+    "officialUrl": "https://www.milesfranklin.com.au/",
+    "categories": [
+      {
+        "id": "miles-franklin-award",
+        "name": "Miles Franklin Literary Award",
+        "bookType": "fiction",
+        "officialUrl": "https://www.milesfranklin.com.au/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Miles_Franklin_Award",
+        "sourceLabel": "Wikipedia: Miles Franklin Literary Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "awardType": "major_award",
+        "activeYears": "1957-present",
+        "publicDescription": "The Miles Franklin Literary Award is an annual Australian prize for a novel of the highest literary merit that presents Australian life in any of its phases.",
+        "coverageNotes": "Winners 1957-2026 (including the 1962 and 2000 joint awards), shortlists 1987-2026 and longlists 2005-2026, as listed on Wikipedia. Wikipedia notes that no shortlists have been found before 1987 and that longlists began in 2005. Years follow the source's labels: 1957-1987 use the publication-year convention and 1989 onward the announcement year, so there is no 1988 entry. No award for 1973 or 1983. Publishers are recorded for winners only."
+      }
+    ],
+    "publicDescription": "The Miles Franklin Literary Award is an annual Australian prize for a novel of the highest literary merit that presents Australian life in any of its phases.",
+    "notes": "Until 1987 the prize was dated by the year the novels were published; from 1989 it is dated by the year it is announced, so no prize is labelled 1988 although the annual series is unbroken. The award was withheld for 1973 and 1983."
+  },
+  {
+    "id": "dublin-literary-award",
+    "name": "Dublin Literary Award",
+    "awardType": "major_award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Dublin City Public Libraries and Archive",
+    "geography": "Ireland / International",
+    "foundedYear": 1996,
+    "officialUrl": "https://dublinliteraryaward.ie/",
+    "categories": [
+      {
+        "id": "dublin-literary-award",
+        "name": "Dublin Literary Award",
+        "bookType": "fiction",
+        "officialUrl": "https://dublinliteraryaward.ie/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dublin_Literary_Award",
+        "sourceLabel": "Wikipedia: Dublin Literary Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "awardType": "major_award",
+        "activeYears": "1996-present",
+        "publicDescription": "The Dublin Literary Award, presented by Dublin City Public Libraries, is an annual prize for a novel written in or translated into English, chosen from books nominated by public libraries worldwide.",
+        "coverageNotes": "Winners and shortlists 1996-2026 as listed on Wikipedia. Longlists (often over 100 titles) are not included. Translated works carry the English title, the source's translator credit, and the original language; the original-language title is kept in notes. Rows whose language cell is blank on the source and show no translator or original title are treated as English originals."
+      }
+    ],
+    "publicDescription": "The Dublin Literary Award, presented by Dublin City Public Libraries, is an annual prize for a novel written in or translated into English, chosen from books nominated by public libraries worldwide.",
+    "notes": "Known as the International IMPAC Dublin Literary Award from 1996 and later as the International Dublin Literary Award. When the winning book is a translation, the prize is divided between author and translator."
+  },
+  {
+    "id": "walter-scott-prize",
+    "name": "Walter Scott Prize for Historical Fiction",
+    "awardType": "award",
+    "scope": "subject",
+    "bookType": "fiction",
+    "organization": "Walter Scott Prize (founded by the Duke and Duchess of Buccleuch)",
+    "geography": "United Kingdom / Commonwealth",
+    "foundedYear": 2010,
+    "officialUrl": "https://www.walterscottprize.co.uk/",
+    "categories": [
+      {
+        "id": "walter-scott-prize",
+        "name": "Walter Scott Prize for Historical Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://www.walterscottprize.co.uk/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Walter_Scott_Prize",
+        "sourceLabel": "Wikipedia: Walter Scott Prize for Historical Fiction",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2010-present",
+        "publicDescription": "The Walter Scott Prize is an annual British award for historical fiction first published in the UK, Ireland or the Commonwealth in the previous year.",
+        "coverageNotes": "Winners and shortlists 2010-2026 as listed on Wikipedia. Some years list fewer shortlisted books than others (three in 2022, four in 2021 and 2026); the source gives no longlists."
+      }
+    ],
+    "publicDescription": "The Walter Scott Prize is an annual British award for historical fiction first published in the UK, Ireland or the Commonwealth in the previous year."
+  },
+  {
+    "id": "desmond-elliott-prize",
+    "name": "Desmond Elliott Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Desmond Elliott Charitable Trust",
+    "geography": "United Kingdom",
+    "foundedYear": 2008,
+    "discontinuedYear": 2022,
+    "categories": [
+      {
+        "id": "desmond-elliott-prize",
+        "name": "Desmond Elliott Prize",
+        "bookType": "fiction",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Desmond_Elliott_Prize",
+        "sourceLabel": "Wikipedia: Desmond Elliott Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2008-2022",
+        "publicDescription": "The Desmond Elliott Prize was an annual UK award for the best debut novel by an author living in the UK or Ireland, last awarded in 2022.",
+        "coverageNotes": "Winners and three-book shortlists 2008-2022 as listed on Wikipedia. The source table has no result column: the first, shaded row of each year is the winner and the other two are the shortlist. Longlists are not included. Publishers are as the source gives them."
+      }
+    ],
+    "publicDescription": "The Desmond Elliott Prize was an annual UK award for the best debut novel by an author living in the UK or Ireland, last awarded in 2022.",
+    "notes": "Launched in 2007 and first awarded in 2008. The Desmond Elliott Charitable Trust was wound up in 2019 and its funds passed to the National Centre for Writing, which awarded the prize in 2020, 2021 and 2022, then put it on hold for lack of sponsors and ran debut-writer residencies in its place in 2023."
   }
 ]
