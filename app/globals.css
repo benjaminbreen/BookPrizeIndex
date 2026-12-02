@@ -9329,3 +9329,371 @@ a.fun-idea-card:focus-visible {
   border-color: color-mix(in srgb, var(--ink) 30%, var(--line));
   background: var(--panel);
 }
+
+/* Homepage shelf of recent prize winners, under the search. */
+.winners-shelf {
+  --shelf-pad: 1rem;
+  --shelf-card: 8.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: var(--paper);
+  padding-block: 1.9rem 1.6rem;
+}
+
+@media (min-width: 640px) {
+  .winners-shelf {
+    --shelf-pad: 1.5rem;
+    --shelf-card: 9.75rem;
+    padding-block: 2.3rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .winners-shelf {
+    --shelf-pad: 2rem;
+    --shelf-card: 10.5rem;
+  }
+}
+
+.winners-shelf-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.winners-shelf-eyebrow {
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.winners-shelf-title {
+  margin-top: 0.45rem;
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.55rem, 3.4vw, 2rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.winners-shelf-nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.winners-shelf-arrow {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.winners-shelf-arrow:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ink) 40%, var(--line));
+  background: var(--panel);
+}
+
+.winners-shelf-arrow:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.winners-shelf-arrow:disabled {
+  cursor: default;
+  opacity: 0.32;
+}
+
+.winners-shelf-viewport {
+  position: relative;
+  margin-top: 0.55rem;
+}
+
+/* Soft edges show there is more to scroll in that direction. */
+.winners-shelf-viewport::before,
+.winners-shelf-viewport::after {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: clamp(1.5rem, 6vw, 4.5rem);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.winners-shelf-viewport::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--paper), transparent);
+}
+
+.winners-shelf-viewport::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--paper), transparent);
+}
+
+.winners-shelf-fade-start::before,
+.winners-shelf-fade-end::after {
+  opacity: 1;
+}
+
+.winners-shelf-track {
+  display: grid;
+  grid-auto-columns: var(--shelf-card);
+  grid-auto-flow: column;
+  gap: 1.35rem;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* Line the first book up with the page text, but let the shelf run to the window edge. */
+  padding: 1.1rem max(var(--shelf-pad), calc((100% - 80rem) / 2 + var(--shelf-pad))) 0.6rem;
+  list-style: none;
+  scroll-padding-inline: max(var(--shelf-pad), calc((100% - 80rem) / 2 + var(--shelf-pad)));
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.winners-shelf-track::-webkit-scrollbar {
+  display: none;
+}
+
+.winners-shelf-item {
+  min-width: 0;
+  scroll-snap-align: start;
+  animation: winners-shelf-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--shelf-index, 0) * 45ms);
+}
+
+@keyframes winners-shelf-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.winner-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 3px;
+  color: var(--ink);
+  outline-offset: 5px;
+}
+
+.winner-card-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 0.68;
+  border-radius: 2px;
+  background: var(--panel);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent),
+    0 10px 22px color-mix(in srgb, var(--ink) 12%, transparent);
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms ease;
+}
+
+.winner-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+/* A faint spine highlight so covers read as books, not tiles. */
+.winner-card-cover::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 16%, transparent),
+    color-mix(in srgb, var(--paper) 12%, transparent) 3%,
+    transparent 8%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.winner-card-cover .typographic-cover {
+  height: 100%;
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+
+.winner-card-seal {
+  position: absolute;
+  z-index: 1;
+  top: -0.6rem;
+  right: -0.6rem;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 6px 14px color-mix(in srgb, var(--ink) 18%, transparent);
+  color: var(--paper);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+  transform: rotate(-12deg);
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.winner-card:hover .winner-card-cover,
+.winner-card:focus-visible .winner-card-cover {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent),
+    0 20px 34px color-mix(in srgb, var(--ink) 18%, transparent);
+  transform: translateY(-6px);
+}
+
+.winner-card:hover .winner-card-seal,
+.winner-card:focus-visible .winner-card-seal {
+  transform: rotate(0deg) scale(1.08);
+}
+
+.winner-card-prize {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.95rem;
+  color: var(--accent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.winner-card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.4rem;
+  font-family: var(--font-serif), serif;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms ease;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.winner-card:hover .winner-card-title {
+  text-decoration-color: var(--line);
+}
+
+.winner-card-author {
+  overflow: hidden;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .winners-shelf-nav {
+    display: none;
+  }
+
+  .winners-shelf-track {
+    gap: 1.1rem;
+  }
+}
+
+/* "Surprise me": opens a random prize winner. */
+.surprise-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 72%, var(--paper));
+  color: var(--ink);
+  font-size: 0.92rem;
+  padding: 0.62rem 1.1rem 0.62rem 0.9rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.surprise-button:hover {
+  border-color: color-mix(in srgb, var(--ink) 38%, var(--line));
+  background: var(--panel);
+}
+
+.surprise-button:active {
+  transform: scale(0.97);
+}
+
+.surprise-button-dice {
+  color: var(--accent);
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.surprise-button:hover .surprise-button-dice {
+  transform: rotate(-20deg);
+}
+
+.surprise-button-rolling .surprise-button-dice {
+  animation: surprise-roll 650ms cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes surprise-roll {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(200deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winners-shelf-item {
+    animation: none;
+  }
+
+  .winner-card-cover,
+  .winner-card-seal,
+  .surprise-button,
+  .surprise-button-dice {
+    transition: none;
+  }
+
+  .winner-card:hover .winner-card-cover,
+  .winner-card:focus-visible .winner-card-cover,
+  .winner-card:hover .winner-card-seal,
+  .surprise-button:hover .surprise-button-dice {
+    transform: none;
+  }
+
+  .surprise-button-rolling .surprise-button-dice {
+    animation: none;
+  }
+}
