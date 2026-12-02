@@ -9333,24 +9333,24 @@ a.fun-idea-card:focus-visible {
 /* Homepage shelf of recent prize winners, under the search. */
 .winners-shelf {
   --shelf-pad: 1rem;
-  --shelf-card: 8.75rem;
+  --shelf-card: 7.25rem;
   border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
   background: var(--paper);
-  padding-block: 1.9rem 1.6rem;
+  padding-block: 1.7rem 1.4rem;
 }
 
 @media (min-width: 640px) {
   .winners-shelf {
     --shelf-pad: 1.5rem;
-    --shelf-card: 9.75rem;
-    padding-block: 2.3rem 2rem;
+    --shelf-card: 7.75rem;
+    padding-block: 2rem 1.7rem;
   }
 }
 
 @media (min-width: 1024px) {
   .winners-shelf {
     --shelf-pad: 2rem;
-    --shelf-card: 10.5rem;
+    --shelf-card: 8.25rem;
   }
 }
 
@@ -9413,9 +9413,12 @@ a.fun-idea-card:focus-visible {
   opacity: 0.32;
 }
 
+/* The shelf sits inside the page's content width, with the same margin on both sides. */
 .winners-shelf-viewport {
   position: relative;
-  margin-top: 0.55rem;
+  max-width: 80rem;
+  margin: 0.4rem auto 0;
+  padding-inline: var(--shelf-pad);
 }
 
 /* Soft edges show there is more to scroll in that direction. */
@@ -9433,12 +9436,12 @@ a.fun-idea-card:focus-visible {
 }
 
 .winners-shelf-viewport::before {
-  left: 0;
+  left: var(--shelf-pad);
   background: linear-gradient(90deg, var(--paper), transparent);
 }
 
 .winners-shelf-viewport::after {
-  right: 0;
+  right: var(--shelf-pad);
   background: linear-gradient(270deg, var(--paper), transparent);
 }
 
@@ -9451,14 +9454,15 @@ a.fun-idea-card:focus-visible {
   display: grid;
   grid-auto-columns: var(--shelf-card);
   grid-auto-flow: column;
-  gap: 1.35rem;
-  margin: 0;
+  gap: 1.2rem;
+  /* The track runs 0.75rem past the content edges, padded back in, so the first cover lines up
+     with the heading while hover shadows and the overhanging year seals have room. */
+  margin: 0 -0.75rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  /* Line the first book up with the page text, but let the shelf run to the window edge. */
-  padding: 1.1rem max(var(--shelf-pad), calc((100% - 80rem) / 2 + var(--shelf-pad))) 0.6rem;
+  padding: 1rem 1.45rem 0.6rem 0.75rem;
   list-style: none;
-  scroll-padding-inline: max(var(--shelf-pad), calc((100% - 80rem) / 2 + var(--shelf-pad)));
+  scroll-padding-inline-start: 0.75rem;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -9507,7 +9511,10 @@ a.fun-idea-card:focus-visible {
     box-shadow 280ms ease;
 }
 
+/* Positioned so a tall cover image can't stretch the frame past its 0.68 ratio. */
 .winner-card-cover img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -9531,6 +9538,8 @@ a.fun-idea-card:focus-visible {
 }
 
 .winner-card-cover .typographic-cover {
+  position: absolute;
+  inset: 0;
   height: 100%;
   aspect-ratio: auto;
   box-shadow: none;
