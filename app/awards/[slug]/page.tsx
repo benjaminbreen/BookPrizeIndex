@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AwardBookList } from "@/components/award-book-list";
 import { ReportCorrectionLink } from "@/components/report-correction-link";
+import { SharePageButton } from "@/components/share-page-button";
 import { appearancesByAwardId, awardProgramsBySlug, awardsBySlug, booksById, data, getBookStats, imprintsById, publishersById } from "@/lib/data";
 import { type AwardSubmission, formatDay, submissionRouteLabel } from "@/lib/award-submission";
 import { bookTypeLabel, effectiveBookType } from "@/lib/book-type";
@@ -23,11 +24,13 @@ export async function generateMetadata({ params }: PageProps) {
   if (program && shouldRenderProgram(program)) return pageMetadata({
     title: `${program.name} / The Book Prize Index`,
     description: program.description ?? `Explore sourced ${program.name} winners, finalists, shortlists, longlists, and award categories.`,
+    generatedImage: true,
     canonical: `/awards/${program.slug}`,
   });
   if (award) return pageMetadata({
     title: `${award.name} / The Book Prize Index`,
     description: award.description ?? `Explore sourced ${award.name} winners, finalists, shortlists, longlists, and recognized books.`,
+    generatedImage: true,
     canonical: `/awards/${award.slug}`,
   });
   return { title: "Award / The Book Prize Index", robots: { index: false, follow: false } };
@@ -93,6 +96,7 @@ export default async function AwardPage({ params }: PageProps) {
                     `A sourced archive of ${award.name} records currently imported into The Book Prize Index, including winners and all available finalist, shortlist, and longlist entries.`}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
+                  <SharePageButton title={`${award.name} / The Book Prize Index`} />
                   {award.subjectAreas.map((subject) => (
                     <span className="border hairline px-4 py-2 text-sm" key={subject}>{subject}</span>
                   ))}
@@ -226,6 +230,7 @@ function AwardProgramPage({ program }: { program: NonNullable<typeof data.awardP
                   {program.description ?? `A program-level overview of ${program.name} categories currently represented in The Book Prize Index.`}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
+                  <SharePageButton title={`${program.name} / The Book Prize Index`} />
                   {subjects.map((subject) => (
                     <span className="border hairline px-4 py-2 text-sm" key={subject}>{subject}</span>
                   ))}

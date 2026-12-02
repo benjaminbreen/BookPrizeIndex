@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: PageProps) {
   if (!subject) return { title: "Subject / The Book Prize Index", robots: { index: false, follow: false } };
   return pageMetadata({
     title: `${subject.name} / The Book Prize Index`,
-    description: subject.description ?? `Browse prize-recognized nonfiction books about ${subject.name.toLowerCase()}.`,
+    description: subject.description ?? `Browse prize-recognized books about ${subject.name.toLowerCase()}.`,
+    generatedImage: true,
     canonical: `/subjects/${subject.slug}`,
   });
 }

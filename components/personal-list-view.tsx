@@ -1,3 +1,4 @@
+import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BrowseTrailWriter } from "@/components/browse-trail-writer";
@@ -31,7 +32,7 @@ export function PersonalListView({ snapshot }: { snapshot: PersonalListSnapshot 
               <li className="personal-reading-list-book" key={book.bookId}>
                 <span className="semantic-list-rank">{String(index + 1).padStart(2, "0")}</span>
                 <Link className="semantic-list-cover focus-ring" href={`/books/${book.slug}`} aria-label={`Open ${book.title}`}>
-                  {book.thumbnailUrl ? <img loading="lazy" decoding="async" alt="" src={book.thumbnailUrl} /> : <span>{book.title.charAt(0)}</span>}
+                  {book.thumbnailUrl ? <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} /> : <span>{book.title.charAt(0)}</span>}
                 </Link>
                 <div className="min-w-0">
                   <Link className="semantic-list-book-title focus-ring" href={`/books/${book.slug}`}>{book.title}</Link>

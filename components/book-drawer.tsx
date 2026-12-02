@@ -1,5 +1,6 @@
 "use client";
 
+import { CoverImg, TypographicCover } from "@/components/cover-image";
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, Clipboard, ExternalLink, FileText, Link2, X } from "lucide-react";
 import type React from "react";
@@ -16,6 +17,84 @@ import { savedBookInputFromBook } from "@/lib/saved-library-types";
 import type { Book, WikipediaBookEvidence } from "@/lib/types";
 
 const DRAWER_EXIT_MS = 360;
+const SWIPE_CLOSE_DISTANCE = 96;
+const drawerScrollPositions = new Map<string, number>();
+
+/**
+ * Lets a touch user drag the drawer away: down for the bottom sheet on phones,
+ * right for the side panel on wider screens. A short drag springs back.
+ */
+function useSwipeToClose(panelRef: React.RefObject<HTMLElement | null>, onClose: () => void, enabled: boolean) {
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !enabled) return;
+    let start: { x: number; y: number; time: number } | null = null;
+    let offset = 0;
+    let axis: "x" | "y" | null = null;
+    let dismissed = false;
+    const sheet = () => window.matchMedia("(max-width: 639px)").matches;
+    // Clear any position left by an earlier swipe if the drawer reopens before it unmounts.
+    panel.style.transition = "";
+    panel.style.transform = "";
+
+    const reset = () => {
+      panel.style.transition = "";
+      panel.style.transform = "";
+      start = null;
+      offset = 0;
+      axis = null;
+    };
+    const onStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      start = { x: touch.clientX, y: touch.clientY, time: event.timeStamp };
+    };
+    const onMove = (event: TouchEvent) => {
+      if (!start) return;
+      const touch = event.touches[0];
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (!axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        axis = Math.abs(dy) > Math.abs(dx) ? "y" : "x";
+      }
+      const wanted = sheet() ? "y" : "x";
+      // Only drag the sheet down from the very top, so ordinary scrolling still works.
+      if (axis !== wanted || (wanted === "y" && panel.scrollTop > 0)) {
+        start = null;
+        return;
+      }
+      offset = Math.max(0, wanted === "y" ? dy : dx);
+      panel.style.transition = "none";
+      panel.style.transform = wanted === "y" ? `translateY(${offset}px)` : `translateX(${offset}px)`;
+    };
+    const onEnd = (event: TouchEvent) => {
+      if (!start) return reset();
+      const speed = offset / Math.max(1, event.timeStamp - start.time);
+      if (offset > SWIPE_CLOSE_DISTANCE || (offset > 32 && speed > 0.6)) {
+        // Leave the panel where the finger let go and fade it from there.
+        dismissed = true;
+        panel.style.transition = "opacity 240ms ease";
+        start = null;
+        onClose();
+        return;
+      }
+      reset();
+    };
+
+    panel.addEventListener("touchstart", onStart, { passive: true });
+    panel.addEventListener("touchmove", onMove, { passive: true });
+    panel.addEventListener("touchend", onEnd);
+    panel.addEventListener("touchcancel", reset);
+    return () => {
+      panel.removeEventListener("touchstart", onStart);
+      panel.removeEventListener("touchmove", onMove);
+      panel.removeEventListener("touchend", onEnd);
+      panel.removeEventListener("touchcancel", reset);
+      if (!dismissed) reset();
+    };
+  }, [enabled, onClose, panelRef]);
+}
 
 type BookDrawerSnapshot = {
   payload: BookDrawerPayload;
@@ -127,10 +206,25 @@ export function BookDrawer({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isClosing, onClose, onNext, onPrevious, snapshot]);
 
+  // Reopening a book returns to where the reader left it; a new book starts at the top.
+  const shownBookId = snapshot?.payload.book.id;
   useEffect(() => {
-    if (!payload) return;
-    panelRef.current?.scrollTo({ top: 0 });
-  }, [payload?.book.id]);
+    const panel = panelRef.current;
+    if (!panel || !shownBookId) return;
+    panel.scrollTo({ top: drawerScrollPositions.get(shownBookId) ?? 0 });
+    const remember = () => {
+      drawerScrollPositions.delete(shownBookId);
+      drawerScrollPositions.set(shownBookId, panel.scrollTop);
+      if (drawerScrollPositions.size > 50) {
+        const oldest = drawerScrollPositions.keys().next().value;
+        if (oldest !== undefined) drawerScrollPositions.delete(oldest);
+      }
+    };
+    panel.addEventListener("scroll", remember, { passive: true });
+    return () => panel.removeEventListener("scroll", remember);
+  }, [shownBookId]);
+
+  useSwipeToClose(panelRef, onClose, Boolean(snapshot) && !isClosing);
 
   const layerState = isClosing ? "is-closing" : hasEntered ? "is-open" : "is-entering";
 
@@ -527,17 +621,13 @@ function MiniCover({ title, author, href, thumbnailUrl }: { title: string; autho
   if (thumbnailUrl && !imageFailed) {
     return (
       <Link className="book-cover-lift focus-ring block w-32" href={href} aria-label={`Open full record for ${title}`}>
-        <img className="book-cover-surface aspect-[0.72] w-full border hairline object-cover" src={thumbnailUrl} alt={`Cover of ${title}`} onError={() => setImageFailed(true)} />
+        <CoverImg className="book-cover-surface aspect-[0.72] w-full border hairline object-cover" src={thumbnailUrl} alt={`Cover of ${title}`} onError={() => setImageFailed(true)} />
       </Link>
     );
   }
   return (
-    <Link className="book-cover-lift focus-ring block aspect-[0.72] w-32 border hairline bg-[color-mix(in_srgb,var(--panel)_84%,var(--line))] p-4" href={href} aria-label={`Open full record for ${title}`}>
-      <div className="book-cover-surface flex h-full flex-col items-center justify-between border hairline p-3 text-center">
-        <p className="font-[var(--font-mono)] text-[0.58rem] uppercase tracking-[0.24em]">{title.slice(0, 34)}</p>
-        <div className="h-11 w-11 rounded-full border hairline" />
-        <p className="font-[var(--font-mono)] text-[0.52rem] uppercase tracking-[0.18em] muted">{author.slice(0, 28)}</p>
-      </div>
+    <Link className="book-cover-lift focus-ring block w-32" href={href} aria-label={`Open full record for ${title}`}>
+      <TypographicCover author={author} className="book-cover-surface" size="medium" title={title} />
     </Link>
   );
 }

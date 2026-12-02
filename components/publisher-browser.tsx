@@ -114,7 +114,7 @@ export function PublisherBrowser({
           <div className="filter-group flex-col items-start gap-2">
             <span className="filter-label">Awards</span>
             <div className="segmented-control">
-              {(["us", "international", "all"] as const).map((item) => (
+              {(["all", "us", "international"] as const).map((item) => (
                 <Link
                   className={`segment-button focus-ring min-w-24 ${region === item ? "segment-button-active" : ""}`}
                   href={publisherBrowserHref(queryState, { region: item })}

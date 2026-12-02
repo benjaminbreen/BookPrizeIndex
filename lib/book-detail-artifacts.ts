@@ -80,7 +80,7 @@ async function fetchFromCdn(bookId: string): Promise<BookDetailArtifact | null> 
  * production domain, which Vercel Deployment Protection never blocks; preview
  * deployments use their own URL and fall back to the public site.
  */
-function cdnOrigins() {
+export function cdnOrigins() {
   const origins: string[] = [];
   const add = (host: string | undefined) => {
     if (!host) return;
@@ -94,7 +94,7 @@ function cdnOrigins() {
 }
 
 /** Lets a protected preview deployment fetch its own static files when automation bypass is enabled. */
-function protectionBypassHeaders(): Record<string, string> {
+export function protectionBypassHeaders(): Record<string, string> {
   const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
   return secret ? { "x-vercel-protection-bypass": secret } : {};
 }

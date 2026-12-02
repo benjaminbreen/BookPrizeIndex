@@ -1,3 +1,4 @@
+import { CoverImg, TypographicCover } from "@/components/cover-image";
 import Link from "next/link";
 import { languageName } from "@/lib/book-language";
 import type { Metadata } from "next";
@@ -9,6 +10,7 @@ import { ExpandableBookDescription } from "@/components/expandable-book-descript
 import { LibraryLookupLink } from "@/components/library-lookup-link";
 import { ReportCorrectionLink } from "@/components/report-correction-link";
 import { SaveBookControl } from "@/components/save-book-control";
+import { SharePageButton } from "@/components/share-page-button";
 import { BookDetailKeyboardNav } from "@/components/book-detail-keyboard-nav";
 import { ShelfNeighborhood } from "@/components/shelf-neighborhood";
 import { authorPlatformLinksFor } from "@/lib/author-platform-links";
@@ -67,7 +69,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const authors = book.authors.map((author) => author.name).join(", ");
   const title = `${book.title}${authors ? ` by ${authors}` : ""} / The Book Prize Index`;
   const description = bookMetadataDescription(book);
-  const images = book.thumbnailUrl ? [{ url: book.thumbnailUrl, alt: `Cover of ${book.title}` }] : undefined;
   return {
     title,
     description,
@@ -76,13 +77,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       url: `/books/${book.slug}`,
-      images,
     },
     twitter: {
-      card: images ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images,
     },
   };
 }
@@ -123,8 +122,9 @@ export default async function BookPage({ params }: PageProps) {
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)_20rem] lg:items-start lg:px-8">
         <aside className="border-r-0 hairline lg:border-r lg:pr-6">
           <BookCover title={book.title} author={book.authors.map((author) => author.name).join(", ")} thumbnailUrl={book.thumbnailUrl} />
-          <div className="mt-3 max-w-[14.5rem]">
+          <div className="mt-3 grid max-w-[14.5rem] grid-cols-[minmax(0,1fr)_auto] gap-2">
             <SaveBookControl book={savedBookInputFromBook(book)} />
+            <SharePageButton title={`${book.title} / The Book Prize Index`} />
           </div>
           <dl className="mt-3 grid text-[0.72rem]">
             <RailMeta label="Author" value={<AuthorRailValue authors={book.authors} platforms={authorPlatforms} />} />
@@ -616,16 +616,10 @@ function bookMetadataDescription(book: Book) {
 
 function BookCover({ title, author, thumbnailUrl }: { title: string; author: string; thumbnailUrl?: string }) {
   if (thumbnailUrl) {
-    return <img className="book-detail-cover aspect-[0.72] w-full max-w-[14.5rem] border hairline object-cover" src={thumbnailUrl} alt={`Cover of ${title}`} />;
+    return <CoverImg className="book-detail-cover aspect-[0.72] w-full max-w-[14.5rem] border hairline object-cover" src={thumbnailUrl} alt={`Cover of ${title}`} />;
   }
   return (
-    <div className="book-detail-cover aspect-[0.72] w-full max-w-[14.5rem] border hairline bg-[color-mix(in_srgb,var(--panel)_84%,var(--line))] p-6">
-      <div className="flex h-full flex-col items-center justify-between border hairline p-5 text-center">
-        <p className="font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.28em]">{title.slice(0, 52)}</p>
-        <div className="h-20 w-20 rounded-full border hairline" />
-        <p className="font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.2em] muted">{author.slice(0, 42)}</p>
-      </div>
-    </div>
+    <TypographicCover author={author} className="book-detail-cover max-w-[14.5rem]" title={title} />
   );
 }
 
@@ -723,7 +717,7 @@ function ConnectionRow({ book, href, label, meta }: { book?: Book; href: string;
 function BookThumb({ book }: { book: Book }) {
   return (
     <span className="book-connection-thumb" aria-hidden="true">
-      {book.thumbnailUrl ? <img alt="" src={book.thumbnailUrl} /> : <span>{book.title.trim()[0]?.toUpperCase() ?? "?"}</span>}
+      {book.thumbnailUrl ? <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} /> : <span>{book.title.trim()[0]?.toUpperCase() ?? "?"}</span>}
     </span>
   );
 }

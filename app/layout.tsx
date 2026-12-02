@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, IM_Fell_English
 import { PrivacyFriendlyAnalytics } from "@/components/privacy-friendly-analytics";
 import { SiteShell } from "@/components/site-shell";
 import { SupportPromptProvider } from "@/components/support-prompt";
+import { ToastRegion } from "@/components/toast-region";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { DEFAULT_SOCIAL_IMAGE } from "@/lib/site-metadata";
 import "./globals.css";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SupportPromptProvider>
           <SiteShell>{children}</SiteShell>
         </SupportPromptProvider>
+        <ToastRegion />
         <PrivacyFriendlyAnalytics />
       </body>
     </html>

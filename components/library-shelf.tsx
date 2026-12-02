@@ -1,5 +1,6 @@
 "use client";
 
+import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -239,7 +240,7 @@ function syncUrlToBook(book: LibraryShelfRow) {
 
 function ShelfCover({ row }: { row: LibraryShelfRow }) {
   if (row.thumbnailUrl) {
-    return <span className="library-shelf-cover" aria-hidden="true"><img loading="lazy" decoding="async" alt="" src={row.thumbnailUrl} /></span>;
+    return <span className="library-shelf-cover" aria-hidden="true"><CoverImg loading="lazy" decoding="async" src={row.thumbnailUrl} /></span>;
   }
   return <span className="library-shelf-cover library-shelf-cover-placeholder" aria-hidden="true">{row.title.charAt(0)}</span>;
 }

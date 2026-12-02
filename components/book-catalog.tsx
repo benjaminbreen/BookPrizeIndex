@@ -1,5 +1,8 @@
 "use client";
 
+import { subjectsMatchingQuery } from "@/lib/search-suggestions";
+import { SemanticLoadingState } from "@/components/semantic-loading-state";
+import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
 import type React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -379,6 +382,31 @@ export function BookCatalog({
     router.replace(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
   }
 
+  /** Reruns the current query in the other search mode, from the empty-results suggestions. */
+  function retryInMode(nextMode: "keyword" | "semantic") {
+    const nextQuery = query.trim();
+    setModeState(nextMode);
+    setRetrievalOverride(null);
+    setSemanticQuery(nextMode === "semantic" ? nextQuery : "");
+    setPage(1);
+    const nextParams = new URLSearchParams(searchParams.toString());
+    if (nextMode === "semantic") {
+      nextParams.delete("mode");
+      nextParams.set("queryModel", queryExpansionModel);
+    } else {
+      nextParams.set("mode", "keyword");
+      nextParams.delete("queryModel");
+    }
+    nextParams.delete("semanticMode");
+    if (nextQuery) nextParams.set("q", nextQuery);
+    router.replace(`${pathname}?${nextParams.toString()}`, { scroll: false });
+  }
+
+  function browseSubjectInstead(subject: string) {
+    clearQuery();
+    setSubjectFilter(subject);
+  }
+
   function setSemanticRetrievalMode(nextMode: SemanticRetrievalMode | null) {
     setRetrievalOverride(nextMode);
     setPage(1);
@@ -599,7 +627,7 @@ export function BookCatalog({
                 <X size={14} />
               </button>
             ) : null}
-            {mode === "semantic" ? (
+            {mode === "semantic" && query.trim() ? (
               <button
                 aria-label="Run meaning search"
                 className={`semantic-submit focus-ring inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-xs ${hasPendingSemanticQuery ? "semantic-submit-ready" : ""}`}
@@ -677,7 +705,7 @@ export function BookCatalog({
             <div className="panel hidden rounded-[2px] border hairline p-4 shadow-[0_14px_32px_color-mix(in_srgb,var(--ink)_4%,transparent)] md:block">
               <div className="filter-group border-b hairline pb-3 font-[var(--font-mono)] text-xs">
                 <span className="filter-label mr-1">Awards</span>
-                {(["us", "international", "all"] as const).map((item) => (
+                {(["all", "us", "international"] as const).map((item) => (
                   <button
                     key={item}
                     className={`filter-chip focus-ring inline-flex items-center gap-1 px-3 py-2 ${region === item ? "segment-button-active" : ""}`}
@@ -772,7 +800,7 @@ export function BookCatalog({
           <div className="filter-group">
             <span className="filter-label">Award geography</span>
             <div className="segmented-control">
-              {(["us", "international", "all"] as const).map((item) => (
+              {(["all", "us", "international"] as const).map((item) => (
                 <button
                   className={`segment-button focus-ring min-w-20 shrink-0 whitespace-nowrap ${region === item ? "segment-button-active" : ""}`}
                   key={item}
@@ -1034,6 +1062,13 @@ export function BookCatalog({
           <div className="px-4 py-16 text-center">
             <p className="text-lg">No books match the current view.</p>
             <p className="mt-2 text-sm muted">Try clearing a filter or broadening the search.</p>
+            <EmptyResultSuggestions
+              mode={mode}
+              onPickSubject={browseSubjectInstead}
+              onRetryInMode={retryInMode}
+              query={query.trim()}
+              subjects={catalogSubjectOptions}
+            />
             {hasActiveFilters ? (
               <button className="filter-action focus-ring mt-5 inline-flex items-center gap-2 px-4 py-3 text-sm" onClick={resetFilters} type="button">
                 Clear filters
@@ -1211,7 +1246,7 @@ export function BookCatalog({
           <p className="hidden md:block">{resultContext}</p>
           <div className="flex flex-wrap items-center gap-2">
             <button
-              className="focus-ring grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)] disabled:opacity-40"
+              className="focus-ring touch-target grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)] disabled:opacity-40"
               disabled={safePage === 1}
               onClick={() => setPage((value) => Math.max(1, value - 1))}
             >
@@ -1222,7 +1257,7 @@ export function BookCatalog({
                 <span className="px-2" key={`ellipsis-${index}`}>...</span>
               ) : (
                 <button
-                  className={`focus-ring plain-number grid h-8 w-8 place-items-center border hairline transition ${
+                  className={`focus-ring touch-target plain-number grid h-8 w-8 place-items-center border hairline transition ${
                     safePage === value ? "bg-[var(--ink)] text-[var(--paper)]" : "hover:bg-[var(--panel)]"
                   }`}
                   key={value}
@@ -1233,7 +1268,7 @@ export function BookCatalog({
               ),
             ) : null}
             <button
-              className="focus-ring grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)] disabled:opacity-40"
+              className="focus-ring touch-target grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)] disabled:opacity-40"
               disabled={safePage === totalPages}
               onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
             >
@@ -1306,7 +1341,7 @@ function BookRowCover({ book, size = "standard" }: { book: BrowseBookRow; size?:
   if (book.thumbnailUrl && !imageFailed) {
     return (
       <span className={className} aria-hidden="true">
-        <img loading="lazy" decoding="async" src={book.thumbnailUrl} alt="" onError={() => setImageFailed(true)} />
+        <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} onError={() => setImageFailed(true)} />
       </span>
     );
   }
@@ -1538,7 +1573,7 @@ function MobileCatalogFilterSheet({
           <div className="grid gap-2">
             <span className="filter-label">Award geography</span>
             <div className="segmented-control w-full">
-              {(["us", "international", "all"] as const).map((item) => (
+              {(["all", "us", "international"] as const).map((item) => (
                 <button className={`segment-button flex-1 ${region === item ? "segment-button-active" : ""}`} key={item} onClick={() => onRegionChange(item)} type="button">
                   {regionLabel(item)}
                 </button>
@@ -1662,7 +1697,7 @@ function SemanticDetailsModal({
             <p className="filter-label">Semantic Search</p>
             <h2 className="mt-2 text-xl font-medium">How this search worked</h2>
           </div>
-          <button aria-label="Close" className="focus-ring grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)]" onClick={onClose} type="button">
+          <button aria-label="Close" className="focus-ring touch-target grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)]" onClick={onClose} type="button">
             <X size={14} />
           </button>
         </div>
@@ -1764,16 +1799,39 @@ function SemanticDetailsModal({
   );
 }
 
-function SemanticLoadingState({ query }: { query: string }) {
+function EmptyResultSuggestions({
+  mode,
+  onPickSubject,
+  onRetryInMode,
+  query,
+  subjects,
+}: {
+  mode: "keyword" | "semantic";
+  onPickSubject: (subject: string) => void;
+  onRetryInMode: (mode: "keyword" | "semantic") => void;
+  query: string;
+  subjects: CatalogOption[];
+}) {
+  if (!query) return null;
+  const otherMode = mode === "semantic" ? "keyword" : "semantic";
+  const related = subjectsMatchingQuery(query, subjects).slice(0, 4);
   return (
-    <div className="semantic-loading-state" aria-live="polite" role="status">
-      <span className="semantic-loading-mark" aria-hidden="true" />
-      <div>
-        <p className="semantic-loading-title">Reading for meaning</p>
-        <p className="semantic-loading-copy">
-          Comparing "{query.trim()}" with every book allowed by the current filters.
-        </p>
-      </div>
+    <div className="empty-suggestions mx-auto mt-6 grid max-w-md justify-items-center gap-3">
+      <button className="empty-suggestion-retry focus-ring touch-target" onClick={() => onRetryInMode(otherMode)} type="button">
+        {otherMode === "semantic" ? "Search by meaning" : "Search for the exact words"} instead
+      </button>
+      {related.length ? (
+        <div className="grid justify-items-center gap-2">
+          <p className="filter-label">Or browse a related subject</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {related.map((subject) => (
+              <button className="empty-suggestion-chip focus-ring touch-target" key={subject.value} onClick={() => onPickSubject(subject.value)} type="button">
+                {subject.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

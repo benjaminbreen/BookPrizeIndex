@@ -1,5 +1,6 @@
 "use client";
 
+import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Bookmark, List, Plus, Search, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -105,7 +106,7 @@ export function SavedLibraryIndex() {
             {library.books.map((book) => (
               <li key={book.bookId}>
                 <Link className="saved-book-cover focus-ring" href={`/books/${book.slug}`}>
-                  {book.thumbnailUrl ? <img loading="lazy" decoding="async" alt="" src={book.thumbnailUrl} /> : <span>{book.title.slice(0, 1)}</span>}
+                  {book.thumbnailUrl ? <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} /> : <span>{book.title.slice(0, 1)}</span>}
                 </Link>
                 <Link className="saved-book-main focus-ring" href={`/books/${book.slug}`}>
                   <strong>{book.title}</strong>
@@ -291,7 +292,7 @@ export function PersonalBookListDetail({ id }: { id: string }) {
               <li key={book.bookId}>
                 <span className="saved-list-rank">{String(index + 1).padStart(2, "0")}</span>
                 <Link className="saved-book-cover focus-ring" href={`/books/${book.slug}`}>
-                  {book.thumbnailUrl ? <img loading="lazy" decoding="async" alt="" src={book.thumbnailUrl} /> : <span>{book.title.slice(0, 1)}</span>}
+                  {book.thumbnailUrl ? <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} /> : <span>{book.title.slice(0, 1)}</span>}
                 </Link>
                 <Link className="saved-book-main focus-ring" href={`/books/${book.slug}`}>
                   <strong>{book.title}</strong>

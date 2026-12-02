@@ -119,5 +119,8 @@ Every reference pattern must remain useful on mobile:
 - metric grids must not overflow or wrap awkwardly
 - search bars can lose pill radius on very small screens if needed for usable wrapping
 - text must not overflow controls; prefer truncation or wrapping over compressed illegibility
+- tappable controls need a hit area at least 44px tall on touch screens; add the `touch-target` class to a small control rather than enlarging it
+
+Use only these breakpoints in `app/globals.css`, which line up with Tailwind's `sm`, `md`, `lg` and `xl`: `max-width: 479px`, `639px`, `767px`, `1023px` and `1279px` (and the matching `min-width: 640px`, `768px`, `1024px`, `1280px`). When a layout needs to change at some other width, round up to the next one in this list. That only stretches the narrower layout over a slightly wider range, so it cannot cause new overflow.
 
 Before finalizing a UI polish pass, inspect desktop and mobile layouts for `/books`, `/subjects`, and `/subjects/[slug]`.

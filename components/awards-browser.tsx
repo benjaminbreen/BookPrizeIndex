@@ -71,7 +71,7 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
         <div className="filter-toolbar mx-auto flex max-w-7xl flex-col gap-3 border-b hairline px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
             <FilterGroup label="Award Geography">
-              {(["us", "international", "all"] as const).map((item) => (
+              {(["all", "us", "international"] as const).map((item) => (
                 <SegmentButton active={geography === item} key={item} onClick={() => setGeography(item)}>{regionLabel(item)}</SegmentButton>
               ))}
             </FilterGroup>

@@ -8,6 +8,7 @@ import {
   saveSemanticList,
   SAVED_LISTS_CHANGED_EVENT,
 } from "@/lib/saved-semantic-lists";
+import { showToast } from "@/lib/toast";
 
 type SnapshotResponse = {
   error?: string;
@@ -115,6 +116,7 @@ export function SemanticListActions({
   async function copyLink() {
     if (!shareUrl) return;
     await navigator.clipboard.writeText(shareUrl);
+    showToast("Link copied");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   }
@@ -151,7 +153,7 @@ export function SemanticListActions({
                 <p className="filter-label">Frozen semantic list</p>
                 <h2 className="mt-2 text-xl font-medium" id="semantic-share-title">Share these results</h2>
               </div>
-              <button aria-label="Close" className="focus-ring grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)]" onClick={() => setDialogOpen(false)} type="button">
+              <button aria-label="Close" className="focus-ring touch-target grid h-8 w-8 place-items-center border hairline transition hover:bg-[var(--panel)]" onClick={() => setDialogOpen(false)} type="button">
                 <X size={14} />
               </button>
             </div>

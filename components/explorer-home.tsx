@@ -1,9 +1,11 @@
 "use client";
 
+import { useBookTypeChoice } from "@/components/use-book-type-choice";
+import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
 import { ALTERNATE_REASONING_MODEL, DEFAULT_REASONING_MODEL, llmDisplayName } from "@/lib/llm-models";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ChevronDown, ChevronUp, ChevronsUpDown, CornerDownLeft, Filter, Search } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, ChevronsUpDown, CornerDownLeft, Filter, Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AuthorLinks } from "@/components/author-links";
 import { BrowseTrailWriter } from "@/components/browse-trail-writer";
@@ -77,7 +79,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [region, setRegion] = useAwardRegion(defaultRegion);
-  const [bookType, setBookType] = useState<HomeBookTypeFilter>("all");
+  const [bookType, setBookType] = useBookTypeChoice();
   const [searchMode, setSearchMode] = useState<SearchMode>("semantic");
   const [queryExpansionModel, setQueryExpansionModel] = useState<SemanticQueryExpansionModel>(DEFAULT_REASONING_MODEL);
   const [tooltipMode, setTooltipMode] = useState<SearchMode | null>(null);
@@ -113,7 +115,9 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
   const browseData = useMemo(() => getBrowseData(data, region, bookType), [bookType, data, region]);
   const showingLabel = bookType === "all"
     ? `${regionLabel(region)} awards`
-    : `${regionLabel(region)} · ${bookTypeLabel(bookType)} awards`;
+    : region === "all"
+      ? `${bookTypeLabel(bookType)} awards`
+      : `${regionLabel(region)} · ${bookTypeLabel(bookType)} awards`;
 
   function selectBookType(nextBookType: HomeBookTypeFilter) {
     setBookType(nextBookType);
@@ -269,6 +273,19 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
             <span>
               Showing: <strong className="font-medium text-[var(--ink)]">{showingLabel}</strong>
             </span>
+            {region !== "all" || bookType !== "all" ? (
+              <button
+                className="home-browse-clear focus-ring touch-target ml-auto inline-flex items-center gap-1.5"
+                onClick={() => {
+                  setRegion("all");
+                  selectBookType("all");
+                }}
+                type="button"
+              >
+                <X aria-hidden="true" size={13} />
+                Show all
+              </button>
+            ) : null}
           </div>
         </div>
         <div className="home-browse-grid mx-auto grid max-w-7xl gap-0 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
@@ -517,7 +534,7 @@ function HomeBookCover({ book }: { book: HomeBookRow }) {
   if (book.thumbnailUrl && !imageFailed) {
     return (
       <span className="home-book-cover" aria-hidden="true">
-        <img loading="lazy" decoding="async" src={book.thumbnailUrl} alt="" onError={() => setImageFailed(true)} />
+        <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} onError={() => setImageFailed(true)} />
       </span>
     );
   }

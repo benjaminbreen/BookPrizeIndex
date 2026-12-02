@@ -79,7 +79,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #d8d0c2", paddingTop: 18, color: "#686258", fontSize: 15 }}>
-          <span>Prize-recognized nonfiction</span>
+          <span>Prize-recognized books</span>
           <span>bookprizeindex.org</span>
         </div>
       </div>

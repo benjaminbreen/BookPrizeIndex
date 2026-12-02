@@ -29,7 +29,7 @@ export function AwardBookList({ appearances }: { appearances: AwardAppearance[] 
           const isWinner = appearance.status === "winner" || appearance.status === "co_winner";
           return (
             <div
-              className="book-mobile-card block border-b hairline p-4 text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)]"
+              className={`book-mobile-card block border-b hairline p-4 text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)] ${isWinner ? "book-table-row-winner" : ""}`}
               key={appearance.id}
             >
               <div className="flex items-start justify-between gap-4">
@@ -42,7 +42,7 @@ export function AwardBookList({ appearances }: { appearances: AwardAppearance[] 
               <div className="mt-4 grid grid-cols-2 gap-3 border-t hairline pt-3">
                 <div>
                   <p className="font-[var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] muted">Result</p>
-                  <p className={`mt-1 ${isWinner ? "font-medium text-[var(--ink)]" : "text-[var(--muted)]"}`}>{statusLabels[appearance.status]}</p>
+                  <p className={`mt-1 ${isWinner ? "winner-mark font-medium text-[var(--ink)]" : "text-[var(--muted)]"}`}>{statusLabels[appearance.status]}</p>
                 </div>
                 <div>
                   <p className="font-[var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] muted">Imprint</p>
@@ -69,9 +69,9 @@ export function AwardBookList({ appearances }: { appearances: AwardAppearance[] 
             {rows.map(({ appearance, book }) => {
               const isWinner = appearance.status === "winner" || appearance.status === "co_winner";
               return (
-                <tr className="book-table-row border-b hairline text-sm transition hover:bg-[var(--accent-soft)]" key={appearance.id}>
+                <tr className={`book-table-row border-b hairline text-sm transition hover:bg-[var(--accent-soft)] ${isWinner ? "book-table-row-winner" : ""}`} key={appearance.id}>
                   <td className="plain-number py-2 pr-4 text-xs muted">{appearance.year}</td>
-                  <td className={`px-4 py-2 ${isWinner ? "font-medium text-[var(--ink)]" : "text-[var(--muted)]"}`}>
+                  <td className={`px-4 py-2 ${isWinner ? "winner-mark font-medium text-[var(--ink)]" : "text-[var(--muted)]"}`}>
                     {statusLabels[appearance.status]}
                   </td>
                   <td className="px-4 py-2">

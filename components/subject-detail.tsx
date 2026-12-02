@@ -1,5 +1,7 @@
 "use client";
 
+import { SemanticLoadingState } from "@/components/semantic-loading-state";
+import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
 import { CornerDownLeft, Search } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -8,6 +10,7 @@ import { AuthorLinks } from "@/components/author-links";
 import { BrowseTrailWriter } from "@/components/browse-trail-writer";
 import { BookDrawer } from "@/components/book-drawer";
 import { SemanticListActions } from "@/components/semantic-list-actions";
+import { SharePageButton } from "@/components/share-page-button";
 import { EntityMetricGrid, SearchModeSelect } from "@/components/ui/design-primitives";
 import { useSemanticBookSearch } from "@/components/use-semantic-book-search";
 import type { BrowseBookRow } from "@/lib/browse-types";
@@ -126,7 +129,13 @@ export function SubjectDetail({
           <p className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em] muted">Subject</p>
           <h1 className="mt-3 text-4xl font-light leading-tight sm:text-5xl">{subject.name}</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 muted sm:text-lg sm:leading-8">{subjectDeck(subject.name)}</p>
-          <p className="mt-7 font-[var(--font-mono)] text-xs muted">{contextLine}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p className="font-[var(--font-mono)] text-xs muted">{contextLine}</p>
+            <SharePageButton
+              className="share-page-button focus-ring touch-target inline-flex items-center gap-2 border hairline px-3 py-1.5 text-xs transition"
+              title={`${subject.name} / The Book Prize Index`}
+            />
+          </div>
         </div>
         <EntityMetricGrid
           className="subject-hero-metrics lg:justify-self-end"
@@ -184,7 +193,7 @@ export function SubjectDetail({
                 }
               }}
             />
-            {mode === "semantic" ? (
+            {mode === "semantic" && query.trim() ? (
               <button
                 aria-label="Run meaning search"
                 className={`semantic-submit focus-ring inline-flex h-8 shrink-0 items-center gap-2 rounded-full px-3 text-xs ${hasPendingSemanticQuery ? "semantic-submit-ready" : ""}`}
@@ -256,7 +265,7 @@ export function SubjectDetail({
                   const publisher = book.publisher ?? "";
                   return (
                     <div
-                      className="book-mobile-card book-mobile-card-compact block w-full cursor-pointer border-b hairline px-3 py-3 text-left text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)]"
+                      className="book-mobile-card book-mobile-card-compact fade-up block w-full cursor-pointer border-b hairline px-3 py-3 text-left text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)]"
                       key={book.id}
                       onClick={() => setActiveBookId(book.id)}
                       onKeyDown={(event) => {
@@ -314,7 +323,7 @@ export function SubjectDetail({
                       const publisher = book.publisher ?? "";
                       return (
                         <tr
-                          className="book-table-row cursor-pointer border-b hairline text-sm transition hover:bg-[var(--accent-soft)]"
+                          className="book-table-row fade-up cursor-pointer border-b hairline text-sm transition hover:bg-[var(--accent-soft)]"
                           key={book.id}
                           onClick={() => setActiveBookId(book.id)}
                           onKeyDown={(event) => {
@@ -423,20 +432,6 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-function SemanticLoadingState({ candidateCount, query }: { candidateCount: number; query: string }) {
-  return (
-    <div className="semantic-loading-state" aria-live="polite" role="status">
-      <span className="semantic-loading-mark" aria-hidden="true" />
-      <div>
-        <p className="semantic-loading-title">Reading for meaning</p>
-        <p className="semantic-loading-copy">
-          Comparing "{query.trim()}" with {candidateCount.toLocaleString()} subject books.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function MiniPanel({ title, rows, footer, href }: { title: string; rows: { label: string; value: number }[]; footer: string; href: string }) {
   return (
     <div className="bg-[var(--paper)] p-5">
@@ -493,7 +488,7 @@ function SubjectBookCover({ book }: { book: BrowseBookRow }) {
   if (book.thumbnailUrl && !imageFailed) {
     return (
       <span className="subject-book-cover" aria-hidden="true">
-        <img loading="lazy" decoding="async" src={book.thumbnailUrl} alt="" onError={() => setImageFailed(true)} />
+        <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} onError={() => setImageFailed(true)} />
       </span>
     );
   }

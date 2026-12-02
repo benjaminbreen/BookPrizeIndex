@@ -12,11 +12,15 @@ export function pageMetadata({
   canonical,
   description,
   title,
+  generatedImage = false,
 }: {
   canonical: string;
   description: string;
   title: string;
+  /** True when the route has its own opengraph-image file, which then supplies the share image. */
+  generatedImage?: boolean;
 }): Metadata {
+  const images = generatedImage ? {} : { images: [DEFAULT_SOCIAL_IMAGE] };
   return {
     title,
     description,
@@ -27,13 +31,13 @@ export function pageMetadata({
       title,
       description,
       url: canonical,
-      images: [DEFAULT_SOCIAL_IMAGE],
+      ...images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [DEFAULT_SOCIAL_IMAGE.url],
+      ...(generatedImage ? {} : { images: [DEFAULT_SOCIAL_IMAGE.url] }),
     },
   };
 }

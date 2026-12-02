@@ -152,6 +152,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               title={savedCount ? `${savedCount} saved items` : "Saved books and lists"}
             >
               <Bookmark aria-hidden="true" fill="none" size={17} />
+              {savedCount ? (
+                <span aria-hidden="true" className="site-header-saved-count" key={savedCount}>
+                  {savedCount > 99 ? "99+" : savedCount}
+                </span>
+              ) : null}
             </Link>
             <button
               className="site-header-action focus-ring grid h-10 w-10 place-items-center border hairline transition hover:bg-[var(--panel)]"

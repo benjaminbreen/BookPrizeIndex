@@ -1,3 +1,4 @@
+import { CoverImg } from "@/components/cover-image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -5,6 +6,7 @@ import { notFound } from "next/navigation";
 import { BrowseTrailWriter } from "@/components/browse-trail-writer";
 import { authorProfileFor, authors, authorsBySlug, booksByAuthorId } from "@/lib/authors";
 import { authorPlatformLinksFor } from "@/lib/author-platform-links";
+import { SharePageButton } from "@/components/share-page-button";
 import { appearancesByBookId, awardProgramsById, awardsById, getBookStats, imprintsById } from "@/lib/data";
 import { pageMetadata } from "@/lib/site-metadata";
 import { rollupSubjectName, rollupSubjectSlug } from "@/lib/subject-rollup";
@@ -35,6 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata({
     title: `${author.name} / The Book Prize Index`,
     description: `Explore ${books.length} prize-recognized ${books.length === 1 ? "book" : "books"} by ${author.name}, with award results, subjects, and recognition history.`,
+    generatedImage: true,
     canonical: `/authors/${slug}`,
   });
 }
@@ -83,6 +86,10 @@ export default async function AuthorPage({ params }: PageProps) {
             <h1>{author.name}</h1>
             <p className="author-profile-deck">{description}</p>
             <div className="author-profile-actions">
+              <SharePageButton
+                className="share-page-button focus-ring inline-flex items-center gap-2 border hairline px-3 py-1.5 text-sm transition"
+                title={`${author.name} / The Book Prize Index`}
+              />
               {profile?.wikipediaUrl ? (
                 <a className="author-profile-text-link focus-ring" href={profile.wikipediaUrl} rel="noreferrer" target="_blank">
                   Wikipedia <ArrowUpRight size={13} />
@@ -277,7 +284,7 @@ function AuthorBookList({ author, books }: { author: Person; books: Book[] }) {
 function BookCover({ book }: { book: Book }) {
   return (
     <span className="author-book-cover" aria-hidden="true">
-      {book.thumbnailUrl ? <img loading="lazy" decoding="async" alt="" src={book.thumbnailUrl} /> : <span>{book.title.charAt(0)}</span>}
+      {book.thumbnailUrl ? <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} /> : <span>{book.title.charAt(0)}</span>}
     </span>
   );
 }
