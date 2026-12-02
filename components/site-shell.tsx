@@ -8,7 +8,7 @@ import {
   getSavedLibraryCounts,
   SAVED_LIBRARY_CHANGED_EVENT,
 } from "@/lib/saved-semantic-lists";
-import { DONATE_URL, NEWSLETTER_URL } from "@/lib/support-links";
+import { DONATE_URL, MONTHLY_SUPPORT_LABEL, MONTHLY_SUPPORT_URL, NEWSLETTER_URL } from "@/lib/support-links";
 
 const navItems = [
   { href: "/books", label: "Books", match: ["/books"] },
@@ -319,8 +319,11 @@ function SiteFooter() {
         <div>
           <p className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em]">Support the project</p>
           <p className="mt-5 max-w-xs text-sm leading-7 muted">
-            The index is free to use. Help offset its API and hosting costs, or support related research and writing by
-            subscribing to Res Obscura.
+            The index is free to use. Help offset its API and hosting costs with a one-time gift or{" "}
+            <a className="underline decoration-[var(--line)] underline-offset-4 transition hover:text-[var(--ink)]" href={MONTHLY_SUPPORT_URL}>
+              {MONTHLY_SUPPORT_LABEL}
+            </a>
+            , or support related research and writing by subscribing to Res Obscura.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link

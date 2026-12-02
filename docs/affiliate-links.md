@@ -56,3 +56,11 @@ disclosure. External retailer links use `rel="sponsored noreferrer"`.
 - [FTC guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
   says commission relationships should be disclosed clearly and close to the
   relevant links, rather than only on a separate About page.
+
+## Donations
+
+`lib/support-links.ts` holds two Stripe payment links made for this site in
+December 2026: a one-time gift (customer chooses the amount, $10 suggested) and
+$5 a month. Both redirect to `/thanks`, which turns off the support card in that
+browser. Other projects use a separate, older Stripe link, so do not point
+these links' redirects elsewhere or reuse that older link here.

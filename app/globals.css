@@ -3386,6 +3386,17 @@ input {
   transform: translateY(-1px);
 }
 
+.support-card-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.support-card-note .support-card-secondary {
+  font-size: inherit;
+}
+
 .support-card-secondary {
   color: var(--muted);
   font-size: 0.85rem;
