@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps) {
   const stats = publisherStats(publisher.id);
   return pageMetadata({
     title: `${publisher.name} / The Book Prize Index`,
-    description: `Explore ${stats.books} prize-recognized nonfiction books and ${stats.imprints} imprints associated with ${publisher.name}.`,
+    description: `Explore ${stats.books} prize-recognized books and ${stats.imprints} imprints associated with ${publisher.name}.`,
     canonical: `/publishers/${slug}`,
   });
 }

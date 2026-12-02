@@ -3311,62 +3311,118 @@ input {
   transform: translateY(0);
 }
 
-.support-prompt-layer {
-  isolation: isolate;
-}
-
-.support-prompt-backdrop {
-  background: color-mix(in srgb, var(--ink) 48%, transparent);
-  backdrop-filter: blur(2px);
-  animation: support-prompt-backdrop-in 180ms ease both;
-}
-
-.support-prompt-dialog {
+.support-card {
+  position: fixed;
+  left: max(1.25rem, env(safe-area-inset-left));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 25;
+  width: min(22.5rem, calc(100vw - 2.5rem));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
   border-radius: 2px;
-  box-shadow: 0 28px 80px color-mix(in srgb, var(--ink) 24%, transparent);
-  animation: support-prompt-dialog-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: var(--paper);
+  padding: 1.1rem 1.15rem 1.15rem;
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--ink) 16%, transparent);
+  animation: support-card-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.support-prompt-dialog::before {
+.support-card-close {
   position: absolute;
-  inset: -1px auto -1px -1px;
-  width: 3px;
-  background: var(--accent);
-  content: "";
+  top: 0.55rem;
+  right: 0.55rem;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  color: var(--muted);
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.support-prompt-primary {
-  border-color: var(--ink);
+.support-card-close:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.support-card-title {
+  padding-right: 2rem;
+  font-family: var(--font-serif), serif;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.support-card-body {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.support-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.95rem;
+}
+
+.support-card-donate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
   background: var(--ink);
   color: var(--paper);
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.support-prompt-primary:hover,
-.support-prompt-primary:focus-visible {
+.support-card-donate:hover,
+.support-card-donate:focus-visible {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--paper);
   transform: translateY(-1px);
 }
 
-@keyframes support-prompt-backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+.support-card-secondary {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.support-card-secondary:hover,
+.support-card-secondary:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .support-card-close {
+    top: 0.1rem;
+    right: 0.1rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 }
 
-@keyframes support-prompt-dialog-in {
+@media (max-width: 639px) {
+  .support-card {
+    right: max(0.75rem, env(safe-area-inset-right));
+    left: max(0.75rem, env(safe-area-inset-left));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    width: auto;
+  }
+}
+
+@keyframes support-card-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -3375,12 +3431,11 @@ input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .support-prompt-backdrop,
-  .support-prompt-dialog {
+  .support-card {
     animation: none;
   }
 
-  .support-prompt-primary {
+  .support-card-donate {
     transition: none;
   }
 }

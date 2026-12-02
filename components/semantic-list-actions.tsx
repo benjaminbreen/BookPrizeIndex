@@ -8,6 +8,7 @@ import {
   saveSemanticList,
   SAVED_LISTS_CHANGED_EVENT,
 } from "@/lib/saved-semantic-lists";
+import { signalSupportMoment } from "@/lib/support-signals";
 import { showToast } from "@/lib/toast";
 
 type SnapshotResponse = {
@@ -117,6 +118,7 @@ export function SemanticListActions({
     if (!shareUrl) return;
     await navigator.clipboard.writeText(shareUrl);
     showToast("Link copied");
+    signalSupportMoment("shared");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   }
@@ -128,6 +130,7 @@ export function SemanticListActions({
       text: prepared ? `${prepared.title} — a frozen list from The Book Prize Index` : undefined,
       url: shareUrl,
     });
+    signalSupportMoment("shared");
   }
 
   const buttonClass = variant === "page"

@@ -14,6 +14,7 @@ import {
   SAVED_LIBRARY_CHANGED_EVENT,
 } from "@/lib/saved-semantic-lists";
 import type { PersonalBookList, SavedBookInput } from "@/lib/saved-library-types";
+import { signalSupportMoment } from "@/lib/support-signals";
 import { showToast } from "@/lib/toast";
 
 export function SaveBookControl({
@@ -69,6 +70,7 @@ export function SaveBookControl({
       } else {
         await saveBook(book);
         showToast("Saved to your library");
+        signalSupportMoment("saved");
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "This book could not be updated.");

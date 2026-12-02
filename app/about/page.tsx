@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "About / The Book Prize Index",
-  description: "About The Book Prize Index, a free, source-backed catalog of nonfiction prizes and prize-recognized books.",
+  description: "About The Book Prize Index, a free, source-backed catalog of major fiction and nonfiction book prizes and the books they recognize.",
   alternates: { canonical: "/about" },
 };
 

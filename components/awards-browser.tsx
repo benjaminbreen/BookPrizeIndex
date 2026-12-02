@@ -52,7 +52,7 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
           <p className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em] muted">Awards</p>
           <h1 className="mt-1.5 font-[var(--font-serif)] text-[2rem] font-light leading-tight sm:text-[2.6rem]">Browse awards.</h1>
           <p className="mt-2 max-w-2xl font-[var(--font-serif)] text-[1rem] font-light leading-6 muted sm:text-lg sm:leading-7">
-            Fiction and nonfiction prizes by subject, eligibility, and entry deadline. Click an award for its records.
+            Fiction and nonfiction prizes by subject, eligibility, and entry deadline. Open a prize to see its winners and finalists.
           </p>
         </div>
 
@@ -138,7 +138,7 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
                 <th className="w-64 px-3 py-2.5 font-[var(--font-mono)] text-xs font-normal uppercase tracking-[0.18em] muted">Subject</th>
                 <th className="w-28 px-3 py-2.5 font-[var(--font-mono)] text-xs font-normal uppercase tracking-[0.18em] muted">Years</th>
                 <th className="w-56 px-3 py-2.5 font-[var(--font-mono)] text-xs font-normal uppercase tracking-[0.18em] muted">Entry window</th>
-                <th className="w-24 px-3 py-2.5 text-right font-[var(--font-mono)] text-xs font-normal uppercase tracking-[0.18em] muted">Records</th>
+                <th className="w-24 px-3 py-2.5 text-right font-[var(--font-mono)] text-xs font-normal uppercase tracking-[0.18em] muted">Listings</th>
                 <th className="w-12 px-5 py-2.5" />
               </tr>
             </thead>
@@ -243,7 +243,7 @@ function matchesRegion(geography: string | undefined, filter: AwardRegionFilter)
 
 const awardSortLabels: Record<AwardSort, string> = {
   name: "Name A-Z",
-  records: "Most records",
+  records: "Most listings",
   subject: "Subject A-Z",
   deadline: "Next deadline",
 };

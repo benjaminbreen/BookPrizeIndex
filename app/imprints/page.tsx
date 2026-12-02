@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = pageMetadata({
   title: "Imprints / The Book Prize Index",
-  description: "Browse publishing imprints and their prize-recognized nonfiction books.",
+  description: "Browse publishing imprints and the prize-recognized books they published.",
   canonical: "/imprints",
 });
 

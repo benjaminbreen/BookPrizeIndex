@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!snapshot) return { title: "Reading List Not Found / The Book Prize Index", robots: { index: false, follow: false } };
   const title = `${snapshot.title} / The Book Prize Index`;
   const description = compactDescription(
-    snapshot.introduction || `${snapshot.creatorName ? `${snapshot.creatorName}’s` : "A"} curated reading list of ${snapshot.results.length} prize-recognized nonfiction books.`,
+    snapshot.introduction || `${snapshot.creatorName ? `${snapshot.creatorName}’s` : "A"} curated reading list of ${snapshot.results.length} prize-recognized books.`,
   );
   const canonical = `/reading-lists/${snapshot.id}`;
   const image = `${canonical}/opengraph-image`;

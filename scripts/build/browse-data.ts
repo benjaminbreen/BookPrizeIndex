@@ -161,6 +161,12 @@ function buildHomeFilterData(
   const awardIds = new Set(awards.map((award) => award.id));
   const appearances = data.appearances.filter((appearance) => awardIds.has(appearance.awardId));
   const bookIds = new Set(appearances.map((appearance) => appearance.bookId));
+  const bookIdsByAwardId = new Map<string, string[]>();
+  for (const appearance of appearances) {
+    const ids = bookIdsByAwardId.get(appearance.awardId) ?? [];
+    ids.push(appearance.bookId);
+    bookIdsByAwardId.set(appearance.awardId, ids);
+  }
   const subjectCounts = new Map<string, number>();
   for (const book of data.books) {
     if (!bookIds.has(book.id)) continue;
@@ -180,7 +186,8 @@ function buildHomeFilterData(
         id: award.id,
         slug: award.slug,
         name: award.name,
-        count: award.records,
+        // Distinct books, so a book listed in two categories of one prize counts once.
+        count: new Set(award.awardIds.flatMap((awardId) => bookIdsByAwardId.get(awardId) ?? [])).size,
       }))
       .filter((award) => award.count > 0)
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),

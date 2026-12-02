@@ -9,8 +9,10 @@ ISBN is preferred for print searches; title and first author are the fallback.
 
 - **Amazon Associates**: `NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG` is added as the
   `tag` query parameter. The existing `ro067-20` tag remains the default.
-- **Bookshop.org**: after affiliate approval, set
-  `NEXT_PUBLIC_BOOKSHOP_AFFILIATE_ID`. Books with an ISBN then use
+- **Bookshop.org**: `NEXT_PUBLIC_BOOKSHOP_AFFILIATE_ID` is set to `132496`
+  in Vercel (Production and Preview) and in `.env.local`. The account's shop page is
+  `bookshop.org/shop/bookprizeindex`; verification was requested on
+  December 2, 2026. Books with an ISBN use
   `https://bookshop.org/a/{affiliate-id}/{isbn}`. Title searches remain
   non-affiliate links when no ISBN is available.
 - **Barnes & Noble**: apply through Impact. After approval, create a

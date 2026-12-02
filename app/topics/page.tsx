@@ -5,7 +5,7 @@ import { topicSummaries } from "@/lib/topics";
 
 export const metadata = pageMetadata({
   title: "Topics / The Book Prize Index",
-  description: "Explore granular topics represented across prize-recognized nonfiction books.",
+  description: "Explore granular topics represented across prize-recognized fiction and nonfiction.",
   canonical: "/topics",
 });
 

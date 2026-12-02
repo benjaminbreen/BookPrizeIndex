@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <TextPageShell label="Privacy" navItems={navItems}>
       <TextPageTitle>Privacy</TextPageTitle>
       <p className="mt-5 font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.16em] muted">
-        Last updated July 30, 2026
+        Last updated December 2, 2026
       </p>
 
       <TextPageSection id="collection" title="Collection">
@@ -30,9 +30,10 @@ export default function PrivacyPage() {
           are kept in that browser&apos;s IndexedDB storage and are not uploaded merely because you saved them.
         </p>
         <p>
-          To decide when to show its one-time support message, the site keeps a temporary set of book records opened
-          during the current page session. That set remains only in browser memory, resets when the page is reloaded or
-          closed, and is never stored or sent to the server.
+          To decide when to show its occasional support message, the site keeps a few counts in your browser&apos;s
+          local storage: how many books you have opened and saved, the last three days you visited, and when you last
+          closed the message or followed a Donate link. These counts never leave your browser, and clearing the
+          site&apos;s data removes them.
         </p>
         <p>
           The site uses Vercel Web Analytics for anonymous, aggregated page-view statistics. It does not use cookies or

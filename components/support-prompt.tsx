@@ -4,7 +4,19 @@ import { ArrowUpRight, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { DONATE_URL, NEWSLETTER_URL } from "@/lib/support-links";
-import { recordDistinctBookView, SUPPORT_PROMPT_BOOK_THRESHOLD } from "@/lib/support-prompt-session";
+import {
+  dismissSupportPrompt,
+  parseSupportState,
+  recordDistinctBookView,
+  recordDonateClick,
+  recordSupportMoment,
+  recordVisitDay,
+  SUPPORT_STORAGE_KEY,
+  type SupportMoment,
+  type SupportPromptReason,
+  type SupportState,
+} from "@/lib/support-prompt-session";
+import { SUPPORT_MOMENT_EVENT, type SupportSignal } from "@/lib/support-signals";
 
 type SupportPromptContextValue = {
   recordBookView: (bookIdOrSlug: string) => void;
@@ -14,30 +26,97 @@ const SupportPromptContext = createContext<SupportPromptContextValue>({
   recordBookView: () => undefined,
 });
 
+function readState(): SupportState {
+  try {
+    return parseSupportState(window.localStorage.getItem(SUPPORT_STORAGE_KEY));
+  } catch {
+    return parseSupportState(null);
+  }
+}
+
+function writeState(state: SupportState) {
+  try {
+    window.localStorage.setItem(SUPPORT_STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Private browsing can refuse storage; the card then behaves as if each visit were the first.
+  }
+}
+
+function isDonateLink(target: EventTarget | null) {
+  const anchor = target instanceof Element ? target.closest("a[href]") : null;
+  return anchor instanceof HTMLAnchorElement && anchor.href.startsWith(DONATE_URL.split("?")[0]);
+}
+
 export function SupportPromptProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const viewedBooksRef = useRef(new Set<string>());
-  const promptedRef = useRef(false);
-  const [promptOpen, setPromptOpen] = useState(false);
-  const closePrompt = useCallback(() => setPromptOpen(false), []);
+  const askedThisVisitRef = useRef(false);
+  const [pendingReason, setPendingReason] = useState<SupportPromptReason | null>(null);
+  const [reason, setReason] = useState<SupportPromptReason | null>(null);
+
+  const handleMoment = useCallback((moment: SupportMoment) => {
+    const result = recordSupportMoment(readState(), moment, Date.now());
+    writeState(result.state);
+    if (!result.reason || askedThisVisitRef.current) return;
+    askedThisVisitRef.current = true;
+    setPendingReason(result.reason);
+  }, []);
 
   const recordBookView = useCallback((bookIdOrSlug: string) => {
-    const result = recordDistinctBookView(viewedBooksRef.current, bookIdOrSlug);
-    if (!result.added || result.count < SUPPORT_PROMPT_BOOK_THRESHOLD || promptedRef.current) return;
+    if (recordDistinctBookView(viewedBooksRef.current, bookIdOrSlug).added) handleMoment({ kind: "book-view" });
+  }, [handleMoment]);
 
-    promptedRef.current = true;
-    setPromptOpen(true);
-  }, []);
+  useEffect(() => {
+    writeState(recordVisitDay(readState(), Date.now()));
+
+    const onSignal = (event: Event) => {
+      const kind = (event as CustomEvent<SupportSignal>).detail;
+      if (kind === "saved" || kind === "shared") handleMoment({ kind });
+    };
+    const onClick = (event: MouseEvent) => {
+      if (!isDonateLink(event.target)) return;
+      writeState(recordDonateClick(readState(), Date.now()));
+      setPendingReason(null);
+      setReason(null);
+    };
+    window.addEventListener(SUPPORT_MOMENT_EVENT, onSignal);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener(SUPPORT_MOMENT_EVENT, onSignal);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, [handleMoment]);
 
   useEffect(() => {
     const match = pathname.match(/^\/books\/([^/]+)$/);
     if (match?.[1]) recordBookView(`book-${decodeURIComponent(match[1])}`);
   }, [pathname, recordBookView]);
 
+  // Wait for the book drawer to close, and give a "Link copied" or "Saved" toast time to finish.
+  useEffect(() => {
+    if (!pendingReason) return;
+    let timer = 0;
+    const tryShow = () => {
+      if (document.querySelector(".book-drawer-layer")) {
+        timer = window.setTimeout(tryShow, 1000);
+        return;
+      }
+      setReason(pendingReason);
+      setPendingReason(null);
+    };
+    timer = window.setTimeout(tryShow, pendingReason === "books" ? 800 : 2600);
+    return () => window.clearTimeout(timer);
+  }, [pendingReason]);
+
+  const close = useCallback(() => {
+    writeState(dismissSupportPrompt(readState(), Date.now()));
+    setReason(null);
+  }, []);
+
   return (
     <SupportPromptContext.Provider value={{ recordBookView }}>
       {children}
-      {promptOpen ? <SupportPromptDialog onClose={closePrompt} /> : null}
+      {reason ? <SupportCard onClose={close} reason={reason} /> : null}
     </SupportPromptContext.Provider>
   );
 }
@@ -46,125 +125,42 @@ export function useSupportPrompt() {
   return useContext(SupportPromptContext);
 }
 
-function SupportPromptDialog({ onClose }: { onClose: () => void }) {
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+const LEADS: Record<SupportPromptReason, string> = {
+  books: "Finding good books here?",
+  saved: "Building a reading list?",
+  shared: "Thanks for sharing the index.",
+};
 
+function SupportCard({ reason, onClose }: { reason: SupportPromptReason; onClose: () => void }) {
   useEffect(() => {
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        onClose();
-        return;
-      }
-      if (event.key !== "Tab" || !dialogRef.current) return;
-
-      const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      )].filter((element) => !element.hasAttribute("aria-hidden"));
-      if (!focusable.length) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown, true);
-      document.body.style.overflow = originalOverflow;
-      previouslyFocused?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.querySelector(".book-drawer-layer")) onClose();
     };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
   return (
-    <div className="support-prompt-layer fixed inset-0 z-[90] grid place-items-center p-4">
-      <button
-        aria-label="Continue browsing"
-        className="support-prompt-backdrop absolute inset-0"
-        onClick={onClose}
-        type="button"
-      />
-      <div
-        aria-describedby="support-prompt-description"
-        aria-labelledby="support-prompt-title"
-        aria-modal="true"
-        className="support-prompt-dialog relative w-full max-w-[34rem] border hairline bg-[var(--paper)] shadow-2xl"
-        ref={dialogRef}
-        role="dialog"
-        tabIndex={-1}
-      >
-        <div className="flex items-center justify-between border-b hairline px-5 py-4 sm:px-6">
-          <p className="font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.18em] muted">
-            Ten books explored
-          </p>
-          <button
-            aria-label="Close support message"
-            className="focus-ring grid h-9 w-9 place-items-center border hairline transition hover:bg-[var(--panel)]"
-            onClick={onClose}
-            ref={closeButtonRef}
-            type="button"
-          >
-            <X aria-hidden="true" size={16} />
-          </button>
-        </div>
-
-        <div className="px-5 py-6 sm:px-6 sm:py-7">
-          <h2 className="max-w-md font-[var(--font-serif)] text-[2rem] font-medium leading-[1.05] sm:text-[2.35rem]" id="support-prompt-title">
-            Help keep the index open.
-          </h2>
-          <p className="mt-4 max-w-lg text-[0.98rem] leading-7 muted" id="support-prompt-description">
-            The Book Prize Index is free and independent. If it has been useful, a small donation helps cover hosting,
-            search, and data costs. You can also support the research and writing behind it by subscribing to Res Obscura.
-          </p>
-
-          <div className="mt-7 grid gap-2 sm:grid-cols-2">
-            <a
-              className="support-prompt-primary focus-ring inline-flex min-h-12 items-center justify-between gap-3 border px-4 py-3 text-sm"
-              href={DONATE_URL}
-              onClick={onClose}
-              rel="noreferrer"
-              target="_blank"
-            >
-              Donate to the index
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-            <a
-              className="focus-ring inline-flex min-h-12 items-center justify-between gap-3 border hairline px-4 py-3 text-sm transition hover:bg-[var(--panel)]"
-              href={NEWSLETTER_URL}
-              onClick={onClose}
-              rel="noreferrer"
-              target="_blank"
-            >
-              Subscribe to Res Obscura
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-          </div>
-
-          <button
-            className="focus-ring mt-5 text-sm underline decoration-[var(--line)] underline-offset-4 transition hover:decoration-[var(--ink)]"
-            onClick={onClose}
-            type="button"
-          >
-            Continue browsing
-          </button>
-          <p className="mt-4 font-[var(--font-mono)] text-[0.65rem] leading-5 uppercase tracking-[0.1em] muted">
-            Shown once per page session. No browsing history is stored.
-          </p>
-        </div>
+    <aside aria-labelledby="support-card-title" className="support-card" role="complementary">
+      <button aria-label="Close" className="support-card-close focus-ring" onClick={onClose} type="button">
+        <X aria-hidden="true" size={15} />
+      </button>
+      <p className="support-card-title" id="support-card-title">
+        {LEADS[reason]}
+      </p>
+      <p className="support-card-body">
+        The Book Prize Index is free, with no ads or accounts. Readers&rsquo; donations pay for hosting, the AI search,
+        and keeping prize records up to date.
+      </p>
+      <div className="support-card-actions">
+        <a className="support-card-donate focus-ring" href={DONATE_URL} rel="noreferrer" target="_blank">
+          Donate
+          <ArrowUpRight aria-hidden="true" size={14} />
+        </a>
+        <a className="support-card-secondary focus-ring" href={NEWSLETTER_URL} onClick={onClose} rel="noreferrer" target="_blank">
+          Subscribe to Res Obscura
+        </a>
       </div>
-    </div>
+    </aside>
   );
 }

@@ -295,7 +295,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
             items={browseData.subjects.slice(0, 8).map((subject) => ({
               id: subject.id,
               label: subject.name,
-              meta: `${subject.count} books`,
+              count: subject.count,
               href: `/subjects/${subject.slug}`,
             }))}
           />
@@ -306,7 +306,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
             items={browseData.awards.slice(0, 8).map((award) => ({
               id: award.id,
               label: award.name,
-              meta: `${award.count} records`,
+              count: award.count,
               href: `/awards/${award.slug}`,
             }))}
           />
@@ -440,7 +440,7 @@ function BrowseList({
 }: {
   title: string;
   id?: string;
-  items: { id: string; label: string; meta: string; href: string }[];
+  items: { id: string; label: string; count: number; href: string }[];
   seeAllHref: string;
 }) {
   return (
@@ -455,7 +455,9 @@ function BrowseList({
           >
             <span className="text-base font-medium leading-snug">{item.label}</span>
             <span className="flex shrink-0 items-center gap-3 text-sm muted">
-              {item.meta}
+              <span>
+                <span className="plain-number">{item.count.toLocaleString("en-US")}</span> {item.count === 1 ? "book" : "books"}
+              </span>
               <ArrowRight size={15} className="transition group-hover:translate-x-1" />
             </span>
           </Link>
@@ -623,7 +625,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div>
       <p>{label}</p>
-      <p className="mt-1 text-2xl text-[var(--ink)]">{value.toLocaleString()}</p>
+      <p className="plain-number mt-1 text-2xl text-[var(--ink)]">{value.toLocaleString("en-US")}</p>
     </div>
   );
 }

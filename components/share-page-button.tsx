@@ -1,6 +1,7 @@
 "use client";
 
 import { Share2 } from "lucide-react";
+import { signalSupportMoment } from "@/lib/support-signals";
 import { showToast } from "@/lib/toast";
 
 /**
@@ -22,13 +23,16 @@ export function SharePageButton({
     if (touch && typeof navigator.share === "function") {
       try {
         await navigator.share({ title, url });
+        signalSupportMoment("shared");
         return;
       } catch (error) {
         // Closing the share sheet is not an error worth reporting.
         if (error instanceof DOMException && error.name === "AbortError") return;
       }
     }
-    showToast((await copyText(url)) ? "Link copied" : "Could not copy the link");
+    const copied = await copyText(url);
+    showToast(copied ? "Link copied" : "Could not copy the link");
+    if (copied) signalSupportMoment("shared");
   }
 
   return (
