@@ -9697,3 +9697,34 @@ a.fun-idea-card:focus-visible {
     animation: none;
   }
 }
+
+/* Links inside the homepage subhead: quiet underlines that darken on hover. */
+.home-hero-link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--muted) 55%, transparent);
+  text-underline-offset: 0.2em;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+
+.home-hero-link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.home-hero-copy .home-hero-byline {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-link {
+    transition: none;
+  }
+}

@@ -65,9 +65,14 @@ const rankedSubjectFilters: Array<{ key: RankedSubjectFilter; label: string; sub
     subjects: [
       "General Fiction",
       "Literary Fiction",
+      "Contemporary Fiction",
       "Historical Fiction",
       "Speculative Fiction",
       "Mystery, Crime & Thriller",
+      "Horror & Gothic",
+      "Comic & Satirical Fiction",
+      "War Fiction",
+      "Family Saga",
       "Short Stories & Novellas",
     ],
   },
@@ -171,8 +176,25 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
               A searchable index of major book prizes.
             </h1>
             <p className="mt-6 max-w-2xl font-[var(--font-serif)] text-xl font-light leading-8 muted">
-              The Book Prize Index is a free resource for browsing major fiction and nonfiction prizes and the books they
-              recognize. There are currently {data.stats.books.toLocaleString("en-US")} books listed.
+              The Book Prize Index is a free resource for browsing major{" "}
+              <Link className="home-hero-link focus-ring" href="/awards?type=fiction">
+                fiction
+              </Link>{" "}
+              and{" "}
+              <Link className="home-hero-link focus-ring" href="/awards?type=nonfiction">
+                nonfiction
+              </Link>{" "}
+              prizes and the books they recognize. There are currently{" "}
+              <Link className="home-hero-link focus-ring whitespace-nowrap" href="/books">
+                {data.stats.books.toLocaleString("en-US")} books
+              </Link>{" "}
+              listed.
+            </p>
+            <p className="home-hero-byline">
+              Edited by{" "}
+              <Link className="home-hero-link focus-ring" href="/about">
+                Benjamin Breen
+              </Link>
             </p>
             <SurpriseMeButton className="mt-6" />
           </div>
