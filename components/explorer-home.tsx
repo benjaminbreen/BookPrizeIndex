@@ -172,10 +172,10 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
       <section className="home-hero-section bg-[var(--paper)]">
         <div className="home-hero-inner home-hero-grid mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8 lg:pb-12 lg:pt-20">
           <div className="home-hero-copy">
-            <h1 className="home-hero-title max-w-2xl font-[var(--font-serif)] text-4xl font-light leading-[1.02] sm:text-5xl lg:text-5xl">
+            <h1 className="max-w-2xl font-[var(--font-serif)] text-4xl font-light leading-[1.02] sm:text-5xl lg:text-5xl">
               A searchable index of major book prizes.
             </h1>
-            <p className="home-hero-lede mt-6 max-w-2xl font-[var(--font-serif)] text-xl font-light leading-8 muted">
+            <p className="mt-6 max-w-2xl font-[var(--font-serif)] text-xl font-light leading-8 muted">
               The Book Prize Index is a free resource for browsing major{" "}
               <Link className="home-hero-link focus-ring" href="/awards?type=fiction">
                 fiction
@@ -189,113 +189,102 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
                 {data.stats.books.toLocaleString("en-US")} books
               </Link>{" "}
               listed.{" "}
-              <span className="home-hero-byline home-hero-byline-inline">
+              <span className="home-hero-byline">
                 Edited by{" "}
                 <Link className="home-hero-link focus-ring" href="/about">
                   Benjamin Breen
                 </Link>
               </span>
             </p>
-            {/* On phones the byline gets its own row, shared with Surprise me. */}
-            <span className="home-hero-byline home-hero-byline-row">
-              Edited by{" "}
-              <Link className="home-hero-link focus-ring" href="/about">
-                Benjamin Breen
-              </Link>
-            </span>
           </div>
 
-          <div className="home-hero-side">
-            <SurpriseMeButton className="home-hero-surprise" />
-
-            <div className="home-search-panel home-hero-search">
-              <form
-                className="subjects-search home-search-capsule"
-                onSubmit={submitSearch}
-              >
-                <div className="home-search-query-row">
-                  <Search size={20} className="shrink-0 muted transition group-focus-within:text-[var(--ink)]" />
-                  <input
-                    aria-label="Search the book catalog"
-                    className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[color-mix(in_srgb,var(--muted)_78%,transparent)] sm:text-lg"
-                    maxLength={600}
-                    placeholder={searchMode === "semantic" ? "Describe a topic, era, or idea…" : "Search books or authors…"}
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                  />
-                  {query.trim() ? (
-                    <button
-                      aria-label="Submit search"
-                      className="semantic-submit semantic-submit-ready focus-ring inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-xs"
-                      type="submit"
-                    >
-                      <span className="hidden sm:inline">Enter</span>
-                      <CornerDownLeft size={13} />
-                    </button>
-                  ) : null}
-                </div>
-                <div className="home-search-mode-toggle" aria-label="Search mode" onMouseLeave={() => setTooltipMode(null)}>
+          <div className="home-search-panel">
+            <form
+              className="subjects-search home-search-capsule"
+              onSubmit={submitSearch}
+            >
+              <div className="home-search-query-row">
+                <Search size={20} className="shrink-0 muted transition group-focus-within:text-[var(--ink)]" />
+                <input
+                  aria-label="Search the book catalog"
+                  className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[color-mix(in_srgb,var(--muted)_78%,transparent)] sm:text-lg"
+                  maxLength={600}
+                  placeholder={searchMode === "semantic" ? "Describe a topic, era, or idea…" : "Search books or authors…"}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+                {query.trim() ? (
                   <button
-                    aria-describedby="home-search-mode-help"
-                    aria-label="Keyword search"
-                    className={`home-search-mode-button focus-ring ${searchMode === "keyword" ? "home-search-mode-button-active" : ""}`}
-                    onBlur={() => setTooltipMode(null)}
-                    onClick={() => setSearchMode("keyword")}
-                    onFocus={() => setTooltipMode("keyword")}
-                    onMouseEnter={() => setTooltipMode("keyword")}
-                    type="button"
+                    aria-label="Submit search"
+                    className="semantic-submit semantic-submit-ready focus-ring inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-xs"
+                    type="submit"
                   >
-                    Keyword
+                    <span className="hidden sm:inline">Enter</span>
+                    <CornerDownLeft size={13} />
                   </button>
-                  <button
-                    aria-describedby="home-search-mode-help"
-                    aria-label="Meaning search"
-                    className={`home-search-mode-button focus-ring ${searchMode === "semantic" ? "home-search-mode-button-active" : ""}`}
-                    onBlur={() => setTooltipMode(null)}
-                    onClick={selectSemanticMode}
-                    onFocus={() => setTooltipMode("semantic")}
-                    onMouseEnter={() => setTooltipMode("semantic")}
-                    type="button"
-                  >
-                    Meaning
-                  </button>
-                  <span
-                    className={`home-mode-tooltip home-mode-tooltip-${tooltipMode ?? searchMode} ${tooltipMode ? "home-mode-tooltip-visible" : ""}`}
-                    id="home-search-mode-help"
-                    role="tooltip"
-                  >
-                    {tooltipMode === "semantic" ? (
-                      <>
-                        <span className="home-mode-tooltip-label">Meaning (Semantic)</span>
-                        <span>Uses machine learning to find books, awards, and subjects related to what you describe, even when the exact words do not appear.</span>
-                        <span className="home-mode-tooltip-note">{`Query expander: ${queryExpansionModelLabel(queryExpansionModel)}. Click Meaning again to switch.`}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="home-mode-tooltip-label">Keyword</span>
-                        <span>Looks for the exact words you type in titles, authors, awards, subjects, publishers, and catalog text.</span>
-                      </>
-                    )}
-                  </span>
-                </div>
-              </form>
-              <div className="home-search-controls">
-                <div className="flex flex-wrap items-end gap-4">
-                  <FilterGroup label="Region">
-                    {(["all", "us", "international"] as const).map((item) => (
-                      <FilterButton key={item} active={region === item} onClick={() => setRegion(item)}>
-                        {regionLabel(item)}
-                      </FilterButton>
-                    ))}
-                  </FilterGroup>
-                  <FilterGroup label="Book type">
-                    {(["all", "fiction", "nonfiction"] as const).map((item) => (
-                      <FilterButton key={item} active={bookType === item} onClick={() => selectBookType(item)}>
-                        {bookTypeLabel(item)}
-                      </FilterButton>
-                    ))}
-                  </FilterGroup>
-                </div>
+                ) : null}
+              </div>
+              <div className="home-search-mode-toggle" aria-label="Search mode" onMouseLeave={() => setTooltipMode(null)}>
+                <button
+                  aria-describedby="home-search-mode-help"
+                  aria-label="Keyword search"
+                  className={`home-search-mode-button focus-ring ${searchMode === "keyword" ? "home-search-mode-button-active" : ""}`}
+                  onBlur={() => setTooltipMode(null)}
+                  onClick={() => setSearchMode("keyword")}
+                  onFocus={() => setTooltipMode("keyword")}
+                  onMouseEnter={() => setTooltipMode("keyword")}
+                  type="button"
+                >
+                  Keyword
+                </button>
+                <button
+                  aria-describedby="home-search-mode-help"
+                  aria-label="Meaning search"
+                  className={`home-search-mode-button focus-ring ${searchMode === "semantic" ? "home-search-mode-button-active" : ""}`}
+                  onBlur={() => setTooltipMode(null)}
+                  onClick={selectSemanticMode}
+                  onFocus={() => setTooltipMode("semantic")}
+                  onMouseEnter={() => setTooltipMode("semantic")}
+                  type="button"
+                >
+                  Meaning
+                </button>
+                <span
+                  className={`home-mode-tooltip home-mode-tooltip-${tooltipMode ?? searchMode} ${tooltipMode ? "home-mode-tooltip-visible" : ""}`}
+                  id="home-search-mode-help"
+                  role="tooltip"
+                >
+                  {tooltipMode === "semantic" ? (
+                    <>
+                      <span className="home-mode-tooltip-label">Meaning (Semantic)</span>
+                      <span>Uses machine learning to find books, awards, and subjects related to what you describe, even when the exact words do not appear.</span>
+                      <span className="home-mode-tooltip-note">{`Query expander: ${queryExpansionModelLabel(queryExpansionModel)}. Click Meaning again to switch.`}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="home-mode-tooltip-label">Keyword</span>
+                      <span>Looks for the exact words you type in titles, authors, awards, subjects, publishers, and catalog text.</span>
+                    </>
+                  )}
+                </span>
+              </div>
+            </form>
+            <div className="home-search-controls">
+              <div className="flex flex-wrap items-end gap-4">
+                <FilterGroup label="Region">
+                  {(["all", "us", "international"] as const).map((item) => (
+                    <FilterButton key={item} active={region === item} onClick={() => setRegion(item)}>
+                      {regionLabel(item)}
+                    </FilterButton>
+                  ))}
+                </FilterGroup>
+                <FilterGroup label="Book type">
+                  {(["all", "fiction", "nonfiction"] as const).map((item) => (
+                    <FilterButton key={item} active={bookType === item} onClick={() => selectBookType(item)}>
+                      {bookTypeLabel(item)}
+                    </FilterButton>
+                  ))}
+                </FilterGroup>
               </div>
             </div>
           </div>
@@ -457,12 +446,15 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
       </section>
 
       <section className="home-stats-section mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8" id="publishers">
-        <div className="grid gap-4 border-t hairline pt-8 font-[var(--font-mono)] text-xs muted sm:grid-cols-5">
+        <div className="grid gap-4 border-t hairline pt-8 font-[var(--font-mono)] text-xs muted sm:grid-cols-3 lg:grid-cols-6">
           <Stat label="Books" value={data.stats.books} />
           <Stat label="Award appearances" value={data.stats.appearances} />
           <Stat label="Award programs" value={data.stats.programs} />
           <Stat label="Prize categories" value={data.stats.prizes} />
           <Stat label="Imprints" value={data.stats.imprints} />
+          <div className="flex items-center lg:justify-end">
+            <SurpriseMeButton />
+          </div>
         </div>
       </section>
     </main>
