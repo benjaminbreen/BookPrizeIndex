@@ -3,8 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Award, AwardAppearance, Book, BookType, PublicData } from "../lib/types";
-import { effectiveBookType } from "../lib/book-type";
-import { CLASSIFICATION_MODEL, LLM_PRICING } from "../lib/llm-models";
+import { effectiveBookType, normalizeBookType } from "../lib/book-type";
+import { CLASSIFICATION_MODEL, LLM_PRICING, QUERY_REASONING_EFFORT, type LlmModelId } from "../lib/llm-models";
 
 type Args = {
   limit?: number;
@@ -14,6 +14,8 @@ type Args = {
   model: string;
   concurrency: number;
   bookQuery?: string;
+  /** Classify only this book type, e.g. fiction. */
+  bookType?: BookType;
 };
 
 type SubjectDefinitionEntry = {
@@ -82,6 +84,7 @@ function parseArgs(): Args {
     model: value("model") ?? CLASSIFICATION_MODEL,
     concurrency: value("concurrency") ? Number(value("concurrency")) : 6,
     bookQuery: value("book-query")?.toLowerCase(),
+    bookType: value("book-type") ? normalizeBookType(value("book-type")) : undefined,
   };
   if (parsed.budgetUsd > BUDGET_HARD_CEILING_USD && !args.includes("--confirm-over-ceiling")) {
     throw new Error(
@@ -111,6 +114,7 @@ async function main() {
   const awardText = awardsByBook(data.appearances, data.awards);
 
   const books = data.books
+    .filter((book) => !args.bookType || effectiveBookType(book.bookType) === args.bookType)
     .filter((book) => !args.bookQuery || [book.title, book.subtitle, ...book.authors.map((author) => author.name)].filter(Boolean).join(" ").toLowerCase().includes(args.bookQuery))
     .sort((a, b) => a.id.localeCompare(b.id));
   const inputs = books
@@ -231,6 +235,8 @@ function systemPrompt() {
     "- Biography requires the book to be centrally a life story; a history told through people is History (or another subject), not Biography.",
     "- American History: the past centered on the United States. World History: the past centered outside the U.S. or transnational. History: only when neither regional frame fits (e.g. historiography, the history of a practice or object across many regions).",
     "- Prefer a substantive subject (Science, War & Military, Race & Ethnicity, ...) over History when the book is primarily about that domain.",
+    "- Fiction: Historical Fiction when the story is set substantially in a period before the author's own lifetime. Speculative Fiction for science fiction, fantasy, dystopia, or alternate history. Mystery, Crime & Thriller when a crime, investigation, or espionage plot drives the book. Short Stories & Novellas for collections and standalone novellas. Otherwise Literary Fiction.",
+    "- For fiction, use General Fiction only when the supplied text gives no description of the story at all.",
     "Confidence: high when the choice is clear; medium when two subjects are plausible; low when the evidence is thin or contradictory.",
     "Return compact JSON with primarySubject, secondarySubjects, confidence, and a one-sentence rationale.",
   ].join("\n");
@@ -263,6 +269,7 @@ async function classifyWithLlm({
     },
     body: JSON.stringify({
       model: args.model,
+      ...(QUERY_REASONING_EFFORT[args.model as LlmModelId] ? { reasoning: { effort: QUERY_REASONING_EFFORT[args.model as LlmModelId] } } : {}),
       input: [
         { role: "system", content: systemPrompt() },
         {
