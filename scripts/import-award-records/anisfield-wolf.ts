@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import type { PrizeCategoryRegistryEntry, PrizeRegistryEntry, RawAwardRecord } from "../../lib/award-records";
 import {
   fetchHtml,
@@ -22,7 +23,9 @@ async function main() {
     importer: "scripts/import-award-records/anisfield-wolf.ts",
     source: "Official Anisfield-Wolf winners archive",
     notes: "Imports works labeled Nonfiction or Memoir by the official archive. Years with multiple winners are normalized as co-winners.",
-    categories: prize.categories.map((category) => categoryMetadata(category, records)),
+    categories: prize.categories
+      .filter((category) => !category.bookType || category.bookType === "nonfiction")
+      .map((category) => categoryMetadata(category, records)),
   });
   console.log(`Imported ${records.length} Anisfield-Wolf nonfiction and memoir winners.`);
 }
@@ -37,7 +40,9 @@ export function parseAnisfieldWolf(prize: PrizeRegistryEntry, html: string): Raw
     const categoryName = field(block, "winner-list-item__award-category");
     const title = field(block, "winner-list-item__title");
     const author = field(block, "winner-list-item__author");
-    const category = prize.categories.find((entry) => entry.name.toLowerCase() === categoryName.toLowerCase());
+    // Only nonfiction categories come from the official archive; fiction has its own importer.
+    const category = prize.categories.find((entry) =>
+      (!entry.bookType || entry.bookType === "nonfiction") && entry.name.toLowerCase() === categoryName.toLowerCase());
     if (!category || !/^(?:19|20)\d{2}$/.test(year) || !title || !author) continue;
 
     parsed.push({
@@ -83,7 +88,9 @@ function categoryMetadata(category: PrizeCategoryRegistryEntry, records: RawAwar
   };
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

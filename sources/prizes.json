@@ -479,7 +479,8 @@
     "geography": "United Kingdom / International",
     "foundedYear": 1994,
     "officialUrl": "https://www.orwellfoundation.com/the-orwell-prizes/",
-    "notes": "Importer covers the nonfiction-specific Political Writing category from 2019 onward and the nonfiction works from the combined Book Prize used from 1994 through 2018. The combined category accepted fiction and nonfiction, so explicitly reviewed fiction titles are excluded rather than admitted to the nonfiction corpus.",
+    "notes": "Importer covers the nonfiction-specific Political Writing category from 2019 onward and the nonfiction works from the combined Book Prize used from 1994 through 2018. The combined category accepted fiction and nonfiction, so explicitly reviewed fiction titles are excluded rather than admitted to the nonfiction corpus. The Political Fiction category (2019 onward) is imported by orwell-political-fiction.ts into orwell-political-fiction.json.",
+    "publicDescription": "The Orwell Prizes recognize political writing; this catalog includes the book prizes for political writing and political fiction.",
     "categories": [
       {
         "id": "orwell-political-writing",
@@ -490,7 +491,8 @@
         "sourceConfidence": "secondary",
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "2019-present",
-        "coverageNotes": "Covers winners and shortlisted books in the nonfiction-specific Orwell Prize for Political Writing table from 2019 onward."
+        "coverageNotes": "Covers winners and shortlisted books in the nonfiction-specific Orwell Prize for Political Writing table from 2019 onward.",
+        "publicDescription": "The Orwell Prize for Political Writing recognizes nonfiction political writing that makes public issues clear, compelling, and artful."
       },
       {
         "id": "orwell-combined-book",
@@ -501,7 +503,21 @@
         "sourceConfidence": "secondary",
         "importStrategy": "mediawiki-wikitable-with-reviewed-nonfiction-filter",
         "activeYears": "1994-2018",
-        "coverageNotes": "Covers winners from 1994 onward and shortlists where listed from 2003 onward, limited to reviewed nonfiction works. Explicit fiction entries in the former combined category are excluded."
+        "coverageNotes": "Covers winners from 1994 onward and shortlists where listed from 2003 onward, limited to reviewed nonfiction works. Explicit fiction entries in the former combined category are excluded.",
+        "publicDescription": "The Orwell Prize for Political Writing recognizes nonfiction political writing that makes public issues clear, compelling, and artful."
+      },
+      {
+        "id": "orwell-political-fiction",
+        "name": "Political Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://www.orwellfoundation.com/the-orwell-prizes/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Orwell_Prize",
+        "sourceLabel": "Wikipedia: Orwell Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2019-present",
+        "coverageNotes": "Winners and shortlisted books from the Wikipedia Political Fiction table, 2019-2026: 59 rows (8 winners, 51 shortlisted). Fiction titles from the earlier combined Book Prize (1994-2018) are not included here.",
+        "publicDescription": "The Orwell Prize for Political Fiction, awarded since 2019, recognizes fiction that engages with political and social themes."
       }
     ]
   },
@@ -631,7 +647,8 @@
     "foundedYear": 1971,
     "discontinuedYear": 2021,
     "officialUrl": "https://www.costabookawards.com/",
-    "notes": "Formerly the Whitbread Book Awards until 2006. The Biography category covers biography, autobiography, and memoir. Shortlist data is available from 1995 onward; before that only winners are recorded.",
+    "notes": "Formerly the Whitbread Book Awards until 2006. The Biography category covers biography, autobiography, and memoir. Shortlist data is available from 1995 onward; before that only winners are recorded. The Novel and First Novel categories are imported by costa-fiction.ts from their Wikipedia pages into costa-fiction.json.",
+    "publicDescription": "The Costa Book Awards, known as the Whitbread Book Awards until 2006, recognized books in annual categories including novel, first novel, and biography. The last awards were made for 2021.",
     "categories": [
       {
         "id": "costa-biography",
@@ -642,7 +659,34 @@
         "sourceConfidence": "secondary",
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "1971-present",
-        "coverageNotes": "Winners from 1971 onward; shortlists from 1995 onward. Includes the Whitbread Biography Award era (1971-2005)."
+        "coverageNotes": "Winners from 1971 onward; shortlists from 1995 onward. Includes the Whitbread Biography Award era (1971-2005).",
+        "publicDescription": "The Costa Book Awards Biography category recognized biography, autobiography, and memoir within the former Costa/Whitbread awards program."
+      },
+      {
+        "id": "costa-novel",
+        "name": "Novel",
+        "bookType": "fiction",
+        "officialUrl": "https://www.costabookawards.com/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Costa_Book_Award_for_Novel",
+        "sourceLabel": "Wikipedia: Costa Book Award for Novel",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1971-2021",
+        "coverageNotes": "Winners from 1971 onward and shortlisted books (emitted as finalists) from 1995 onward, through the final 2021 awards: 136 rows (51 winners, 85 finalists). The Whitbread era is included. The source lists only two shortlisted books besides the winner for 1998.",
+        "publicDescription": "The Costa Novel Award, known as the Whitbread Novel Award until 2005, recognized a novel each year within the Costa Book Awards."
+      },
+      {
+        "id": "costa-first-novel",
+        "name": "First Novel",
+        "bookType": "fiction",
+        "officialUrl": "https://www.costabookawards.com/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Costa_Book_Award_for_First_Novel",
+        "sourceLabel": "Wikipedia: Costa Book Award for First Novel",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1981-2021",
+        "coverageNotes": "Winners from 1981 onward and shortlisted books (emitted as finalists) from 1995 onward, through the final 2021 awards: 122 rows (41 winners, 81 finalists). The source page also lists 1974 and 1975 winners that are biographies (Claire Tomalin's The Life and Death of Mary Wollstonecraft and Ruth Spalding's The Improbable Puritan); they are excluded from this fiction category. The source records no award for 1976-1980.",
+        "publicDescription": "The Costa First Novel Award, formerly the Whitbread First Novel Award, recognized a debut novel each year within the Costa Book Awards."
       }
     ]
   },
@@ -990,7 +1034,7 @@
     "geography": "Canada",
     "foundedYear": 1936,
     "officialUrl": "https://ggbooks.ca/",
-    "notes": "Canada's national literary awards, presented since 1936. This registry entry covers the English-language non-fiction category. Initial importer uses the Wikipedia decade tables as a deterministic secondary source while retaining the official GGBooks archive for later verification.",
+    "notes": "Canada's national literary awards, presented since 1936. This registry entry covers the English-language non-fiction and fiction categories. Both importers use the Wikipedia decade tables as a deterministic secondary source while retaining the official GGBooks archive for later verification; fiction is imported by governor-general-fiction.ts into governor-general-fiction.json.",
     "categories": [
       {
         "id": "governor-generals-english-nonfiction",
@@ -1002,6 +1046,19 @@
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "1936-present",
         "coverageNotes": "Winners from 1936 onward; finalists as listed from 1980 onward. Several 1940s years list multiple winners, reflecting the era's split academic/creative non-fiction categories; these are normalized as co-winners."
+      },
+      {
+        "id": "governor-generals-english-fiction",
+        "name": "English-language Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://ggbooks.ca/past-winners-and-finalists",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Governor_General%27s_Award_for_English-language_fiction",
+        "sourceLabel": "Wikipedia: Governor General's Award for English-language fiction",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1936-present",
+        "coverageNotes": "Winners from 1936 onward and finalists from 1979 onward (the source lists no finalists for 1981), through the 2026 awards: 267 rows (90 winning rows, 177 finalists). No award was presented in 1965 or 1967. The 1968 tie (Alice Munro and Mordecai Richler) is normalized as co-winners.",
+        "publicDescription": "The Governor General's Award for English-language fiction recognizes a fiction book written in English by a Canadian writer."
       }
     ]
   },
@@ -1039,7 +1096,7 @@
     "geography": "United Kingdom / International",
     "foundedYear": 1919,
     "officialUrl": "https://james-tait-black.ed.ac.uk/",
-    "notes": "The biography prize has been awarded since 1919 as part of the James Tait Black Prizes. The official archive lists winners by publication year and does not provide a complete historical shortlist.",
+    "notes": "The biography and fiction prizes have been awarded since 1919 as the James Tait Black Prizes. The official archive lists winners by publication year and does not provide a historical shortlist; fiction shortlists since 1995 come from the University of Edinburgh Library's subject guide (james-tait-black-fiction.ts).",
     "categories": [
       {
         "id": "james-tait-black-biography",
@@ -1051,6 +1108,19 @@
         "importStrategy": "official-html",
         "activeYears": "1919-present",
         "coverageNotes": "Winners from 1919 onward. The importer supplements the archive with a newer official University announcement when the archive is awaiting its annual update."
+      },
+      {
+        "id": "james-tait-black-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://james-tait-black.ed.ac.uk/winners/fiction",
+        "sourceUrl": "https://james-tait-black.ed.ac.uk/winners/fiction",
+        "sourceLabel": "University of Edinburgh James Tait Black fiction winners archive",
+        "sourceConfidence": "official",
+        "importStrategy": "official-html",
+        "activeYears": "1919-present",
+        "coverageNotes": "Winners from 1919 onward from the official archive, which labels each prize by the books' publication year (prizes are announced the following year); the 2025 winner comes from the University's 2026 announcement because the archive has not yet added it. Shortlists for 1995 and 1997-2025 come from the University of Edinburgh Library's James Tait Black subject guide (https://edinburgh-uk.libguides.com/jtbp/fiction), which lists no shortlist for 1996 or earlier years. 218 rows: 114 winning rows (joint awards in 1966, 1981, 1984, and 1996 are co-winners; the 1934, 1938, and 1954 prizes, each given to one author for two books, become two winner rows) and 104 shortlisted books.",
+        "publicDescription": "The James Tait Black Prize for Fiction has been awarded by the University of Edinburgh since 1919 and is judged by the university's literature scholars and students."
       }
     ]
   },
@@ -1063,7 +1133,7 @@
     "geography": "United States / International",
     "foundedYear": 1935,
     "officialUrl": "https://www.anisfield-wolf.org/",
-    "notes": "Long-running awards for books that contribute to understanding racism and human diversity. This corpus imports the official Nonfiction and Memoir labels and excludes fiction, poetry, and lifetime-achievement records.",
+    "notes": "Long-running awards for books that contribute to understanding racism and human diversity. Nonfiction and Memoir come from the official archive's labels; fiction comes from the Wikipedia Fiction table (anisfield-wolf-fiction.ts) because the official archive refuses command-line requests. Poetry and lifetime-achievement records are excluded.",
     "categories": [
       {
         "id": "anisfield-wolf-nonfiction",
@@ -1086,6 +1156,19 @@
         "importStrategy": "official-html",
         "activeYears": "2025-present",
         "coverageNotes": "Winners in the separately labeled Memoir category from its introduction in 2025. Earlier memoirs retain the category labels used by the official archive."
+      },
+      {
+        "id": "anisfield-wolf-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://www.anisfield-wolf.org/winners/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Anisfield-Wolf_Book_Award",
+        "sourceLabel": "Wikipedia: Anisfield-Wolf Book Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1945-present",
+        "coverageNotes": "Winners only, 1945-2026: 53 rows. The official winners archive refuses command-line requests (HTTP 403), so this category uses the Wikipedia Fiction table; years with two winners are normalized as co-winners. Before the source's separate Poetry table begins in 2013, its Fiction table includes some poetry or mixed prose-and-poetry books (for example In the Mecca, 1969; The Women of Plums, 1990; The Latin Deli, 1994; World Hotel, 2003; Blue Front, 2007). They are kept as listed.",
+        "publicDescription": "The Anisfield-Wolf Book Award for fiction honors works that contribute to the understanding of racism and the appreciation of human diversity."
       }
     ]
   },
@@ -1707,7 +1790,7 @@
     "geography": "North America",
     "foundedYear": 1949,
     "officialUrl": "https://www.jewishbookcouncil.org/awards",
-    "notes": "North America's longest-running Jewish book award program, presented by the Jewish Book Council since 1950 (the earliest winner listed is 1949). The awards span more than forty categories; this corpus imports only the non-fiction categories and excludes fiction, debut fiction, poetry, children's, middle-grade, young-adult, illustrated, anthology, mixed-genre, cookbook, and non-book (Mentorship) categories. All categories are parsed from section wikitables on a single Wikipedia list page; the Jewish Book Council announces finalists in recent years but no finalist slates appear in this source, so only winners are imported.",
+    "notes": "North America's longest-running Jewish book award program, presented by the Jewish Book Council since 1950 (the earliest winner listed is 1949). The awards span more than forty categories; this corpus imports the non-fiction categories (national-jewish-book-awards.ts) and the Fiction, Debut Fiction, and Hebrew Fiction in Translation categories (national-jewish-book-awards-fiction.ts), and excludes poetry, children's, middle-grade, young-adult, illustrated, anthology, mixed-genre, cookbook, and non-book (Mentorship) categories. All categories are parsed from section wikitables on a single Wikipedia list page; the Jewish Book Council announces finalists in recent years but no finalist slates appear in this source, so only winners are imported.",
     "categories": [
       {
         "id": "njba-american-jewish-history",
@@ -2016,6 +2099,45 @@
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "1995-2001",
         "coverageNotes": "Short-lived general non-fiction category, retired after 2001. 7 rows."
+      },
+      {
+        "id": "njba-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://www.jewishbookcouncil.org/awards",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_winners_of_the_National_Jewish_Book_Award#Fiction",
+        "sourceLabel": "Wikipedia: List of winners of the National Jewish Book Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1950-present",
+        "coverageNotes": "Winners only, 1950-2024: 70 rows. The source lists no finalists. Two winners in 2014 are normalized as co-winners; one combined 2002-2003 award year is normalized to 2003 and flagged in the record notes.",
+        "publicDescription": "The National Jewish Book Award for Fiction (the JJ Greenberg Memorial Award) honors a novel or short-story collection with Jewish content."
+      },
+      {
+        "id": "njba-debut-fiction",
+        "name": "Debut Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://www.jewishbookcouncil.org/awards",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_winners_of_the_National_Jewish_Book_Award#Debut_fiction",
+        "sourceLabel": "Wikipedia: List of winners of the National Jewish Book Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2003-present",
+        "coverageNotes": "Winners only, 2003-2024: 16 rows. The source notes that no prizes were awarded from 2004 to 2009; its first row is a combined 2002-2003 award year, normalized to 2003.",
+        "publicDescription": "The National Jewish Book Award for Debut Fiction (the Goldberg Prize) honors an author's first novel or short-story collection with Jewish content."
+      },
+      {
+        "id": "njba-hebrew-fiction-in-translation",
+        "name": "Hebrew Fiction in Translation",
+        "bookType": "fiction",
+        "officialUrl": "https://www.jewishbookcouncil.org/awards",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List_of_winners_of_the_National_Jewish_Book_Award#Hebrew_Fiction_in_Translation",
+        "sourceLabel": "Wikipedia: List of winners of the National Jewish Book Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2022-present",
+        "coverageNotes": "Winners only, 2022-2024: 3 rows, with translators from the source's Translator column and Hebrew recorded as the original language. For 2022 the source repeats the author in the Translator column, so no translator is recorded.",
+        "publicDescription": "The National Jewish Book Award for Hebrew Fiction in Translation honors a work of Hebrew fiction published in English translation."
       }
     ]
   },
