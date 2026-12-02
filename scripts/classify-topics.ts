@@ -792,7 +792,8 @@ function normalizeGeneratedPatches(patches: Record<string, TopicPatch>, books: B
   const normalized: Record<string, TopicPatch> = {};
   for (const [bookId, patch] of Object.entries(patches)) {
     const book = booksById.get(bookId);
-    if (!book) {
+    // Fiction patches come from scripts/classify-fiction-topics.ts and follow its own rules.
+    if (!book || !usesKeywordTopicClassifier(book)) {
       normalized[bookId] = patch;
       continue;
     }
