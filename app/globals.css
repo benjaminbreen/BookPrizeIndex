@@ -9839,6 +9839,7 @@ a.fun-idea-card:focus-visible {
 /* "Surprise me": opens a random prize winner. */
 .surprise-button {
   display: inline-flex;
+  font-family: var(--font-sans);
   align-items: center;
   gap: 0.45rem;
   border: 1px solid var(--line);
@@ -9937,101 +9938,21 @@ a.fun-idea-card:focus-visible {
   white-space: nowrap;
 }
 
-/*
- * Homepage hero layout. Phones: headline, subhead, Surprise me, search.
- * 640-1023px: Surprise me moves to the right of the headline.
- * 1024px and up: two columns, with Surprise me above the search panel, level with the headline.
- * Below 1024px the two wrappers use display: contents, so their children sit in the grid directly.
- */
+/* Homepage hero layout: copy then search on narrow screens; side by side from 1024px, bottoms aligned. */
 .home-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "title title" "lede lede" "byline surprise" "search search";
-  gap: 0 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 2.5rem;
 }
 
-.home-hero-byline-inline {
-  display: none;
-}
-
-.home-hero-byline-row {
-  grid-area: byline;
-  align-self: center;
-  margin-top: 1.4rem;
-}
-
-.home-hero-copy,
-.home-hero-side {
-  display: contents;
-}
-
-.home-hero-title {
-  grid-area: title;
-}
-
-.home-hero-lede {
-  grid-area: lede;
-}
-
-.home-hero-surprise {
-  grid-area: surprise;
-  align-self: center;
-  justify-self: end;
-  margin-top: 1.4rem;
-}
-
-.home-hero-grid .home-hero-search {
-  grid-area: search;
-  margin-top: 2rem;
-}
-
-@media (min-width: 640px) {
-  .home-hero-grid {
-    grid-template-areas: "title surprise" "lede lede" "search search";
-    column-gap: 2.5rem;
-  }
-
-  .home-hero-byline-inline {
-    display: inline;
-  }
-
-  .home-hero-byline-row {
-    display: none;
-  }
-
-  .home-hero-surprise {
-    align-self: start;
-    justify-self: end;
-    margin-top: 0.45rem;
-  }
+.home-hero-grid .home-search-panel {
+  margin-top: 0;
 }
 
 @media (min-width: 1024px) {
   .home-hero-grid {
     grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-    grid-template-areas: none;
-    align-items: start;
-  }
-
-  .home-hero-copy {
-    display: block;
-  }
-
-  .home-hero-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1.1rem;
-  }
-
-  .home-hero-surprise {
-    align-self: flex-end;
-    margin-top: 0.45rem;
-  }
-
-  .home-hero-grid .home-hero-search {
-    align-self: stretch;
-    margin-top: 0;
+    align-items: end;
   }
 }
 
