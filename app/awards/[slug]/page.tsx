@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { AwardBookList } from "@/components/award-book-list";
 import { ReportCorrectionLink } from "@/components/report-correction-link";
 import { SharePageButton } from "@/components/share-page-button";
-import { appearancesByAwardId, awardProgramsBySlug, awardsBySlug, booksById, data, getBookStats, imprintsById, publishersById } from "@/lib/data";
+import { WinnerWall } from "@/components/winner-wall";
+import { appearancesByAwardId, awardProgramsBySlug, awardsById, awardsBySlug, booksById, data, getBookStats, imprintsById, publishersById } from "@/lib/data";
 import { type AwardSubmission, formatDay, submissionRouteLabel } from "@/lib/award-submission";
 import { bookTypeLabel, effectiveBookType } from "@/lib/book-type";
 import { pageMetadata } from "@/lib/site-metadata";
+import { winnerCards } from "@/lib/winner-cards";
 
 export function generateStaticParams() {
   return [...data.awards.map((award) => ({ slug: award.slug })), ...(data.awardPrograms ?? []).map((program) => ({ slug: program.slug }))];
@@ -49,6 +51,7 @@ export default async function AwardPage({ params }: PageProps) {
   const years = appearances.map((appearance) => appearance.year);
   const yearRange = years.length ? `${Math.min(...years)}-${Math.max(...years)}` : "Unknown";
   const winners = appearances.filter((appearance) => appearance.status === "winner" || appearance.status === "co_winner").length;
+  const winnerCovers = winnerCards(appearances, { booksById, awardsById });
   const finalists = appearances.filter((appearance) => appearance.status === "finalist").length;
   const shortlisted = appearances.filter((appearance) => appearance.status === "shortlist").length;
   const longlisted = appearances.filter((appearance) => appearance.status === "longlist").length;
@@ -140,6 +143,20 @@ export default async function AwardPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      {winnerCovers.length ? (
+        <section aria-labelledby="award-winners-title" className="border-b hairline">
+          <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className="font-[var(--font-serif)] text-2xl font-light" id="award-winners-title">Winners by year</h2>
+              <p className="text-sm muted">Newest first. Finalists and shortlists are in the prize history below.</p>
+            </div>
+            <div className="mt-7">
+              <WinnerWall showPrize={false} winners={winnerCovers} />
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section>
         <div className="paper-surface mx-auto grid max-w-7xl gap-0 px-4 sm:px-6 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_22rem] lg:px-8">

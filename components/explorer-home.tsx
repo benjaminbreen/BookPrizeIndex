@@ -189,13 +189,20 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
                 {data.stats.books.toLocaleString("en-US")} books
               </Link>{" "}
               listed.{" "}
-              <span className="home-hero-byline">
+              <span className="home-hero-byline home-hero-byline-inline">
                 Edited by{" "}
                 <Link className="home-hero-link focus-ring" href="/about">
                   Benjamin Breen
                 </Link>
               </span>
             </p>
+            {/* On phones the byline gets its own row, shared with Surprise me. */}
+            <span className="home-hero-byline home-hero-byline-row">
+              Edited by{" "}
+              <Link className="home-hero-link focus-ring" href="/about">
+                Benjamin Breen
+              </Link>
+            </span>
           </div>
 
           <div className="home-hero-side">
@@ -474,6 +481,7 @@ function BrowseList({
   items: { id: string; label: string; count: number; href: string }[];
   seeAllHref: string;
 }) {
+  const maxCount = Math.max(1, ...items.map((item) => item.count));
   return (
     <div className="home-browse-list min-w-0 py-8 md:px-6 md:[&:first-child]:border-r md:[&:first-child]:pl-0 md:[&:last-child]:pr-0 lg:px-8 hairline" id={id}>
       <h2 className="mb-5 font-[var(--font-mono)] text-xs uppercase tracking-[0.22em] muted">{title}</h2>
@@ -482,8 +490,9 @@ function BrowseList({
           <Link
             href={item.href}
             key={item.id}
-            className="group flex min-h-10 items-center justify-between gap-4 border-b hairline py-2.5 transition hover:bg-[color-mix(in_srgb,var(--panel)_74%,transparent)]"
+            className="group relative flex min-h-10 items-center justify-between gap-4 border-b hairline py-2.5 transition hover:bg-[color-mix(in_srgb,var(--panel)_74%,transparent)]"
           >
+            <span aria-hidden="true" className="browse-count-bar" style={{ width: `${(item.count / maxCount) * 100}%` }} />
             <span className="text-base font-medium leading-snug">{item.label}</span>
             <span className="flex shrink-0 items-center gap-3 text-sm muted">
               <span>
