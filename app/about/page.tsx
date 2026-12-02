@@ -27,7 +27,11 @@ export default function AboutPage() {
         <section className="mt-8 scroll-mt-24 border-t hairline pt-5" id="purpose">
           <div className="space-y-5 text-lg leading-9 muted">
             <p>
-              The Book Prize Index was created by Benjamin Breen, a historian, writer, and avid reader. I built the site
+              The Book Prize Index was created by{" "}
+              <a className="border-b hairline text-[var(--ink)] transition hover:text-[var(--accent)]" href="https://benjaminpbreen.com" rel="author">
+                Benjamin Breen
+              </a>
+              , a historian, writer, and avid reader. I built the site
               with help from Claude Code and OpenAI Codex.
             </p>
             <p>
