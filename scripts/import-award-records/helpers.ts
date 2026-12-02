@@ -69,11 +69,14 @@ export async function fetchMediaWikiWikitext(pageTitle: string) {
     format: "json",
     formatversion: "2",
   });
-  const response = await fetch(`https://en.wikipedia.org/w/api.php?${params}`, {
-    headers: {
-      "User-Agent": "book-prize-index-importer/0.1 (https://example.invalid; research dataset builder)",
-    },
-  });
+  let response = await fetchMediaWikiApi(params);
+  // Wikimedia rate-limits bursts with 429 + Retry-After; wait and retry a few times.
+  for (let attempt = 0; response.status === 429 && attempt < 4; attempt += 1) {
+    const waitSeconds = Math.min(Number(response.headers.get("retry-after")) || 30, 120);
+    console.warn(`MediaWiki rate limit for ${pageTitle}; retrying in ${waitSeconds}s...`);
+    await new Promise((resolve) => setTimeout(resolve, (waitSeconds + 1) * 1000));
+    response = await fetchMediaWikiApi(params);
+  }
   if (!response.ok) throw new Error(`MediaWiki request failed for ${pageTitle}: ${response.status} ${response.statusText}`);
   const json = await response.json() as {
     query?: {
@@ -94,6 +97,14 @@ export async function fetchMediaWikiWikitext(pageTitle: string) {
   const content = page.revisions?.[0]?.slots?.main?.content;
   if (!content) throw new Error(`MediaWiki page has no wikitext content: ${pageTitle}`);
   return content;
+}
+
+function fetchMediaWikiApi(params: URLSearchParams) {
+  return fetch(`https://en.wikipedia.org/w/api.php?${params}`, {
+    headers: {
+      "User-Agent": "book-prize-index-importer/0.1 (https://example.invalid; research dataset builder)",
+    },
+  });
 }
 
 export async function fetchHtml(url: string) {

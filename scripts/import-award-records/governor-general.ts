@@ -54,9 +54,16 @@ async function main() {
   console.log(`${category.name}: ${records.length} records (${yearRange(records)})`);
 }
 
-export function parseGovernorGeneral(prize: PrizeRegistryEntry, category: PrizeCategoryRegistryEntry, wikitext: string): RawAwardRecord[] {
-  const tables = extractWikitables(wikitext).filter((table) =>
-    /Governor General's Award for English-language non-fiction winners/i.test(table));
+const isNonfictionWinnerTable = (table: string) =>
+  /Governor General's Award for English-language non-fiction winners/i.test(table);
+
+export function parseGovernorGeneral(
+  prize: PrizeRegistryEntry,
+  category: PrizeCategoryRegistryEntry,
+  wikitext: string,
+  options: { tableFilter?: (table: string) => boolean } = {},
+): RawAwardRecord[] {
+  const tables = extractWikitables(wikitext).filter(options.tableFilter ?? isNonfictionWinnerTable);
   if (!tables.length) throw new Error("Could not find Governor General's Award winner/finalist tables");
 
   const partials: PartialRecord[] = [];
@@ -83,6 +90,7 @@ export function parseGovernorGeneral(prize: PrizeRegistryEntry, category: PrizeC
         awardName: prize.name,
         categoryId: category.id,
         categoryName: category.name,
+        ...(category.bookType ? { bookType: category.bookType } : {}),
         year: currentYear,
         status,
         title,

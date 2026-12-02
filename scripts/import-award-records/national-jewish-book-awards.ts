@@ -46,9 +46,11 @@ export type ParsedNjbaRow = {
 
 async function main() {
   const registry = await readPrizeRegistry();
-  const prize = registry.find((entry) => entry.id === awardId);
-  if (!prize) throw new Error(`Missing ${awardId} registry entry in sources/prizes.json`);
-  if (!prize.categories?.length) throw new Error(`Registry entry ${awardId} has no categories`);
+  const registryPrize = registry.find((entry) => entry.id === awardId);
+  if (!registryPrize) throw new Error(`Missing ${awardId} registry entry in sources/prizes.json`);
+  // Fiction categories are imported by national-jewish-book-awards-fiction.ts into their own file.
+  const prize = { ...registryPrize, categories: nonfictionCategories(registryPrize) };
+  if (!prize.categories.length) throw new Error(`Registry entry ${awardId} has no nonfiction categories`);
 
   console.log(`Fetching wikitext for "${wikiPageTitle}"...`);
   const wikitext = await fetchMediaWikiWikitext(wikiPageTitle);
@@ -101,6 +103,10 @@ async function main() {
     `Imported ${records.length} National Jewish Book Award records across ${prize.categories.length} categories ` +
       `(${Math.min(...years)}-${Math.max(...years)}; ${winners} winner, ${coWinners} co_winner).`,
   );
+}
+
+export function nonfictionCategories(prize: PrizeRegistryEntry) {
+  return prize.categories.filter((category) => !category.bookType || category.bookType === "nonfiction");
 }
 
 /** Pure parse entry point: takes already-fetched wikitext, performs no network I/O. */
