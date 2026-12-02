@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAwardRegion } from "@/components/use-award-region";
 import { type AwardRegionFilter, regionLabel } from "@/lib/award-region";
 import { type AwardSubmissionDisplay, describeAwardSubmission, todayIso } from "@/lib/award-submission";
-import { matchesBookTypeFilter } from "@/lib/book-type";
+import { matchesBookTypeFilter, normalizeBookTypeFilter } from "@/lib/book-type";
 import type { BrowseAwardRow, BrowseData } from "@/lib/browse-types";
 
 type AwardSort = "name" | "records" | "subject" | "deadline";
@@ -20,6 +20,21 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
   const [bookType, setBookType] = useState<BookTypeFilter>("all");
   const router = useRouter();
   const today = useToday(data.generatedAt);
+
+  // Links such as /awards?type=fiction open with that filter on. The page is static, so the
+  // address is read after it loads, and kept in step as the reader changes the filter.
+  useEffect(() => {
+    const fromUrl = normalizeBookTypeFilter(new URLSearchParams(window.location.search).get("type"));
+    if (fromUrl === "fiction" || fromUrl === "nonfiction") setBookType(fromUrl);
+  }, []);
+
+  function chooseBookType(next: BookTypeFilter) {
+    setBookType(next);
+    const url = new URL(window.location.href);
+    if (next === "all") url.searchParams.delete("type");
+    else url.searchParams.set("type", next);
+    window.history.replaceState(window.history.state, "", url);
+  }
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -42,7 +57,7 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
   const reset = () => {
     setQuery("");
     setGeography("all");
-    setBookType("all");
+    chooseBookType("all");
   };
 
   return (
@@ -77,9 +92,9 @@ export function AwardsBrowser({ data, defaultRegion }: { data: BrowseData; defau
             </FilterGroup>
 
             <FilterGroup label="Book Type">
-              <SegmentButton active={bookType === "all"} onClick={() => setBookType("all")}>All</SegmentButton>
-              <SegmentButton active={bookType === "fiction"} onClick={() => setBookType("fiction")}>Fiction</SegmentButton>
-              <SegmentButton active={bookType === "nonfiction"} onClick={() => setBookType("nonfiction")}>Nonfiction</SegmentButton>
+              <SegmentButton active={bookType === "all"} onClick={() => chooseBookType("all")}>All</SegmentButton>
+              <SegmentButton active={bookType === "fiction"} onClick={() => chooseBookType("fiction")}>Fiction</SegmentButton>
+              <SegmentButton active={bookType === "nonfiction"} onClick={() => chooseBookType("nonfiction")}>Nonfiction</SegmentButton>
             </FilterGroup>
           </div>
 
