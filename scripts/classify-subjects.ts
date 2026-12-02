@@ -72,6 +72,12 @@ function modelPricing(model: string) {
 
 function parseArgs(): Args {
   const args = process.argv.slice(2);
+  const known = new Set(["--limit", "--budget-usd", "--force", "--dry-run", "--model", "--concurrency", "--book-query", "--book-type", "--confirm-over-ceiling"]);
+  const unknown = args.filter((arg) => arg.startsWith("--") && !known.has(arg));
+  if (unknown.length) {
+    // Without this, a stray flag such as --help falls through to a full paid run.
+    throw new Error(`Unknown option ${unknown.join(", ")}. Options: ${[...known].join(" ")}`);
+  }
   const value = (name: string) => {
     const index = args.indexOf(`--${name}`);
     return index >= 0 ? args[index + 1] : undefined;
