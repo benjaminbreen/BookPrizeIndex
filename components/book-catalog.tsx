@@ -11,7 +11,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { AuthorLinks } from "@/components/author-links";
 import { BookDrawer } from "@/components/book-drawer";
 import { BrowseTrailWriter } from "@/components/browse-trail-writer";
-import { SemanticListActions } from "@/components/semantic-list-actions";
+import { SemanticListActions, ShareResultsButton } from "@/components/semantic-list-actions";
 import { ShelfNeighborhood } from "@/components/shelf-neighborhood";
 import { SearchModeSelect } from "@/components/ui/design-primitives";
 import { SearchableSelect } from "@/components/ui/searchable-select";
@@ -671,6 +671,7 @@ export function BookCatalog({
                   ) : null}
                 </span>
               ) : null}
+              {semanticListDraft && !semanticSearchPending ? <ShareResultsButton draft={semanticListDraft} /> : null}
               {semanticActive && semanticSearch.error ? <span className="text-[var(--accent)]">{semanticSearch.error} Showing keyword fallback.</span> : null}
               {semanticActive && semanticSearch.warning ? <span>{semanticSearch.warning}</span> : null}
             </span>
