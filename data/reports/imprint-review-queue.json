@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-08-20T21:35:56.163Z",
-  "mappedBooks": 6194,
+  "generatedAt": "2026-11-30T05:03:15.602Z",
+  "mappedBooks": 6774,
   "mappedImprints": 298,
-  "unresolvedPublisherStrings": 711,
+  "unresolvedPublisherStrings": 841,
   "validation": {
     "duplicateNormalizedRawNames": [
       {
@@ -844,7 +844,21 @@
         "imprint": "Macmillan",
         "publisher": "Macmillan",
         "confidence": "medium",
-        "matchedBookCount": 77
+        "matchedBookCount": 1
+      },
+      {
+        "raw": "Secker & Warburg",
+        "imprint": "Secker & Warburg",
+        "publisher": "Penguin Random House",
+        "confidence": "medium",
+        "matchedBookCount": 2
+      },
+      {
+        "raw": "Longman & Co",
+        "imprint": "Longman",
+        "publisher": "Pearson",
+        "confidence": "medium",
+        "matchedBookCount": 1
       },
       {
         "raw": "Penguin Publishing Group",
@@ -861,6 +875,13 @@
         "matchedBookCount": 2
       },
       {
+        "raw": "Hutchinson",
+        "imprint": "Hutchinson",
+        "publisher": "Penguin Random House",
+        "confidence": "medium",
+        "matchedBookCount": 5
+      },
+      {
         "raw": "World",
         "imprint": "World Publishing Company",
         "publisher": "World Publishing Company",
@@ -872,7 +893,7 @@
         "imprint": "Houghton Mifflin",
         "publisher": "Houghton Mifflin Harcourt",
         "confidence": "medium",
-        "matchedBookCount": 25
+        "matchedBookCount": 2
       },
       {
         "raw": "Knopf Doubleday Publishing Group",
@@ -889,11 +910,18 @@
         "matchedBookCount": 10
       },
       {
+        "raw": "Heinemann",
+        "imprint": "William Heinemann",
+        "publisher": "Penguin Random House",
+        "confidence": "medium",
+        "matchedBookCount": 9
+      },
+      {
         "raw": "Warner Books",
         "imprint": "Warner Books",
         "publisher": "Hachette Book Group",
         "confidence": "medium",
-        "matchedBookCount": 4
+        "matchedBookCount": 1
       },
       {
         "raw": "McClelland & Stewart",
@@ -959,16 +987,17 @@
         "matchedBookCount": 5
       },
       {
-        "raw": "Scientific American/Farrar, Straus and Giroux",
-        "imprint": "Scientific American/Farrar, Straus and Giroux",
-        "publisher": "Macmillan",
+        "raw": "And Other Stories",
+        "imprint": "And Other Stories",
+        "publisher": "And Other Stories",
         "confidence": "medium",
+        "note": "Independent publisher imprint with stable one-off string.",
         "matchedBookCount": 2
       },
       {
-        "raw": "Secker & Warburg",
-        "imprint": "Secker & Warburg",
-        "publisher": "Penguin Random House",
+        "raw": "Scientific American/Farrar, Straus and Giroux",
+        "imprint": "Scientific American/Farrar, Straus and Giroux",
+        "publisher": "Macmillan",
         "confidence": "medium",
         "matchedBookCount": 2
       },
@@ -978,6 +1007,13 @@
         "publisher": "Perseus Books",
         "confidence": "medium",
         "matchedBookCount": 1
+      },
+      {
+        "raw": "Collins",
+        "imprint": "William Collins",
+        "publisher": "HarperCollins",
+        "confidence": "medium",
+        "matchedBookCount": 6
       },
       {
         "raw": "W. H. Freeman",
@@ -1022,6 +1058,13 @@
         "matchedBookCount": 7
       },
       {
+        "raw": "Methuen",
+        "imprint": "Methuen",
+        "publisher": "Methuen Publishing",
+        "confidence": "medium",
+        "matchedBookCount": 2
+      },
+      {
         "raw": "Eyre & Spottiswoode",
         "imprint": "Eyre & Spottiswoode",
         "publisher": "Eyre & Spottiswoode",
@@ -1064,13 +1107,6 @@
         "matchedBookCount": 1
       },
       {
-        "raw": "Methuen",
-        "imprint": "Methuen",
-        "publisher": "Methuen Publishing",
-        "confidence": "medium",
-        "matchedBookCount": 2
-      },
-      {
         "raw": "Harvard Business School Press",
         "imprint": "Harvard Business School Press",
         "publisher": "Harvard Business Publishing",
@@ -1090,20 +1126,6 @@
         "publisher": "Pavilion Books",
         "confidence": "medium",
         "matchedBookCount": 1
-      },
-      {
-        "raw": "Longman & Co",
-        "imprint": "Longman",
-        "publisher": "Pearson",
-        "confidence": "medium",
-        "matchedBookCount": 1
-      },
-      {
-        "raw": "Hutchinson",
-        "imprint": "Hutchinson",
-        "publisher": "Penguin Random House",
-        "confidence": "medium",
-        "matchedBookCount": 5
       },
       {
         "raw": "Weidenfeld & Nicholson history",
@@ -1153,14 +1175,6 @@
         "publisher": "Unwin Hyman",
         "confidence": "medium",
         "matchedBookCount": 1
-      },
-      {
-        "raw": "And Other Stories",
-        "imprint": "And Other Stories",
-        "publisher": "And Other Stories",
-        "confidence": "medium",
-        "note": "Independent publisher imprint with stable one-off string.",
-        "matchedBookCount": 2
       }
     ],
     "zeroMatchMappings": [
@@ -1313,12 +1327,6 @@
         "imprint": "Columbia University Press",
         "publisher": "Columbia University Press",
         "confidence": "high"
-      },
-      {
-        "raw": "Collins",
-        "imprint": "William Collins",
-        "publisher": "HarperCollins",
-        "confidence": "medium"
       },
       {
         "raw": "Congressional Quarterly Inc.",
@@ -1489,12 +1497,6 @@
         "confidence": "high"
       },
       {
-        "raw": "Heinemann",
-        "imprint": "William Heinemann",
-        "publisher": "Penguin Random House",
-        "confidence": "medium"
-      },
-      {
         "raw": "Hodder & Stoughton General Division",
         "imprint": "Hodder & Stoughton",
         "publisher": "Hachette UK",
@@ -1620,12 +1622,6 @@
         "raw": "Metropolitan",
         "imprint": "Metropolitan Books",
         "publisher": "Macmillan",
-        "confidence": "high"
-      },
-      {
-        "raw": "Oneworld Publications",
-        "imprint": "Oneworld",
-        "publisher": "Oneworld Publications",
         "confidence": "high"
       },
       {
@@ -2122,7 +2118,7 @@
         "imprint": "Oxford University Press",
         "publisher": "Oxford University Press",
         "confidence": "high",
-        "matchedBookCount": 304
+        "matchedBookCount": 305
       },
       {
         "raw": "The MIT Press",
@@ -2150,14 +2146,14 @@
         "imprint": "Yale University Press",
         "publisher": "Yale University Press",
         "confidence": "high",
-        "matchedBookCount": 21
+        "matchedBookCount": 2
       },
       {
         "raw": "Faber and Faber",
         "imprint": "Faber & Faber",
         "publisher": "Faber & Faber",
         "confidence": "high",
-        "matchedBookCount": 30
+        "matchedBookCount": 50
       },
       {
         "raw": "Princeton University Press",
@@ -2178,7 +2174,7 @@
         "imprint": "Simon & Schuster",
         "publisher": "Simon & Schuster",
         "confidence": "high",
-        "matchedBookCount": 36
+        "matchedBookCount": 5
       },
       {
         "raw": "Harvard University Press",
@@ -2223,6 +2219,20 @@
         "matchedBookCount": 48
       },
       {
+        "raw": "J.B. Lippincott",
+        "imprint": "J.B. Lippincott",
+        "publisher": "J.B. Lippincott",
+        "confidence": "high",
+        "matchedBookCount": 2
+      },
+      {
+        "raw": "HarperCollins Publishers",
+        "imprint": "HarperCollins",
+        "publisher": "HarperCollins",
+        "confidence": "medium",
+        "matchedBookCount": 22
+      },
+      {
         "raw": "Elsevier Inc.",
         "imprint": "Elsevier",
         "publisher": "Elsevier",
@@ -2235,13 +2245,6 @@
         "publisher": "Stanford University Press",
         "confidence": "high",
         "matchedBookCount": 43
-      },
-      {
-        "raw": "HarperCollins Publishers",
-        "imprint": "HarperCollins",
-        "publisher": "HarperCollins",
-        "confidence": "medium",
-        "matchedBookCount": 22
       },
       {
         "raw": "Milkweed Editions",
@@ -2262,7 +2265,7 @@
         "imprint": "Macmillan",
         "publisher": "Macmillan",
         "confidence": "medium",
-        "matchedBookCount": 77
+        "matchedBookCount": 1
       },
       {
         "raw": "Wiley",
@@ -2283,7 +2286,7 @@
         "imprint": "Bloomsbury",
         "publisher": "Bloomsbury Publishing",
         "confidence": "high",
-        "matchedBookCount": 68
+        "matchedBookCount": 4
       },
       {
         "raw": "the University of Kansas Press",
@@ -2377,11 +2380,25 @@
         "matchedBookCount": 5
       },
       {
+        "raw": "Fitzcarraldo Editions",
+        "imprint": "Fitzcarraldo Editions",
+        "publisher": "Fitzcarraldo Editions",
+        "confidence": "high",
+        "matchedBookCount": 2
+      },
+      {
+        "raw": "GRANTA",
+        "imprint": "Granta Books",
+        "publisher": "Granta Books",
+        "confidence": "high",
+        "matchedBookCount": 1
+      },
+      {
         "raw": "University of New Mexico Press",
         "imprint": "University of New Mexico Press",
         "publisher": "University of New Mexico Press",
         "confidence": "high",
-        "matchedBookCount": 7
+        "matchedBookCount": 6
       },
       {
         "raw": "The Johns Hopkins University Press",
@@ -2409,7 +2426,7 @@
         "imprint": "Grove Atlantic",
         "publisher": "Grove Atlantic",
         "confidence": "high",
-        "matchedBookCount": 10
+        "matchedBookCount": 11
       },
       {
         "raw": "Douglas & McIntyre",
@@ -2451,7 +2468,7 @@
         "imprint": "Harcourt, Brace and Company",
         "publisher": "Harcourt, Brace and Company",
         "confidence": "high",
-        "matchedBookCount": 6
+        "matchedBookCount": 1
       },
       {
         "raw": "Cornell University Press",
@@ -2531,13 +2548,6 @@
         "matchedBookCount": 2
       },
       {
-        "raw": "J.B. Lippincott",
-        "imprint": "J.B. Lippincott",
-        "publisher": "J.B. Lippincott",
-        "confidence": "high",
-        "matchedBookCount": 2
-      },
-      {
         "raw": "University of Minnesota Press",
         "imprint": "University of Minnesota Press",
         "publisher": "University of Minnesota Press",
@@ -2598,7 +2608,7 @@
         "imprint": "Verso Books",
         "publisher": "Verso Books",
         "confidence": "high",
-        "matchedBookCount": 5
+        "matchedBookCount": 2
       },
       {
         "raw": "Rinehart & Company, Inc.",
@@ -2619,7 +2629,7 @@
         "imprint": "Atlantic Books",
         "publisher": "Atlantic Books",
         "confidence": "high",
-        "matchedBookCount": 4
+        "matchedBookCount": 7
       },
       {
         "raw": "The White House Historical Association",
@@ -2689,7 +2699,15 @@
         "imprint": "Open Road Integrated Media",
         "publisher": "Open Road Integrated Media",
         "confidence": "high",
-        "matchedBookCount": 6
+        "matchedBookCount": 7
+      },
+      {
+        "raw": "And Other Stories",
+        "imprint": "And Other Stories",
+        "publisher": "And Other Stories",
+        "confidence": "medium",
+        "note": "Independent publisher imprint with stable one-off string.",
+        "matchedBookCount": 2
       },
       {
         "raw": "David R. Godine",
@@ -2909,13 +2927,6 @@
         "matchedBookCount": 1
       },
       {
-        "raw": "Fitzcarraldo Editions",
-        "imprint": "Fitzcarraldo Editions",
-        "publisher": "Fitzcarraldo Editions",
-        "confidence": "high",
-        "matchedBookCount": 2
-      },
-      {
         "raw": "Jossey-Bass",
         "imprint": "Jossey-Bass",
         "publisher": "Jossey-Bass",
@@ -2940,6 +2951,13 @@
         "raw": "Harper & Brothers",
         "imprint": "Harper & Brothers",
         "publisher": "Harper & Brothers",
+        "confidence": "high",
+        "matchedBookCount": 3
+      },
+      {
+        "raw": "Verso",
+        "imprint": "Verso Books",
+        "publisher": "Verso Books",
         "confidence": "high",
         "matchedBookCount": 3
       },
@@ -2991,6 +3009,13 @@
         "publisher": "Feminist Press",
         "confidence": "high",
         "matchedBookCount": 1
+      },
+      {
+        "raw": "Methuen",
+        "imprint": "Methuen",
+        "publisher": "Methuen Publishing",
+        "confidence": "medium",
+        "matchedBookCount": 2
       },
       {
         "raw": "Rutgers University Press",
@@ -3091,13 +3116,6 @@
         "matchedBookCount": 1
       },
       {
-        "raw": "Verso",
-        "imprint": "Verso Books",
-        "publisher": "Verso Books",
-        "confidence": "high",
-        "matchedBookCount": 3
-      },
-      {
         "raw": "Souvenir Press Limited",
         "imprint": "Souvenir Press",
         "publisher": "Souvenir Press",
@@ -3110,13 +3128,6 @@
         "publisher": "Rowman and Littlefield",
         "confidence": "high",
         "matchedBookCount": 4
-      },
-      {
-        "raw": "Methuen",
-        "imprint": "Methuen",
-        "publisher": "Methuen Publishing",
-        "confidence": "medium",
-        "matchedBookCount": 2
       },
       {
         "raw": "Tin House Books",
@@ -3252,13 +3263,6 @@
         "matchedBookCount": 2
       },
       {
-        "raw": "GRANTA",
-        "imprint": "Granta Books",
-        "publisher": "Granta Books",
-        "confidence": "high",
-        "matchedBookCount": 1
-      },
-      {
         "raw": "Aquila Polonica Publishing",
         "imprint": "Aquila Polonica Publishing",
         "publisher": "Aquila Polonica Publishing",
@@ -3341,14 +3345,6 @@
         "publisher": "Banyan Books",
         "confidence": "high",
         "matchedBookCount": 1
-      },
-      {
-        "raw": "And Other Stories",
-        "imprint": "And Other Stories",
-        "publisher": "And Other Stories",
-        "confidence": "medium",
-        "note": "Independent publisher imprint with stable one-off string.",
-        "matchedBookCount": 2
       },
       {
         "raw": "Duckworth Books",
@@ -3460,6 +3456,40 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-tor-books",
+      "publisherName": "Tor Books",
+      "bookCount": 58,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-deepness-in-the-sky-vernor-vinge",
+          "title": "A Deepness in the Sky",
+          "author": "Vernor Vinge"
+        },
+        {
+          "bookId": "book-a-desolation-called-peace-arkady-martine",
+          "title": "A Desolation Called Peace",
+          "author": "Arkady Martine"
+        },
+        {
+          "bookId": "book-a-fire-upon-the-deep-vernor-vinge",
+          "title": "A Fire Upon the Deep",
+          "author": "Vernor Vinge"
+        },
+        {
+          "bookId": "book-a-memory-called-empire-arkady-martine",
+          "title": "A Memory Called Empire",
+          "author": "Arkady Martine"
+        },
+        {
+          "bookId": "book-a-sorceress-comes-to-call-ursula-vernon",
+          "title": "A Sorceress Comes to Call",
+          "author": "Ursula Vernon"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-c-h-beck",
       "publisherName": "C.H.Beck",
       "bookCount": 29,
@@ -3489,6 +3519,40 @@
           "bookId": "book-das-sowjetische-jahrhundert-archaologie-einer-untergegangenen-welt-karl-schlogel",
           "title": "Das sowjetische Jahrhundert. Archäologie einer untergegangenen Welt",
           "author": "Karl Schlögel"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-4th-estate",
+      "publisherName": "4th Estate",
+      "bookCount": 27,
+      "sampleBooks": [
+        {
+          "bookId": "book-beyond-black-hilary-mantel",
+          "title": "Beyond Black",
+          "author": "Hilary Mantel"
+        },
+        {
+          "bookId": "book-bring-up-the-bodies-hilary-mantel",
+          "title": "Bring Up the Bodies",
+          "author": "Hilary Mantel"
+        },
+        {
+          "bookId": "book-clear-a-transparent-novel-nicola-barker",
+          "title": "Clear: A Transparent Novel",
+          "author": "Nicola Barker"
+        },
+        {
+          "bookId": "book-communion-town-sam-thompson",
+          "title": "Communion Town",
+          "author": "Sam Thompson"
+        },
+        {
+          "bookId": "book-darkmans-nicola-barker",
+          "title": "Darkmans",
+          "author": "Nicola Barker"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -3526,6 +3590,40 @@
           "title": "Den nya kvinnostaden",
           "author": "Nina Burton",
           "year": 2005
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-ace-books",
+      "publisherName": "Ace Books",
+      "bookCount": 21,
+      "sampleBooks": [
+        {
+          "bookId": "book-accelerando-charles-stross",
+          "title": "Accelerando",
+          "author": "Charles Stross"
+        },
+        {
+          "bookId": "book-babel-17-samuel-r-delany",
+          "title": "Babel-17",
+          "author": "Samuel R. Delany"
+        },
+        {
+          "bookId": "book-bone-dance-emma-bull",
+          "title": "Bone Dance",
+          "author": "Emma Bull"
+        },
+        {
+          "bookId": "book-day-of-the-minotaur-thomas-burnett-swann",
+          "title": "Day of the Minotaur",
+          "author": "Thomas Burnett Swann"
+        },
+        {
+          "bookId": "book-forever-peace-joe-haldeman",
+          "title": "Forever Peace",
+          "author": "Joe Haldeman"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -3570,6 +3668,40 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-orbit-books",
+      "publisherName": "Orbit Books",
+      "bookCount": 21,
+      "sampleBooks": [
+        {
+          "bookId": "book-2312-kim-stanley-robinson",
+          "title": "2312",
+          "author": "Kim Stanley Robinson"
+        },
+        {
+          "bookId": "book-ancillary-justice-ann-leckie",
+          "title": "Ancillary Justice",
+          "author": "Ann Leckie"
+        },
+        {
+          "bookId": "book-ancillary-mercy-ann-leckie",
+          "title": "Ancillary Mercy",
+          "author": "Ann Leckie"
+        },
+        {
+          "bookId": "book-ancillary-sword-ann-leckie",
+          "title": "Ancillary Sword",
+          "author": "Ann Leckie"
+        },
+        {
+          "bookId": "book-blackout-mira-grant",
+          "title": "Blackout",
+          "author": "Mira Grant"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-albert-bonniers-forlag",
       "publisherName": "Albert Bonniers förlag",
       "bookCount": 18,
@@ -3601,6 +3733,40 @@
           "bookId": "book-den-sarade-divan-om-psykets-estetik-och-om-agnes-von-k-sigrid-h-och-nelly-s-karin-johannisson",
           "title": "Den sårade divan – om psykets estetik (och om Agnes von K, Sigrid H och Nelly S)",
           "author": "Karin Johannisson"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-harvill-secker",
+      "publisherName": "Harvill Secker",
+      "bookCount": 18,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-dictator-calls-ismail-kadare",
+          "title": "A Dictator Calls",
+          "author": "Ismail Kadare"
+        },
+        {
+          "bookId": "book-a-general-theory-of-oblivion-jose-eduardo-agualusa",
+          "title": "A General Theory of Oblivion",
+          "author": "José Eduardo Agualusa"
+        },
+        {
+          "bookId": "book-china-room-sunjeev-sahota",
+          "title": "China Room",
+          "author": "Sunjeev Sahota"
+        },
+        {
+          "bookId": "book-elizabeth-costello-j-m-coetzee",
+          "title": "Elizabeth Costello",
+          "author": "J. M. Coetzee"
+        },
+        {
+          "bookId": "book-heliopolis-james-scudamore",
+          "title": "Heliopolis",
+          "author": "James Scudamore"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -3646,9 +3812,77 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-del-rey-books",
+      "publisherName": "Del Rey Books",
+      "bookCount": 15,
+      "sampleBooks": [
+        {
+          "bookId": "book-2010-odyssey-two-arthur-c-clarke",
+          "title": "2010: Odyssey Two",
+          "author": "Arthur C. Clarke"
+        },
+        {
+          "bookId": "book-all-the-weyrs-of-pern-anne-mccaffrey",
+          "title": "All the Weyrs of Pern",
+          "author": "Anne McCaffrey"
+        },
+        {
+          "bookId": "book-beyond-the-blue-event-horizon-frederik-pohl",
+          "title": "Beyond the Blue Event Horizon",
+          "author": "Frederik Pohl"
+        },
+        {
+          "bookId": "book-footfall-larry-niven-and-jerry-pournelle",
+          "title": "Footfall",
+          "author": "Larry Niven, Jerry Pournelle"
+        },
+        {
+          "bookId": "book-iron-council-china-mieville",
+          "title": "Iron Council",
+          "author": "China Miéville"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-maclehose-press",
+      "publisherName": "Maclehose Press",
+      "bookCount": 15,
+      "sampleBooks": [
+        {
+          "bookId": "book-an-inventory-of-losses-judith-schalansky",
+          "title": "An Inventory of Losses",
+          "author": "Judith Schalansky"
+        },
+        {
+          "bookId": "book-fish-have-no-feet-jon-kalman-stefansson",
+          "title": "Fish Have No Feet",
+          "author": "Jón Kalman Stefánsson"
+        },
+        {
+          "bookId": "book-jimi-hendrix-live-in-lviv-andrey-kurkov",
+          "title": "Jimi Hendrix Live in Lviv",
+          "author": "Andrey Kurkov"
+        },
+        {
+          "bookId": "book-ladivine-marie-ndiaye",
+          "title": "Ladivine",
+          "author": "Marie NDiaye"
+        },
+        {
+          "bookId": "book-mend-the-living-maylis-de-kerangal",
+          "title": "Mend the Living",
+          "author": "Maylis de Kerangal"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-evidence:penguin random house",
       "publisherName": "Penguin Random House",
-      "bookCount": 16,
+      "bookCount": 15,
       "sampleBooks": [
         {
           "bookId": "book-a-rumor-of-war-philip-caputo",
@@ -3715,6 +3949,142 @@
           "title": "Frihetens rena sak",
           "author": "Johan Svedjedal",
           "year": 2009
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-bantam-spectra",
+      "publisherName": "Bantam Spectra",
+      "bookCount": 14,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-dance-with-dragons-george-r-r-martin",
+          "title": "A Dance with Dragons",
+          "author": "George R. R. Martin"
+        },
+        {
+          "bookId": "book-distraction-bruce-sterling",
+          "title": "Distraction",
+          "author": "Bruce Sterling"
+        },
+        {
+          "bookId": "book-doomsday-book-connie-willis",
+          "title": "Doomsday Book",
+          "author": "Connie Willis"
+        },
+        {
+          "bookId": "book-earth-david-brin",
+          "title": "Earth",
+          "author": "David Brin"
+        },
+        {
+          "bookId": "book-glory-season-david-brin",
+          "title": "Glory Season",
+          "author": "David Brin"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-analog-science-fact-and-fiction",
+      "publisherName": "Analog Science Fact & Fiction",
+      "bookCount": 13,
+      "sampleBooks": [
+        {
+          "bookId": "book-barrayar-lois-mcmaster-bujold",
+          "title": "Barrayar",
+          "author": "Lois McMaster Bujold"
+        },
+        {
+          "bookId": "book-children-of-dune-frank-herbert",
+          "title": "Children of Dune",
+          "author": "Frank Herbert"
+        },
+        {
+          "bookId": "book-doorways-in-the-sand-roger-zelazny",
+          "title": "Doorways in the Sand",
+          "author": "Roger Zelazny"
+        },
+        {
+          "bookId": "book-dune-world-frank-herbert",
+          "title": "Dune World",
+          "author": "Frank Herbert"
+        },
+        {
+          "bookId": "book-dying-of-the-light-george-r-r-martin",
+          "title": "Dying of the Light",
+          "author": "George R. R. Martin"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-canongate",
+      "publisherName": "Canongate",
+      "bookCount": 13,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-spell-of-good-things-ayobami-adebayo",
+          "title": "A Spell of Good Things",
+          "author": "Ayobami Adebayo"
+        },
+        {
+          "bookId": "book-a-tale-for-the-time-being-ruth-ozeki",
+          "title": "A Tale for the Time Being",
+          "author": "Ruth Ozeki"
+        },
+        {
+          "bookId": "book-carry-me-down-m-j-hyland",
+          "title": "Carry Me Down",
+          "author": "M. J. Hyland"
+        },
+        {
+          "bookId": "book-jamrach-s-menagerie-carol-birch",
+          "title": "Jamrach's Menagerie",
+          "author": "Carol Birch"
+        },
+        {
+          "bookId": "book-life-of-pi-yann-martel",
+          "title": "Life of Pi",
+          "author": "Yann Martel"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-galaxy-science-fiction",
+      "publisherName": "Galaxy Science Fiction",
+      "bookCount": 13,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-time-of-changes-robert-silverberg",
+          "title": "A Time of Changes",
+          "author": "Robert Silverberg"
+        },
+        {
+          "bookId": "book-dying-inside-robert-silverberg",
+          "title": "Dying Inside",
+          "author": "Robert Silverberg"
+        },
+        {
+          "bookId": "book-gateway-frederik-pohl",
+          "title": "Gateway",
+          "author": "Frederik Pohl"
+        },
+        {
+          "bookId": "book-here-gather-the-stars-clifford-d-simak",
+          "title": "Here Gather the Stars",
+          "author": "Clifford D. Simak"
+        },
+        {
+          "bookId": "book-inferno-larry-niven-and-jerry-pournelle",
+          "title": "Inferno",
+          "author": "Larry Niven, Jerry Pournelle"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -3833,6 +4203,111 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-duckworth",
+      "publisherName": "Duckworth",
+      "bookCount": 11,
+      "sampleBooks": [
+        {
+          "bookId": "book-according-to-queeney-beryl-bainbridge",
+          "title": "According to Queeney",
+          "author": "Beryl Bainbridge"
+        },
+        {
+          "bookId": "book-an-awfully-big-adventure-beryl-bainbridge",
+          "title": "An Awfully Big Adventure",
+          "author": "Beryl Bainbridge"
+        },
+        {
+          "bookId": "book-cockburn-s-millennium-karl-miller",
+          "title": "Cockburn's Millennium",
+          "author": "Karl Miller",
+          "year": 1975
+        },
+        {
+          "bookId": "book-every-man-for-himself-beryl-bainbridge",
+          "title": "Every Man for Himself",
+          "author": "Beryl Bainbridge"
+        },
+        {
+          "bookId": "book-great-granny-webster-caroline-blackwood",
+          "title": "Great Granny Webster",
+          "author": "Caroline Blackwood"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-faber",
+      "publisherName": "Faber",
+      "bookCount": 10,
+      "sampleBooks": [
+        {
+          "bookId": "book-christopher-isherwood-a-critical-biography-brian-finney",
+          "title": "Christopher Isherwood: A Critical Biography",
+          "author": "Brian Finney",
+          "year": 1979
+        },
+        {
+          "bookId": "book-finding-the-raga-an-improvisation-on-indian-music-amit-chaudhuri",
+          "title": "Finding the Raga: An Improvisation on Indian Music",
+          "author": "Amit Chaudhuri",
+          "year": 2021
+        },
+        {
+          "bookId": "book-franz-liszt-the-virtuoso-years-alan-walker",
+          "title": "Franz Liszt: The Virtuoso Years",
+          "author": "Alan Walker"
+        },
+        {
+          "bookId": "book-how-to-paint-a-dead-man-sarah-hall",
+          "title": "How to Paint a Dead Man",
+          "author": "Sarah Hall"
+        },
+        {
+          "bookId": "book-love-forms-claire-adam",
+          "title": "Love Forms",
+          "author": "Claire Adam"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-astounding-science-fiction",
+      "publisherName": "Astounding Science-Fiction",
+      "bookCount": 9,
+      "sampleBooks": [
+        {
+          "bookId": "book-call-him-dead-eric-frank-russell",
+          "title": "Call Him Dead",
+          "author": "Eric Frank Russell"
+        },
+        {
+          "bookId": "book-deathworld-harry-harrison",
+          "title": "Deathworld",
+          "author": "Harry Harrison"
+        },
+        {
+          "bookId": "book-dorsai-gordon-r-dickson",
+          "title": "Dorsai!",
+          "author": "Gordon R. Dickson"
+        },
+        {
+          "bookId": "book-double-star-robert-a-heinlein",
+          "title": "Double Star",
+          "author": "Robert A. Heinlein"
+        },
+        {
+          "bookId": "book-that-sweet-little-old-lady-mark-phillips",
+          "title": "That Sweet Little Old Lady",
+          "author": "Mark Phillips"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-atlantis",
       "publisherName": "Atlantis",
       "bookCount": 9,
@@ -3909,6 +4384,40 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-the-magazine-of-fantasy-and-science-fiction",
+      "publisherName": "The Magazine of Fantasy & Science Fiction",
+      "bookCount": 9,
+      "sampleBooks": [
+        {
+          "bookId": "book-and-call-me-conrad-roger-zelazny",
+          "title": "...And Call Me Conrad",
+          "author": "Roger Zelazny"
+        },
+        {
+          "bookId": "book-glory-road-robert-a-heinlein",
+          "title": "Glory Road",
+          "author": "Robert A. Heinlein"
+        },
+        {
+          "bookId": "book-have-space-suit-will-travel-robert-a-heinlein",
+          "title": "Have Space Suit — Will Travel",
+          "author": "Robert A. Heinlein"
+        },
+        {
+          "bookId": "book-jack-of-shadows-roger-zelazny",
+          "title": "Jack of Shadows",
+          "author": "Roger Zelazny"
+        },
+        {
+          "bookId": "book-lord-valentine-s-castle-robert-silverberg",
+          "title": "Lord Valentine's Castle",
+          "author": "Robert Silverberg"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-wyd-znak",
       "publisherName": "wyd. Znak",
       "bookCount": 9,
@@ -3938,6 +4447,40 @@
           "bookId": "book-trebacz-z-tembisy-droga-do-mandeli-wojciech-jagielski",
           "title": "Trębacz z Tembisy. Droga do Mandeli",
           "author": "Wojciech Jagielski"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-baen-books",
+      "publisherName": "Baen Books",
+      "bookCount": 8,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-civil-campaign-lois-mcmaster-bujold",
+          "title": "A Civil Campaign",
+          "author": "Lois McMaster Bujold"
+        },
+        {
+          "bookId": "book-captain-vorpatril-s-alliance-lois-mcmaster-bujold",
+          "title": "Captain Vorpatril's Alliance",
+          "author": "Lois McMaster Bujold"
+        },
+        {
+          "bookId": "book-cryoburn-lois-mcmaster-bujold",
+          "title": "Cryoburn",
+          "author": "Lois McMaster Bujold"
+        },
+        {
+          "bookId": "book-memory-lois-mcmaster-bujold",
+          "title": "Memory",
+          "author": "Lois McMaster Bujold"
+        },
+        {
+          "bookId": "book-mirror-dance-lois-mcmaster-bujold",
+          "title": "Mirror Dance",
+          "author": "Lois McMaster Bujold"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -4021,6 +4564,74 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-scribe",
+      "publisherName": "Scribe",
+      "bookCount": 8,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-system-so-magnificent-it-is-blinding-amanda-svensson",
+          "title": "A System So Magnificent It Is Blinding",
+          "author": "Amanda Svensson"
+        },
+        {
+          "bookId": "book-at-dusk-hwang-sok-yong",
+          "title": "At Dusk",
+          "author": "Hwang Sok-yong"
+        },
+        {
+          "bookId": "book-mater-2-10-hwang-sok-yong",
+          "title": "Mater 2-10",
+          "author": "Hwang Sok-yong"
+        },
+        {
+          "bookId": "book-reservoir-bitches-dahlia-de-la-cerda",
+          "title": "Reservoir Bitches",
+          "author": "Dahlia de la Cerda"
+        },
+        {
+          "bookId": "book-the-death-of-murat-idrissi-tommy-wieringa",
+          "title": "The Death of Murat Idrissi",
+          "author": "Tommy Wieringa"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-serpent-s-tail",
+      "publisherName": "Serpent's Tail",
+      "bookCount": 8,
+      "sampleBooks": [
+        {
+          "bookId": "book-black-moses-alain-mabanckou",
+          "title": "Black Moses",
+          "author": "Alain Mabanckou"
+        },
+        {
+          "bookId": "book-booth-karen-joy-fowler",
+          "title": "Booth",
+          "author": "Karen Joy Fowler"
+        },
+        {
+          "bookId": "book-eurotrash-christian-kracht",
+          "title": "Eurotrash",
+          "author": "Christian Kracht"
+        },
+        {
+          "bookId": "book-half-blood-blues-esi-edugyan",
+          "title": "Half-Blood Blues",
+          "author": "Esi Edugyan"
+        },
+        {
+          "bookId": "book-the-end-of-everything-m-john-harrison",
+          "title": "The End of Everything",
+          "author": "M. John Harrison"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-bridget-williams-books",
       "publisherName": "Bridget Williams Books",
       "bookCount": 7,
@@ -4053,6 +4664,40 @@
           "title": "The English Text of the Treaty of Waitangi",
           "author": "Ned Fletcher",
           "year": 2022
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-michael-joseph",
+      "publisherName": "Michael Joseph",
+      "bookCount": 7,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-green-equinox-elizabeth-mavor",
+          "title": "A Green Equinox",
+          "author": "Elizabeth Mavor"
+        },
+        {
+          "bookId": "book-a-little-of-what-you-fancy-h-e-bates",
+          "title": "A Little of What You Fancy?",
+          "author": "H. E. Bates"
+        },
+        {
+          "bookId": "book-joseph-julian-rathbone",
+          "title": "Joseph",
+          "author": "Julian Rathbone"
+        },
+        {
+          "bookId": "book-king-fisher-lives-julian-rathbone",
+          "title": "King Fisher Lives",
+          "author": "Julian Rathbone"
+        },
+        {
+          "bookId": "book-pascali-s-island-barry-unsworth",
+          "title": "Pascali's Island",
+          "author": "Barry Unsworth"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -4092,6 +4737,40 @@
           "title": "Salvation on Sand Mountain: Snake Handling and Redemption in Southern Appalachia",
           "author": "Dennis Covington",
           "year": 1996
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-pushkin-press",
+      "publisherName": "Pushkin Press",
+      "bookCount": 7,
+      "sampleBooks": [
+        {
+          "bookId": "book-at-night-all-blood-is-black-david-diop",
+          "title": "At Night All Blood Is Black",
+          "author": "David Diop"
+        },
+        {
+          "bookId": "book-mirror-shoulder-signal-dorthe-nors",
+          "title": "Mirror, Shoulder, Signal",
+          "author": "Dorthe Nors"
+        },
+        {
+          "bookId": "book-pyre-perumal-murugan",
+          "title": "Pyre",
+          "author": "Perumal Murugan"
+        },
+        {
+          "bookId": "book-red-dog-willem-anker",
+          "title": "Red Dog",
+          "author": "Willem Anker"
+        },
+        {
+          "bookId": "book-solenoid-mircea-cartarescu",
+          "title": "Solenoid",
+          "author": "Mircea Cărtărescu"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -4289,12 +4968,6 @@
       "bookCount": 6,
       "sampleBooks": [
         {
-          "bookId": "book-backlash-the-undeclared-war-against-american-women-susan-faludi",
-          "title": "Backlash: The Undeclared War Against American Women",
-          "author": "Susan Faludi",
-          "year": 1981
-        },
-        {
           "bookId": "book-begin-again-james-baldwin-s-america-and-its-urgent-lessons-for-today-professor-eddie-s-glaude-jr",
           "title": "Begin Again: James Baldwin’s America and Its Urgent Lessons for Today",
           "author": "Professor Eddie S. Glaude Jr"
@@ -4316,44 +4989,46 @@
           "title": "Nature Wars: The Incredible Story of How Wildlife Comebacks Turned Backyards into Battlegrounds",
           "author": "Jim Sterba",
           "year": 2013
+        },
+        {
+          "bookId": "book-on-a-farther-shore-the-life-and-legacy-of-rachel-carson-william-souder",
+          "title": "On a Farther Shore: The Life and Legacy of Rachel Carson",
+          "author": "William Souder",
+          "year": 2012
         }
       ],
       "recommendedAction": "parent_only",
       "reason": "Publisher string is a broad parent or group; do not assign one imprint without book-level evidence."
     },
     {
-      "publisherId": "publisher-faber",
-      "publisherName": "Faber",
+      "publisherId": "publisher-daw-books",
+      "publisherName": "DAW Books",
       "bookCount": 6,
       "sampleBooks": [
         {
-          "bookId": "book-christopher-isherwood-a-critical-biography-brian-finney",
-          "title": "Christopher Isherwood: A Critical Biography",
-          "author": "Brian Finney",
-          "year": 1979
+          "bookId": "book-cuckoo-s-egg-c-j-cherryh",
+          "title": "Cuckoo's Egg",
+          "author": "C. J. Cherryh"
         },
         {
-          "bookId": "book-finding-the-raga-an-improvisation-on-indian-music-amit-chaudhuri",
-          "title": "Finding the Raga: An Improvisation on Indian Music",
-          "author": "Amit Chaudhuri",
-          "year": 2021
+          "bookId": "book-downbelow-station-c-j-cherryh",
+          "title": "Downbelow Station",
+          "author": "C. J. Cherryh"
         },
         {
-          "bookId": "book-franz-liszt-the-virtuoso-years-alan-walker",
-          "title": "Franz Liszt: The Virtuoso Years",
-          "author": "Alan Walker"
+          "bookId": "book-someone-you-can-build-a-nest-in-john-wiswell",
+          "title": "Someone You Can Build a Nest In",
+          "author": "John Wiswell"
         },
         {
-          "bookId": "book-the-lunar-men-the-friends-who-made-the-future-1730-1810-jenny-uglow",
-          "title": "The Lunar Men: The Friends Who Made the Future 1730–1810",
-          "author": "Jenny Uglow",
-          "year": 2002
+          "bookId": "book-the-forbidden-tower-marion-zimmer-bradley",
+          "title": "The Forbidden Tower",
+          "author": "Marion Zimmer Bradley"
         },
         {
-          "bookId": "book-the-stubborn-light-of-things-a-nature-diary-melissa-harrison",
-          "title": "The Stubborn Light of Things: A Nature Diary",
-          "author": "Melissa Harrison",
-          "year": 2020
+          "bookId": "book-the-pride-of-chanur-c-j-cherryh",
+          "title": "The Pride of Chanur",
+          "author": "C. J. Cherryh"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -4432,6 +5107,40 @@
       ],
       "recommendedAction": "add_imprint_mapping",
       "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-putnam-publishing-group",
+      "publisherName": "Putnam Publishing Group",
+      "bookCount": 6,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-choice-of-gods-clifford-d-simak",
+          "title": "A Choice of Gods",
+          "author": "Clifford D. Simak"
+        },
+        {
+          "bookId": "book-stranger-in-a-strange-land-robert-a-heinlein",
+          "title": "Stranger in a Strange Land",
+          "author": "Robert A. Heinlein"
+        },
+        {
+          "bookId": "book-sylva-jean-bruller",
+          "title": "Sylva",
+          "author": "Jean Bruller"
+        },
+        {
+          "bookId": "book-the-man-in-the-high-castle-philip-k-dick",
+          "title": "The Man in the High Castle",
+          "author": "Philip K. Dick"
+        },
+        {
+          "bookId": "book-time-enough-for-love-robert-a-heinlein",
+          "title": "Time Enough for Love",
+          "author": "Robert A. Heinlein"
+        }
+      ],
+      "recommendedAction": "parent_only",
+      "reason": "Publisher string is a broad parent or group; do not assign one imprint without book-level evidence."
     },
     {
       "publisherId": "publisher-wyd-dowody-na-istnienie",
@@ -4549,6 +5258,40 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-avon-publications",
+      "publisherName": "Avon Publications",
+      "bookCount": 5,
+      "sampleBooks": [
+        {
+          "bookId": "book-bug-jack-barron-norman-spinrad",
+          "title": "Bug Jack Barron",
+          "author": "Norman Spinrad"
+        },
+        {
+          "bookId": "book-cryptonomicon-neal-stephenson",
+          "title": "Cryptonomicon",
+          "author": "Neal Stephenson"
+        },
+        {
+          "bookId": "book-jack-faust-michael-swanwick",
+          "title": "Jack Faust",
+          "author": "Michael Swanwick"
+        },
+        {
+          "bookId": "book-little-fuzzy-h-beam-piper",
+          "title": "Little Fuzzy",
+          "author": "H. Beam Piper"
+        },
+        {
+          "bookId": "book-macroscope-piers-anthony",
+          "title": "Macroscope",
+          "author": "Piers Anthony"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-bloomsbury-wildlife",
       "publisherName": "Bloomsbury Wildlife",
       "bookCount": 5,
@@ -4582,6 +5325,74 @@
           "title": "To Have or To Hold",
           "author": "Sophie Pavelle",
           "year": 2025
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-charco-press",
+      "publisherName": "Charco Press",
+      "bookCount": 5,
+      "sampleBooks": [
+        {
+          "bookId": "book-die-my-love-ariana-harwicz",
+          "title": "Die, My Love",
+          "author": "Ariana Harwicz"
+        },
+        {
+          "bookId": "book-elena-knows-claudia-pineiro",
+          "title": "Elena Knows",
+          "author": "Claudia Piñeiro"
+        },
+        {
+          "bookId": "book-not-a-river-selva-almada",
+          "title": "Not a River",
+          "author": "Selva Almada"
+        },
+        {
+          "bookId": "book-on-earth-as-it-is-beneath-ana-paula-maia",
+          "title": "On Earth As It Is Beneath",
+          "author": "Ana Paula Maia"
+        },
+        {
+          "bookId": "book-the-adventures-of-china-iron-gabriela-cabezon-camara",
+          "title": "The Adventures of China Iron",
+          "author": "Gabriela Cabezón Cámara"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-deutsch",
+      "publisherName": "Deutsch",
+      "bookCount": 5,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-bend-in-the-river-v-s-naipaul",
+          "title": "A Bend in the River",
+          "author": "V. S. Naipaul"
+        },
+        {
+          "bookId": "book-good-behaviour-molly-keane",
+          "title": "Good Behaviour",
+          "author": "Molly Keane"
+        },
+        {
+          "bookId": "book-in-a-free-state-v-s-naipaul",
+          "title": "In a Free State",
+          "author": "V. S. Naipaul"
+        },
+        {
+          "bookId": "book-moon-tiger-penelope-lively",
+          "title": "Moon Tiger",
+          "author": "Penelope Lively"
+        },
+        {
+          "bookId": "book-sour-sweet-timothy-mo",
+          "title": "Sour Sweet",
+          "author": "Timothy Mo"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -4697,6 +5508,40 @@
       ],
       "recommendedAction": "parent_only",
       "reason": "Publisher string is a broad parent or group; do not assign one imprint without book-level evidence."
+    },
+    {
+      "publisherId": "publisher-portobello-books",
+      "publisherName": "Portobello Books",
+      "bookCount": 5,
+      "sampleBooks": [
+        {
+          "bookId": "book-four-soldiers-hubert-mingarelli",
+          "title": "Four Soldiers",
+          "author": "Hubert Mingarelli"
+        },
+        {
+          "bookId": "book-go-went-gone-jenny-erpenbeck",
+          "title": "Go, Went, Gone",
+          "author": "Jenny Erpenbeck"
+        },
+        {
+          "bookId": "book-swallowing-mercury-wioletta-greg",
+          "title": "Swallowing Mercury",
+          "author": "Wioletta Greg"
+        },
+        {
+          "bookId": "book-the-vegetarian-han-kang",
+          "title": "The Vegetarian",
+          "author": "Han Kang"
+        },
+        {
+          "bookId": "book-the-white-book-han-kang",
+          "title": "The White Book",
+          "author": "Han Kang"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
     },
     {
       "publisherId": "publisher-propylaen",
@@ -4880,6 +5725,35 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-berkley-putnam",
+      "publisherName": "Berkley Putnam",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-blind-voices-tom-reamy",
+          "title": "Blind Voices",
+          "author": "Tom Reamy"
+        },
+        {
+          "bookId": "book-the-computer-connection-alfred-bester",
+          "title": "The Computer Connection",
+          "author": "Alfred Bester"
+        },
+        {
+          "bookId": "book-titan-john-varley",
+          "title": "Titan",
+          "author": "John Varley"
+        },
+        {
+          "bookId": "book-wizard-john-varley",
+          "title": "Wizard",
+          "author": "John Varley"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-berlin-verlag",
       "publisherName": "Berlin Verlag",
       "bookCount": 4,
@@ -4937,6 +5811,64 @@
           "title": "Savannliv",
           "author": "Staffan Ulfstrand",
           "year": 1999
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-eos",
+      "publisherName": "Eos",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-bones-of-the-earth-michael-swanwick",
+          "title": "Bones of the Earth",
+          "author": "Michael Swanwick"
+        },
+        {
+          "bookId": "book-ilium-dan-simmons",
+          "title": "Ilium",
+          "author": "Dan Simmons"
+        },
+        {
+          "bookId": "book-paladin-of-souls-lois-mcmaster-bujold",
+          "title": "Paladin of Souls",
+          "author": "Lois McMaster Bujold"
+        },
+        {
+          "bookId": "book-the-curse-of-chalion-lois-mcmaster-bujold",
+          "title": "The Curse of Chalion",
+          "author": "Lois McMaster Bujold"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-europa-editions",
+      "publisherName": "Europa Editions",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-enlightenment-of-the-greengage-tree-shokoofeh-azar",
+          "title": "The Enlightenment of the Greengage Tree",
+          "author": "Shokoofeh Azar"
+        },
+        {
+          "bookId": "book-the-house-on-via-gemito-domenico-starnone",
+          "title": "The House on Via Gemito",
+          "author": "Domenico Starnone"
+        },
+        {
+          "bookId": "book-the-story-of-the-lost-child-elena-ferrante",
+          "title": "The Story of the Lost Child",
+          "author": "Elena Ferrante"
+        },
+        {
+          "bookId": "book-whale-cheon-myeong-kwan",
+          "title": "Whale",
+          "author": "Cheon Myeong-kwan"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -5041,6 +5973,36 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-hutchinson-heinemann",
+      "publisherName": "Hutchinson Heinemann",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-another-england-how-to-reclaim-our-national-story-caroline-lucas",
+          "title": "Another England: How to Reclaim Our National Story",
+          "author": "Caroline Lucas",
+          "year": 2024
+        },
+        {
+          "bookId": "book-bewilderment-richard-powers",
+          "title": "Bewilderment",
+          "author": "Richard Powers"
+        },
+        {
+          "bookId": "book-playground-richard-powers",
+          "title": "Playground",
+          "author": "Richard Powers"
+        },
+        {
+          "bookId": "book-this-other-eden-paul-harding",
+          "title": "This Other Eden",
+          "author": "Paul Harding"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-evidence:kessinger",
       "publisherName": "Kessinger Publishing",
       "bookCount": 4,
@@ -5132,6 +6094,35 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-peirene-press",
+      "publisherName": "Peirene Press",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-faces-on-the-tip-of-my-tongue-emmanuelle-pagano",
+          "title": "Faces on the Tip of My Tongue",
+          "author": "Emmanuelle Pagano"
+        },
+        {
+          "bookId": "book-she-who-remains-rene-karabash",
+          "title": "She Who Remains",
+          "author": "Rene Karabash"
+        },
+        {
+          "bookId": "book-the-pear-field-nana-ekvtimishvili",
+          "title": "The Pear Field",
+          "author": "Nana Ekvtimishvili"
+        },
+        {
+          "bookId": "book-white-hunger-aki-ollikainen",
+          "title": "White Hunger",
+          "author": "Aki Ollikainen"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-prisma",
       "publisherName": "Prisma",
       "bookCount": 4,
@@ -5164,6 +6155,64 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-pyramid-books",
+      "publisherName": "Pyramid Books",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-butterfly-kid-chester-anderson",
+          "title": "The Butterfly Kid",
+          "author": "Chester Anderson"
+        },
+        {
+          "bookId": "book-the-planet-buyer-cordwainer-smith",
+          "title": "The Planet Buyer",
+          "author": "Cordwainer Smith"
+        },
+        {
+          "bookId": "book-venus-plus-x-theodore-sturgeon",
+          "title": "Venus Plus X",
+          "author": "Theodore Sturgeon"
+        },
+        {
+          "bookId": "book-who-algis-budrys",
+          "title": "Who?",
+          "author": "Algis Budrys"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-saga-press",
+      "publisherName": "Saga Press",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-black-sun-rebecca-roanhorse",
+          "title": "Black Sun",
+          "author": "Rebecca Roanhorse"
+        },
+        {
+          "bookId": "book-space-opera-catherynne-m-valente",
+          "title": "Space Opera",
+          "author": "Catherynne M. Valente"
+        },
+        {
+          "bookId": "book-the-light-brigade-kameron-hurley",
+          "title": "The Light Brigade",
+          "author": "Kameron Hurley"
+        },
+        {
+          "bookId": "book-trail-of-lightning-rebecca-roanhorse",
+          "title": "Trail of Lightning",
+          "author": "Rebecca Roanhorse"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-simon-and-schuster-scribner",
       "publisherName": "Simon & Schuster - Scribner",
       "bookCount": 4,
@@ -5190,6 +6239,122 @@
           "title": "The Man From the Train: The Solving of a Century-Old Serial Killer Mystery",
           "author": "Rachel McCarthy James",
           "year": 2017
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-tilted-axis-press",
+      "publisherName": "Tilted Axis Press",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-happy-stories-mostly-norman-erikson-pasaribu",
+          "title": "Happy Stories, Mostly",
+          "author": "Norman Erikson Pasaribu"
+        },
+        {
+          "bookId": "book-love-in-the-big-city-sang-young-park",
+          "title": "Love in the Big City",
+          "author": "Sang Young Park"
+        },
+        {
+          "bookId": "book-on-a-woman-s-madness-astrid-roemer",
+          "title": "On a Woman's Madness",
+          "author": "Astrid Roemer"
+        },
+        {
+          "bookId": "book-tomb-of-sand-geetanjali-shree",
+          "title": "Tomb of Sand",
+          "author": "Geetanjali Shree"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-tinder-press",
+      "publisherName": "Tinder Press",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-all-the-little-bird-hearts-viktoria-lloyd-barlow",
+          "title": "All the Little Bird-Hearts",
+          "author": "Viktoria Lloyd-Barlow"
+        },
+        {
+          "bookId": "book-far-to-go-alison-pick",
+          "title": "Far to Go",
+          "author": "Alison Pick"
+        },
+        {
+          "bookId": "book-in-our-mad-and-furious-city-guy-gunaratne",
+          "title": "In Our Mad and Furious City",
+          "author": "Guy Gunaratne"
+        },
+        {
+          "bookId": "book-the-sweetness-of-water-nathan-harris",
+          "title": "The Sweetness of Water",
+          "author": "Nathan Harris"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-tor-com-publishing",
+      "publisherName": "Tor.com Publishing",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-gideon-the-ninth-tamsyn-muir",
+          "title": "Gideon the Ninth",
+          "author": "Tamsyn Muir"
+        },
+        {
+          "bookId": "book-harrow-the-ninth-tamsyn-muir",
+          "title": "Harrow the Ninth",
+          "author": "Tamsyn Muir"
+        },
+        {
+          "bookId": "book-middlegame-seanan-mcguire",
+          "title": "Middlegame",
+          "author": "Seanan McGuire"
+        },
+        {
+          "bookId": "book-network-effect-martha-wells",
+          "title": "Network Effect",
+          "author": "Martha Wells"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-tordotcom",
+      "publisherName": "Tordotcom",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-nona-the-ninth-tamsyn-muir",
+          "title": "Nona the Ninth",
+          "author": "Tamsyn Muir"
+        },
+        {
+          "bookId": "book-service-model-adrian-tchaikovsky",
+          "title": "Service Model",
+          "author": "Adrian Tchaikovsky"
+        },
+        {
+          "bookId": "book-the-saint-of-bright-doors-vajra-chandrasekera",
+          "title": "The Saint of Bright Doors",
+          "author": "Vajra Chandrasekera"
+        },
+        {
+          "bookId": "book-witch-king-martha-wells",
+          "title": "Witch King",
+          "author": "Martha Wells"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -5260,6 +6425,54 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-analog-science-fiction-and-fact",
+      "publisherName": "Analog Science Fiction and Fact",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-hominids-robert-j-sawyer",
+          "title": "Hominids",
+          "author": "Robert J. Sawyer"
+        },
+        {
+          "bookId": "book-starplex-robert-j-sawyer",
+          "title": "Starplex",
+          "author": "Robert J. Sawyer"
+        },
+        {
+          "bookId": "book-the-terminal-experiment-robert-j-sawyer",
+          "title": "The Terminal Experiment",
+          "author": "Robert J. Sawyer"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-arbor-house",
+      "publisherName": "Arbor House",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-blood-music-greg-bear",
+          "title": "Blood Music",
+          "author": "Greg Bear"
+        },
+        {
+          "bookId": "book-islands-in-the-net-bruce-sterling",
+          "title": "Islands in the Net",
+          "author": "Bruce Sterling"
+        },
+        {
+          "bookId": "book-when-gravity-fails-george-alec-effinger",
+          "title": "When Gravity Fails",
+          "author": "George Alec Effinger"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-arcade-publishing",
       "publisherName": "Arcade Publishing",
       "bookCount": 3,
@@ -5279,6 +6492,31 @@
           "bookId": "book-ready-for-the-people-marissa-n-batt",
           "title": "Ready for the People",
           "author": "Marissa N. Batt"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-atlantic",
+      "publisherName": "Atlantic",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-dominant-character-the-radical-science-and-restless-politics-of-j-b-s-haldane-samanth-subraman",
+          "title": "A Dominant Character: The Radical Science and Restless Politics of J.B.S Haldane",
+          "author": "Samanth Subramanian",
+          "year": 2022
+        },
+        {
+          "bookId": "book-bitter-fruit-achmat-dangor",
+          "title": "Bitter Fruit",
+          "author": "Achmat Dangor"
+        },
+        {
+          "bookId": "book-the-white-tiger-aravind-adiga",
+          "title": "The White Tiger",
+          "author": "Aravind Adiga"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -5486,6 +6724,30 @@
           "title": "Världens lyckligaste folk",
           "author": "Lena Sundström",
           "year": 2009
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-lolli-editions",
+      "publisherName": "Lolli Editions",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-leopard-skin-hat-anne-serre",
+          "title": "A Leopard-Skin Hat",
+          "author": "Anne Serre"
+        },
+        {
+          "bookId": "book-after-the-sun-jonas-eika",
+          "title": "After the Sun",
+          "author": "Jonas Eika"
+        },
+        {
+          "bookId": "book-the-employees-olga-ravn",
+          "title": "The Employees",
+          "author": "Olga Ravn"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -5705,6 +6967,30 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-solaris-books",
+      "publisherName": "Solaris Books",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-ninefox-gambit-yoon-ha-lee",
+          "title": "Ninefox Gambit",
+          "author": "Yoon Ha Lee"
+        },
+        {
+          "bookId": "book-raven-stratagem-yoon-ha-lee",
+          "title": "Raven Stratagem",
+          "author": "Yoon Ha Lee"
+        },
+        {
+          "bookId": "book-revenant-gun-yoon-ha-lee",
+          "title": "Revenant Gun",
+          "author": "Yoon Ha Lee"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-stein-and-day",
       "publisherName": "Stein & Day",
       "bookCount": 3,
@@ -5725,6 +7011,30 @@
           "title": "The Last Two to Hang",
           "author": "Elwyn Jones",
           "year": 1966
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-the-women-s-press",
+      "publisherName": "The Women's Press",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-critical-injuries-joan-barfoot",
+          "title": "Critical Injuries",
+          "author": "Joan Barfoot"
+        },
+        {
+          "bookId": "book-dogside-story-patricia-grace",
+          "title": "Dogside Story",
+          "author": "Patricia Grace"
+        },
+        {
+          "bookId": "book-the-element-of-water-stevie-davies",
+          "title": "The Element of Water",
+          "author": "Stevie Davies"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -5758,6 +7068,79 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-timescape-books",
+      "publisherName": "Timescape Books",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-courtship-rite-donald-kingsbury",
+          "title": "Courtship Rite",
+          "author": "Donald Kingsbury"
+        },
+        {
+          "bookId": "book-the-claw-of-the-conciliator-gene-wolfe",
+          "title": "The Claw of the Conciliator",
+          "author": "Gene Wolfe"
+        },
+        {
+          "bookId": "book-the-sword-of-the-lictor-gene-wolfe",
+          "title": "The Sword of the Lictor",
+          "author": "Gene Wolfe"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-tindal-street-press",
+      "publisherName": "Tindal Street Press",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-astonishing-splashes-of-colour-clare-morrall",
+          "title": "Astonishing Splashes of Colour",
+          "author": "Clare Morrall"
+        },
+        {
+          "bookId": "book-girl-in-a-blue-dress-gaynor-arnold",
+          "title": "Girl in a Blue Dress",
+          "author": "Gaynor Arnold"
+        },
+        {
+          "bookId": "book-what-was-lost-catherine-o-flynn",
+          "title": "What Was Lost",
+          "author": "Catherine O'Flynn"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-unbound",
+      "publisherName": "Unbound",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-dead-babies-and-seaside-towns-alice-jolly",
+          "title": "Dead Babies and Seaside Towns",
+          "author": "Alice Jolly",
+          "year": 2015
+        },
+        {
+          "bookId": "book-the-wake-paul-kingsnorth",
+          "title": "The Wake",
+          "author": "Paul Kingsnorth"
+        },
+        {
+          "bookId": "book-where-are-the-fellows-who-cut-the-hay-how-traditions-from-the-past-can-shape-our-future-robert-a",
+          "title": "Where Are the Fellows Who Cut the Hay? How Traditions From the Past Can Shape our Future",
+          "author": "Robert Ashton"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-university-of-kentucky-press",
       "publisherName": "University of Kentucky Press",
       "bookCount": 3,
@@ -5778,6 +7161,30 @@
           "title": "The Bubonic Plague and England: An Essay in the History of Preventive Medicine",
           "author": "Charles F. Mullett",
           "year": 1956
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-victor-gollancz-ltd",
+      "publisherName": "Victor Gollancz Ltd",
+      "bookCount": 3,
+      "sampleBooks": [
+        {
+          "bookId": "book-mona-lisa-overdrive-william-gibson",
+          "title": "Mona Lisa Overdrive",
+          "author": "William Gibson"
+        },
+        {
+          "bookId": "book-the-fountains-of-paradise-arthur-c-clarke",
+          "title": "The Fountains of Paradise",
+          "author": "Arthur C. Clarke"
+        },
+        {
+          "bookId": "book-the-ragged-astronauts-bob-shaw",
+          "title": "The Ragged Astronauts",
+          "author": "Bob Shaw"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -5917,6 +7324,63 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-angus-and-robertson",
+      "publisherName": "Angus & Robertson",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-chant-of-jimmie-blacksmith-thomas-keneally",
+          "title": "The Chant of Jimmie Blacksmith",
+          "author": "Thomas Keneally"
+        },
+        {
+          "bookId": "book-the-conjunction-terence-wheeler",
+          "title": "The Conjunction",
+          "author": "Terence Wheeler"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-arcadia",
+      "publisherName": "Arcadia",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-deposition-of-father-mcgreevy-brian-o-doherty",
+          "title": "The Deposition of Father McGreevy",
+          "author": "Brian O'Doherty"
+        },
+        {
+          "bookId": "book-the-nick-of-time-francis-king",
+          "title": "The Nick of Time",
+          "author": "Francis King"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-asimov-s-science-fiction",
+      "publisherName": "Asimov's Science Fiction",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-count-zero-william-gibson",
+          "title": "Count Zero",
+          "author": "William Gibson"
+        },
+        {
+          "bookId": "book-stations-of-the-tide-michael-swanwick",
+          "title": "Stations of the Tide",
+          "author": "Michael Swanwick"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-awa-press",
       "publisherName": "Awa Press",
       "bookCount": 2,
@@ -5932,6 +7396,25 @@
           "title": "Driving to Treblinka: A Long Search for a Lost Father",
           "author": "Diana Wichtel",
           "year": 2018
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-black-swan",
+      "publisherName": "Black Swan",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-gathering-the-water-robert-edric",
+          "title": "Gathering the Water",
+          "author": "Robert Edric"
+        },
+        {
+          "bookId": "book-peacetime-robert-edric",
+          "title": "Peacetime",
+          "author": "Robert Edric"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -5992,6 +7475,25 @@
           "title": "Rothstein: The Life, Times & Murder of the Criminal Genius Who Fixed the 1919 World Series",
           "author": "David Pietrusza",
           "year": 2003
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-chilton-company",
+      "publisherName": "Chilton Company",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-dune-frank-herbert",
+          "title": "Dune",
+          "author": "Frank Herbert"
+        },
+        {
+          "bookId": "book-the-witches-of-karres-james-h-schmitz",
+          "title": "The Witches of Karres",
+          "author": "James H. Schmitz"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -6100,6 +7602,25 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-daunt-books-originals",
+      "publisherName": "Daunt Books Originals",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-headshot-a-novel-rita-bullwinkel",
+          "title": "Headshot: A Novel",
+          "author": "Rita Bullwinkel"
+        },
+        {
+          "bookId": "book-misinterpretation-ledia-xhoga",
+          "title": "Misinterpretation",
+          "author": "Ledia Xhoga"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-david-bateman",
       "publisherName": "David Bateman",
       "bookCount": 2,
@@ -6120,20 +7641,58 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
-      "publisherId": "publisher-duckworth",
-      "publisherName": "Duckworth",
+      "publisherId": "publisher-del-rey-books-hodderscape",
+      "publisherName": "Del Rey Books/Hodderscape",
       "bookCount": 2,
       "sampleBooks": [
         {
-          "bookId": "book-cockburn-s-millennium-karl-miller",
-          "title": "Cockburn's Millennium",
-          "author": "Karl Miller",
-          "year": 1975
+          "bookId": "book-a-drop-of-corruption-robert-jackson-bennett",
+          "title": "A Drop of Corruption",
+          "author": "Robert Jackson Bennett"
         },
         {
-          "bookId": "book-wittgenstein-a-life-young-ludwig-1889-1921-brian-mcguinness",
-          "title": "Wittgenstein, A Life: Young Ludwig (1889-1921)",
-          "author": "Brian McGuinness"
+          "bookId": "book-the-tainted-cup-robert-jackson-bennett",
+          "title": "The Tainted Cup",
+          "author": "Robert Jackson Bennett"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-dewi-lewis",
+      "publisherName": "Dewi Lewis",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-industry-of-souls-martin-booth",
+          "title": "The Industry of Souls",
+          "author": "Martin Booth"
+        },
+        {
+          "bookId": "book-wolfy-and-the-strudelbakers-zvi-jagendorf",
+          "title": "Wolfy and the Strudelbakers",
+          "author": "Zvi Jagendorf"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-fig-tree",
+      "publisherName": "Fig Tree",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-radical-romance-alison-light",
+          "title": "A Radical Romance",
+          "author": "Alison Light",
+          "year": 2019
+        },
+        {
+          "bookId": "book-the-betrayal-helen-dunmore",
+          "title": "The Betrayal",
+          "author": "Helen Dunmore"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -6160,6 +7719,45 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-fleet",
+      "publisherName": "Fleet",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-hags-victoria-smith",
+          "title": "Hags",
+          "author": "Victoria Smith",
+          "year": 2023
+        },
+        {
+          "bookId": "book-this-strange-eventful-history-claire-messud",
+          "title": "This Strange Eventful History",
+          "author": "Claire Messud"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-galley-beggar",
+      "publisherName": "Galley Beggar",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-after-sappho-selby-wynn-schwartz",
+          "title": "After Sappho",
+          "author": "Selby Wynn Schwartz"
+        },
+        {
+          "bookId": "book-ducks-newburyport-lucy-ellmann",
+          "title": "Ducks, Newburyport",
+          "author": "Lucy Ellmann"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-gold-medal",
       "publisherName": "Gold Medal",
       "bookCount": 2,
@@ -6174,6 +7772,25 @@
           "title": "The Truth About Belle Gunness",
           "author": "Lillian de la Torre",
           "year": 1955
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-gollancz",
+      "publisherName": "Gollancz",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-empire-of-the-sun-j-g-ballard",
+          "title": "Empire of the Sun",
+          "author": "J. G. Ballard"
+        },
+        {
+          "bookId": "book-the-white-hotel-d-m-thomas",
+          "title": "The White Hotel",
+          "author": "D. M. Thomas"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -6305,6 +7922,25 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-harcourt-trade-publishers",
+      "publisherName": "Harcourt Trade Publishers",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-fall-of-moondust-arthur-c-clarke",
+          "title": "A Fall of Moondust",
+          "author": "Arthur C. Clarke"
+        },
+        {
+          "bookId": "book-flowers-for-algernon-daniel-keyes",
+          "title": "Flowers for Algernon",
+          "author": "Daniel Keyes"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-evidence:harperaudio",
       "publisherName": "HarperAudio",
       "bookCount": 2,
@@ -6368,6 +8004,25 @@
       "reason": "Publisher string is a broad parent or group; do not assign one imprint without book-level evidence."
     },
     {
+      "publisherId": "publisher-harpercollins-voyager",
+      "publisherName": "HarperCollins Voyager",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-storm-of-swords-george-r-r-martin",
+          "title": "A Storm of Swords",
+          "author": "George R. R. Martin"
+        },
+        {
+          "bookId": "book-blue-mars-kim-stanley-robinson",
+          "title": "Blue Mars",
+          "author": "Kim Stanley Robinson"
+        }
+      ],
+      "recommendedAction": "parent_only",
+      "reason": "Publisher string is a broad parent or group; do not assign one imprint without book-level evidence."
+    },
+    {
       "publisherId": "publisher-evidence:harperluxe",
       "publisherName": "HarperLuxe",
       "bookCount": 2,
@@ -6383,6 +8038,25 @@
           "title": "John Quincy Adams: American Visionary",
           "author": "Fred Kaplan",
           "year": 2014
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-harperprism",
+      "publisherName": "HarperPrism",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-city-on-fire-walter-jon-williams",
+          "title": "City on Fire",
+          "author": "Walter Jon Williams"
+        },
+        {
+          "bookId": "book-the-time-ships-stephen-baxter",
+          "title": "The Time Ships",
+          "author": "Stephen Baxter"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -6424,6 +8098,44 @@
           "bookId": "book-tumult-und-grazie-uber-georg-friedrich-handel-karl-heinz-ott",
           "title": "Tumult und Grazie. Über Georg Friedrich Händel",
           "author": "Karl-Heinz Ott"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-honford-star",
+      "publisherName": "Honford Star",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-cursed-bunny-bora-chung",
+          "title": "Cursed Bunny",
+          "author": "Bora Chung"
+        },
+        {
+          "bookId": "book-ninth-building-zou-jingzhi",
+          "title": "Ninth Building",
+          "author": "Zou Jingzhi"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-if",
+      "publisherName": "If",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-skylark-duquesne-edward-e-smith",
+          "title": "Skylark DuQuesne",
+          "author": "Edward E. Smith"
+        },
+        {
+          "bookId": "book-the-moon-is-a-harsh-mistress-robert-a-heinlein",
+          "title": "The Moon Is a Harsh Mistress",
+          "author": "Robert A. Heinlein"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -6546,6 +8258,45 @@
           "title": "The Curve of Binding Energy",
           "author": "John McPhee",
           "year": 1974
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-evidence:macmillan orm",
+      "publisherName": "Macmillan + ORM",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-burning-man-the-trials-of-d-h-lawrence-frances-wilson",
+          "title": "Burning Man: The Trials of D. H. Lawrence",
+          "author": "Frances Wilson",
+          "year": 2021
+        },
+        {
+          "bookId": "book-making-waves-mario-vargas-llosa",
+          "title": "Making Waves",
+          "author": "Mario Vargas Llosa"
+        }
+      ],
+      "recommendedAction": "parent_only",
+      "reason": "Publisher string is a broad parent or group; do not assign one imprint without book-level evidence."
+    },
+    {
+      "publisherId": "publisher-mantle",
+      "publisherName": "Mantle",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-almost-english-charlotte-mendelson",
+          "title": "Almost English",
+          "author": "Charlotte Mendelson"
+        },
+        {
+          "bookId": "book-james-percival-everett",
+          "title": "James",
+          "author": "Percival Everett"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -6759,26 +8510,6 @@
       "reason": "Publisher string is a broad parent or group; do not assign one imprint without book-level evidence."
     },
     {
-      "publisherId": "publisher-evidence:penguin uk",
-      "publisherName": "Penguin UK",
-      "bookCount": 2,
-      "sampleBooks": [
-        {
-          "bookId": "book-alexander-the-great-robin-lane-fox",
-          "title": "Alexander The Great",
-          "author": "Robin Lane Fox"
-        },
-        {
-          "bookId": "book-the-crocodile-by-the-door-the-story-of-a-house-a-farm-and-a-family-selina-guinness",
-          "title": "The Crocodile by the Door: The Story of a House, a Farm and a Family",
-          "author": "Selina Guinness",
-          "year": 2012
-        }
-      ],
-      "recommendedAction": "add_imprint_mapping",
-      "reason": "Repeated specific publisher/imprint string."
-    },
-    {
       "publisherId": "publisher-evidence:penguin usa",
       "publisherName": "Penguin USA, Inc.",
       "bookCount": 2,
@@ -6946,6 +8677,25 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-roc-books",
+      "publisherName": "Roc Books",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-skin-game-jim-butcher",
+          "title": "Skin Game",
+          "author": "Jim Butcher"
+        },
+        {
+          "bookId": "book-the-cinder-spires-the-aeronaut-s-windlass-jim-butcher",
+          "title": "The Cinder Spires: The Aeronaut's Windlass",
+          "author": "Jim Butcher"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-ron-sang-publications",
       "publisherName": "Ron Sang Publications",
       "bookCount": 2,
@@ -6980,6 +8730,45 @@
           "title": "The Rough Guide to The Future",
           "author": "Jon Turney",
           "year": 2010
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-sandstone-press",
+      "publisherName": "Sandstone Press",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-celestial-bodies-jokha-alharthi",
+          "title": "Celestial Bodies",
+          "author": "Jokha Alharthi"
+        },
+        {
+          "bookId": "book-the-marrying-of-chani-kaufman-eve-harris",
+          "title": "The Marrying of Chani Kaufman",
+          "author": "Eve Harris"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-saraband",
+      "publisherName": "Saraband",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-case-study-graeme-macrae-burnet",
+          "title": "Case Study",
+          "author": "Graeme Macrae Burnet"
+        },
+        {
+          "bookId": "book-skylarks-with-rosie-stephen-moss",
+          "title": "Skylarks with Rosie",
+          "author": "Stephen Moss",
+          "year": 2022
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -7022,6 +8811,25 @@
           "title": "Lioness: Golda Meir and the Nation of Israel",
           "author": "Francine Klagsbrun",
           "year": 2017
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-scribe-uk",
+      "publisherName": "Scribe UK",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-nights-are-quiet-in-tehran-shida-bazyar",
+          "title": "The Nights Are Quiet in Tehran",
+          "author": "Shida Bazyar"
+        },
+        {
+          "bookId": "book-the-remembered-soldier-anjet-daanje",
+          "title": "The Remembered Soldier",
+          "author": "Anjet Daanje"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -7171,6 +8979,25 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-tuskar-rock-press",
+      "publisherName": "Tuskar Rock Press",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-like-a-fading-shadow-antonio-munoz-molina",
+          "title": "Like a Fading Shadow",
+          "author": "Antonio Muñoz Molina"
+        },
+        {
+          "bookId": "book-the-world-goes-on-laszlo-krasznahorkai",
+          "title": "The World Goes On",
+          "author": "László Krasznahorkai"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-ullstein",
       "publisherName": "Ullstein",
       "bookCount": 2,
@@ -7186,26 +9013,6 @@
           "title": "Erzählende Affen. Mythen, Lügen, Utopien – Wie Geschichten unser Leben bestimmen",
           "author": "Samira El Ouassil, Friedemann Karig",
           "year": 2021
-        }
-      ],
-      "recommendedAction": "add_imprint_mapping",
-      "reason": "Repeated specific publisher/imprint string."
-    },
-    {
-      "publisherId": "publisher-unbound",
-      "publisherName": "Unbound",
-      "bookCount": 2,
-      "sampleBooks": [
-        {
-          "bookId": "book-dead-babies-and-seaside-towns-alice-jolly",
-          "title": "Dead Babies and Seaside Towns",
-          "author": "Alice Jolly",
-          "year": 2015
-        },
-        {
-          "bookId": "book-where-are-the-fellows-who-cut-the-hay-how-traditions-from-the-past-can-shape-our-future-robert-a",
-          "title": "Where Are the Fellows Who Cut the Hay? How Traditions From the Past Can Shape our Future",
-          "author": "Robert Ashton"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -7273,6 +9080,25 @@
       "reason": "Repeated specific publisher/imprint string."
     },
     {
+      "publisherId": "publisher-voyager-books",
+      "publisherName": "Voyager Books",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-feast-for-crows-george-r-r-martin",
+          "title": "A Feast for Crows",
+          "author": "George R. R. Martin"
+        },
+        {
+          "bookId": "book-his-majesty-s-dragon-naomi-novik",
+          "title": "His Majesty's Dragon",
+          "author": "Naomi Novik"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
       "publisherId": "publisher-w-w-norton-and-company-liveright",
       "publisherName": "W.W. Norton & Company - Liveright",
       "bookCount": 2,
@@ -7288,6 +9114,44 @@
           "title": "Tinderbox: The Untold Story of the Up Stairs Lounge Fire and the Rise of Gay Liberation",
           "author": "Robert W. Fieseler",
           "year": 2018
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-warner-questar",
+      "publisherName": "Warner Questar",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-queen-of-angels-greg-bear",
+          "title": "Queen of Angels",
+          "author": "Greg Bear"
+        },
+        {
+          "bookId": "book-the-summer-queen-joan-d-vinge",
+          "title": "The Summer Queen",
+          "author": "Joan D. Vinge"
+        }
+      ],
+      "recommendedAction": "add_imprint_mapping",
+      "reason": "Repeated specific publisher/imprint string."
+    },
+    {
+      "publisherId": "publisher-world-editions",
+      "publisherName": "World Editions",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-summer-brother-jaap-robben",
+          "title": "Summer Brother",
+          "author": "Jaap Robben"
+        },
+        {
+          "bookId": "book-the-gospel-according-to-the-new-world-maryse-conde",
+          "title": "The Gospel According to the New World",
+          "author": "Maryse Condé"
         }
       ],
       "recommendedAction": "add_imprint_mapping",
@@ -7565,6 +9429,20 @@
       "reason": "Only one book currently uses this publisher string."
     },
     {
+      "publisherId": "publisher-ace-books-putnam-publishing-group",
+      "publisherName": "Ace Books/Putnam Publishing Group",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-steel-beach-john-varley",
+          "title": "Steel Beach",
+          "author": "John Varley"
+        }
+      ],
+      "recommendedAction": "manual_book_review",
+      "reason": "Only one book currently uses this publisher string."
+    },
+    {
       "publisherId": "publisher-evidence:addison wesley",
       "publisherName": "Addison Wesley Publishing Company",
       "bookCount": 1,
@@ -7727,6 +9605,20 @@
       "reason": "Only one book currently uses this publisher string."
     },
     {
+      "publisherId": "publisher-allen-and-unwin",
+      "publisherName": "Allen & Unwin",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-slap-christos-tsiolkas",
+          "title": "The Slap",
+          "author": "Christos Tsiolkas"
+        }
+      ],
+      "recommendedAction": "manual_book_review",
+      "reason": "Only one book currently uses this publisher string."
+    },
+    {
       "publisherId": "publisher-evidence:allen lane uk basic books us",
       "publisherName": "Allen Lane (UK); Basic Books (US)",
       "bookCount": 1,
@@ -7751,21 +9643,6 @@
           "title": "The Sirens of Mars: Searching for Life on Another World",
           "author": "Sarah Stewart Johnson",
           "year": 2020
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:allen lane uk penguin books us",
-      "publisherName": "Allen Lane (UK); Penguin Books (US)",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-plutocrats-the-rise-of-the-new-global-super-rich-and-the-fall-of-everyone-else-chrystia-freeland",
-          "title": "Plutocrats: The Rise of the New Global Super-Rich and the Fall of Everyone Else",
-          "author": "Chrystia Freeland",
-          "year": 2012
         }
       ],
       "recommendedAction": "manual_book_review",
@@ -7817,21 +9694,6 @@
       "reason": "Only one book currently uses this publisher string."
     },
     {
-      "publisherId": "publisher-evidence:allen lane doubleday penguin random house",
-      "publisherName": "Allen Lane, Doubleday, Penguin Random House",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-red-famine-stalin-s-war-on-ukraine-anne-applebaum",
-          "title": "Red Famine: Stalin's War on Ukraine",
-          "author": "Anne Applebaum",
-          "year": 2017
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
       "publisherId": "publisher-evidence:allen lane london",
       "publisherName": "Allen Lane, London",
       "bookCount": 1,
@@ -7862,1049 +9724,14 @@
       "reason": "Only one book currently uses this publisher string."
     },
     {
-      "publisherId": "publisher-amazon-publishing-new-harvest",
-      "publisherName": "Amazon Publishing - New Harvest",
+      "publisherId": "publisher-amazing-stories",
+      "publisherName": "Amazing Stories",
       "bookCount": 1,
       "sampleBooks": [
         {
-          "bookId": "book-the-mad-sculptor-the-maniac-the-model-and-the-murder-that-shook-the-nation-harold-schechter",
-          "title": "The Mad Sculptor: The Maniac, the Model, and the Murder That Shook the Nation",
-          "author": "Harold Schechter",
-          "year": 2014
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:american political biography",
-      "publisherName": "American Political Biography Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-james-madison-a-biography-ralph-ketcham",
-          "title": "James Madison: A Biography",
-          "author": "Ralph Ketcham"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-apollo",
-      "publisherName": "Apollo",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-henry-v-the-astonishing-rise-of-england-s-greatest-warrior-king-dan-jones",
-          "title": "Henry V: The Astonishing Rise of England’s Greatest Warrior King",
-          "author": "Dan Jones",
-          "year": 2024
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-appell-forlag",
-      "publisherName": "Appell förlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-oland-sveriges-glomda-hollywoodstjarna-kim-khavar-fahlstedt",
-          "title": "Oland. Sveriges glömda Hollywoodstjärna",
-          "author": "Kim Khavar Fahlstedt"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-arabic-literary-thought",
-      "publisherName": "Arabic Literary Thought",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-al-fikr-al-adabi-al-arabi-said-yaktine",
-          "title": "Al-Fikr al-Adabi al-‘Arabi",
-          "author": "Said Yaktine"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:arcade",
-      "publisherName": "Arcade Publishing",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-under-the-eye-of-the-clock-christopher-nolan",
-          "title": "Under the Eye of the Clock",
-          "author": "Christopher Nolan"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:arcadia",
-      "publisherName": "Arcadia Publishing",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-love-and-industry-a-midwestern-workbook-sonya-huber",
-          "title": "Love and Industry: A Midwestern Workbook",
-          "author": "Sonya Huber",
-          "year": 2023
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:architect p",
-      "publisherName": "Architect. P",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-design-for-independent-living-the-environment-and-physically-disabled-people-raymond-lifchez-and",
-          "title": "Design for Independent Living: The Environment and Physically Disabled People",
-          "author": "Raymond Lifchez, Barbara Winslow",
-          "year": 1979
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-arena",
-      "publisherName": "Arena",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-sverige-och-forintelsen-ingvar-svanberg-and-mattias-tyden",
-          "title": "Sverige och Förintelsen",
-          "author": "Ingvar Svanberg, Mattias Tydén"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:ariel",
-      "publisherName": "Ariel",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-son-of-the-morning-star-custer-and-the-little-big-horn-evan-connell",
-          "title": "Son of the Morning Star: Custer and the Little Big Horn",
-          "author": "Evan Connell",
-          "year": 1984
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:arsenal pulp",
-      "publisherName": "Arsenal Pulp Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-rebent-sinner-ivan-coyote",
-          "title": "Rebent Sinner",
-          "author": "Ivan Coyote",
-          "year": 2019
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-artisan-books",
-      "publisherName": "Artisan Books",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-buttermilk-graffiti-a-chef-s-journey-to-discover-america-s-new-melting-pot-cuisine-edward-lee",
-          "title": "Buttermilk Graffiti: A Chef's Journey to Discover America's New Melting-Pot Cuisine",
-          "author": "Edward Lee",
-          "year": 2018
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-aschehoug",
-      "publisherName": "Aschehoug",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-morfar-hitler-og-jeg-ida-jackson",
-          "title": "Morfar, Hitler og jeg",
-          "author": "Ida Jackson"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:atlanta ga cherokee",
-      "publisherName": "Atlanta, Ga. : Cherokee Publishing Company",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-history-of-the-american-frontier-frederic-l-paxson",
-          "title": "History of the American Frontier",
-          "author": "Frederic L. Paxson",
-          "year": 1924
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-atlantic",
-      "publisherName": "Atlantic",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-a-dominant-character-the-radical-science-and-restless-politics-of-j-b-s-haldane-samanth-subraman",
-          "title": "A Dominant Character: The Radical Science and Restless Politics of J.B.S Haldane",
-          "author": "Samanth Subramanian",
-          "year": 2022
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:atlantic",
-      "publisherName": "Atlantic",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-blood-knots-on-fathers-friendship-and-fishing-luke-jennings",
-          "title": "Blood Knots: On Fathers, Friendship and Fishing",
-          "author": "Luke Jennings",
-          "year": 2010
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-atlantic-monthly-grove",
-      "publisherName": "Atlantic Monthly/Grove",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-lindbergh-the-crime-noel-behn",
-          "title": "Lindbergh: The Crime",
-          "author": "Noel Behn",
-          "year": 1994
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:atria books",
-      "publisherName": "Atria Books",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-saving-us-a-climate-scientist-s-case-for-hope-and-healing-in-a-divided-world-katharine-hayhoe",
-          "title": "Saving Us: A Climate Scientist's Case for Hope and Healing in a Divided World",
-          "author": "Katharine Hayhoe",
-          "year": 2022
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:auckland university",
-      "publisherName": "Auckland University Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-tears-of-rangi-experiments-across-worlds-anne-salmond",
-          "title": "Tears of Rangi: Experiments Across Worlds",
-          "author": "Anne Salmond",
-          "year": 2017
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-aufbau-verlag",
-      "publisherName": "Aufbau Verlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-der-letzte-kommunist-das-traumhafte-leben-des-ronald-m-schernikau-matthias-frings",
-          "title": "Der letzte Kommunist. Das traumhafte Leben des Ronald M. Schernikau",
-          "author": "Matthias Frings"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-aurum-press",
-      "publisherName": "Aurum Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-man-who-went-into-the-west-the-life-of-r-s-thomas-byron-rogers",
-          "title": "The Man Who Went into the West: The Life of R.S. Thomas",
-          "author": "Byron Rogers",
-          "year": 2006
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:autumn house",
-      "publisherName": "Autumn House Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-otherwise-essays-julie-marie-wade",
-          "title": "Otherwise: Essays",
-          "author": "Julie Marie Wade",
-          "year": 2023
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-avant-verlag",
-      "publisherName": "avant-Verlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-rude-girl-birgit-weyhe",
-          "title": "Rude Girl",
-          "author": "Birgit Weyhe",
-          "year": 2022
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:b blackwell",
-      "publisherName": "B. Blackwell",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-young-hemingway-michael-s-reynolds",
-          "title": "The Young Hemingway",
-          "author": "Michael S. Reynolds",
-          "year": 1986
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:bantam doubleday dell",
-      "publisherName": "Bantam Doubleday Dell",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-jean-renoir-the-world-of-his-films-leo-braudy",
-          "title": "Jean Renoir: The World of His Films",
-          "author": "Leo Braudy",
-          "year": 1972
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:bantam doubleday dell group",
-      "publisherName": "Bantam Doubleday Dell Publishing Group",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-pritikin-program-for-diet-and-exercise-nathan-pritikin-with-patrick-m-mcgrady",
-          "title": "The Pritikin Program for Diet and Exercise",
-          "author": "Nathan Pritikin with Patrick M. McGrady",
-          "year": 1979
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:bantam spectra",
-      "publisherName": "Bantam Spectra",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-universe-in-a-nutshell-stephen-hawking",
-          "title": "The Universe in a Nutshell",
-          "author": "Stephen Hawking",
-          "year": 2000
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:barnes noble books",
-      "publisherName": "Barnes & Noble Books",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-damnable-question-a-study-in-anglo-irish-relations-george-dangerfield",
-          "title": "The Damnable Question: A Study in Anglo-Irish Relations",
-          "author": "George Dangerfield",
-          "year": 1976
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:barrie jenkins",
-      "publisherName": "Barrie & Jenkins",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-vichy-france-old-guard-and-new-order-1940-1944-robert-o-paxton",
-          "title": "Vichy France: Old Guard and New Order, 1940–1944",
-          "author": "Robert O. Paxton",
-          "year": 1972
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:bbc books",
-      "publisherName": "BBC Books",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-rough-crossings-britain-the-slaves-and-the-american-revolution-simon-schama",
-          "title": "Rough Crossings: Britain, the Slaves and the American Revolution",
-          "author": "Simon Schama",
-          "year": 2005
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-beechtree-books-morrow",
-      "publisherName": "Beechtree Books/Morrow",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-talked-to-death-stephen-singular",
-          "title": "Talked to Death",
-          "author": "Stephen Singular",
-          "year": 1987
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-belnkap-press-of-harvard-university-press",
-      "publisherName": "Belnkap Press of Harvard University Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-minority-rights-revolution-john-d-skrentny",
-          "title": "The Minority Rights Revolution",
-          "author": "John D. Skrentny",
-          "year": 2002
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-berenberg",
-      "publisherName": "Berenberg",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-am-rande-der-gluckseligkeit-uber-den-strand-bettina-baltschev",
-          "title": "Am Rande der Glückseligkeit. Über den Strand",
-          "author": "Bettina Baltschev",
-          "year": 2021
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-berenberg-verlag",
-      "publisherName": "Berenberg Verlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-bitteres-blau-neapel-und-seine-gesichter-maike-albath",
-          "title": "Bitteres Blau. Neapel und seine Gesichter",
-          "author": "Maike Albath"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:bibliobazaar",
-      "publisherName": "BiblioBazaar",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-flowering-of-new-england-1815-1865-van-wyck-brooks",
-          "title": "The Flowering of New England: 1815–1865",
-          "author": "Van Wyck Brooks",
-          "year": 1936
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bio-and-fokus-forlag",
-      "publisherName": "Bio & Fokus Förlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-arktis-liv-i-en-varld-av-is-och-sno-felix-heintzenberg-and-ole-j-rgen-liodden",
-          "title": "Arktis. Liv i en värld av is och snö",
-          "author": "Felix Heintzenberg, Ole Jørgen Liodden"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-black-cat",
-      "publisherName": "Black Cat",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-recognizing-the-stranger-on-palestine-and-narrative-isabella-hammad",
-          "title": "Recognizing the Stranger: On Palestine and Narrative",
-          "author": "Isabella Hammad",
-          "year": 2024
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:black swan",
-      "publisherName": "Black Swan",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-madness-of-adam-and-eve-did-schizophrenia-shape-humanity-david-horrobin",
-          "title": "The Madness of Adam and Eve: Did Schizophrenia Shape Humanity?",
-          "author": "David Horrobin",
-          "year": 2002
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-blessing-verlag",
-      "publisherName": "Blessing Verlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-payback-warum-wir-im-informationszeitalter-gezwungen-sind-zu-tun-was-wir-nicht-tun-wollen-und-wi",
-          "title": "Payback: Warum wir im Informationszeitalter gezwungen sind zu tun, was wir nicht tun wollen, und wie wir die Kontrolle über unser Denken zurückgewinnen",
-          "author": "Frank Schirrmacher",
-          "year": 2009
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:bloomsbury pub",
-      "publisherName": "Bloomsbury Pub.",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-librettist-of-venice-the-remarkable-life-of-lorenzo-da-ponte-rodney-bolt",
-          "title": "The Librettist of Venice: The Remarkable Life of Lorenzo Da Ponte",
-          "author": "Rodney Bolt",
-          "year": 2006
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:bloomsbury uk",
-      "publisherName": "Bloomsbury UK",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-anatomy-of-a-moment-thirty-five-minutes-in-history-and-imagination-javier-cercas",
-          "title": "The Anatomy of a Moment: Thirty-Five Minutes in History and Imagination",
-          "author": "Javier Cercas",
-          "year": 2011
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bloomsbury-uk-yale-university-press-us",
-      "publisherName": "Bloomsbury UK / Yale University Press US",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-citizen-emperor-napoleon-in-power-1799-1815-philip-dwyer",
-          "title": "Citizen Emperor: Napoleon in Power 1799-1815",
-          "author": "Philip Dwyer",
-          "year": 2013
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bokforlaget-atlantis",
-      "publisherName": "Bokförlaget Atlantis",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-gyllene-applen-gunnar-broberg",
-          "title": "Gyllene äpplen",
-          "author": "Gunnar Broberg",
-          "year": 1991
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bokforlaget-atlas",
-      "publisherName": "Bokförlaget Atlas",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-knark-en-svensk-historia-magnus-linton",
-          "title": "Knark. En svensk historia",
-          "author": "Magnus Linton"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bokforlaget-faethon",
-      "publisherName": "Bokförlaget Faethon",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-varldens-yttersta-platser-judiska-spar-peter-handberg",
-          "title": "Världens yttersta platser. Judiska spår",
-          "author": "Peter Handberg",
-          "year": 2019
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bokforlaget-forum",
-      "publisherName": "Bokförlaget Forum",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-alskade-bror-en-rapport-fran-gangvaldets-sverige-lisa-dos-santos",
-          "title": "Älskade bror. En rapport från gängvåldets Sverige",
-          "author": "Lisa dos Santos",
-          "year": 2023
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bokforlaget-stolpe",
-      "publisherName": "Bokförlaget Stolpe",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-skogen-i-folktro-sagner-och-sagor-tora-wall",
-          "title": "Skogen. I folktro, sägner och sagor",
-          "author": "Tora Wall"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bonnier",
-      "publisherName": "Bonnier",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-litteraturens-ortagardsmastare-karl-otto-bonnier-och-hans-tid-per-gedin",
-          "title": "Litteraturens örtagårdsmästare. Karl Otto Bonnier och hans tid",
-          "author": "Per Gedin"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-books-on-tape",
-      "publisherName": "Books On Tape",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-all-god-s-dangers-the-life-of-nate-shaw-theodore-rosengarten",
-          "title": "All God's Dangers: The Life of Nate Shaw",
-          "author": "Theodore Rosengarten",
-          "year": 1974
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:brandeis university",
-      "publisherName": "Brandeis University Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-nearest-thing-to-life-james-wood",
-          "title": "The Nearest Thing to Life",
-          "author": "James Wood",
-          "year": 2015
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-brazen",
-      "publisherName": "Brazen",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-strong-female-character-fern-brady",
-          "title": "Strong Female Character",
-          "author": "Fern Brady",
-          "year": 2023
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-brill",
-      "publisherName": "Brill",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-arab-literature-in-southeast-asia-in-the-seventeenth-and-eighteenth-centuries-andrew-peacock",
-          "title": "Arab Literature in Southeast Asia in the Seventeenth and Eighteenth Centuries",
-          "author": "Andrew Peacock"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:british museum",
-      "publisherName": "BRITISH MUSEUM PRESS",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-rome-before-avignon-robert-brentano",
-          "title": "Rome Before Avignon",
-          "author": "Robert Brentano",
-          "year": 1974
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-btb-verlag",
-      "publisherName": "btb Verlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-die-schonheit-der-differenz-miteinander-anders-denken-hadija-haruna-oelker",
-          "title": "Die Schönheit der Differenz: Miteinander anders denken",
-          "author": "Hadija Haruna-Oelker",
-          "year": 2022
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:burnett books",
-      "publisherName": "Burnett Books",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-freud-biologist-of-the-mind-beyond-the-psychoanalytic-legend-frank-j-sulloway",
-          "title": "Freud, Biologist of the Mind: Beyond the Psychoanalytic Legend",
-          "author": "Frank J. Sulloway",
-          "year": 1979
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-bwx",
-      "publisherName": "BWX",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-handboek-ans-westra-photographs-luit-bieringa",
-          "title": "Handboek: Ans Westra Photographs",
-          "author": "Luit Bieringa"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:c scribner s",
-      "publisherName": "C. Scribner's",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-man-who-knew-infinity-a-life-of-the-genius-ramanujan-robert-kanigel",
-          "title": "The Man Who Knew Infinity: A Life of the Genius Ramanujan",
-          "author": "Robert Kanigel",
-          "year": 1992
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:canongate",
-      "publisherName": "Canongate",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-lonely-city-adventures-in-the-art-of-being-alone-olivia-laing",
-          "title": "The Lonely City: Adventures in the Art of Being Alone",
-          "author": "Olivia Laing",
-          "year": 2016
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-canongate",
-      "publisherName": "Canongate",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-outrun-amy-liptrot",
-          "title": "The Outrun",
-          "author": "Amy Liptrot",
-          "year": 2015
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:capitan swing",
-      "publisherName": "Capitán Swing",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-glass-universe-how-the-ladies-of-the-harvard-observatory-took-the-measure-of-the-stars-dava-",
-          "title": "The Glass Universe: How the Ladies of the Harvard Observatory Took the Measure of the Stars",
-          "author": "Dava Sobel",
-          "year": 2016
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-carl-hanser",
-      "publisherName": "Carl Hanser",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-fluchtpunkte-der-erinnerung-uber-die-gegenwart-von-holocaust-und-kolonialismus-natan-sznaider",
-          "title": "Fluchtpunkte der Erinnerung. Über die Gegenwart von Holocaust und Kolonialismus",
-          "author": "Natan Sznaider",
-          "year": 2022
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:carl hanser verlag",
-      "publisherName": "Carl Hanser Verlag",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-schiller-oder-die-erfindung-des-deutschen-idealismus-rudiger-safranski",
-          "title": "Schiller oder Die Erfindung des deutschen Idealismus",
-          "author": "Rüdiger Safranski",
-          "year": 2007
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-celadon-books",
-      "publisherName": "Celadon Books",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-last-call-a-true-story-of-love-lust-and-murder-in-queer-new-york-elon-green",
-          "title": "Last Call: A True Story of Love, Lust, and Murder in Queer New York",
-          "author": "Elon Green",
-          "year": 2021
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:celadon books",
-      "publisherName": "Celadon Books",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-viral-underclass-the-human-toll-when-inequality-and-disease-collide-steven-thrasher",
-          "title": "The Viral Underclass: The Human Toll When Inequality and Disease Collide",
-          "author": "Steven Thrasher",
-          "year": 2024
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:center point",
-      "publisherName": "Center Point",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-there-will-be-no-miracles-here-casey-gerald",
-          "title": "There Will Be No Miracles Here",
-          "author": "Casey Gerald",
-          "year": 2018
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-ch-links",
-      "publisherName": "Ch. Links",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-der-grune-krieg-wie-in-afrika-die-natur-auf-kosten-der-menschen-geschutzt-wird-und-was-der-weste",
-          "title": "Der grüne Krieg. Wie in Afrika die Natur auf Kosten der Menschen geschützt wird - und was der Westen damit zu tun hat",
-          "author": "Simone Schlindwein"
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:charnwood",
-      "publisherName": "Charnwood",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-music-room-william-fiennes",
-          "title": "The Music Room",
-          "author": "William Fiennes",
-          "year": 2010
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:chatto windus uk other us",
-      "publisherName": "Chatto & Windus (UK); Other Press (US)",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-how-to-live-a-life-of-montaigne-in-one-question-and-twenty-attempts-at-an-answer-sarah-bakewell",
-          "title": "How to Live: A Life of Montaigne in One Question and Twenty Attempts at An Answer",
-          "author": "Sarah Bakewell",
-          "year": 2011
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-chilton",
-      "publisherName": "Chilton",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-overbury-affair-miriam-allen-deford",
-          "title": "The Overbury Affair",
-          "author": "Miriam Allen deFord",
-          "year": 1960
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-evidence:chivers",
-      "publisherName": "Chivers Press",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-the-six-wives-of-henry-viii-antonia-fraser",
-          "title": "The Six Wives of Henry VIII",
-          "author": "Antonia Fraser",
-          "year": 1992
-        }
-      ],
-      "recommendedAction": "manual_book_review",
-      "reason": "Only one book currently uses this publisher string."
-    },
-    {
-      "publisherId": "publisher-christchurch-art-gallery",
-      "publisherName": "Christchurch Art Gallery",
-      "bookCount": 1,
-      "sampleBooks": [
-        {
-          "bookId": "book-bill-hammond-jingle-jangle-morning-jennifer-hay-and-ron-brownson-and-chris-knox-and-laurence-abe",
-          "title": "Bill Hammond: Jingle Jangle Morning",
-          "author": "Jennifer Hay, Ron Brownson, Chris Knox, Laurence Aberhart; designed by Aaron Beehre"
+          "bookId": "book-the-lathe-of-heaven-ursula-k-le-guin",
+          "title": "The Lathe of Heaven",
+          "author": "Ursula K. Le Guin"
         }
       ],
       "recommendedAction": "manual_book_review",

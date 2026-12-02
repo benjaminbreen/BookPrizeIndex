@@ -1,14 +1,78 @@
 {
-  "generatedAt": "2026-08-20T21:36:30.821Z",
-  "totalBooks": 9501,
-  "candidateGroups": 10,
-  "candidateBooks": 20,
+  "generatedAt": "2026-12-02T11:39:16.983Z",
+  "totalBooks": 14168,
+  "candidateGroups": 11,
+  "candidateBooks": 22,
   "unresolvedGroups": 0,
   "unresolvedBooks": 0,
   "actionSummary": {
-    "ignore": 10
+    "ignore": 11
   },
   "groups": [
+    {
+      "action": "ignore",
+      "confidence": "high",
+      "reason": "Reviewed as distinct works: Separate volumes (Book I vs Book III) in Solvej Balle's seven-volume On the Calculation of Volume fiction sequence.",
+      "recommendedCanonicalBookId": "book-on-the-calculation-of-volume-book-iii-solvej-balle",
+      "score": 0.95,
+      "books": [
+        {
+          "id": "book-on-the-calculation-of-volume-i-solvej-balle",
+          "title": "On the Calculation of Volume I",
+          "authors": [
+            "Solvej Balle"
+          ],
+          "publicationYear": 2024,
+          "isbn13": [
+            "9780811237253"
+          ],
+          "publisherId": "publisher-faber-and-faber",
+          "imprintId": "imprint-faber-and-faber",
+          "sourceCount": 5,
+          "appearanceCount": 1,
+          "awards": [
+            {
+              "awardId": "award-international-booker-prize",
+              "awardName": "International Booker Prize",
+              "year": 2025,
+              "status": "shortlist"
+            }
+          ],
+          "completenessScore": 7
+        },
+        {
+          "id": "book-on-the-calculation-of-volume-book-iii-solvej-balle",
+          "title": "On the Calculation of Volume (Book III)",
+          "authors": [
+            "Solvej Balle"
+          ],
+          "isbn13": [],
+          "sourceCount": 1,
+          "appearanceCount": 1,
+          "awards": [
+            {
+              "awardId": "award-national-book-critics-circle-award-for-fiction",
+              "awardName": "National Book Critics Circle Award for Fiction",
+              "year": 2025,
+              "status": "finalist"
+            }
+          ],
+          "completenessScore": 0
+        }
+      ],
+      "pairSignals": [
+        {
+          "bookIds": [
+            "book-on-the-calculation-of-volume-book-iii-solvej-balle",
+            "book-on-the-calculation-of-volume-i-solvej-balle"
+          ],
+          "titleSimilarity": 1,
+          "authorSimilarity": 1,
+          "sharedIsbn": false,
+          "sharedTitlePrefix": false
+        }
+      ]
+    },
     {
       "action": "ignore",
       "confidence": "high",
@@ -196,7 +260,7 @@
           ],
           "publisherId": "publisher-penguin-random-house",
           "imprintId": "imprint-vintage-books",
-          "sourceCount": 4,
+          "sourceCount": 5,
           "appearanceCount": 1,
           "awards": [
             {
@@ -408,10 +472,12 @@
             "Leon Edel"
           ],
           "publicationYear": 1985,
-          "isbn13": [],
+          "isbn13": [
+            "9780060154592"
+          ],
           "publisherId": "publisher-harpercollins",
           "imprintId": "imprint-harper-and-row",
-          "sourceCount": 4,
+          "sourceCount": 5,
           "appearanceCount": 1,
           "awards": [
             {
@@ -421,7 +487,7 @@
               "status": "winner"
             }
           ],
-          "completenessScore": 7
+          "completenessScore": 8
         }
       ],
       "pairSignals": [
@@ -698,6 +764,30 @@
       "score": 0.55,
       "books": [
         {
+          "id": "book-lloyd-george-from-peace-to-war-1912-1916-john-grigg",
+          "title": "Lloyd George: From Peace to War, 1912-1916",
+          "authors": [
+            "John Grigg"
+          ],
+          "publicationYear": 1985,
+          "isbn13": [
+            "9780413466600"
+          ],
+          "publisherId": "publisher-methuen-publishing",
+          "imprintId": "imprint-methuen",
+          "sourceCount": 5,
+          "appearanceCount": 1,
+          "awards": [
+            {
+              "awardId": "award-wolfson-history-prize",
+              "awardName": "Wolfson History Prize",
+              "year": 1985,
+              "status": "winner"
+            }
+          ],
+          "completenessScore": 8
+        },
+        {
           "id": "book-lloyd-george-the-people-s-champion-john-grigg",
           "title": "Lloyd George: The People's Champion",
           "authors": [
@@ -715,28 +805,6 @@
               "awardId": "award-costa-book-awards-biography",
               "awardName": "Costa Book Awards: Biography",
               "year": 1978,
-              "status": "winner"
-            }
-          ],
-          "completenessScore": 7
-        },
-        {
-          "id": "book-lloyd-george-from-peace-to-war-1912-1916-john-grigg",
-          "title": "Lloyd George: From Peace to War, 1912-1916",
-          "authors": [
-            "John Grigg"
-          ],
-          "publicationYear": 1985,
-          "isbn13": [],
-          "publisherId": "publisher-methuen-publishing",
-          "imprintId": "imprint-methuen",
-          "sourceCount": 4,
-          "appearanceCount": 1,
-          "awards": [
-            {
-              "awardId": "award-wolfson-history-prize",
-              "awardName": "Wolfson History Prize",
-              "year": 1985,
               "status": "winner"
             }
           ],
