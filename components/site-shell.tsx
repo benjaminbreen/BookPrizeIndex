@@ -8,6 +8,7 @@ import {
   getSavedLibraryCounts,
   SAVED_LIBRARY_CHANGED_EVENT,
 } from "@/lib/saved-semantic-lists";
+import { MadeBy } from "@/components/made-by";
 import { DONATE_URL, MANAGE_SUPPORT_URL, MONTHLY_SUPPORT_LABEL, MONTHLY_SUPPORT_URL, NEWSLETTER_URL } from "@/lib/support-links";
 
 const navItems = [
@@ -291,6 +292,7 @@ function SiteFooter() {
             A searchable index of award-winning books, built to make literary prize records open, discoverable, and
             useful to readers, researchers, librarians, and publishers.
           </p>
+          <MadeBy className="mt-6" />
         </div>
 
         <FooterColumn

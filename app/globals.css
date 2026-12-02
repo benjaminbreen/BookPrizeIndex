@@ -10063,3 +10063,54 @@ a.fun-idea-card:focus-visible {
     animation: none;
   }
 }
+
+/* "Made by Benjamin Breen": the byline shared across his projects. */
+.made-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.made-by-name {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.made-by-name:hover {
+  text-decoration-color: var(--accent);
+}
+
+.made-by-badge {
+  display: inline-grid;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 2px 6px color-mix(in srgb, var(--ink) 12%, transparent);
+  transition: transform 200ms ease;
+}
+
+.made-by-badge:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.made-by-badge img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .made-by-badge {
+    transition: none;
+  }
+
+  .made-by-badge:hover {
+    transform: none;
+  }
+}
