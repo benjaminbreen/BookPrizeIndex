@@ -8,7 +8,7 @@ import {
   getSavedLibraryCounts,
   SAVED_LIBRARY_CHANGED_EVENT,
 } from "@/lib/saved-semantic-lists";
-import { DONATE_URL, MONTHLY_SUPPORT_LABEL, MONTHLY_SUPPORT_URL, NEWSLETTER_URL } from "@/lib/support-links";
+import { DONATE_URL, MANAGE_SUPPORT_URL, MONTHLY_SUPPORT_LABEL, MONTHLY_SUPPORT_URL, NEWSLETTER_URL } from "@/lib/support-links";
 
 const navItems = [
   { href: "/books", label: "Books", match: ["/books"] },
@@ -341,7 +341,13 @@ function SiteFooter() {
               Subscribe to Res Obscura
             </Link>
           </div>
-          <p className="mt-4 text-xs leading-5 muted">Payments and subscriptions are handled on Stripe and Substack.</p>
+          <p className="mt-4 text-xs leading-5 muted">
+            Payments and subscriptions are handled on Stripe and Substack.{" "}
+            <a className="underline decoration-[var(--line)] underline-offset-4 transition hover:text-[var(--ink)]" href={MANAGE_SUPPORT_URL}>
+              Manage or cancel a monthly gift
+            </a>
+            .
+          </p>
         </div>
       </div>
       <div className="footer-bottom bg-[#181713] text-[#f4f1ea]">

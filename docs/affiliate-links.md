@@ -62,5 +62,6 @@ disclosure. External retailer links use `rel="sponsored noreferrer"`.
 `lib/support-links.ts` holds two Stripe payment links made for this site in
 December 2026: a one-time gift (customer chooses the amount, $10 suggested) and
 $5 a month. Both redirect to `/thanks`, which turns off the support card in that
-browser. Other projects use a separate, older Stripe link, so do not point
+browser. Monthly donors update or cancel through the Stripe customer portal
+(`MANAGE_SUPPORT_URL`), linked from the footer and `/thanks`. Other projects use a separate, older Stripe link, so do not point
 these links' redirects elsewhere or reuse that older link here.

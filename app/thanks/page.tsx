@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DonationRecorder } from "@/components/donation-recorder";
 import { TextPageShell, TextPageTitle } from "@/components/text-page";
+import { MANAGE_SUPPORT_URL } from "@/lib/support-links";
 import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = {
@@ -22,6 +23,13 @@ export default function ThanksPage() {
         <p>
           Your donation helps keep The Book Prize Index free and up to date. You won&rsquo;t be asked to donate again
           in this browser.
+        </p>
+        <p>
+          If you give monthly, you can update or cancel at any time from{" "}
+          <a className="border-b hairline text-[var(--ink)] transition hover:text-[var(--accent)]" href={MANAGE_SUPPORT_URL}>
+            Stripe&rsquo;s billing page
+          </a>
+          , using the email address you paid with.
         </p>
         <p>
           <Link className="border-b hairline text-[var(--ink)] transition hover:text-[var(--accent)]" href="/">
