@@ -149,16 +149,30 @@ async function fetchOfficialPage(url: string) {
   return response.text();
 }
 
+export type CarnegieLonglistSection = "fiction" | "nonfiction";
+
 function parseOfficialNonfictionLonglist(html: string) {
-  const lines = htmlToLines(html);
-  const start = findNonfictionLonglistStart(lines);
-  if (start < 0) return [];
-  const block = lines.slice(start, findLonglistEnd(lines, start)).filter(isContentLine).flatMap(splitMergedEntries);
+  return parseOfficialCarnegieLonglist(html, "nonfiction");
+}
+
+function parseOfficialCarnegieLonglist(html: string, section: CarnegieLonglistSection) {
+  const block = extractOfficialLonglistLines(html, section).flatMap(splitMergedEntries);
+  if (!block.length) return [];
   return block.some((line) => /^published by\b/i.test(line)) ? parseTitleFirstLonglist(block) : parseAuthorFirstLonglist(block);
 }
 
-function findNonfictionLonglistStart(lines: string[]) {
-  const direct = lines.findIndex((line) => /^(?:##\s*)?nonfiction longlist$/i.test(line));
+/** Content lines of the fiction or nonfiction longlist on an official ALA Carnegie annual page. */
+export function extractOfficialLonglistLines(html: string, section: CarnegieLonglistSection) {
+  const lines = htmlToLines(html);
+  const start = findLonglistStart(lines, section);
+  if (start < 0) return [];
+  return lines.slice(start, findLonglistEnd(lines, start, section)).filter(isContentLine);
+}
+
+function findLonglistStart(lines: string[], section: CarnegieLonglistSection) {
+  const directPattern = section === "fiction" ? /^(?:##\s*)?fiction longlist$/i : /^(?:##\s*)?nonfiction longlist$/i;
+  const subheadingPattern = section === "fiction" ? /^fiction:?$/i : /^nonfiction:?$/i;
+  const direct = lines.findIndex((line) => directPattern.test(line));
   if (direct >= 0) return direct + 1;
 
   let inLonglist = false;
@@ -166,16 +180,18 @@ function findNonfictionLonglistStart(lines: string[]) {
     const heading = lines[index].replace(/^##\s*/, "");
     if (/^longlist$/i.test(heading)) inLonglist = true;
     else if (/^shortlist$/i.test(heading)) inLonglist = false;
-    else if (inLonglist && /^nonfiction:?$/i.test(heading)) return index + 1;
+    else if (inLonglist && subheadingPattern.test(heading)) return index + 1;
   }
   return -1;
 }
 
-function findLonglistEnd(lines: string[], start: number) {
+function findLonglistEnd(lines: string[], start: number, section: CarnegieLonglistSection) {
   for (let index = start; index < lines.length; index += 1) {
     const line = lines[index];
     if (/^##\s*(?:social media|resources|book seals|press kit|sponsors|more|meet the|previous|fiction|nonfiction finalists|shortlist)/i.test(line)) return index;
     if (/^(?:email|print|cite|share this page)$/i.test(line)) return index;
+    // The fiction longlist usually comes first, so it ends where the nonfiction one begins.
+    if (section === "fiction" && /^(?:##\s*)?nonfiction(?: longlist)?:?$/i.test(line)) return index;
   }
   return lines.length;
 }

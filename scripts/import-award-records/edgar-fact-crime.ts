@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import type { PrizeCategoryRegistryEntry, PrizeRegistryEntry, RawAwardRecord } from "../../lib/award-records";
 import {
   cleanText,
@@ -15,15 +16,7 @@ async function main() {
   if (!prize || !category) throw new Error("Missing Edgar Best Fact Crime registry entry");
 
   console.log(`Fetching Edgar Best Fact Crime records from ${category.sourceUrl}...`);
-  const firstHtml = await fetchHtml(pageUrl(category.sourceUrl, 1));
-  const totalMatch = firstHtml.match(/Total Records Found:\s*(\d+),\s*showing\s*(\d+)\s*per page/i);
-  if (!totalMatch) throw new Error("Could not determine Edgar archive pagination");
-  const pageCount = Math.ceil(Number(totalMatch[1]) / Number(totalMatch[2]));
-  const remaining = await Promise.all(
-    Array.from({ length: pageCount - 1 }, (_, index) => fetchHtml(pageUrl(category.sourceUrl, index + 2))),
-  );
-  const records = [firstHtml, ...remaining]
-    .flatMap((html, index) => parseEdgarPage(prize, category, html, pageUrl(category.sourceUrl, index + 1)));
+  const records = await fetchEdgarCategoryRecords(prize, category);
   records.sort((a, b) => b.year - a.year || statusSort(a.status) - statusSort(b.status) || a.title.localeCompare(b.title));
 
   await writeRawAwardRecords("edgar-best-fact-crime.json", records, {
@@ -38,6 +31,19 @@ async function main() {
   console.log(`Imported ${records.length} Edgar Best Fact Crime records (${yearRange(records)}).`);
 }
 
+/** Fetch every page of an official Edgar category database and parse its rows. */
+export async function fetchEdgarCategoryRecords(prize: PrizeRegistryEntry, category: PrizeCategoryRegistryEntry) {
+  const firstHtml = await fetchHtml(pageUrl(category.sourceUrl, 1));
+  const totalMatch = firstHtml.match(/Total Records Found:\s*(\d+),\s*showing\s*(\d+)\s*per page/i);
+  if (!totalMatch) throw new Error("Could not determine Edgar archive pagination");
+  const pageCount = Math.ceil(Number(totalMatch[1]) / Number(totalMatch[2]));
+  const remaining = await Promise.all(
+    Array.from({ length: pageCount - 1 }, (_, index) => fetchHtml(pageUrl(category.sourceUrl, index + 2))),
+  );
+  return [firstHtml, ...remaining]
+    .flatMap((html, index) => parseEdgarPage(prize, category, html, pageUrl(category.sourceUrl, index + 1)));
+}
+
 export function parseEdgarPage(
   prize: PrizeRegistryEntry,
   category: PrizeCategoryRegistryEntry,
@@ -45,6 +51,7 @@ export function parseEdgarPage(
   sourceUrl = category.sourceUrl,
 ): RawAwardRecord[] {
   const records: RawAwardRecord[] = [];
+  const bookType = category.bookType ?? prize.bookType;
 
   for (const rowMatch of html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
     const cells = new Map<string, { value: string; winner: boolean }>();
@@ -68,6 +75,7 @@ export function parseEdgarPage(
       awardName: prize.name,
       categoryId: category.id,
       categoryName: category.name,
+      ...(bookType ? { bookType } : {}),
       year,
       status: winner ? "winner" : "finalist",
       title,
@@ -106,7 +114,9 @@ function yearRange(records: RawAwardRecord[]) {
   return years.length ? `${Math.min(...years)}-${Math.max(...years)}` : "unknown";
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

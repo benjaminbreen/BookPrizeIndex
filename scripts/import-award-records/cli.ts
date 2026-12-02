@@ -18,6 +18,7 @@ const NON_IMPORTER_FILES = new Set([
   "quality.ts",
   "validate.ts",
   "wikitable.ts",
+  "wikitable-grid.ts",
 ]);
 
 const IMPORTER_ALIASES: Record<string, string> = {
