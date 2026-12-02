@@ -2,10 +2,11 @@ import type { Award, AwardProgram } from "@/lib/types";
 
 export type AwardRegionFilter = "us" | "international" | "all";
 
+/** Unknown or missing values mean all regions, the site-wide default. */
 export function normalizeAwardRegion(value: string | undefined | null): AwardRegionFilter {
+  if (value === "us") return "us";
   if (value === "international") return "international";
-  if (value === "all" || value === "world") return "all";
-  return "us";
+  return "all";
 }
 
 export function regionLabel(region: AwardRegionFilter) {

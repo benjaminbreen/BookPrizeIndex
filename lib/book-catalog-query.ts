@@ -35,7 +35,7 @@ export type BookCatalogQueryResult = {
 };
 
 export function queryBookCatalog(books: BrowseBookRow[], query: BookCatalogQuery): BookCatalogQueryResult {
-  const region = query.region ?? "us";
+  const region = query.region ?? "all";
   const semanticOrder = query.semanticBookIds?.length
     ? new Map(query.semanticBookIds.map((bookId, index) => [bookId, index]))
     : null;
@@ -60,7 +60,7 @@ export function queryBookCatalog(books: BrowseBookRow[], query: BookCatalogQuery
 }
 
 export function filterBookCatalogRows(books: BrowseBookRow[], query: BookCatalogQuery) {
-  const region = query.region ?? "us";
+  const region = query.region ?? "all";
   const metadata = query.metadata ?? "all";
   const language = query.language ?? "english";
   return books.filter((book) => {

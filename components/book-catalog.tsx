@@ -75,7 +75,7 @@ export function BookCatalog({
   limit,
   compactHeader = false,
   wideLayout = false,
-  defaultRegion = "us",
+  defaultRegion = "all",
   remote,
 }: {
   awardOptions: AwardOption[];

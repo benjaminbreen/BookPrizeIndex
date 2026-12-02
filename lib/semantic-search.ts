@@ -510,7 +510,7 @@ export function semanticRowMatchesFilters(
     language?: LanguageFilter;
   },
 ) {
-  const region = filters.region ?? "us";
+  const region = filters.region ?? "all";
   const recognition = row.filter.recognitionByRegion[region];
   if (!recognition || recognition.lists === 0) return false;
   if (!matchesBookTypeFilter(row.filter, filters.bookType)) return false;
