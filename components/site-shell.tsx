@@ -8,6 +8,7 @@ import {
   getSavedLibraryCounts,
   SAVED_LIBRARY_CHANGED_EVENT,
 } from "@/lib/saved-semantic-lists";
+import { FooterFunCard } from "@/components/footer-fun-card";
 import { MadeBy } from "@/components/made-by";
 import { DONATE_URL, MANAGE_SUPPORT_URL, MONTHLY_SUPPORT_LABEL, MONTHLY_SUPPORT_URL, NEWSLETTER_URL } from "@/lib/support-links";
 
@@ -285,7 +286,7 @@ function titleFromSlug(slug: string) {
 function SiteFooter() {
   return (
     <footer className="footer-band border-t hairline">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.25fr_0.8fr_0.8fr_1.35fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.25fr_0.8fr_0.8fr_1.35fr] lg:gap-y-6 lg:px-8">
         <div>
           <p className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em]">The Book Prize Index</p>
           <p className="mt-5 max-w-xs text-sm leading-7 muted">
@@ -318,7 +319,7 @@ function SiteFooter() {
           ]}
         />
 
-        <div>
+        <div className="lg:row-span-2">
           <p className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em]">Support the project</p>
           <p className="mt-5 max-w-xs text-sm leading-7 muted">
             The index is free to use. Help offset its API and hosting costs with a one-time gift or{" "}
@@ -351,6 +352,9 @@ function SiteFooter() {
             .
           </p>
         </div>
+
+        {/* On wide screens this fills the space under the first three columns, beside the support column. */}
+        <FooterFunCard className="lg:col-span-3 lg:max-w-[44rem] lg:self-end" />
       </div>
       <div className="footer-bottom bg-[#181713] text-[#f4f1ea]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 font-[var(--font-mono)] text-xs sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">

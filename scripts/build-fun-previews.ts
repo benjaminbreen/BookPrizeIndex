@@ -5,12 +5,13 @@
  * index page only needs a few dozen cover URLs and a sampled dot field. Precomputing
  * here keeps the page from importing megabytes just to draw a thumbnail.
  *
- * The Chromatic Index card is not included: it already derives its preview from
- * cover-spectrum.json, and its hue-sorted ordering is the point of that experiment.
+ * The Chromatic Index preview is 36 covers sampled in the experiment's own hue order,
+ * so the footer card can draw it without loading the 1.8 MB spectrum file.
  */
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import type { CoverSpectrumData } from "../lib/cover-spectrum-types";
 import type { LlmChoiceData } from "../lib/llm-choice-types";
 import type { NonfictionTalksData } from "../lib/nonfiction-talks-types";
 
@@ -18,6 +19,7 @@ const ROOT = process.cwd();
 const OUTPUT_PATH = path.join(ROOT, "public/fun/previews.json");
 const COVER_COUNT = 18;
 const GALAXY_DOTS = 900;
+const SPECTRUM_COVERS = 36;
 
 type GalaxyFile = {
   points: Array<{ x: number; y: number; subjectIndex: number; recognitionScore: number }>;
@@ -27,7 +29,8 @@ type ShelfFile = {
 };
 
 async function main() {
-  const [galaxy, shelf, llmChoice, talks] = await Promise.all([
+  const [spectrum, galaxy, shelf, llmChoice, talks] = await Promise.all([
+    readJson<CoverSpectrumData>(path.join(ROOT, "data/public/cover-spectrum.json")),
     readJson<GalaxyFile>(path.join(ROOT, "public/fun/nonfiction-galaxy.json")),
     readJson<ShelfFile>(path.join(ROOT, "data/public/library-shelf.json")),
     readJson<LlmChoiceData>(path.join(ROOT, "public/fun/llm-choice.json")),
@@ -36,6 +39,12 @@ async function main() {
 
   const previews = {
     generatedAt: new Date().toISOString(),
+    spectrum: {
+      covers: stride(
+        spectrum.layouts.desktop.order.filter((bookIndex) => bookIndex >= 0),
+        SPECTRUM_COVERS,
+      ).map((bookIndex) => spectrum.books[bookIndex].thumbnailUrl),
+    },
     // Sampled by even stride rather than taking the head, so the dot field keeps the
     // shape of the whole projection instead of one corner of it.
     galaxy: {
@@ -63,7 +72,7 @@ async function main() {
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(previews)}\n`);
   console.log(
-    `Fun previews ready: ${previews.galaxy.dots.length} galaxy dots, ` +
+    `Fun previews ready: ${previews.spectrum.covers.length} spectrum covers, ${previews.galaxy.dots.length} galaxy dots, ` +
     `${previews.talks.rows.length} talk rows, ${previews.llmChoice.covers.length} + ${previews.libraryShelf.covers.length} covers.`,
   );
 }
