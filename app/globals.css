@@ -10223,3 +10223,78 @@ a.fun-idea-card:focus-visible {
     transform: none;
   }
 }
+
+/* "Share these results" under the search box: one click makes and copies a stable link. */
+.share-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.share-results-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-soft) 60%, var(--paper));
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  padding: 0.42rem 0.95rem 0.42rem 0.8rem;
+  text-transform: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.share-results-button svg {
+  color: var(--accent);
+}
+
+.share-results-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.share-results-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.share-results-button-done {
+  border-color: var(--data-green);
+  background: var(--data-green-soft);
+}
+
+.share-results-button-done svg {
+  color: var(--data-green);
+}
+
+.share-results-manual {
+  min-width: 0;
+  max-width: 26rem;
+  flex: 1 1 16rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  padding: 0.4rem 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-results-button {
+    transition: none;
+  }
+
+  .share-results-button:hover:not(:disabled) {
+    transform: none;
+  }
+}

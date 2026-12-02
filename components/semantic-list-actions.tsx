@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Check, Copy, Share2, X } from "lucide-react";
+import { Bookmark, Check, Copy, Link2, Share2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { SemanticListDraft, SemanticListSnapshot } from "@/lib/semantic-list";
 import {
@@ -220,4 +220,102 @@ export function SemanticListActions({
 function titleFromQuery(query: string) {
   const normalized = query.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
   return normalized.charAt(0).toUpperCase() + normalized.slice(1);
+}
+
+const shareUrlCache = new Map<string, Promise<string>>();
+
+function requestShareUrl(draft: SemanticListDraft, draftKey: string) {
+  let request = shareUrlCache.get(draftKey);
+  if (!request) {
+    request = fetch("/api/semantic-lists", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "share", draft }),
+    }).then(async (response) => {
+      const payload = await response.json().catch(() => ({})) as SnapshotResponse;
+      if (!response.ok || !payload.url) throw new Error(payload.error ?? "The share link could not be created.");
+      return payload.url;
+    });
+    request.catch(() => shareUrlCache.delete(draftKey));
+    shareUrlCache.set(draftKey, request);
+  }
+  return request;
+}
+
+/**
+ * Copies a link that reopens exactly these results. The link is made when the button
+ * is pressed, so the copy is handed to the clipboard as a promise: Safari only allows a
+ * clipboard write that starts inside the click.
+ */
+async function copyPendingText(text: Promise<string>) {
+  if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+    await navigator.clipboard.write([
+      new ClipboardItem({ "text/plain": text.then((value) => new Blob([value], { type: "text/plain" })) }),
+    ]);
+    return text;
+  }
+  const value = await text;
+  await navigator.clipboard.writeText(value);
+  return value;
+}
+
+/**
+ * The prominent "Share these results" button under the search box. One click makes a
+ * stable link (the same frozen list as the Share dialog) and copies it.
+ */
+export function ShareResultsButton({ draft }: { draft: SemanticListDraft }) {
+  const draftKey = `${draft.query}\u0000${draft.results.map((result) => result.bookId).join("\u0001")}`;
+  const [state, setState] = useState<"idle" | "working" | "copied" | "manual">("idle");
+  const [manualUrl, setManualUrl] = useState("");
+
+  useEffect(() => {
+    setState("idle");
+    setManualUrl("");
+  }, [draftKey]);
+
+  async function share() {
+    if (state === "working") return;
+    setState("working");
+    const url = requestShareUrl(draft, draftKey);
+    try {
+      await copyPendingText(url);
+      setState("copied");
+      showToast(`Link copied. It opens these ${draft.results.length.toLocaleString("en-US")} books in this order.`);
+      signalSupportMoment("shared");
+      window.setTimeout(() => setState((current) => (current === "copied" ? "idle" : current)), 2600);
+    } catch {
+      // The link may exist even if the clipboard refused it; show it to copy by hand.
+      try {
+        setManualUrl(await url);
+        setState("manual");
+      } catch {
+        setState("idle");
+        showToast("Could not create a link. Try again.");
+      }
+    }
+  }
+
+  return (
+    <span className="share-results">
+      <button
+        aria-live="polite"
+        className={`share-results-button focus-ring ${state === "copied" ? "share-results-button-done" : ""}`}
+        disabled={state === "working"}
+        onClick={() => void share()}
+        type="button"
+      >
+        {state === "copied" ? <Check aria-hidden="true" size={14} /> : <Link2 aria-hidden="true" size={14} />}
+        {state === "working" ? "Making a link…" : state === "copied" ? "Link copied" : "Share these results"}
+      </button>
+      {state === "manual" ? (
+        <input
+          aria-label="Link to these results"
+          className="share-results-manual"
+          onFocus={(event) => event.currentTarget.select()}
+          readOnly
+          value={manualUrl}
+        />
+      ) : null}
+    </span>
+  );
 }
