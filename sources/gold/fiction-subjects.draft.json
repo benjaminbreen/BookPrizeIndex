@@ -1,0 +1,63 @@
+{
+  "notes": "Draft fiction subjects and tags for the gold-set calibration round (December 2026), revised after the first 46 hand labels. Subjects can be primary or secondary; a book's genre pages will include its secondary subjects. Tags are secondary-only. Once calibration settles, these replace the fiction entries in sources/subjects.json and the classifier is rerun.",
+  "subjects": [
+    {
+      "name": "Literary Fiction",
+      "description": "Novels read chiefly as literary fiction: the prose, structure, or inner life is the main draw. A literary novel that uses genre materials (a crime, a past setting, a speculative premise) stays Literary Fiction, with that genre as a secondary subject."
+    },
+    {
+      "name": "Contemporary Fiction",
+      "description": "Accessible realist novels set in roughly their own time, centred on characters, relationships, and social life: the upmarket and book-club range. For books that are neither chiefly literary nor genre fiction."
+    },
+    {
+      "name": "Historical Fiction",
+      "description": "Fiction in which a specific past era or historical moment is central: its events, people, or texture are the main draw. The author may have lived through the period (Herman Wouk's The Winds of War). When a literary novel merely has a past setting, it is Literary Fiction with Historical Fiction as a secondary."
+    },
+    {
+      "name": "Speculative Fiction",
+      "description": "Science fiction, fantasy, dystopian, and alternate-history works imagining other or future worlds."
+    },
+    {
+      "name": "Mystery, Crime & Thriller",
+      "description": "Genre crime fiction: a crime, investigation, espionage, or suspense plot drives the book and it is read as a mystery or thriller. A literary novel built around a crime is Literary Fiction with this as a secondary."
+    },
+    {
+      "name": "Horror & Gothic",
+      "description": "Fiction built on dread, the supernatural, or gothic atmosphere: hauntings, monsters, decaying houses, psychological terror."
+    },
+    {
+      "name": "Comic & Satirical Fiction",
+      "description": "Novels whose main mode is comedy, satire, or farce."
+    },
+    {
+      "name": "War Fiction",
+      "description": "Novels driven by war, combat, or military life, in any period. Often paired with Historical Fiction."
+    },
+    {
+      "name": "Family Saga",
+      "description": "Novels following a family across several generations, where the family's story over time is the main shape of the book."
+    },
+    {
+      "name": "Short Stories & Novellas",
+      "description": "Collections of separate short stories, and standalone novellas. Linked stories that read as one book, and novels told in fragments, take their genre instead."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Autofiction",
+      "description": "Fiction that draws openly and closely on the author's own life."
+    },
+    {
+      "name": "Magical Realism",
+      "description": "Realist fiction in which magical or impossible events are treated as ordinary."
+    },
+    {
+      "name": "Nature & Environmental Fiction",
+      "description": "Fiction centred on landscape, animals, ecology, or climate."
+    },
+    {
+      "name": "Western",
+      "description": "Fiction of the American frontier and the West, or that works in the Western's conventions."
+    }
+  ]
+}

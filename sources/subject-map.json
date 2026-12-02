@@ -68,8 +68,20 @@
       "confidence": "high"
     },
     {
-      "match": "MEDICAL|Medicine|Health|Disease|Epidemic|Drugs|Addiction|Psychology|Disability",
+      "match": "MEDICAL|Medicine|Health|Disease|Epidemic|Drugs|Addiction|Mental Illness|Psychiatry|Disability",
       "subject": "Medicine & Public Health",
+      "weight": 6,
+      "confidence": "high"
+    },
+    {
+      "match": "PSYCHOLOGY|Psychology|Cognitive Science|Consciousness|Neuroscience",
+      "subject": "Psychology & Mind",
+      "weight": 6,
+      "confidence": "high"
+    },
+    {
+      "match": "PHILOSOPHY|Philosophy|Ethics|Intellectual History|History of Ideas",
+      "subject": "Philosophy & Ideas",
       "weight": 6,
       "confidence": "high"
     },

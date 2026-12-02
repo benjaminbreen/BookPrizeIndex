@@ -393,6 +393,8 @@ export type SubjectDefinition = {
   description: string;
   sortOrder: number;
   fallback?: boolean;
+  /** A tag a book can carry alongside its primary subject, never as the primary itself. */
+  secondaryOnly?: boolean;
 };
 
 export type TopicDefinition = {
@@ -400,6 +402,10 @@ export type TopicDefinition = {
   name: string;
   description: string;
   sortOrder: number;
+  /** Fiction topics are assigned only to fiction, from summaries; the rest are nonfiction topics. */
+  bookType?: "fiction";
+  /** For fiction topics: a theme (what the story is about), a setting (where it happens), or a period (when). */
+  kind?: "theme" | "setting" | "period";
 };
 
 export type BookStats = {

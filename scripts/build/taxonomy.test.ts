@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { Book, SubjectDefinition, TopicDefinition } from "../../lib/types";
-import { classifyBooksByTopic, validateTaxonomy } from "./taxonomy";
+import { classifyBooksByTopic, secondarySubjectsFor, validateTaxonomy } from "./taxonomy";
 
 const topicDefinitions = [
   "Gender & Feminism",
@@ -92,4 +92,35 @@ test("fiction keeps curated topics and passes taxonomy validation without one", 
   const untopicedNonfiction = book({ id: "book-nf", primarySubject: "General Fiction", subjects: ["General Fiction"] });
   const nfReport = validateTaxonomy({ books: new Map([[untopicedNonfiction.id, untopicedNonfiction]]), subjectDefinitions, topicDefinitions });
   assert.ok(nfReport.topicErrors.some((error) => error.includes("missing primaryTopic")));
+});
+
+test("books carry the classifier's secondary subjects and tags after the primary, or reviewed curation instead", () => {
+  const allowed = new Set(["Literary Fiction", "Historical Fiction", "Mystery, Crime & Thriller", "Magical Realism"]);
+  const llmClassification = { primarySubject: "Literary Fiction", secondarySubjects: ["Historical Fiction", "Literary Fiction", "Biography"], tags: ["Magical Realism"] };
+  assert.deepEqual(
+    secondarySubjectsFor({ subject: "Literary Fiction", curatedSubjects: [], llmClassification, allowed }),
+    ["Historical Fiction", "Magical Realism"],
+  );
+  assert.deepEqual(
+    secondarySubjectsFor({ subject: "Historical Fiction", curatedSubjects: ["Historical Fiction", "Mystery, Crime & Thriller"], llmClassification, allowed }),
+    ["Mystery, Crime & Thriller"],
+  );
+  assert.deepEqual(
+    secondarySubjectsFor({ subject: "Literary Fiction", curatedSubjects: [], llmClassification: { ...llmClassification, reviewStatus: "rejected" as const }, allowed }),
+    [],
+  );
+});
+
+test("subject validation accepts secondary subjects but never a secondary-only tag as primary", () => {
+  const subjectDefinitions = [
+    { id: "literary-fiction", name: "Literary Fiction", bookType: "fiction", description: "", sortOrder: 1 },
+    { id: "magical-realism", name: "Magical Realism", bookType: "fiction", description: "", sortOrder: 2, secondaryOnly: true },
+  ] as SubjectDefinition[];
+  const withTag = book({ id: "book-tagged", bookType: "fiction", primarySubject: "Literary Fiction", subjects: ["Literary Fiction", "Magical Realism"] });
+  const tagPrimary = book({ id: "book-tag-primary", bookType: "fiction", primarySubject: "Magical Realism", subjects: ["Magical Realism"] });
+  const repeated = book({ id: "book-repeated", bookType: "fiction", primarySubject: "Literary Fiction", subjects: ["Literary Fiction", "Literary Fiction"] });
+  const report = validateTaxonomy({ books: new Map([withTag, tagPrimary, repeated].map((item) => [item.id, item])), subjectDefinitions, topicDefinitions });
+  assert.equal(report.subjectErrors.some((error) => error.startsWith("book-tagged")), false);
+  assert.ok(report.subjectErrors.some((error) => error.startsWith("book-tag-primary") && error.includes("secondary-only")));
+  assert.ok(report.subjectErrors.some((error) => error.startsWith("book-repeated") && error.includes("distinct")));
 });

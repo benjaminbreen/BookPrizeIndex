@@ -394,7 +394,8 @@ async function main() {
   await loadEnvLocal();
   const args = parseArgs();
   const data = JSON.parse(await fs.readFile(catalogPath, "utf8")) as PublicData;
-  const topics = JSON.parse(await fs.readFile(topicsPath, "utf8")) as TopicDefinition[];
+  // Fiction topics belong to scripts/classify-fiction.ts.
+  const topics = (JSON.parse(await fs.readFile(topicsPath, "utf8")) as TopicDefinition[]).filter((topic) => topic.bookType !== "fiction");
   const generated = await readGeneratedTopics();
   const cache = await readCache();
   let estimatedSpendUsd = estimateMissingTopicEmbeddingCost(topics, args, cache);

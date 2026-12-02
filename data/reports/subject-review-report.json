@@ -1,72 +1,155 @@
 {
-  "generatedAt": "2026-12-02T11:38:29.930Z",
-  "rowCount": 13363,
+  "generatedAt": "2026-12-02T22:23:18.106Z",
+  "rowCount": 13401,
   "counts": {
     "confidence": {
-      "medium": 10995,
-      "high": 2306,
-      "low": 62
+      "medium": 10469,
+      "high": 2210,
+      "low": 722
     },
     "primarySubject": {
-      "Literary Fiction": 2154,
-      "Biography": 1455,
+      "Literary Fiction": 1674,
+      "Biography": 1458,
       "American History": 1156,
       "Memoir & Autobiography": 974,
       "World History": 904,
-      "Historical Fiction": 693,
-      "Politics & Government": 666,
-      "Speculative Fiction": 660,
-      "Science": 543,
-      "Society & Culture": 506,
-      "Nature & Environment": 411,
-      "Mystery, Crime & Thriller": 402,
+      "Politics & Government": 664,
+      "General Fiction": 614,
+      "Science": 546,
+      "Speculative Fiction": 514,
+      "Society & Culture": 499,
+      "Historical Fiction": 446,
+      "Nature & Environment": 412,
+      "Contemporary Fiction": 386,
       "True Crime & Justice": 386,
       "Arts & Criticism": 378,
-      "Short Stories & Novellas": 330,
       "Journalism & Reportage": 282,
       "Race & Ethnicity": 271,
-      "War & Military": 218,
-      "Religion": 212,
-      "Medicine & Public Health": 210,
+      "Short Stories & Novellas": 264,
+      "Mystery, Crime & Thriller": 257,
+      "War & Military": 217,
+      "Medicine & Public Health": 213,
+      "Religion": 213,
       "Business & Economics": 176,
       "History": 141,
       "Gender & Sexuality": 94,
       "Travel & Place": 73,
       "Technology": 53,
+      "Family Saga": 46,
+      "War Fiction": 34,
+      "Comic & Satirical Fiction": 17,
+      "Horror & Gothic": 12,
+      "Philosophy & Ideas": 12,
       "Sports": 11,
-      "General Fiction": 4
+      "Psychology & Mind": 4
     }
   },
   "issueCounts": {
-    "medium confidence subject decision": 10995,
-    "catalog evidence conflicts with selected primary subject": 10489,
+    "catalog evidence conflicts with selected primary subject": 10964,
+    "medium confidence subject decision": 10469,
+    "low confidence subject decision": 722,
+    "no catalog/BISAC/Open Library/Google/publisher subject evidence": 716,
+    "still filed as General Fiction": 614,
     "title looks biographical but primary subject is not biography/memoir": 82,
-    "low confidence subject decision": 62,
-    "no catalog/BISAC/Open Library/Google/publisher subject evidence": 6,
-    "still filed as General Fiction": 4,
+    "close candidate scores: Philosophy & Ideas 6 vs Society & Culture 6": 4,
+    "close candidate scores: Mystery, Crime & Thriller 6 vs Literary Fiction 6": 3,
     "close candidate scores: Biography 13 vs Memoir & Autobiography 13": 2,
-    "close candidate scores: Historical Fiction 6 vs Literary Fiction 6": 2,
+    "close candidate scores: Mystery, Crime & Thriller 13 vs Literary Fiction 11": 2,
     "close candidate scores: Mystery, Crime & Thriller 7 vs Literary Fiction 6": 2,
+    "close candidate scores: Philosophy & Ideas 6 vs Politics & Government 6": 2,
     "close candidate scores: Politics & Government 6 vs True Crime & Justice 5": 2,
+    "close candidate scores: Psychology & Mind 6 vs Medicine & Public Health 6": 2,
     "close candidate scores: Society & Culture 6 vs Business & Economics 6": 2,
     "close candidate scores: Arts & Criticism 6 vs Science 6": 1,
     "close candidate scores: Biography 6 vs History 6": 1,
     "close candidate scores: Biography 7 vs Politics & Government 6": 1,
+    "close candidate scores: Contemporary Fiction 6 vs Literary Fiction 5": 1,
     "close candidate scores: Historical Fiction 7 vs Literary Fiction 6": 1,
     "close candidate scores: History 6 vs Society & Culture 6": 1,
-    "close candidate scores: Literary Fiction 6 vs Mystery, Crime & Thriller 6": 1,
+    "close candidate scores: Literary Fiction 6 vs Contemporary Fiction 6": 1,
+    "close candidate scores: Literary Fiction 6 vs Speculative Fiction 6": 1,
     "close candidate scores: Medicine & Public Health 7 vs Memoir & Autobiography 6": 1,
+    "close candidate scores: Philosophy & Ideas 12 vs Religion 12": 1,
+    "close candidate scores: Philosophy & Ideas 24 vs War & Military 24": 1,
     "close candidate scores: Politics & Government 6 vs Travel & Place 5": 1,
     "close candidate scores: Religion 19 vs Race & Ethnicity 18": 1,
+    "close candidate scores: Science 6 vs Psychology & Mind 6": 1,
+    "close candidate scores: Short Stories & Novellas 7 vs Literary Fiction 6": 1,
     "close candidate scores: Society & Culture 11 vs History 9": 1,
     "close candidate scores: Society & Culture 16 vs Business & Economics 15": 1,
-    "close candidate scores: Society & Culture 6 vs Arts & Criticism 5": 1
+    "close candidate scores: Society & Culture 6 vs Arts & Criticism 5": 1,
+    "close candidate scores: Speculative Fiction 3 vs Literary Fiction 1": 1
   },
   "sample": [
     {
-      "bookId": "book-an-accidental-tourist-stephen-lang",
-      "title": "An Accidental Tourist",
-      "author": "Stephen Lang",
+      "bookId": "book-half-a-life-vs-naipaul",
+      "title": "Half a Life",
+      "author": "VS Naipaul",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction",
+        "title looks biographical but primary subject is not biography/memoir"
+      ]
+    },
+    {
+      "bookId": "book-portrait-of-clare-francis-brett-young",
+      "title": "Portrait of Clare",
+      "author": "Francis Brett Young",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction",
+        "title looks biographical but primary subject is not biography/memoir"
+      ]
+    },
+    {
+      "bookId": "book-portrait-of-my-mother-who-posed-nude-in-wartime-stories-marjorie-sandor",
+      "title": "Portrait of My Mother, Who Posed Nude in Wartime: Stories",
+      "author": "Marjorie Sandor",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction",
+        "title looks biographical but primary subject is not biography/memoir"
+      ]
+    },
+    {
+      "bookId": "book-the-sideways-life-of-denny-voss-holly-kennedy",
+      "title": "The Sideways Life of Denny Voss",
+      "author": "Holly Kennedy",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction",
+        "title looks biographical but primary subject is not biography/memoir"
+      ]
+    },
+    {
+      "bookId": "book-when-i-hit-you-or-a-portrait-of-the-writer-as-a-young-wife-meena-kandasamy",
+      "title": "When I Hit You: Or, A Portrait of the Writer as a Young Wife",
+      "author": "Meena Kandasamy",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction",
+        "title looks biographical but primary subject is not biography/memoir"
+      ]
+    },
+    {
+      "bookId": "book-7-1-2-christos-tsiolkas",
+      "title": "7 ½",
+      "author": "Christos Tsiolkas",
       "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
@@ -76,9 +159,9 @@
       ]
     },
     {
-      "bookId": "book-highway-13-fiona-mcfarlane",
-      "title": "Highway 13",
-      "author": "Fiona McFarlane",
+      "bookId": "book-a-case-of-need-jeffery-hudson",
+      "title": "A Case of Need",
+      "author": "Jeffery Hudson",
       "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
@@ -88,9 +171,9 @@
       ]
     },
     {
-      "bookId": "book-self-help-edward-docx",
-      "title": "Self Help",
-      "author": "Edward Docx",
+      "bookId": "book-a-cold-red-sunrise-stuart-m-kaminsky",
+      "title": "A Cold Red Sunrise",
+      "author": "Stuart M. Kaminsky",
       "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
@@ -100,9 +183,9 @@
       ]
     },
     {
-      "bookId": "book-the-sympathizer-viet-thanh-nguyen",
-      "title": "The Sympathizer",
-      "author": "Viet Thanh Nguyen",
+      "bookId": "book-a-complicated-kindness-miriam-toews",
+      "title": "A Complicated Kindness",
+      "author": "Miriam Toews",
       "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
@@ -112,215 +195,195 @@
       ]
     },
     {
-      "bookId": "book-go-fish-recipes-and-stories-from-the-new-zealand-coast-al-brown",
-      "title": "Go Fish: Recipes and stories from the New Zealand Coast",
-      "author": "Al Brown",
-      "primarySubject": "Arts & Criticism",
+      "bookId": "book-a-crown-of-feathers-and-other-stories-isaac-bashevis-singer",
+      "title": "A Crown of Feathers and Other Stories",
+      "author": "Isaac Bashevis Singer",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
         "low confidence subject decision",
-        "no catalog/BISAC/Open Library/Google/publisher subject evidence"
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-the-flavor-bible-the-essential-guide-to-culinary-creativity-based-on-the-wisdom-of-america-s-mos",
-      "title": "The Flavor Bible: The Essential Guide to Culinary Creativity, Based on the Wisdom of America's Most Imaginative Chefs",
-      "author": "Karen Page, Andrew Dornenburg",
-      "primarySubject": "Business & Economics",
+      "bookId": "book-a-dark-adapted-eye-barbara-vine",
+      "title": "A Dark-Adapted Eye",
+      "author": "Barbara Vine",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
         "low confidence subject decision",
-        "no catalog/BISAC/Open Library/Google/publisher subject evidence"
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-a-stone-watermelon-lois-braun",
-      "title": "A Stone Watermelon",
-      "author": "Lois Braun",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-discovery-of-strangers-rudy-wiebe",
+      "title": "A Discovery of Strangers",
+      "author": "Rudy Wiebe",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-act-of-destruction-ronald-hardy",
-      "title": "Act of Destruction",
-      "author": "Ronald Hardy",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-dream-of-a-woman-casey-plett",
+      "title": "A Dream of a Woman",
+      "author": "Casey Plett",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-birthplace-william-s-wilson",
-      "title": "Birthplace",
-      "author": "William S. Wilson",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-dream-of-kings-harry-mark-petrakis",
+      "title": "A Dream of Kings",
+      "author": "Harry Mark Petrakis",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-burning-worm-carl-tighe",
-      "title": "Burning Worm",
-      "author": "Carl Tighe",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-fine-romance-cynthia-propper-seton",
+      "title": "A Fine Romance",
+      "author": "Cynthia Propper Seton",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-charades-janette-turner-hospital",
-      "title": "Charades",
-      "author": "Janette Turner Hospital",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-girl-is-a-half-formed-thing-eimear-mcbride",
+      "title": "A Girl Is a Half-formed Thing",
+      "author": "Eimear McBride",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-chessplayer-william-pearson",
-      "title": "Chessplayer",
-      "author": "William Pearson",
-      "primarySubject": "Mystery, Crime & Thriller",
+      "bookId": "book-a-guest-of-honour-nadine-gordimer",
+      "title": "A Guest of Honour",
+      "author": "Nadine Gordimer",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-dear-laura-jean-stubbs",
-      "title": "Dear Laura",
-      "author": "Jean Stubbs",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-horse-of-air-dal-stivens",
+      "title": "A Horse of Air",
+      "author": "Dal Stivens",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-execution-colin-mcdougall",
-      "title": "Execution",
-      "author": "Colin McDougall",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-house-of-children-joyce-cary",
+      "title": "A House of Children",
+      "author": "Joyce Cary",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-fairness-ferdinand-mount",
-      "title": "Fairness",
-      "author": "Ferdinand Mount",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-madness-of-the-heart-richard-neely",
+      "title": "A Madness of the Heart",
+      "author": "Richard Neely",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-farragan-s-retreat-tom-mchale",
-      "title": "Farragan's Retreat",
-      "author": "Tom McHale",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-new-life-bernard-malamud",
+      "title": "A New Life",
+      "author": "Bernard Malamud",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-father-goose-w-c-chapman-mortimer",
-      "title": "Father Goose",
-      "author": "W. C. Chapman-Mortimer",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-parade-of-cockeyed-creatures-george-baxt",
+      "title": "A Parade of Cockeyed Creatures",
+      "author": "George Baxt",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-gagarin-and-i-stephen-blanchard",
-      "title": "Gagarin & I",
-      "author": "Stephen Blanchard",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-parish-of-rich-women-james-buchan",
+      "title": "A Parish of Rich Women",
+      "author": "James Buchan",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-generations-of-men-john-clinton-hunt",
-      "title": "Generations of Men",
-      "author": "John Clinton Hunt",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-place-in-england-melvyn-bragg",
+      "title": "A Place in England",
+      "author": "Melvyn Bragg",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
-      "bookId": "book-gerontius-james-hamilton-paterson",
-      "title": "Gerontius",
-      "author": "James Hamilton-Paterson",
-      "primarySubject": "Literary Fiction",
+      "bookId": "book-a-sand-archive-gregory-day",
+      "title": "A Sand Archive",
+      "author": "Gregory Day",
+      "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
-        "low confidence subject decision"
-      ]
-    },
-    {
-      "bookId": "book-hopeless-kingdom-kgshak-akec",
-      "title": "Hopeless Kingdom",
-      "author": "Kgshak Akec",
-      "primarySubject": "Literary Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision"
-      ]
-    },
-    {
-      "bookId": "book-i-wish-this-war-were-over-diana-o-hehir",
-      "title": "I Wish This War Were Over",
-      "author": "Diana O'Hehir",
-      "primarySubject": "Literary Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision"
-      ]
-    },
-    {
-      "bookId": "book-jazz-etc-john-murray",
-      "title": "Jazz etc.",
-      "author": "John Murray",
-      "primarySubject": "Literary Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision"
-      ]
-    },
-    {
-      "bookId": "book-jefferson-selleck-carl-jonas",
-      "title": "Jefferson Selleck",
-      "author": "Carl Jonas",
-      "primarySubject": "Literary Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision"
-      ]
-    },
-    {
-      "bookId": "book-little-man-g-herbert-sallans",
-      "title": "Little Man",
-      "author": "G. Herbert Sallans",
-      "primarySubject": "Literary Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision"
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     }
   ]

@@ -4,7 +4,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Award, AwardAppearance, Book, BookType, PublicData } from "../lib/types";
 import { effectiveBookType, normalizeBookType } from "../lib/book-type";
+import { awardsByBook, classificationText } from "./subject-classification-input";
 import { CLASSIFICATION_MODEL, LLM_PRICING, QUERY_REASONING_EFFORT, type LlmModelId } from "../lib/llm-models";
+import {
+  cleanFictionClassification,
+  fictionResponseFormat,
+  fictionSystemPrompt,
+  fictionUserContent,
+  requestFictionClassification,
+} from "./fiction-subject-prompt";
+import { readGoldFictionExamples } from "./subject-gold-eval";
 
 type Args = {
   limit?: number;
@@ -24,11 +33,13 @@ type SubjectDefinitionEntry = {
   bookType?: BookType;
   description: string;
   fallback?: boolean;
+  secondaryOnly?: boolean;
 };
 
 type SubjectPatch = {
   primarySubject: string;
   secondarySubjects: string[];
+  tags?: string[];
   confidence: "high" | "medium" | "low";
   method: "llm";
   model: string;
@@ -47,7 +58,7 @@ type BookReport = {
   bookId: string;
   title: string;
   author: string;
-  status: "classified" | "cached" | "failed" | "skipped_budget";
+  status: "classified" | "cached" | "failed" | "skipped_budget" | "skipped_no_summary";
   primarySubject?: string;
   secondarySubjects?: string[];
   confidence?: "high" | "medium" | "low";
@@ -63,6 +74,14 @@ const generatedPath = path.join(root, "sources", "enrichment", "subjects.generat
 const reportPath = path.join(root, "data", "reports", "subject-llm-classification-report.json");
 
 const ESTIMATED_OUTPUT_TOKENS = 160;
+/** Part of each input hash, so a prompt change reclassifies books without --force. */
+const PROMPT_VERSION = "2026-12-gold-calibrated";
+/**
+ * Fiction is classified from its summary. Below this length there is no story
+ * description to go on, so the book is left to catalog evidence and the
+ * General Fiction fallback rather than guessed from its title.
+ */
+const MIN_FICTION_SUMMARY_CHARS = 150;
 const BUDGET_HARD_CEILING_USD = 5;
 
 function modelPricing(model: string) {
@@ -116,6 +135,12 @@ async function main() {
     return matching.length ? matching : allSubjectDefinitions.filter((subject) => effectiveBookType(subject.bookType) === "nonfiction");
   };
   const subjectDefinitions = subjectsByBookType("nonfiction");
+  const fictionDefinitions = subjectsByBookType("fiction");
+  const fictionSubjects = fictionDefinitions.filter((subject) => !subject.secondaryOnly);
+  const fictionTags = fictionDefinitions.filter((subject) => subject.secondaryOnly);
+  const fictionPrompt = fictionSystemPrompt(await readGoldFictionExamples());
+  const fictionFormat = fictionResponseFormat(fictionSubjects, fictionTags);
+  const isFiction = (book: Book) => effectiveBookType(book.bookType) === "fiction";
   const generated = await readGeneratedSubjects();
   const awardText = awardsByBook(data.appearances, data.awards);
 
@@ -126,16 +151,18 @@ async function main() {
   const inputs = books
     .map((book) => {
       const text = classificationText(book, awardText.get(book.id) ?? "");
-      return { book, text, inputHash: hash(text) };
+      return { book, text, inputHash: hash(`${PROMPT_VERSION}\n${text}`) };
     })
     .filter(({ book, inputHash }) => args.force || generated.books[book.id]?.inputHash !== inputHash)
     .slice(0, args.limit ?? books.length);
 
-  const promptOverheadTokens = estimateTokens(systemPrompt() + subjectListJson(subjectDefinitions));
-  const estimatedFullCost = inputs.reduce(
-    (sum, item) => sum + costCall(promptOverheadTokens + estimateTokens(item.text), ESTIMATED_OUTPUT_TOKENS, args.model),
-    0,
-  );
+  const nonfictionOverheadTokens = estimateTokens(systemPrompt() + subjectListJson(subjectDefinitions));
+  const fictionOverheadTokens = estimateTokens(fictionPrompt + JSON.stringify([fictionSubjects, fictionTags]));
+  const overheadFor = (book: Book) => (isFiction(book) ? fictionOverheadTokens : nonfictionOverheadTokens);
+  const hasFictionSummary = (book: Book) => (book.summary ?? "").trim().length >= MIN_FICTION_SUMMARY_CHARS;
+  const estimatedFullCost = inputs
+    .filter(({ book }) => !isFiction(book) || hasFictionSummary(book))
+    .reduce((sum, item) => sum + costCall(overheadFor(item.book) + estimateTokens(item.text), ESTIMATED_OUTPUT_TOKENS, args.model), 0);
   console.log(
     `Classifying ${inputs.length} books (cached: ${books.length - inputs.length}) with ${args.model}; estimated cost $${estimatedFullCost.toFixed(2)}, budget $${args.budgetUsd}.`,
   );
@@ -163,7 +190,13 @@ async function main() {
       cursor += 1;
       if (index >= inputs.length) return;
       const { book, text, inputHash } = inputs[index];
-      const callCost = costCall(promptOverheadTokens + estimateTokens(text), ESTIMATED_OUTPUT_TOKENS, args.model);
+      if (isFiction(book) && !hasFictionSummary(book)) {
+        if (generated.books[book.id]) dirty += 1;
+        delete generated.books[book.id];
+        reportRows.push(reportRow(book, { status: "skipped_no_summary" }));
+        continue;
+      }
+      const callCost = costCall(overheadFor(book) + estimateTokens(text), ESTIMATED_OUTPUT_TOKENS, args.model);
       if (estimatedSpendUsd + callCost > args.budgetUsd) {
         stoppedForBudget = true;
         reportRows.push(reportRow(book, { status: "skipped_budget" }));
@@ -171,15 +204,25 @@ async function main() {
       }
       estimatedSpendUsd += callCost;
       try {
-        const bookSubjects = subjectsByBookType(book.bookType);
-        const bookAllowedSubjects = new Set(bookSubjects.map((subject) => subject.name));
-        const result = await classifyWithLlm({
-          book,
-          text,
-          subjectDefinitions: bookSubjects,
-          allowedSubjects: bookAllowedSubjects,
-          args,
-        });
+        let result: Omit<SubjectPatch, "method" | "model" | "reviewStatus" | "inputHash">;
+        if (isFiction(book)) {
+          const answer = await requestFictionClassification(
+            args.model as LlmModelId,
+            fictionPrompt,
+            fictionUserContent(text, fictionSubjects, fictionTags),
+            fictionFormat,
+          );
+          result = cleanFictionClassification(answer.result, fictionSubjects, fictionTags);
+        } else {
+          const bookSubjects = subjectsByBookType(book.bookType).filter((subject) => !subject.secondaryOnly);
+          result = await classifyWithLlm({
+            book,
+            text,
+            subjectDefinitions: bookSubjects,
+            allowedSubjects: new Set(bookSubjects.map((subject) => subject.name)),
+            args,
+          });
+        }
         generated.books[book.id] = { ...result, method: "llm", model: args.model, reviewStatus: "generated", inputHash };
         reportRows.push(reportRow(book, { status: "classified", ...result }));
         completed += 1;
@@ -234,15 +277,17 @@ function reportRow(book: Book, fields: Partial<BookReport> & { status: BookRepor
 function systemPrompt() {
   return [
     "You classify award-recognized books into a fixed subject/genre taxonomy for a book prize index.",
-    "Choose exactly one primarySubject from the provided subject list, plus up to two secondarySubjects when the book genuinely spans categories. Never invent categories.",
+    "Choose exactly one primarySubject from the provided subject list, plus at most two secondarySubjects when the book genuinely spans categories. Never invent categories.",
     "Classify by the book's dominant frame, not incidental content.",
     "Disambiguation rules:",
+    // A December 2026 rerun that made Biography and Memoir yield to the subject a life illuminates, and steered
+    // books toward Psychology & Mind and Philosophy & Ideas, matched the editor's blind labels less often than
+    // these rules did (5 of 16 changed books versus 8), so it was rolled back. See sources/gold/.
     "- Memoir & Autobiography: the author writes about their own life or experience. Biography: a life story of someone other than the author. A surgeon's or soldier's first-person account is Memoir & Autobiography, not Biography.",
     "- Biography requires the book to be centrally a life story; a history told through people is History (or another subject), not Biography.",
     "- American History: the past centered on the United States. World History: the past centered outside the U.S. or transnational. History: only when neither regional frame fits (e.g. historiography, the history of a practice or object across many regions).",
     "- Prefer a substantive subject (Science, War & Military, Race & Ethnicity, ...) over History when the book is primarily about that domain.",
-    "- Fiction: Historical Fiction when the story is set substantially in a period before the author's own lifetime. Speculative Fiction for science fiction, fantasy, dystopia, or alternate history. Mystery, Crime & Thriller when a crime, investigation, or espionage plot drives the book. Short Stories & Novellas for collections and standalone novellas. Otherwise Literary Fiction.",
-    "- For fiction, use General Fiction only when the supplied text gives no description of the story at all.",
+    "- Secondary subjects: add one only when a reader browsing that subject would expect to find this book there. Most books need zero or one.",
     "Confidence: high when the choice is clear; medium when two subjects are plausible; low when the evidence is thin or contradictory.",
     "Return compact JSON with primarySubject, secondarySubjects, confidence, and a one-sentence rationale.",
   ].join("\n");
@@ -335,35 +380,6 @@ async function classifyWithLlm({
     confidence: parsed.confidence,
     rationale: parsed.rationale.slice(0, 400),
   };
-}
-
-function classificationText(book: Book, awards: string) {
-  // Deliberately excludes primarySubject/subjects so the classifier cannot echo the old keyword-derived labels.
-  return [
-    `Title: ${book.title}`,
-    book.subtitle ? `Subtitle: ${book.subtitle}` : "",
-    `Authors: ${book.authors.map((author) => author.name).join(", ")}`,
-    book.publicationYear ? `Publication year: ${book.publicationYear}` : "",
-    book.subjectCategories?.length ? `Catalog subject labels: ${book.subjectCategories.map((category) => category.label).join("; ")}` : "",
-    book.centralFigures.length ? `Central figures: ${book.centralFigures.join(", ")}` : "",
-    awards ? `Award categories: ${awards}` : "",
-    book.summary ? `Description: ${book.summary.slice(0, 1800)}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-}
-
-function awardsByBook(appearances: AwardAppearance[], awards: Award[]) {
-  const awardsById = new Map(awards.map((award) => [award.id, award]));
-  const map = new Map<string, Set<string>>();
-  for (const appearance of appearances) {
-    const award = awardsById.get(appearance.awardId);
-    if (!award) continue;
-    const values = map.get(appearance.bookId) ?? new Set<string>();
-    values.add([award.name, award.subjectAreas.join(", ")].filter(Boolean).join(" / "));
-    map.set(appearance.bookId, values);
-  }
-  return new Map([...map.entries()].map(([bookId, values]) => [bookId, [...values].join("; ")]));
 }
 
 async function loadEnvLocal() {

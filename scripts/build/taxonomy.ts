@@ -67,6 +67,8 @@ export type GeneratedTopicsFile = {
 type GeneratedSubjectClassification = {
   primarySubject?: string;
   secondarySubjects?: string[];
+  /** Secondary-only subjects (sources/subjects.json `secondaryOnly`), such as fiction tags. */
+  tags?: string[];
   confidence?: "high" | "medium" | "low";
   method?: string;
   model?: string;
@@ -241,7 +243,8 @@ function classifyBookTopic(
   generated?: GeneratedTopicClassification,
   isCurated = false,
 ): { primaryTopic?: string; topics: string[]; confidence: "high" | "medium" | "low"; reasons: string[]; reviewReason?: string } {
-  const curatedTopics = normalizeTopicPatch(book.primaryTopic, book.topics, allowedTopics);
+  const maxTopics = usesKeywordTopicClassifier(book) ? MAX_TOPICS : MAX_FICTION_TOPICS;
+  const curatedTopics = normalizeTopicPatch(book.primaryTopic, book.topics, allowedTopics, maxTopics);
   if (isCurated && curatedTopics.topics.length) {
     return {
       primaryTopic: curatedTopics.primaryTopic,
@@ -251,7 +254,7 @@ function classifyBookTopic(
     };
   }
 
-  const generatedTopics = normalizeTopicPatch(generated?.primaryTopic, generated?.topics, allowedTopics);
+  const generatedTopics = normalizeTopicPatch(generated?.primaryTopic, generated?.topics, allowedTopics, maxTopics);
   if (generatedTopics.topics.length && generated?.reviewStatus !== "rejected") {
     return {
       primaryTopic: generatedTopics.primaryTopic,
@@ -407,12 +410,40 @@ export function usesKeywordTopicClassifier(book: Pick<Book, "bookType">) {
   return type === "nonfiction" || type === "mixed";
 }
 
-function normalizeTopicPatch(primaryTopic: string | undefined, topics: string[] | undefined, allowedTopics: Set<string>) {
+const MAX_TOPICS = 4;
+/** Fiction topics come as up to three themes, two places and one period (scripts/classify-fiction.ts). */
+const MAX_FICTION_TOPICS = 6;
+
+function normalizeTopicPatch(primaryTopic: string | undefined, topics: string[] | undefined, allowedTopics: Set<string>, max = MAX_TOPICS) {
   const normalizedTopics = [...new Set([primaryTopic, ...(topics ?? [])].filter((topic): topic is string => Boolean(topic && allowedTopics.has(topic))))];
   return {
     primaryTopic: normalizedTopics[0],
-    topics: normalizedTopics.slice(0, 4),
+    topics: normalizedTopics.slice(0, max),
   };
+}
+
+/**
+ * The subjects a book carries after its primary: reviewed curation when there is
+ * any, otherwise the classifier's secondary subjects and tags. Genre and subject
+ * pages list a book under each of them.
+ */
+export function secondarySubjectsFor({
+  subject,
+  curatedSubjects,
+  llmClassification,
+  allowed,
+}: {
+  subject: string;
+  curatedSubjects: string[];
+  llmClassification?: GeneratedSubjectClassification;
+  allowed: Set<string>;
+}) {
+  const candidates = curatedSubjects.length
+    ? curatedSubjects
+    : llmClassification && llmClassification.reviewStatus !== "rejected"
+      ? [...(llmClassification.secondarySubjects ?? []), ...(llmClassification.tags ?? [])]
+      : [];
+  return [...new Set(candidates)].filter((name) => name !== subject && allowed.has(name));
 }
 
 function addFallbackTopic(book: Book, add: (topic: string, reason: string, weight?: number) => void) {
@@ -466,6 +497,7 @@ export function applySubjectEvidenceDecisions({
   generatedSubjects: GeneratedSubjectsFile;
 }) {
   const allowedSubjects = new Set(subjectDefinitions.map((subject) => subject.name));
+  const secondaryOnlySubjects = new Set(subjectDefinitions.filter((subject) => subject.secondaryOnly).map((subject) => subject.name));
   const subjectsByBookType = new Map<BookType, Set<string>>();
   for (const subject of subjectDefinitions) {
     const type = effectiveBookType(subject.bookType);
@@ -491,9 +523,13 @@ export function applySubjectEvidenceDecisions({
   }> = [];
 
   for (const book of books.values()) {
-    const bookAllowedSubjects = curatedBookSubjectIds.has(book.id)
+    const isCurated = curatedBookSubjectIds.has(book.id);
+    const bookSubjects = isCurated
       ? allowedSubjects
       : (subjectsByBookType.get(effectiveBookType(book.bookType)) ?? allowedSubjects);
+    // Tags can sit beside a primary subject but never be one, so they are kept out of the evidence.
+    const bookAllowedSubjects = new Set([...bookSubjects].filter((subject) => !secondaryOnlySubjects.has(subject)));
+    const curatedSubjects = isCurated ? [...book.subjects] : [];
     const evidence = buildSubjectEvidenceForBook({
       book,
       awards,
@@ -521,7 +557,11 @@ export function applySubjectEvidenceDecisions({
       continue;
     }
     book.primarySubject = subject;
-    book.subjects = [subject];
+    // Fiction genre pages list secondary genres and tags too. Nonfiction keeps one
+    // subject per book until its secondary subjects have been checked by hand.
+    book.subjects = effectiveBookType(book.bookType) === "fiction"
+      ? [subject, ...secondarySubjectsFor({ subject, curatedSubjects, llmClassification: llmClassifications[book.id], allowed: bookSubjects })]
+      : [subject];
     book.subjectEvidence = decision;
     if (decision.confidence !== "high" || decision.candidates.length > 1) {
       report.push({
@@ -986,6 +1026,7 @@ export function validateTaxonomy({
   topicDefinitions: TopicDefinition[];
 }): TaxonomyValidationReport {
   const allowedSubjects = new Set(subjectDefinitions.map((subject) => subject.name));
+  const secondaryOnlySubjects = new Set(subjectDefinitions.filter((subject) => subject.secondaryOnly).map((subject) => subject.name));
   const allowedTopics = new Set(topicDefinitions.map((topic) => topic.name));
   const subjectErrors: string[] = [];
   const topicErrors: string[] = [];
@@ -996,10 +1037,15 @@ export function validateTaxonomy({
     } else if (!allowedSubjects.has(book.primarySubject)) {
       subjectErrors.push(`${book.id}: invalid primarySubject "${book.primarySubject}"`);
     }
-    if (!Array.isArray(book.subjects) || book.subjects.length !== 1) {
-      subjectErrors.push(`${book.id}: expected exactly one subject, found ${JSON.stringify(book.subjects)}`);
+    if (!Array.isArray(book.subjects) || !book.subjects.length) {
+      subjectErrors.push(`${book.id}: expected at least one subject, found ${JSON.stringify(book.subjects)}`);
     } else if (book.subjects[0] !== book.primarySubject) {
       subjectErrors.push(`${book.id}: subjects[0] "${book.subjects[0]}" does not match primarySubject "${book.primarySubject}"`);
+    } else if (new Set(book.subjects).size !== book.subjects.length || book.subjects.some((subject) => !allowedSubjects.has(subject))) {
+      subjectErrors.push(`${book.id}: subjects must be distinct, known names, found ${JSON.stringify(book.subjects)}`);
+    }
+    if (book.primarySubject && secondaryOnlySubjects.has(book.primarySubject)) {
+      subjectErrors.push(`${book.id}: "${book.primarySubject}" is a secondary-only subject and cannot be primary`);
     }
 
     const topicOptional = !usesKeywordTopicClassifier(book);

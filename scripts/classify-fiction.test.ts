@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cleanFictionTopics, fictionClassificationText, fictionReaderProfile, NONFICTION_ONLY_TOPICS } from "./classify-fiction";
+import { cleanFictionTopics, fictionClassificationText, fictionReaderProfile, NONFICTION_ONLY_TOPICS, themesAndSettings, type FictionTopic } from "./classify-fiction";
 
 test("fiction topics keep allowed names in order, without repeats, at most four", () => {
   const allowed = new Set(["World War II", "Holocaust", "Family, Childhood & Adoption", "Europe & Russia", "Migration & Diaspora"]);
@@ -39,4 +39,20 @@ test("fiction reader profiles keep known traits once and never read as scholarly
   assert.equal(profile.scholarlyScore, 0);
   assert.equal(profile.accessibilityScore, 0.5);
   assert.equal(fictionReaderProfile({ audience: "literary", traits: [] }).readerLevel, "crossover");
+});
+
+test("fiction themes come before settings and periods, each capped and limited to its own list", () => {
+  const topics: FictionTopic[] = [
+    ...["Grief & Loss", "Families & Generations", "Love & Marriage", "Friendship"].map((name) => ({ name, kind: "theme" as const, description: "" })),
+    ...["Set in Ireland", "Set in Britain", "Set in Canada"].map((name) => ({ name, kind: "setting" as const, description: "" })),
+    ...["First World War", "Second World War & the Holocaust"].map((name) => ({ name, kind: "period" as const, description: "" })),
+  ];
+  assert.deepEqual(
+    themesAndSettings({
+      themes: ["Grief & Loss", "Set in Ireland", "Friendship", "Grief & Loss", "Love & Marriage", "Families & Generations"],
+      settings: ["Set in Ireland", "Friendship", "First World War", "Set in Britain", "Set in Canada"],
+      periods: ["Set in Canada", "First World War", "Second World War & the Holocaust"],
+    }, topics),
+    ["Grief & Loss", "Friendship", "Love & Marriage", "Set in Ireland", "Set in Britain", "First World War"],
+  );
 });

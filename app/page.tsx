@@ -24,7 +24,7 @@ const homeCandidateSubjects: string[][] = [
   ["History", "American History", "World History"],
   ["Science"],
   ["Politics & Government"],
-  ["General Fiction", "Literary Fiction", "Historical Fiction", "Speculative Fiction", "Mystery, Crime & Thriller", "Short Stories & Novellas"],
+  ["General Fiction", "Literary Fiction", "Contemporary Fiction", "Historical Fiction", "Speculative Fiction", "Mystery, Crime & Thriller", "Horror & Gothic", "Comic & Satirical Fiction", "War Fiction", "Family Saga", "Short Stories & Novellas"],
 ];
 
 const homeBookCandidates = [...new Map(

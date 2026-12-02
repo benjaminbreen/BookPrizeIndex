@@ -18,6 +18,11 @@
  *
  *   npx tsx scripts/classify-fiction.ts --dry-run
  *   npx tsx scripts/classify-fiction.ts --budget-usd 1
+ *
+ * Topics are the fiction themes and settings in sources/topics.json (bookType
+ * "fiction"). --topics <file> reads a draft list instead
+ * ({ topics: [{ name, kind: "theme" | "setting", description }] }). --preview <file> writes the answers
+ * to that file and leaves the generated enrichment files alone.
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
@@ -77,6 +82,30 @@ export const FICTION_TRAITS = new Set([
   "accessible",
 ]);
 
+/** A fiction topic: a theme (what the story is about), a setting (where it happens), or a period (when). */
+export type FictionTopic = { name: string; kind: "theme" | "setting" | "period"; description: string };
+export const MAX_FICTION_THEMES = 3;
+export const MAX_FICTION_SETTINGS = 2;
+/**
+ * Periods have their own slot. When they shared the setting slots, places
+ * crowded them out (61 Second World War novels where summaries suggested ~160).
+ */
+export const MAX_FICTION_PERIODS = 1;
+
+const THEMES_AND_SETTINGS_PROMPT = [
+  "You describe a novel or story collection for a book search index, using a fixed list of themes, a fixed list of settings, and a fixed list of reading traits.",
+  "Use only the supplied summary and catalog fields. Do not use outside knowledge of the book.",
+  `Themes: choose what the story is centrally about. A passing mention is not enough. Choose up to ${MAX_FICTION_THEMES}, most central first, or none if nothing fits.`,
+  "Place: before choosing settings, write where and when the story is set as the summary states it, in a few words ('postwar Provincetown, Massachusetts'), or 'not stated'.",
+  `Settings: choose up to ${MAX_FICTION_SETTINGS} that match that place, only when the place or period matters to the story, not merely because the characters live there. Most American stories outside the South get no setting. Choose none when the place is not stated or no setting on the list matches it.`,
+  "Era: before choosing periods, write when the story is set as the summary states it, in a few words ('the trenches of 1916', 'a Georgia cotton plantation in the 1850s', 'the present day'), or 'not stated'.",
+  `Periods: choose up to ${MAX_FICTION_PERIODS} that match that era whenever the story is set in it, even partly, or its characters live with its direct aftermath (a Holocaust survivor, the descendants of enslaved people). Periods are separate from places and from themes: a novel set in occupied France gets Set in Europe & Russia and Second World War & the Holocaust, and a war novel can have both War & Its Aftermath and its war's period.`,
+  "Do not repeat the book's genre as a theme: a war novel needs War & Its Aftermath only when the war's effect on lives is central, and a crime novel needs Crime & Justice only when guilt, punishment, or justice is.",
+  "Traits: choose the reading experience the summary supports. Mark a trait strong only when the summary makes it plain, for example a summary that calls the book hilarious or a thriller. Choose at most four traits, or none.",
+  "Audience: broad for genre fiction, page-turners, and books framed for a wide readership; literary for literary fiction.",
+  "Return JSON only.",
+].join("\n");
+
 const SYSTEM_PROMPT = [
   "You describe a novel or story collection for a book search index, using a fixed topic list and a fixed list of reading traits.",
   "Use only the supplied summary and catalog fields. Do not use outside knowledge of the book.",
@@ -95,10 +124,15 @@ type Args = {
   force: boolean;
   concurrency: number;
   bookIds?: Set<string>;
+  topicsFile?: string;
+  preview?: string;
 };
 
 type ModelAnswer = {
-  topics: string[];
+  topics?: string[];
+  themes?: string[];
+  settings?: string[];
+  periods?: string[];
   traits: Array<{ id: string; strength: "strong" | "present" }>;
   audience: "broad" | "literary";
   confidence: "high" | "medium" | "low";
@@ -134,6 +168,8 @@ function parseArgs(argv = process.argv.slice(2)): Args {
     force: argv.includes("--force"),
     concurrency: Math.max(1, Number(value("concurrency") ?? 8)),
     bookIds: ids ? new Set(ids.split(",").map((id) => id.trim()).filter(Boolean)) : undefined,
+    topicsFile: value("topics"),
+    preview: value("preview"),
   };
 }
 
@@ -147,9 +183,19 @@ export function fictionClassificationText(book: Pick<Book, "title" | "authors" |
   ].filter(Boolean).join("\n");
 }
 
-/** Keeps only allowed topics, in order, without repeats, at most four. */
-export function cleanFictionTopics(topics: string[], allowed: Set<string>) {
-  return [...new Set(topics.filter((topic) => allowed.has(topic)))].slice(0, 4);
+/** Keeps only allowed topics, in order, without repeats, at most four (or `max`). */
+export function cleanFictionTopics(topics: string[], allowed: Set<string>, max = 4) {
+  return [...new Set(topics.filter((topic) => allowed.has(topic)))].slice(0, max);
+}
+
+/** Themes first, then settings, then periods, each capped, as one topic list. */
+export function themesAndSettings(answer: Pick<ModelAnswer, "themes" | "settings" | "periods">, topics: FictionTopic[]) {
+  const names = (kind: FictionTopic["kind"]) => new Set(topics.filter((topic) => topic.kind === kind).map((topic) => topic.name));
+  return [
+    ...cleanFictionTopics(answer.themes ?? [], names("theme"), MAX_FICTION_THEMES),
+    ...cleanFictionTopics(answer.settings ?? [], names("setting"), MAX_FICTION_SETTINGS),
+    ...cleanFictionTopics(answer.periods ?? [], names("period"), MAX_FICTION_PERIODS),
+  ];
 }
 
 /**
@@ -183,18 +229,36 @@ async function main() {
   await loadEnvLocal();
   const args = parseArgs();
   const catalog = JSON.parse(await fs.readFile(catalogPath, "utf8")) as { books: Book[] };
-  const topicDefinitions = (JSON.parse(await fs.readFile(topicsPath, "utf8")) as TopicDefinition[])
-    .filter((topic) => !NONFICTION_ONLY_TOPICS.has(topic.name));
+  const allTopics = JSON.parse(await fs.readFile(topicsPath, "utf8")) as TopicDefinition[];
+  const registryFictionTopics = allTopics
+    .filter((topic) => topic.bookType === "fiction" && topic.kind)
+    .map((topic) => ({ name: topic.name, kind: topic.kind!, description: topic.description }));
+  // The fiction topics in sources/topics.json, or a draft list passed with --topics.
+  // Without either, the older behaviour: the nonfiction list minus nonfiction-only topics.
+  const fictionTopics = args.topicsFile
+    ? (JSON.parse(await fs.readFile(path.resolve(root, args.topicsFile), "utf8")) as { topics: FictionTopic[] }).topics
+    : registryFictionTopics.length ? registryFictionTopics : undefined;
+  const topicDefinitions = fictionTopics ?? allTopics.filter((topic) => !NONFICTION_ONLY_TOPICS.has(topic.name));
   const traitDefinitions = (JSON.parse(await fs.readFile(traitsPath, "utf8")) as Array<{ id: string; description: string }>)
     .filter((trait) => FICTION_TRAITS.has(trait.id));
   const allowedTopics = new Set(topicDefinitions.map((topic) => topic.name));
   const topicsFile = await readJson(topicsOutputPath);
   const traitsFile = await readJson(traitsOutputPath);
   const instructions = [
-    SYSTEM_PROMPT,
+    fictionTopics ? THEMES_AND_SETTINGS_PROMPT : SYSTEM_PROMPT,
     "",
-    "Topics:",
-    ...topicDefinitions.map((topic) => `${topic.name}: ${topic.description}`),
+    ...(fictionTopics
+      ? [
+          "Themes:",
+          ...fictionTopics.filter((topic) => topic.kind === "theme").map((topic) => `${topic.name}: ${topic.description}`),
+          "",
+          "Settings:",
+          ...fictionTopics.filter((topic) => topic.kind === "setting").map((topic) => `${topic.name}: ${topic.description}`),
+          "",
+          "Periods:",
+          ...fictionTopics.filter((topic) => topic.kind === "period").map((topic) => `${topic.name}: ${topic.description}`),
+        ]
+      : ["Topics:", ...topicDefinitions.map((topic) => `${topic.name}: ${topic.description}`)]),
     "",
     "Traits:",
     ...traitDefinitions.map((trait) => `${trait.id}: ${trait.description}`),
@@ -207,7 +271,7 @@ async function main() {
     .map((book) => ({ book, text: fictionClassificationText(book) }))
     .map((item) => ({ ...item, inputHash: hash(`${args.model}\n${instructions}\n${item.text}`) }))
     .filter(({ book, inputHash }) => {
-      if (args.force) return true;
+      if (args.force || args.preview) return true;
       const topicPatch = topicsFile.books[book.id] as Partial<FictionTopicPatch> | undefined;
       const profile = (traitsFile.books[book.id] as { readerProfile?: BookReaderProfile } | undefined)?.readerProfile;
       return topicPatch?.inputHash !== inputHash || profile?.method !== PROFILE_METHOD;
@@ -225,7 +289,15 @@ async function main() {
     type: "object",
     additionalProperties: false,
     properties: {
-      topics: { type: "array", items: { type: "string", enum: topicDefinitions.map((topic) => topic.name) }, maxItems: 4 },
+      ...(fictionTopics
+        ? {
+            themes: { type: "array", items: { type: "string", enum: fictionTopics.filter((topic) => topic.kind === "theme").map((topic) => topic.name) }, maxItems: MAX_FICTION_THEMES },
+            place: { type: "string" },
+            settings: { type: "array", items: { type: "string", enum: fictionTopics.filter((topic) => topic.kind === "setting").map((topic) => topic.name) }, maxItems: MAX_FICTION_SETTINGS },
+            era: { type: "string" },
+            periods: { type: "array", items: { type: "string", enum: fictionTopics.filter((topic) => topic.kind === "period").map((topic) => topic.name) }, maxItems: MAX_FICTION_PERIODS },
+          }
+        : { topics: { type: "array", items: { type: "string", enum: topicDefinitions.map((topic) => topic.name) }, maxItems: 4 } }),
       traits: {
         type: "array",
         maxItems: 4,
@@ -243,7 +315,7 @@ async function main() {
       confidence: { type: "string", enum: ["high", "medium", "low"] },
       rationale: { type: "string" },
     },
-    required: ["topics", "traits", "audience", "confidence", "rationale"],
+    required: [...(fictionTopics ? ["themes", "place", "settings", "era", "periods"] : ["topics"]), "traits", "audience", "confidence", "rationale"],
   };
 
   let spentUsd = 0;
@@ -251,7 +323,10 @@ async function main() {
   let failed = 0;
   let stoppedForBudget = false;
   const pending = [...queue];
-  const save = () => Promise.all([writeJson(topicsOutputPath, topicsFile), writeJson(traitsOutputPath, traitsFile)]);
+  const previewRows: Array<{ bookId: string; title: string; author: string; genre?: string; topics: string[]; confidence: string; rationale: string }> = [];
+  const save = () => args.preview
+    ? fs.writeFile(path.resolve(root, args.preview), `${JSON.stringify({ generatedAt: new Date().toISOString(), model: args.model, books: previewRows.sort((a, b) => a.title.localeCompare(b.title)) }, null, 2)}\n`)
+    : Promise.all([writeJson(topicsOutputPath, topicsFile), writeJson(traitsOutputPath, traitsFile)]);
   const worker = async () => {
     while (pending.length) {
       if (spentUsd >= args.budgetUsd) {
@@ -262,7 +337,12 @@ async function main() {
       try {
         const { answer, inputTokens, outputTokens } = await callModel(instructions, item.text, schema, args.model);
         spentUsd += llmCostUsd(args.model, inputTokens, outputTokens);
-        const topics = cleanFictionTopics(answer.topics, allowedTopics);
+        const topics = fictionTopics ? themesAndSettings(answer, fictionTopics) : cleanFictionTopics(answer.topics ?? [], allowedTopics);
+        if (args.preview) {
+          previewRows.push({ bookId: item.book.id, title: item.book.title, author: item.book.authors[0]?.name ?? "", genre: item.book.primarySubject, topics, confidence: answer.confidence, rationale: answer.rationale.slice(0, 300) });
+          done += 1;
+          continue;
+        }
         const topicPatch: FictionTopicPatch = {
           ...(topics[0] ? { primaryTopic: topics[0] } : {}),
           topics,
