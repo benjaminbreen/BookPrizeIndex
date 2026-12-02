@@ -43,6 +43,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   be: "Belarusian", ca: "Catalan", fa: "Persian", af: "Afrikaans",
   ko: "Korean", hi: "Hindi", ta: "Tamil", kn: "Kannada", id: "Indonesian",
   sq: "Albanian", ka: "Georgian", ki: "Kikuyu", is: "Icelandic",
+  vi: "Vietnamese",
 };
 
 /** Names sources use for a language that differ from the name in LANGUAGE_NAMES. */

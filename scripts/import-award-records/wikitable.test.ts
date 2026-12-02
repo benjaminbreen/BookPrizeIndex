@@ -1,6 +1,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseAwardRowsFromWikitable } from "./wikitable";
+import { extractWikitables, parseAwardRowsFromWikitable, parseWikitableRows, stripWikiNotes } from "./wikitable";
+
+test("parseWikitableRows keeps row attributes, header flags, inline cells, and empty cells", () => {
+  const [table] = extractWikitables(stripWikiNotes(`
+{| class="wikitable"
+! Year || Author || Book
+|-style="background:#cddeff"
+! rowspan="2" | 2021
+| {{Sortname|first=A. K.|last=Blakemore}} || ''Title''<ref>note</ref> ||
+|-
+| rowspan="2" |Shortlist{{efn|A {{nested}} note}}
+|}
+`));
+  const rows = parseWikitableRows(table);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].attributes, 'style="background:#cddeff"');
+  assert.deepEqual(rows[0].cells.map((cell) => [cell.header, cell.text]), [
+    [true, "2021"],
+    [false, "{{Sortname|first=A. K.|last=Blakemore}}"],
+    [false, "''Title''"],
+    [false, ""],
+  ]);
+  assert.deepEqual(rows[1].cells.map((cell) => cell.text), ["Shortlist"]);
+});
 
 test("parses article-prefix and display-value sort templates without leaking parameters", () => {
   const rows = parseAwardRowsFromWikitable(`
