@@ -74,7 +74,7 @@ const BATCH_SIZE = 50;
 
 const NOT_A_BOOK = /\b(?:film|films|movie|television|tv|album|song|magazine|newspaper|journal|opera|musical|band|video game|game|graphic novel|comics?|manga|anthology series|podcast)\b/i;
 const FORM_PATTERNS: Array<[BookForm, RegExp]> = [
-  ["nonfiction", /\bnon-?fiction\b|\bmemoirs?\b|\bbiography\b|\bautobiography\b|\btravel (?:book|writing|narrative|literature|memoir)\b|\btravelogue\b|\bhistory\b|\bessays?\b|\bjournalism\b/i],
+  ["nonfiction", /\bnon-?fiction\b|\bmemoirs?\b|\bbiography\b|\bautobiography\b|\btravel (?:book|writing|narrative|literature|memoir)\b|\btravelogue\b|(?<!\balternat(?:e|ive) )(?<!\bcounterfactual )(?<!\bfuture )\bhistory\b|\bessays?\b|\bjournalism\b/i],
   ["fiction", /\bnovels?\b|\bnovellas?\b|\bshort[- ]stor(?:y|ies)\b|\bstory collection\b|\bstories\b|(?<!non-)(?<!non)\bfiction\b/i],
   ["poetry", /\bpoetry\b|\bpoems?\b|\bverse\b/i],
   ["drama", /\bplays?\b|\bdrama\b/i],

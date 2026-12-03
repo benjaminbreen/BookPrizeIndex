@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T00:04:19.655Z",
+  "generatedAt": "2026-12-03T06:26:36.366Z",
   "files": [
     {
       "file": "ackerley.json",
@@ -8,8 +8,8 @@
     },
     {
       "file": "aha-book-prizes.json",
-      "generatedAt": "2026-05-12T22:46:12.867Z",
-      "records": 239
+      "generatedAt": "2026-12-03T06:19:47.765Z",
+      "records": 424
     },
     {
       "file": "alan-paton-award.json",
@@ -152,6 +152,11 @@
       "records": 54
     },
     {
+      "file": "femina-vie-heureuse-prize.json",
+      "generatedAt": "2026-12-03T06:26:20.676Z",
+      "records": 10
+    },
+    {
       "file": "francis-parkman.json",
       "generatedAt": "2026-07-21T06:44:12.973Z",
       "records": 69
@@ -210,6 +215,16 @@
       "file": "governor-general.json",
       "generatedAt": "2026-07-13T23:08:37.320Z",
       "records": 269
+    },
+    {
+      "file": "guardian-fiction-prize.json",
+      "generatedAt": "2026-12-03T06:24:15.537Z",
+      "records": 35
+    },
+    {
+      "file": "hawthornden-prize.json",
+      "generatedAt": "2026-12-03T06:26:22.987Z",
+      "records": 40
     },
     {
       "file": "heartland.json",
@@ -285,6 +300,11 @@
       "file": "john-burroughs.json",
       "generatedAt": "2026-07-21T07:01:07.304Z",
       "records": 87
+    },
+    {
+      "file": "john-llewellyn-rhys-prize.json",
+      "generatedAt": "2026-12-03T06:26:23.919Z",
+      "records": 52
     },
     {
       "file": "kamaladevi-chattopadhyay-nif-book-prize.json",
@@ -562,6 +582,11 @@
       "records": 39
     },
     {
+      "file": "wh-smith-literary-award.json",
+      "generatedAt": "2026-12-03T06:26:21.912Z",
+      "records": 28
+    },
+    {
       "file": "william-h-welch-medal.json",
       "generatedAt": "2026-07-30T05:02:27.475Z",
       "records": 61
@@ -593,10 +618,10 @@
     }
   ],
   "totals": {
-    "records": 18246,
-    "awards": 105,
-    "categories": 227,
-    "registeredPrizes": 105,
+    "records": 18596,
+    "awards": 110,
+    "categories": 236,
+    "registeredPrizes": 110,
     "recordsMissingSourceUrl": 0,
     "recordsMissingTitle": 0,
     "recordsMissingAuthors": 0,
@@ -608,6 +633,16 @@
     "unusedRegisteredPrizes": 0
   },
   "byCategory": [
+    {
+      "awardId": "aha-book-prizes",
+      "categoryId": "aha-john-h-dunning",
+      "categoryName": "AHA Prize in American History (formerly John H. Dunning Prize)",
+      "records": 52,
+      "winners": 52,
+      "finalists": 0,
+      "earliestYear": 1929,
+      "latestYear": 2025
+    },
     {
       "awardId": "aha-book-prizes",
       "categoryId": "aha-european-international-history",
@@ -1369,6 +1404,16 @@
       "latestYear": 2026
     },
     {
+      "awardId": "femina-vie-heureuse-prize",
+      "categoryId": "femina-vie-heureuse-prize",
+      "categoryName": "Femina–Vie Heureuse Prize",
+      "records": 10,
+      "winners": 10,
+      "finalists": 0,
+      "earliestYear": 1920,
+      "latestYear": 1939
+    },
+    {
       "awardId": "anisfield-wolf-book-awards",
       "categoryId": "anisfield-wolf-fiction",
       "categoryName": "Fiction",
@@ -1649,6 +1694,26 @@
       "latestYear": 2026
     },
     {
+      "awardId": "guardian-fiction-prize",
+      "categoryId": "guardian-fiction-prize",
+      "categoryName": "Guardian Fiction Prize",
+      "records": 35,
+      "winners": 35,
+      "finalists": 0,
+      "earliestYear": 1965,
+      "latestYear": 1998
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "records": 40,
+      "winners": 40,
+      "finalists": 0,
+      "earliestYear": 1923,
+      "latestYear": 2024
+    },
+    {
       "awardId": "national-jewish-book-awards",
       "categoryId": "njba-hebrew-fiction-in-translation",
       "categoryName": "Hebrew Fiction in Translation",
@@ -1657,6 +1722,16 @@
       "finalists": 0,
       "earliestYear": 2022,
       "latestYear": 2024
+    },
+    {
+      "awardId": "aha-book-prizes",
+      "categoryId": "aha-herbert-baxter-adams",
+      "categoryName": "Herbert Baxter Adams Prize in European History",
+      "records": 87,
+      "winners": 87,
+      "finalists": 0,
+      "earliestYear": 1905,
+      "latestYear": 2026
     },
     {
       "awardId": "elizabeth-longford-prize",
@@ -1922,8 +1997,8 @@
       "awardId": "aha-book-prizes",
       "categoryId": "aha-james-a-rawley",
       "categoryName": "James A. Rawley Prize in Atlantic History",
-      "records": 28,
-      "winners": 28,
+      "records": 29,
+      "winners": 29,
       "finalists": 0,
       "earliestYear": 1999,
       "latestYear": 2025
@@ -2009,6 +2084,16 @@
       "latestYear": 2025
     },
     {
+      "awardId": "john-llewellyn-rhys-prize",
+      "categoryId": "john-llewellyn-rhys-prize",
+      "categoryName": "John Llewellyn Rhys Prize",
+      "records": 52,
+      "winners": 29,
+      "finalists": 0,
+      "earliestYear": 1944,
+      "latestYear": 2010
+    },
+    {
       "awardId": "helen-bernstein-book-award",
       "categoryId": "helen-bernstein-journalism",
       "categoryName": "Journalism",
@@ -2017,6 +2102,16 @@
       "finalists": 28,
       "earliestYear": 1990,
       "latestYear": 2026
+    },
+    {
+      "awardId": "aha-book-prizes",
+      "categoryId": "aha-justin-winsor",
+      "categoryName": "Justin Winsor Prize",
+      "records": 20,
+      "winners": 20,
+      "finalists": 0,
+      "earliestYear": 1896,
+      "latestYear": 1937
     },
     {
       "awardId": "prose-awards",
@@ -2809,6 +2904,16 @@
       "latestYear": 2024
     },
     {
+      "awardId": "wh-smith-literary-award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "records": 28,
+      "winners": 28,
+      "finalists": 0,
+      "earliestYear": 1959,
+      "latestYear": 2005
+    },
+    {
       "awardId": "walter-scott-prize",
       "categoryId": "walter-scott-prize",
       "categoryName": "Walter Scott Prize for Historical Fiction",
@@ -2817,6 +2922,16 @@
       "finalists": 0,
       "earliestYear": 2010,
       "latestYear": 2026
+    },
+    {
+      "awardId": "aha-book-prizes",
+      "categoryId": "aha-watumull",
+      "categoryName": "Watumull Prize",
+      "records": 25,
+      "winners": 25,
+      "finalists": 0,
+      "earliestYear": 1945,
+      "latestYear": 1982
     },
     {
       "awardId": "womens-prize-for-fiction",

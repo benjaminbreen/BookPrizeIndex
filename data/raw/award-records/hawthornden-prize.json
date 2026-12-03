@@ -1,0 +1,707 @@
+{
+  "generatedAt": "2026-12-03T06:26:22.987Z",
+  "metadata": {
+    "importer": "scripts/import-award-records/hawthornden-prize.ts",
+    "source": "Wikipedia: Hawthornden Prize",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+    "formSources": "Source row, then the linked Wikipedia article for the title, then the author's article, then the same book in a fiction-only or nonfiction-only prize category already in data/raw/award-records (see notes on each record).",
+    "records": 40,
+    "winners": 40,
+    "fiction": 27,
+    "nonfiction": 13,
+    "formEvidence": {
+      "row": 6,
+      "titleArticle": 22,
+      "authorArticle": 9,
+      "otherPrize": 3
+    },
+    "sourceRows": 84,
+    "omittedPoetry": 9,
+    "omittedDrama": 1,
+    "omittedUnclearForm": 34,
+    "omittedConflictingForm": 1,
+    "yearRange": "1923-2024"
+  },
+  "records": [
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2024,
+      "status": "winner",
+      "title": "Orbital",
+      "authors": [
+        "Samantha Harvey"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\". Form from: https://en.wikipedia.org/wiki/Orbital_(novel)"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2023,
+      "status": "winner",
+      "title": "An Olive Grove in Ends",
+      "authors": [
+        "Moses McKenzie"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Moses_McKenzie (the author's article calls it \"His debut novel\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 2019,
+      "status": "winner",
+      "title": "I Am Dynamite!",
+      "authors": [
+        "Sue Prideaux"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/I_Am_Dynamite!"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2017,
+      "status": "winner",
+      "title": "Mothering Sunday",
+      "authors": [
+        "Graham Swift"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\". Form from: https://en.wikipedia.org/wiki/Mothering_Sunday_(novel)"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2016,
+      "status": "winner",
+      "title": "The Past",
+      "authors": [
+        "Tessa Hadley"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Tessa_Hadley (the author's article calls it \"three-part structure of Hadley's novel\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2015,
+      "status": "winner",
+      "title": "Nora Webster",
+      "authors": [
+        "Colm Tóibín"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Nora_Webster"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2012,
+      "status": "winner",
+      "title": "There But For The",
+      "authors": [
+        "Ali Smith"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/There_But_For_The"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 2011,
+      "status": "winner",
+      "title": "What to Look for in Winter",
+      "authors": [
+        "Candia McWilliam"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Candia_McWilliam (the author's article calls it \"out to be a memoir\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 2009,
+      "status": "winner",
+      "title": "The World Is What It Is",
+      "authors": [
+        "Patrick French"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_World_Is_What_It_Is"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2008,
+      "status": "winner",
+      "title": "Darkmans",
+      "authors": [
+        "Nicola Barker"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Darkmans"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 2007,
+      "status": "winner",
+      "title": "Carry Me Down",
+      "authors": [
+        "M. J. Hyland"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Carry_Me_Down"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 2006,
+      "status": "winner",
+      "title": "Stuart: A Life Backwards",
+      "authors": [
+        "Alexander Masters"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Stuart:_A_Life_Backwards"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 2004,
+      "status": "winner",
+      "title": "John Clare: A Biography",
+      "authors": [
+        "Jonathan Bate"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the title in the source names the form."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 2003,
+      "status": "winner",
+      "title": "The Snow Geese",
+      "authors": [
+        "William Fiennes"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/William_Fiennes_(author) (the author's article calls it \"best known for his memoirs\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 2002,
+      "status": "winner",
+      "title": "The Voices of Morebath: Reformation and Rebellion in an English Village",
+      "authors": [
+        "Eamon Duffy"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Voices_of_Morebath"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 1999,
+      "status": "winner",
+      "title": "Stalingrad",
+      "authors": [
+        "Antony Beevor"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Stalingrad_(Beevor_book)"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1997,
+      "status": "winner",
+      "title": "The Debt to Pleasure",
+      "authors": [
+        "John Lanchester"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Debt_to_Pleasure"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1996,
+      "status": "winner",
+      "title": "An Experiment in Love",
+      "authors": [
+        "Hilary Mantel"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/An_Experiment_in_Love"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1994,
+      "status": "winner",
+      "title": "In the Place of Fallen Leaves",
+      "authors": [
+        "Tim Pears"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/In_the_Place_of_Fallen_Leaves"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 1991,
+      "status": "winner",
+      "title": "The Invisible Woman",
+      "authors": [
+        "Claire Tomalin"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the book also appears in James Tait Black Prizes (Biography); NCR Book Award (Nonfiction), restricted to nonfiction."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1983,
+      "status": "winner",
+      "title": "Allegro Postillions",
+      "authors": [
+        "Jonathan Keates"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the book also appears in James Tait Black Prizes (Fiction), restricted to fiction."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1982,
+      "status": "winner",
+      "title": "Sour Sweet",
+      "authors": [
+        "Timothy Mo"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Sour_Sweet"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1979,
+      "status": "winner",
+      "title": "Kindergarten",
+      "authors": [
+        "P. S. Rushforth"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Peter_Rushforth (the author's article calls it \"is first novel\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1978,
+      "status": "winner",
+      "title": "Walter",
+      "authors": [
+        "David Cook"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/David_Cook_(writer) (the author's article calls it \"adaptation of his 1978 novel\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 1977,
+      "status": "winner",
+      "title": "In Patagonia",
+      "authors": [
+        "Bruce Chatwin"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/In_Patagonia"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1976,
+      "status": "winner",
+      "title": "Falstaff",
+      "authors": [
+        "Robert Nye"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Robert_Nye (the author's article calls it \"His bestselling novel\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1975,
+      "status": "winner",
+      "title": "Changing Places",
+      "authors": [
+        "David Lodge"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Changing_Places"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 1974,
+      "status": "winner",
+      "title": "Awakenings",
+      "authors": [
+        "Oliver Sacks"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Awakenings_(book)"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1969,
+      "status": "winner",
+      "title": "Monk Dawson",
+      "authors": [
+        "Piers Paul Read"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\". Form from: https://en.wikipedia.org/wiki/Monk_Dawson_(novel)"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1966,
+      "status": "winner",
+      "title": "The Russian Interpreter",
+      "authors": [
+        "Michael Frayn"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Russian_Interpreter"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1964,
+      "status": "winner",
+      "title": "Mr Stone and the Knights Companion",
+      "authors": [
+        "V. S. Naipaul"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/V._S._Naipaul (the author's article calls it \"setting for Naipaul's later novel\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1962,
+      "status": "winner",
+      "title": "The Sun Doctor",
+      "authors": [
+        "Robert Shaw"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Sun_Doctor"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 1944,
+      "status": "winner",
+      "title": "Letters to Malaya",
+      "authors": [
+        "Martyn Skinner"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the title in the source names the form."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1941,
+      "status": "winner",
+      "title": "The Power and the Glory",
+      "authors": [
+        "Graham Greene"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Power_and_the_Glory"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1935,
+      "status": "winner",
+      "title": "I, Claudius",
+      "authors": [
+        "Robert Graves"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/I%2C_Claudius"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1934,
+      "status": "winner",
+      "title": "Lost Horizon",
+      "authors": [
+        "James Hilton"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Lost_Horizon"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1932,
+      "status": "winner",
+      "title": "The Fountain",
+      "authors": [
+        "Charles Morgan"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\". Form from: https://en.wikipedia.org/wiki/The_Fountain_(novel)"
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1931,
+      "status": "winner",
+      "title": "Without My Cloak",
+      "authors": [
+        "Kate O'Brien"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Kate_O'Brien_(novelist) (the author's article calls it \"Prize for her debut novel\")."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "nonfiction",
+      "year": 1929,
+      "status": "winner",
+      "title": "The Stricken Deer",
+      "authors": [
+        "Lord David Cecil"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the book also appears in James Tait Black Prizes (Biography), restricted to nonfiction."
+    },
+    {
+      "awardId": "hawthornden-prize",
+      "awardName": "Hawthornden Prize",
+      "categoryId": "hawthornden-prize",
+      "categoryName": "Hawthornden Prize",
+      "bookType": "fiction",
+      "year": 1923,
+      "status": "winner",
+      "title": "Lady into Fox",
+      "authors": [
+        "David Garnett"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+      "sourceLabel": "Wikipedia: Hawthornden Prize",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Lady_into_Fox"
+    }
+  ]
+}

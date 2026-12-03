@@ -130,3 +130,15 @@ test("bookFormsFromArticles marks missing and redirected-away targets unusable",
   assert.equal(wikipediaUrl("What Price Liberty?"), "https://en.wikipedia.org/wiki/What_Price_Liberty%3F");
   assert.equal(wikipediaUrl("First Love, Last Rites"), "https://en.wikipedia.org/wiki/First_Love%2C_Last_Rites");
 });
+
+test("an alternative-history genre does not count as nonfiction history", () => {
+  const article = `{{Infobox book
+|author    = [[Philip Roth]]
+|genre     = [[Counterfactual history|Alternative history]]
+}}
+'''''The Plot Against America''''' is a novel by [[Philip Roth]] published in 2004.`;
+  assert.equal(classifyBookArticle(article, { author: "Philip Roth" }), "fiction");
+  const history = `{{Infobox book | author = [[Simon Schama]] | genre = [[History]] }}
+'''''Citizens''''' is a history of the French Revolution by [[Simon Schama]].`;
+  assert.equal(classifyBookArticle(history, { author: "Simon Schama" }), "nonfiction");
+});

@@ -578,64 +578,108 @@
     "scope": "discipline",
     "organization": "American Historical Association",
     "geography": "United States",
-    "foundedYear": 1923,
+    "foundedYear": 1896,
     "officialUrl": "https://www.historians.org/community-careers/awards-grants/awards-prizes/",
-    "notes": "Selected AHA publication prizes with broad value for history nonfiction discovery. Importer uses official AHA prize pages and records Past Recipients as winners; finalist/shortlist slates are not publicly listed on those pages.",
+    "notes": "Selected AHA publication prizes, including the discontinued Justin Winsor (1896-1938) and Watumull (1945-82) prizes. historians.org returns HTTP 403 to automated clients, so the importer reads Internet Archive raw (id_) snapshots of each official prize page and records Past Recipients as winners; finalist/shortlist slates are not publicly listed on those pages.",
     "categories": [
       {
         "id": "aha-beveridge-family",
         "name": "Beveridge Family Prize in American History",
-        "officialUrl": "https://www.historians.org/award-grant/beveridge-family-prize/",
-        "sourceUrl": "https://www.historians.org/award-grant/beveridge-family-prize/",
-        "sourceLabel": "AHA Beveridge Family Prize official page",
+        "officialUrl": "https://www.historians.org/award-grant/beveridge-family-prize-in-american-history/",
+        "sourceUrl": "https://web.archive.org/web/20261012052854id_/https://www.historians.org/award-grant/beveridge-family-prize-in-american-history/",
+        "sourceLabel": "AHA Beveridge Family Prize in American History official page (Internet Archive snapshot)",
         "sourceConfidence": "official",
-        "importStrategy": "official-html",
+        "importStrategy": "archived-official-html",
         "activeYears": "1939-present",
-        "coverageNotes": "Covers winners listed in the Past Recipients section. Finalists and shortlists are not listed on the official prize page."
+        "coverageNotes": "Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
       },
       {
         "id": "aha-jerry-bentley",
         "name": "Jerry Bentley Prize in World History",
         "officialUrl": "https://www.historians.org/award-grant/jerry-bentley-prize/",
-        "sourceUrl": "https://www.historians.org/award-grant/jerry-bentley-prize/",
-        "sourceLabel": "AHA Jerry Bentley Prize official page",
+        "sourceUrl": "https://web.archive.org/web/20261012052854id_/https://www.historians.org/award-grant/jerry-bentley-prize/",
+        "sourceLabel": "AHA Jerry Bentley Prize in World History official page (Internet Archive snapshot)",
         "sourceConfidence": "official",
-        "importStrategy": "official-html",
+        "importStrategy": "archived-official-html",
         "activeYears": "2014-present",
-        "coverageNotes": "Covers winners listed in the Past Recipients section. Finalists and shortlists are not listed on the official prize page."
+        "coverageNotes": "Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
       },
       {
         "id": "aha-european-international-history",
         "name": "AHA Prize in European International History",
         "officialUrl": "https://www.historians.org/award-grant/aha-prize-in-european-international-history/",
-        "sourceUrl": "https://www.historians.org/award-grant/aha-prize-in-european-international-history/",
-        "sourceLabel": "AHA Prize in European International History official page",
+        "sourceUrl": "https://web.archive.org/web/20261012052854id_/https://www.historians.org/award-grant/aha-prize-in-european-international-history/",
+        "sourceLabel": "AHA Prize in European International History official page (Internet Archive snapshot)",
         "sourceConfidence": "official",
-        "importStrategy": "official-html",
+        "importStrategy": "archived-official-html",
         "activeYears": "1923-present",
-        "coverageNotes": "Formerly the George Louis Beer Prize. Covers winners listed in the Past Recipients section. Finalists and shortlists are not listed on the official prize page."
+        "coverageNotes": "Formerly the George Louis Beer Prize. Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
       },
       {
         "id": "aha-george-l-mosse",
         "name": "George L. Mosse Prize in European Intellectual and Cultural History",
         "officialUrl": "https://www.historians.org/award-grant/george-l-mosse-prize/",
-        "sourceUrl": "https://www.historians.org/award-grant/george-l-mosse-prize/",
-        "sourceLabel": "AHA George L. Mosse Prize official page",
+        "sourceUrl": "https://web.archive.org/web/20260515014624id_/https://www.historians.org/award-grant/george-l-mosse-prize/",
+        "sourceLabel": "AHA George L. Mosse Prize in European Intellectual and Cultural History official page (Internet Archive snapshot)",
         "sourceConfidence": "official",
-        "importStrategy": "official-html",
+        "importStrategy": "archived-official-html",
         "activeYears": "2000-present",
-        "coverageNotes": "Covers winners listed in the Past Recipients section. Finalists and shortlists are not listed on the official prize page."
+        "coverageNotes": "Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
       },
       {
         "id": "aha-james-a-rawley",
         "name": "James A. Rawley Prize in Atlantic History",
         "officialUrl": "https://www.historians.org/award-grant/james-a-rawley-prize/",
-        "sourceUrl": "https://www.historians.org/award-grant/james-a-rawley-prize/",
-        "sourceLabel": "AHA James A. Rawley Prize official page",
+        "sourceUrl": "https://web.archive.org/web/20260728174033id_/https://www.historians.org/award-grant/james-a-rawley-prize/",
+        "sourceLabel": "AHA James A. Rawley Prize in Atlantic History official page (Internet Archive snapshot)",
         "sourceConfidence": "official",
-        "importStrategy": "official-html",
+        "importStrategy": "archived-official-html",
         "activeYears": "1999-present",
-        "coverageNotes": "Covers winners listed in the Past Recipients section. Finalists and shortlists are not listed on the official prize page."
+        "coverageNotes": "Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
+      },
+      {
+        "id": "aha-herbert-baxter-adams",
+        "name": "Herbert Baxter Adams Prize in European History",
+        "officialUrl": "https://www.historians.org/award-grant/herbert-baxter-adams-prize/",
+        "sourceUrl": "https://web.archive.org/web/20261021105004id_/https://www.historians.org/award-grant/herbert-baxter-adams-prize/",
+        "sourceLabel": "AHA Herbert Baxter Adams Prize in European History official page (Internet Archive snapshot)",
+        "sourceConfidence": "official",
+        "importStrategy": "archived-official-html",
+        "activeYears": "1905-present",
+        "coverageNotes": "For an author’s first substantial book in European history. Biennial until about 1970, then annual. Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed. The AHA page gives shortened author names (for example “Henry Commager”)."
+      },
+      {
+        "id": "aha-john-h-dunning",
+        "name": "AHA Prize in American History (formerly John H. Dunning Prize)",
+        "officialUrl": "https://www.historians.org/award-grant/aha-prize-in-american-history/",
+        "sourceUrl": "https://web.archive.org/web/20261012052854id_/https://www.historians.org/award-grant/aha-prize-in-american-history/",
+        "sourceLabel": "AHA Prize in American History official page (Internet Archive snapshot)",
+        "sourceConfidence": "official",
+        "importStrategy": "archived-official-html",
+        "activeYears": "1929-present",
+        "coverageNotes": "For an author’s first book in US history; biennial. Originally the John H. Dunning Prize. Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
+      },
+      {
+        "id": "aha-justin-winsor",
+        "name": "Justin Winsor Prize",
+        "officialUrl": "https://www.historians.org/award-grant/justin-winsor-prize-1896-1930-and-1936-38/",
+        "sourceUrl": "https://web.archive.org/web/20260414084027id_/https://www.historians.org/award-grant/justin-winsor-prize-1896-1930-and-1936-38/",
+        "sourceLabel": "AHA Justin Winsor Prize official page (Internet Archive snapshot)",
+        "sourceConfidence": "official",
+        "importStrategy": "archived-official-html",
+        "activeYears": "1896-1930; 1936-1938",
+        "coverageNotes": "Discontinued. The first AHA prize, for history of the Western Hemisphere. Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
+      },
+      {
+        "id": "aha-watumull",
+        "name": "Watumull Prize",
+        "officialUrl": "https://www.historians.org/award-grant/watumull-prize-1945-82/",
+        "sourceUrl": "https://web.archive.org/web/20260619210137id_/https://www.historians.org/award-grant/watumull-prize-1945-82/",
+        "sourceLabel": "AHA Watumull Prize official page (Internet Archive snapshot)",
+        "sourceConfidence": "official",
+        "importStrategy": "archived-official-html",
+        "activeYears": "1945-1982",
+        "coverageNotes": "Discontinued. For the best book on the history of India originally published in the United States. Covers winners listed in the Past Recipients section of the archived official page. Finalists and shortlists are not listed."
       }
     ]
   },
@@ -3522,5 +3566,147 @@
       }
     ],
     "publicDescription": "An annual Society of Authors award, set up by W. Somerset Maugham in 1947, for writers under 35 to spend on travel abroad, given for a book of fiction, nonfiction or poetry."
+  },
+  {
+    "id": "hawthornden-prize",
+    "name": "Hawthornden Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "mixed",
+    "organization": "Hawthornden Literary Retreat",
+    "geography": "United Kingdom",
+    "foundedYear": 1919,
+    "officialUrl": "https://www.hawthornden.org/hawthornden-prize",
+    "notes": "Britain’s oldest literary prize, for “imaginative literature” by a British writer. Imported from the Wikipedia list, which cites a Minnesota State University list; the official Hawthornden site gives several 1960s award years one year later than Wikipedia.",
+    "categories": [
+      {
+        "id": "hawthornden-prize",
+        "name": "Hawthornden Prize",
+        "bookType": "mixed",
+        "officialUrl": "https://www.hawthornden.org/hawthornden-prize",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hawthornden_Prize",
+        "sourceLabel": "Wikipedia: Hawthornden Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1919-1944; 1958-present",
+        "coverageNotes": "Winners only; the prize has no published shortlist. The Wikipedia table covers 1919-1944 and 1958-2025 with gaps (no rows for 1945-1957, 1970-1973, 1984-1987 or 2021). The official site dates the Frayn, Levey, Hill and Read awards (1966-1969 here) one year later. The award went to fiction, nonfiction, poetry and drama, and the list has no form column, so form is read, in order, from the list row (a title link disambiguated by form, or a title naming its form), the Wikipedia article the title links to, and, only when the title has no article, the author’s article if it names this exact title with its form. Rows are left out when these disagree or none is clear; poetry and drama are left out. Each record’s notes name the article used."
+      }
+    ],
+    "publicDescription": "Britain’s oldest literary prize, founded in 1919 for imaginative literature by a British writer."
+  },
+  {
+    "id": "femina-vie-heureuse-prize",
+    "name": "Femina–Vie Heureuse Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "mixed",
+    "organization": "Femina–Vie Heureuse English Committee",
+    "geography": "United Kingdom",
+    "foundedYear": 1920,
+    "discontinuedYear": 1939,
+    "officialUrl": "http://discovery.nationalarchives.gov.uk/details/rd/a77f8754-6b14-448c-a06f-a491a43387f5",
+    "notes": "The English counterpart of the Prix Femina, awarded to English writers from 1920 to 1939 by a committee whose archive is at Cambridge University Library.",
+    "categories": [
+      {
+        "id": "femina-vie-heureuse-prize",
+        "name": "Femina–Vie Heureuse Prize",
+        "bookType": "mixed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Prix_Femina#Femina–Vie_Heureuse",
+        "sourceLabel": "Wikipedia: Prix Femina (Femina–Vie Heureuse section)",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1920-1939",
+        "coverageNotes": "Winners only, one per year 1920-1939, from the Femina–Vie Heureuse table in the Prix Femina article. Year labels may differ by one from the year of the book: a 1937 newspaper report gives Margaret Lane’s award as “for 1935-36”. The award went to fiction, nonfiction, poetry and drama, and the list has no form column, so form is read, in order, from the list row (a title link disambiguated by form, or a title naming its form), the Wikipedia article the title links to, and, only when the title has no article, the author’s article if it names this exact title with its form. Rows are left out when these disagree or none is clear; poetry and drama are left out. Each record’s notes name the article used."
+      }
+    ],
+    "publicDescription": "The English counterpart of the Prix Femina, awarded to English writers from 1920 to 1939."
+  },
+  {
+    "id": "john-llewellyn-rhys-prize",
+    "name": "John Llewellyn Rhys Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "mixed",
+    "organization": "Booktrust / The Mail on Sunday",
+    "geography": "United Kingdom / Commonwealth",
+    "foundedYear": 1942,
+    "discontinuedYear": 2010,
+    "dormantYears": [
+      [
+        1952,
+        1952
+      ],
+      [
+        1976,
+        1976
+      ]
+    ],
+    "notes": "Founded in 1942 in memory of the writer and airman John Llewellyn Rhys, for a writer under 35 from the UK or Commonwealth. Discontinued after 2010; the official Booktrust page is no longer online.",
+    "categories": [
+      {
+        "id": "john-llewellyn-rhys-prize",
+        "name": "John Llewellyn Rhys Prize",
+        "bookType": "mixed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/John_Llewellyn_Rhys_Prize",
+        "sourceLabel": "Wikipedia: John Llewellyn Rhys Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1942-2010",
+        "coverageNotes": "Winners 1942-1999 and winners plus shortlists 2000-2010, from the two Wikipedia tables (the first cites an archived University of North Carolina Asheville list). No award in 1952 or 1976; joint winners in 1962 and 1975. The 2001 and 2003 shortlists on Wikipedia are incomplete. The 2006/7 cycle is recorded under 2006. The award went to fiction, nonfiction, poetry and drama, and the list has no form column, so form is read, in order, from the list row (a title link disambiguated by form, or a title naming its form), the Wikipedia article the title links to, and, only when the title has no article, the author’s article if it names this exact title with its form. Rows are left out when these disagree or none is clear; poetry and drama are left out. Each record’s notes name the article used."
+      }
+    ],
+    "publicDescription": "A British prize for a writer under 35, given from 1942 to 2010 in memory of the writer and airman John Llewellyn Rhys."
+  },
+  {
+    "id": "wh-smith-literary-award",
+    "name": "W. H. Smith Literary Award",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "mixed",
+    "organization": "W H Smith",
+    "geography": "United Kingdom / Commonwealth",
+    "foundedYear": 1959,
+    "discontinuedYear": 2005,
+    "notes": "An annual award from the bookseller W H Smith for an outstanding book by a UK, Irish or Commonwealth author (and later others), given from 1959 to 2005.",
+    "categories": [
+      {
+        "id": "wh-smith-literary-award",
+        "name": "W. H. Smith Literary Award",
+        "bookType": "mixed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+        "sourceLabel": "Wikipedia: WH Smith Literary Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1959-2005",
+        "coverageNotes": "Winners only, one per year 1959-2005; no shortlists were found. The Wikipedia table has no per-row citations; an archived University of North Carolina Asheville list agrees on the early years checked. The award went to fiction, nonfiction, poetry and drama, and the list has no form column, so form is read, in order, from the list row (a title link disambiguated by form, or a title naming its form), the Wikipedia article the title links to, and, only when the title has no article, the author’s article if it names this exact title with its form. Rows are left out when these disagree or none is clear; poetry and drama are left out. Each record’s notes name the article used."
+      }
+    ],
+    "publicDescription": "A British bookseller’s award for an outstanding book of the year, given from 1959 to 2005."
+  },
+  {
+    "id": "guardian-fiction-prize",
+    "name": "Guardian Fiction Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "The Guardian",
+    "geography": "United Kingdom / Commonwealth",
+    "foundedYear": 1965,
+    "discontinuedYear": 1998,
+    "notes": "The Guardian newspaper’s annual prize for a novel or story collection by a British or Commonwealth writer, given from 1965 to 1998 and succeeded by the Guardian First Book Award.",
+    "categories": [
+      {
+        "id": "guardian-fiction-prize",
+        "name": "Guardian Fiction Prize",
+        "bookType": "fiction",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Guardian_Fiction_Prize",
+        "sourceLabel": "Wikipedia: Guardian Fiction Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-list",
+        "activeYears": "1965-1998",
+        "coverageNotes": "Winners only, 1965-1998, from the Wikipedia list (no per-row citations). Two winners in 1979. An archived University of North Carolina Asheville list leaves out Roy Heath for 1978-79; Wikipedia is followed."
+      }
+    ],
+    "publicDescription": "The Guardian’s annual fiction prize, given from 1965 to 1998."
   }
 ]

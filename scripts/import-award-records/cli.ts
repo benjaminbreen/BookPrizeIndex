@@ -14,6 +14,7 @@ const registryPath = path.join(root, "sources", "prizes.json");
 const NON_IMPORTER_FILES = new Set([
   "cli.ts",
   "helpers.ts",
+  "mixed-form-records.ts",
   "official-recent-records.ts",
   "quality.ts",
   "validate.ts",

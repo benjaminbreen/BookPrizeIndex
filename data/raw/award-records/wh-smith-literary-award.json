@@ -1,0 +1,503 @@
+{
+  "generatedAt": "2026-12-03T06:26:21.912Z",
+  "metadata": {
+    "importer": "scripts/import-award-records/wh-smith-literary-award.ts",
+    "source": "Wikipedia: WH Smith Literary Award",
+    "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+    "formSources": "Source row, then the linked Wikipedia article for the title, then the author's article, then the same book in a fiction-only or nonfiction-only prize category already in data/raw/award-records (see notes on each record).",
+    "records": 28,
+    "winners": 28,
+    "fiction": 21,
+    "nonfiction": 7,
+    "formEvidence": {
+      "row": 6,
+      "titleArticle": 16,
+      "authorArticle": 2,
+      "otherPrize": 4
+    },
+    "sourceRows": 47,
+    "omittedPoetry": 4,
+    "omittedDrama": 0,
+    "omittedUnclearForm": 15,
+    "omittedConflictingForm": 0,
+    "yearRange": "1959-2005"
+  },
+  "records": [
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 2005,
+      "status": "winner",
+      "title": "The Plot Against America",
+      "authors": [
+        "Philip Roth"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Plot_Against_America"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 2004,
+      "status": "winner",
+      "title": "The Time of Our Singing",
+      "authors": [
+        "Richard Powers"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Time_of_Our_Singing"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 2003,
+      "status": "winner",
+      "title": "The Little Friend",
+      "authors": [
+        "Donna Tartt"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Little_Friend"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 2002,
+      "status": "winner",
+      "title": "Atonement",
+      "authors": [
+        "Ian McEwan"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\". Form from: https://en.wikipedia.org/wiki/Atonement_(novel)"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 2001,
+      "status": "winner",
+      "title": "The Human Stain",
+      "authors": [
+        "Philip Roth"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Human_Stain"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 2000,
+      "status": "winner",
+      "title": "The Soldier's Return",
+      "authors": [
+        "Melvyn Bragg"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Soldier's_Return"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1999,
+      "status": "winner",
+      "title": "Master Georgie",
+      "authors": [
+        "Beryl Bainbridge"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Master_Georgie"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "nonfiction",
+      "year": 1997,
+      "status": "winner",
+      "title": "A People's Tragedy: The Russian Revolution 1891–1924",
+      "authors": [
+        "Orlando Figes"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/A_People's_Tragedy"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1995,
+      "status": "winner",
+      "title": "Open Secrets",
+      "authors": [
+        "Alice Munro"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(short story collection)\". Form from: https://en.wikipedia.org/wiki/Open_Secrets_(short_story_collection)"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1994,
+      "status": "winner",
+      "title": "A Suitable Boy",
+      "authors": [
+        "Vikram Seth"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/A_Suitable_Boy"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1993,
+      "status": "winner",
+      "title": "Daughters of the House",
+      "authors": [
+        "Michèle Roberts"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Mich%C3%A8le_Roberts (the author's article calls it \"Her 1992 novel\")."
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "nonfiction",
+      "year": 1992,
+      "status": "winner",
+      "title": "The Scramble for Africa",
+      "authors": [
+        "Thomas Pakenham"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the book also appears in Alan Paton Award (Nonfiction), restricted to nonfiction."
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1990,
+      "status": "winner",
+      "title": "A Careless Widow and Other Stories",
+      "authors": [
+        "V. S. Pritchett"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the title in the source names the form. Form from: https://en.wikipedia.org/wiki/A_Careless_Widow_and_Other_Stories"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "nonfiction",
+      "year": 1988,
+      "status": "winner",
+      "title": "The Fatal Shore",
+      "authors": [
+        "Robert Hughes"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the book also appears in Duff Cooper Prize (History, Biography & Political Science), restricted to nonfiction."
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1986,
+      "status": "winner",
+      "title": "The Good Terrorist",
+      "authors": [
+        "Doris Lessing"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Good_Terrorist"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1985,
+      "status": "winner",
+      "title": "The Pork Butcher",
+      "authors": [
+        "David Hughes"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Pork_Butcher"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "nonfiction",
+      "year": 1982,
+      "status": "winner",
+      "title": "Last Waltz in Vienna",
+      "authors": [
+        "George Clare"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Last_Waltz_in_Vienna"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1981,
+      "status": "winner",
+      "title": "The Shooting Party",
+      "authors": [
+        "Isabel Colegate"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Isabel_Colegate (the author's article calls it \"olegate's novel\")."
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "nonfiction",
+      "year": 1979,
+      "status": "winner",
+      "title": "Life in the English Country House",
+      "authors": [
+        "Mark Girouard"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the book also appears in Duff Cooper Prize (History, Biography & Political Science), restricted to nonfiction."
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "nonfiction",
+      "year": 1978,
+      "status": "winner",
+      "title": "A Time of Gifts",
+      "authors": [
+        "Patrick Leigh Fermor"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/A_Time_of_Gifts"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "nonfiction",
+      "year": 1975,
+      "status": "winner",
+      "title": "Wilfred Owen",
+      "authors": [
+        "Jon Stallworthy"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to nonfiction because the book also appears in Duff Cooper Prize (History, Biography & Political Science), restricted to nonfiction."
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1974,
+      "status": "winner",
+      "title": "Temporary Kings",
+      "authors": [
+        "Anthony Powell"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Temporary_Kings"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1973,
+      "status": "winner",
+      "title": "Catholics",
+      "authors": [
+        "Brian Moore"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\". Form from: https://en.wikipedia.org/wiki/Catholics_(novel)"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1970,
+      "status": "winner",
+      "title": "The French Lieutenant's Woman",
+      "authors": [
+        "John Fowles"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_French_Lieutenant's_Woman"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1968,
+      "status": "winner",
+      "title": "The Mimic Men",
+      "authors": [
+        "V. S. Naipaul"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/The_Mimic_Men"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1967,
+      "status": "winner",
+      "title": "Wide Sargasso Sea",
+      "authors": [
+        "Jean Rhys"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form from: https://en.wikipedia.org/wiki/Wide_Sargasso_Sea"
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1962,
+      "status": "winner",
+      "title": "We Think the World of You",
+      "authors": [
+        "J. R. Ackerley"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\"."
+    },
+    {
+      "awardId": "wh-smith-literary-award",
+      "awardName": "W. H. Smith Literary Award",
+      "categoryId": "wh-smith-literary-award",
+      "categoryName": "W. H. Smith Literary Award",
+      "bookType": "fiction",
+      "year": 1959,
+      "status": "winner",
+      "title": "Voss",
+      "authors": [
+        "Patrick White"
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/WH_Smith_Literary_Award",
+      "sourceLabel": "Wikipedia: WH Smith Literary Award",
+      "sourceConfidence": "secondary",
+      "notes": "Form set to fiction because the source links the title to an article disambiguated as \"(novel)\"."
+    }
+  ]
+}
