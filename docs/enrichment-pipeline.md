@@ -53,6 +53,13 @@ npm run books:enrich -- --lane cover_needed --fields thumbnailUrl --limit 50
 - Merges into `sources/enrichment/books.generated.json` and writes `data/reports/book-enrichment-report.json`.
 - Do not run concurrently while another agent is curating book metadata.
 
+### Publication years and wrong-edition matches
+Open Library work records often carry the year of another volume, a translation or a misdated edition, and title matching can land on an earlier book by the same author (Caro's earlier Johnson volumes, Frank's earlier Dostoevsky volumes). The rules live in `scripts/build/publication-year.ts`:
+
+- `books:enrich` and `summaries:enrich` reject any candidate dated more than five years before the book's first prize appearance, and take none of its fields (year, ISBN, summary, publisher, cover link). They also never set a year more than three years after it.
+- `report:quality` counts any uncurated year more than five years before the first prize appearance as a hard issue.
+- Genuine early years (translation prizes, revised editions, retrospective awards) are confirmed with a source-backed `publicationYear` in `sources/curation.json`. Fix the ISBN, cover and summary from the same wrong match there too.
+
 ### Covers (`sources/enrichment/covers.generated.json`, `public/book-covers/`)
 ```bash
 npm run covers:discover

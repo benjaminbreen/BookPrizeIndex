@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Book, PublicData } from "../lib/types";
 import { isTrustedWikipediaBookEvidence } from "./build/curation";
+import { firstRecognitionYearOf, isPlausibleEnrichedPublicationYear } from "./build/publication-year";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -34,13 +35,16 @@ async function main() {
   const appearances = groupBy(data.appearances, (appearance) => appearance.bookId);
   const sharedIsbn = sharedIsbnGroups(data.books);
   const duplicateIdentities = duplicateIdentityGroups(data.books);
+  // Every automated publication year must fall within the enrichment window around the first prize
+  // appearance. A year well before it usually means enrichment matched an earlier volume, a translation
+  // or another book, and the ISBN and cover from that match are suspect too. Genuine cases are confirmed
+  // with a source-backed publicationYear in sources/curation.json.
   const implausibleYears = data.books.flatMap((book) => {
     if (curatedPublicationYears.has(book.id)) return [];
-    const years = (appearances.get(book.id) ?? []).map((appearance) => appearance.year);
-    const firstRecognitionYear = years.length ? Math.min(...years) : undefined;
+    const firstRecognitionYear = firstRecognitionYearOf((appearances.get(book.id) ?? []).map((appearance) => appearance.year));
     if (!book.publicationYear || !firstRecognitionYear) return [];
-    if (book.publicationYear <= firstRecognitionYear + 3 && book.publicationYear >= firstRecognitionYear - 30) return [];
-    return [{ bookId: book.id, title: book.title, publicationYear: book.publicationYear, firstRecognitionYear }];
+    if (isPlausibleEnrichedPublicationYear(book.publicationYear, firstRecognitionYear)) return [];
+    return [{ bookId: book.id, title: book.title, publicationYear: book.publicationYear, firstRecognitionYear, isbn13: book.isbn13 }];
   });
   const untrustedWikipediaEvidence = (data.wikipediaEvidence ?? [])
     .filter((evidence) => !isTrustedWikipediaBookEvidence(evidence))

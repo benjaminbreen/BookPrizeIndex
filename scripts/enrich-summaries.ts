@@ -5,6 +5,7 @@ import readline from "node:readline";
 import { createGunzip } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { appearancesByBookId, data, getBookStats } from "./build/pipeline-data";
+import { firstRecognitionYearOf, isPlausibleEnrichedPublicationYear, predatesFirstRecognition } from "./build/publication-year";
 import type { Book, BookSubjectCategory, SourceRef } from "../lib/types";
 import {
   catalogMissingFieldsForBook,
@@ -289,6 +290,7 @@ async function enrichRow(
     if (!isAcceptedCandidate(book, author, candidate)) {
       return {
         report: baseReport(row, "low_confidence", {
+          ...(candidatePredatesRecognition(book, candidate) ? { notes: `Candidate dated ${candidate.publicationYear}, more than five years before the book's first prize appearance: likely a different book or edition.` } : {}),
           provider: candidate.provider,
           via: candidate.via,
           matchScore: round(candidate.score),
@@ -724,6 +726,10 @@ function bestAppleMatch(book: Book, author: string, items: AppleBook[]) {
 function isAcceptedCandidate(book: Book, author: string, candidate: Candidate) {
   if (!candidate.title) return false;
   if (isDisallowedEdition(normalizeForMatch(candidate.title), normalizeForMatch(book.title))) return false;
+  // A record dated well before the first prize appearance describes an earlier volume, another book with
+  // a similar title, or a polluted work record. Take nothing from it: its ISBN, cover and summary are as
+  // suspect as its year.
+  if (candidatePredatesRecognition(book, candidate)) return false;
   if (candidate.via === "isbn" || candidate.via === "dump") return true;
   const titleScore = similarity(book.title, candidate.title);
   const authorScore = similarity(author, candidate.author ?? "");
@@ -912,10 +918,16 @@ function mergeBookPatch(current: Partial<Book>, next: Partial<Book>): Partial<Bo
   return merged;
 }
 
+function bookFirstRecognitionYear(book: Book) {
+  return firstRecognitionYearOf((appearancesByBookId.get(book.id) ?? []).map((appearance) => appearance.year));
+}
+
 function isPlausiblePublicationYear(book: Book, publicationYear: number) {
-  const firstRecognitionYear = Math.min(...(appearancesByBookId.get(book.id) ?? []).map((appearance) => appearance.year));
-  if (Number.isFinite(firstRecognitionYear) && (publicationYear > firstRecognitionYear + 3 || publicationYear < firstRecognitionYear - 30)) return false;
-  return publicationYear >= 1500 && publicationYear <= new Date().getFullYear() + 1;
+  return isPlausibleEnrichedPublicationYear(publicationYear, bookFirstRecognitionYear(book));
+}
+
+function candidatePredatesRecognition(book: Book, candidate: Candidate) {
+  return predatesFirstRecognition(candidate.publicationYear, bookFirstRecognitionYear(book));
 }
 
 function candidateRank(candidate: Candidate) {
