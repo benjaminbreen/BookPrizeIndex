@@ -23,6 +23,7 @@ type Args = {
   model: string;
   concurrency: number;
   bookQuery?: string;
+  bookIds?: Set<string>;
   /** Classify only this book type, e.g. fiction. */
   bookType?: BookType;
 };
@@ -91,7 +92,7 @@ function modelPricing(model: string) {
 
 function parseArgs(): Args {
   const args = process.argv.slice(2);
-  const known = new Set(["--limit", "--budget-usd", "--force", "--dry-run", "--model", "--concurrency", "--book-query", "--book-type", "--confirm-over-ceiling"]);
+  const known = new Set(["--limit", "--budget-usd", "--force", "--dry-run", "--model", "--concurrency", "--book-query", "--book-ids", "--book-type", "--confirm-over-ceiling"]);
   const unknown = args.filter((arg) => arg.startsWith("--") && !known.has(arg));
   if (unknown.length) {
     // Without this, a stray flag such as --help falls through to a full paid run.
@@ -109,6 +110,7 @@ function parseArgs(): Args {
     model: value("model") ?? CLASSIFICATION_MODEL,
     concurrency: value("concurrency") ? Number(value("concurrency")) : 6,
     bookQuery: value("book-query")?.toLowerCase(),
+    bookIds: value("book-ids") ? new Set(value("book-ids")!.split(",").map((id) => id.trim()).filter(Boolean)) : undefined,
     bookType: value("book-type") ? normalizeBookType(value("book-type")) : undefined,
   };
   if (parsed.budgetUsd > BUDGET_HARD_CEILING_USD && !args.includes("--confirm-over-ceiling")) {
@@ -146,6 +148,7 @@ async function main() {
 
   const books = data.books
     .filter((book) => !args.bookType || effectiveBookType(book.bookType) === args.bookType)
+    .filter((book) => !args.bookIds || args.bookIds.has(book.id))
     .filter((book) => !args.bookQuery || [book.title, book.subtitle, ...book.authors.map((author) => author.name)].filter(Boolean).join(" ").toLowerCase().includes(args.bookQuery))
     .sort((a, b) => a.id.localeCompare(b.id));
   const inputs = books

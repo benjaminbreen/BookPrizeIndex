@@ -1,37 +1,69 @@
 {
-  "generatedAt": "2026-12-02T11:33:48.070Z",
+  "generatedAt": "2026-12-03T00:47:00.132Z",
   "rowCounts": {
-    "classified": 9500,
+    "classified": 9514,
     "review": 500
   },
   "summary": {
-    "totalBooks": 14170,
-    "classifiedBooks": 9500,
+    "totalBooks": 14700,
+    "classifiedBooks": 9514,
     "traitCounts": {
       "academic": 1917,
-      "accessible": 1306,
-      "argument_driven": 1041,
-      "biographical": 3244,
-      "character_driven": 2076,
+      "accessible": 1269,
+      "argument_driven": 1657,
+      "biographical": 2940,
+      "character_driven": 2342,
       "dense": 65,
-      "essayistic": 2779,
+      "essayistic": 1744,
       "experimental": 147,
-      "literary": 99,
-      "memoiristic": 1349,
-      "narrative": 2128,
-      "popular": 2982,
+      "literary": 100,
+      "memoiristic": 1509,
+      "narrative": 2132,
+      "popular": 2958,
       "reference": 147,
-      "reported": 1078,
-      "scholarly": 2207,
-      "synthesis": 1033
+      "reported": 1249,
+      "scholarly": 2219,
+      "synthesis": 1034
     },
     "readerLevelCounts": {
-      "popular": 426,
-      "crossover": 8136,
-      "academic": 844,
+      "popular": 423,
+      "crossover": 8126,
+      "academic": 871,
       "reference": 94
     },
     "reviewSample": [
+      {
+        "bookId": "book-the-triumph-of-the-darwinian-method-michael-ghiselin",
+        "title": "The Triumph of the Darwinian Method",
+        "author": "Michael Ghiselin",
+        "readerLevel": "academic",
+        "narrativeScore": 0,
+        "accessibilityScore": 0,
+        "scholarlyScore": 0.63,
+        "traits": [
+          {
+            "id": "academic",
+            "score": 0.59,
+            "confidence": "medium",
+            "evidence": [
+              "catalog text contains \"methodolog\"",
+              "academic press signal: University of California Press / University of California Press"
+            ]
+          },
+          {
+            "id": "scholarly",
+            "score": 0.56,
+            "confidence": "medium",
+            "evidence": [
+              "catalog text contains \"methodolog\"",
+              "academic press signal: University of California Press / University of California Press"
+            ]
+          }
+        ],
+        "warnings": [
+          "low text coverage"
+        ]
+      },
       {
         "bookId": "book-the-populist-vision-charles-postel",
         "title": "The Populist Vision",
@@ -418,6 +450,38 @@
         ]
       },
       {
+        "bookId": "book-freaks-of-fortune-the-emerging-world-of-capitalism-and-risk-in-america-johnathan-levy",
+        "title": "Freaks of Fortune: The Emerging World of Capitalism and Risk in America",
+        "author": "Johnathan Levy",
+        "readerLevel": "academic",
+        "narrativeScore": 0,
+        "accessibilityScore": 0,
+        "scholarlyScore": 0.552,
+        "traits": [
+          {
+            "id": "academic",
+            "score": 0.53,
+            "confidence": "medium",
+            "evidence": [
+              "catalog text contains \"historians\"",
+              "academic press signal: Harvard University Press / Harvard University Press"
+            ]
+          },
+          {
+            "id": "scholarly",
+            "score": 0.48,
+            "confidence": "medium",
+            "evidence": [
+              "catalog text contains \"historians\"",
+              "academic press signal: Harvard University Press / Harvard University Press"
+            ]
+          }
+        ],
+        "warnings": [
+          "low text coverage"
+        ]
+      },
+      {
         "bookId": "book-from-italy-to-san-francisco-the-immigrant-experience-dino-cinel",
         "title": "From Italy to San Francisco: The Immigrant Experience",
         "author": "Dino Cinel",
@@ -738,9 +802,9 @@
         ]
       },
       {
-        "bookId": "book-radicalism-and-reform-1837-1937-ross-e-paulson",
-        "title": "Radicalism and Reform, 1837–1937",
-        "author": "Ross E. Paulson",
+        "bookId": "book-radical-play-revolutionizing-children-s-toys-in-1960s-and-1970s-america-rob-goldberg",
+        "title": "Radical Play: Revolutionizing Children’s Toys in 1960s and 1970s America",
+        "author": "Rob Goldberg",
         "readerLevel": "academic",
         "narrativeScore": 0,
         "accessibilityScore": 0,
@@ -752,7 +816,7 @@
             "confidence": "medium",
             "evidence": [
               "catalog text contains \"historians\"",
-              "academic press signal: University Press of Kentucky"
+              "academic press signal: Duke University Press / Duke University Press"
             ]
           },
           {
@@ -761,71 +825,7 @@
             "confidence": "medium",
             "evidence": [
               "catalog text contains \"historians\"",
-              "academic press signal: University Press of Kentucky"
-            ]
-          }
-        ],
-        "warnings": [
-          "low text coverage"
-        ]
-      },
-      {
-        "bookId": "book-reasoning-from-race-feminism-law-and-the-civil-rights-revolution-serena-mayeri",
-        "title": "Reasoning from Race: Feminism, Law, and the Civil Rights Revolution",
-        "author": "Serena Mayeri",
-        "readerLevel": "academic",
-        "narrativeScore": 0,
-        "accessibilityScore": 0,
-        "scholarlyScore": 0.552,
-        "traits": [
-          {
-            "id": "academic",
-            "score": 0.53,
-            "confidence": "medium",
-            "evidence": [
-              "catalog text contains \"historians\"",
-              "academic press signal: Harvard University Press / Harvard University Press"
-            ]
-          },
-          {
-            "id": "scholarly",
-            "score": 0.48,
-            "confidence": "medium",
-            "evidence": [
-              "catalog text contains \"historians\"",
-              "academic press signal: Harvard University Press / Harvard University Press"
-            ]
-          }
-        ],
-        "warnings": [
-          "low text coverage"
-        ]
-      },
-      {
-        "bookId": "book-regulating-railroad-innovation-business-technology-and-politics-in-america-1840-1920-steven-w-us",
-        "title": "Regulating Railroad Innovation: Business, Technology, and Politics in America, 1840–1920",
-        "author": "Steven W. Usselman",
-        "readerLevel": "academic",
-        "narrativeScore": 0,
-        "accessibilityScore": 0,
-        "scholarlyScore": 0.552,
-        "traits": [
-          {
-            "id": "academic",
-            "score": 0.53,
-            "confidence": "medium",
-            "evidence": [
-              "catalog text contains \"historians\"",
-              "academic press signal: Cambridge University Press / Cambridge University Press"
-            ]
-          },
-          {
-            "id": "scholarly",
-            "score": 0.48,
-            "confidence": "medium",
-            "evidence": [
-              "catalog text contains \"historians\"",
-              "academic press signal: Cambridge University Press / Cambridge University Press"
+              "academic press signal: Duke University Press / Duke University Press"
             ]
           }
         ],

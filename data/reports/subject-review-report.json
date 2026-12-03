@@ -1,61 +1,61 @@
 {
-  "generatedAt": "2026-12-02T22:23:18.106Z",
-  "rowCount": 13401,
+  "generatedAt": "2026-12-03T00:49:08.446Z",
+  "rowCount": 13921,
   "counts": {
     "confidence": {
-      "medium": 10469,
-      "high": 2210,
-      "low": 722
+      "medium": 10862,
+      "high": 2253,
+      "low": 806
     },
     "primarySubject": {
-      "Literary Fiction": 1674,
-      "Biography": 1458,
+      "Literary Fiction": 1818,
+      "Biography": 1460,
       "American History": 1156,
-      "Memoir & Autobiography": 974,
-      "World History": 904,
-      "Politics & Government": 664,
-      "General Fiction": 614,
+      "Memoir & Autobiography": 979,
+      "World History": 903,
+      "General Fiction": 698,
+      "Politics & Government": 666,
       "Science": 546,
-      "Speculative Fiction": 514,
-      "Society & Culture": 499,
-      "Historical Fiction": 446,
+      "Speculative Fiction": 525,
+      "Society & Culture": 501,
+      "Historical Fiction": 471,
+      "Contemporary Fiction": 450,
       "Nature & Environment": 412,
-      "Contemporary Fiction": 386,
       "True Crime & Justice": 386,
-      "Arts & Criticism": 378,
-      "Journalism & Reportage": 282,
+      "Arts & Criticism": 379,
+      "Short Stories & Novellas": 311,
+      "Journalism & Reportage": 283,
+      "Mystery, Crime & Thriller": 281,
       "Race & Ethnicity": 271,
-      "Short Stories & Novellas": 264,
-      "Mystery, Crime & Thriller": 257,
       "War & Military": 217,
       "Medicine & Public Health": 213,
       "Religion": 213,
       "Business & Economics": 176,
       "History": 141,
       "Gender & Sexuality": 94,
-      "Travel & Place": 73,
+      "Travel & Place": 74,
+      "Horror & Gothic": 69,
+      "Comic & Satirical Fiction": 62,
       "Technology": 53,
-      "Family Saga": 46,
+      "Family Saga": 52,
       "War Fiction": 34,
-      "Comic & Satirical Fiction": 17,
-      "Horror & Gothic": 12,
       "Philosophy & Ideas": 12,
       "Sports": 11,
       "Psychology & Mind": 4
     }
   },
   "issueCounts": {
-    "catalog evidence conflicts with selected primary subject": 10964,
-    "medium confidence subject decision": 10469,
-    "low confidence subject decision": 722,
-    "no catalog/BISAC/Open Library/Google/publisher subject evidence": 716,
-    "still filed as General Fiction": 614,
-    "title looks biographical but primary subject is not biography/memoir": 82,
+    "catalog evidence conflicts with selected primary subject": 11308,
+    "medium confidence subject decision": 10862,
+    "low confidence subject decision": 806,
+    "no catalog/BISAC/Open Library/Google/publisher subject evidence": 800,
+    "still filed as General Fiction": 698,
+    "title looks biographical but primary subject is not biography/memoir": 84,
+    "close candidate scores: Mystery, Crime & Thriller 7 vs Literary Fiction 6": 4,
     "close candidate scores: Philosophy & Ideas 6 vs Society & Culture 6": 4,
     "close candidate scores: Mystery, Crime & Thriller 6 vs Literary Fiction 6": 3,
     "close candidate scores: Biography 13 vs Memoir & Autobiography 13": 2,
     "close candidate scores: Mystery, Crime & Thriller 13 vs Literary Fiction 11": 2,
-    "close candidate scores: Mystery, Crime & Thriller 7 vs Literary Fiction 6": 2,
     "close candidate scores: Philosophy & Ideas 6 vs Politics & Government 6": 2,
     "close candidate scores: Politics & Government 6 vs True Crime & Justice 5": 2,
     "close candidate scores: Psychology & Mind 6 vs Medicine & Public Health 6": 2,
@@ -64,6 +64,8 @@
     "close candidate scores: Biography 6 vs History 6": 1,
     "close candidate scores: Biography 7 vs Politics & Government 6": 1,
     "close candidate scores: Contemporary Fiction 6 vs Literary Fiction 5": 1,
+    "close candidate scores: Historical Fiction 10 vs War Fiction 9": 1,
+    "close candidate scores: Historical Fiction 6 vs Contemporary Fiction 6": 1,
     "close candidate scores: Historical Fiction 7 vs Literary Fiction 6": 1,
     "close candidate scores: History 6 vs Society & Culture 6": 1,
     "close candidate scores: Literary Fiction 6 vs Contemporary Fiction 6": 1,
@@ -144,6 +146,18 @@
         "no catalog/BISAC/Open Library/Google/publisher subject evidence",
         "still filed as General Fiction",
         "title looks biographical but primary subject is not biography/memoir"
+      ]
+    },
+    {
+      "bookId": "book-46-better-than-dave-alastair-puddick",
+      "title": "46% Better than Dave",
+      "author": "Alastair Puddick",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
       ]
     },
     {
@@ -327,6 +341,18 @@
       ]
     },
     {
+      "bookId": "book-a-naked-singularity-sergio-de-la-pava",
+      "title": "A Naked Singularity",
+      "author": "Sergio De La Pava",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
+      ]
+    },
+    {
       "bookId": "book-a-new-life-bernard-malamud",
       "title": "A New Life",
       "author": "Bernard Malamud",
@@ -354,30 +380,6 @@
       "bookId": "book-a-parish-of-rich-women-james-buchan",
       "title": "A Parish of Rich Women",
       "author": "James Buchan",
-      "primarySubject": "General Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision",
-        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
-        "still filed as General Fiction"
-      ]
-    },
-    {
-      "bookId": "book-a-place-in-england-melvyn-bragg",
-      "title": "A Place in England",
-      "author": "Melvyn Bragg",
-      "primarySubject": "General Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision",
-        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
-        "still filed as General Fiction"
-      ]
-    },
-    {
-      "bookId": "book-a-sand-archive-gregory-day",
-      "title": "A Sand Archive",
-      "author": "Gregory Day",
       "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [

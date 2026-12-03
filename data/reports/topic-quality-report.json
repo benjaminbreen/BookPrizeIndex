@@ -1,25 +1,41 @@
 {
-  "generatedAt": "2026-12-02T11:33:46.294Z",
+  "generatedAt": "2026-12-03T00:46:57.281Z",
   "notes": "Flags suspicious generated topic assignments after classifier normalization. Curated overrides should live in sources/curation.json.",
   "totals": {
-    "flaggedBooks": 2264,
+    "flaggedBooks": 1631,
     "byReason": {
-      "generic_primary_topic": 389,
-      "too_many_embedding_topics": 2021
+      "generic_primary_topic": 62,
+      "too_many_embedding_topics": 1569
     }
   },
   "books": [
+    {
+      "bookId": "book-10-minutes-38-seconds-in-this-strange-world-elif-shafak",
+      "title": "10 Minutes 38 Seconds in This Strange World",
+      "author": "Elif Shafak",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Friendship",
+      "topics": [
+        "Friendship",
+        "Women's Lives & Gender",
+        "Grief & Loss",
+        "Set in the Middle East"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
     {
       "bookId": "book-13-ways-of-looking-at-a-fat-girl-mona-awad",
       "title": "13 Ways of Looking at a Fat Girl",
       "author": "Mona Awad",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
+      "primaryTopic": "Women's Lives & Gender",
       "topics": [
-        "Gender & Feminism",
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption",
-        "Regional & Local History"
+        "Women's Lives & Gender",
+        "Coming of Age",
+        "Love & Marriage",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -29,47 +45,15 @@
       "bookId": "book-1q84-haruki-murakami",
       "title": "1Q84",
       "author": "Haruki Murakami",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Literature & Writers",
-        "Religion & Religious Movements",
-        "Crime, Policing & Violence",
-        "Grief, Trauma & Recovery"
+        "Love & Marriage",
+        "Artists & Writers",
+        "Crime & Justice",
+        "Set in East Asia"
       ],
       "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-2010-odyssey-two-arthur-c-clarke",
-      "title": "2010: Odyssey Two",
-      "author": "Arthur C. Clarke",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Technology, Computing & AI",
-        "Travel, Exploration & Place"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-2312-kim-stanley-robinson",
-      "title": "2312",
-      "author": "Kim Stanley Robinson",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Technology, Computing & AI",
-        "Infrastructure, Engineering & Built Environment",
-        "Travel, Exploration & Place"
-      ],
-      "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
@@ -77,13 +61,13 @@
       "bookId": "book-2666-roberto-bolano",
       "title": "2666",
       "author": "Roberto Bolaño",
-      "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Literature & Writers",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Campus & Intellectual Life",
       "topics": [
-        "Literature & Writers",
-        "Crime, Policing & Violence",
-        "Europe & Russia",
-        "Latin America & the Caribbean"
+        "Campus & Intellectual Life",
+        "Artists & Writers",
+        "Crime & Justice",
+        "Set in Latin America & the Caribbean"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -93,29 +77,29 @@
       "bookId": "book-26a-diana-evans",
       "title": "26a",
       "author": "Diana Evans",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Migration & Diaspora",
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism"
+        "Families & Generations",
+        "Coming of Age",
+        "Migration & Exile",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-334-thomas-m-disch",
-      "title": "334",
-      "author": "Thomas M. Disch",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Class, Poverty & Inequality",
+      "bookId": "book-a-beautiful-place-to-die-malla-nunn",
+      "title": "A Beautiful Place to Die",
+      "author": "Malla Nunn",
+      "primarySubject": "Mystery, Crime & Thriller",
+      "primaryTopic": "Race & Racism",
       "topics": [
-        "Class, Poverty & Inequality",
-        "Housing, Cities & Urban Life",
-        "Regional & Local History",
-        "Mental Health & Psychology"
+        "Race & Racism",
+        "Crime & Justice",
+        "Political Upheaval & Resistance",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -125,16 +109,31 @@
       "bookId": "book-a-beauty-connie-gault",
       "title": "A Beauty",
       "author": "Connie Gault",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Regional & Local History",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Regional & Local History",
-        "Travel, Exploration & Place",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Coming of Age",
+        "Friendship",
+        "Women's Lives & Gender",
+        "Set in Canada"
       ],
       "reasons": [
-        "generic_primary_topic",
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-bell-for-adano-john-hersey",
+      "title": "A Bell for Adano",
+      "author": "John Hersey",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Political Upheaval & Resistance",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
         "too_many_embedding_topics"
       ]
     },
@@ -142,45 +141,30 @@
       "bookId": "book-a-blade-of-grass-lewis-desoto",
       "title": "A Blade of Grass",
       "author": "Lewis DeSoto",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Africa & the African Diaspora",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Friendship",
       "topics": [
-        "Africa & the African Diaspora",
-        "Settler Colonialism",
-        "Grief, Trauma & Recovery",
-        "Crime, Policing & Violence"
+        "Friendship",
+        "Race & Racism",
+        "Political Upheaval & Resistance",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-blind-man-can-see-how-much-i-love-you-amy-bloom",
-      "title": "A Blind Man Can See How Much I Love You",
-      "author": "Amy Bloom",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "bookId": "book-a-boy-in-winter-rachel-seiffert",
+      "title": "A Boy in Winter",
+      "author": "Rachel Seiffert",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Gender & Feminism",
-        "LGBTQ History & Life",
-        "Medicine, Health & the Body"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-brief-history-of-seven-killings-marlon-james",
-      "title": "A Brief History of Seven Killings",
-      "author": "Marlon James",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "American Politics",
-        "Latin America & the Caribbean",
-        "Art, Music & Performance"
+        "War & Its Aftermath",
+        "Survival & Captivity",
+        "Families & Generations",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -190,29 +174,16 @@
       "bookId": "book-a-burning-megha-majumdar",
       "title": "A Burning",
       "author": "Megha Majumdar",
-      "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Crime, Policing & Violence",
-        "Asia & the Pacific",
-        "Nationalism & Authoritarianism",
-        "Media, Journalism & Public Opinion"
+        "Crime & Justice",
+        "Political Upheaval & Resistance",
+        "Women's Lives & Gender",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-canticle-for-leibowitz-walter-m-miller-jr",
-      "title": "A Canticle for Leibowitz",
-      "author": "Walter M. Miller, Jr.",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery"
-      ],
-      "reasons": [
-        "generic_primary_topic"
       ]
     },
     {
@@ -220,12 +191,12 @@
       "title": "A Case of Exploding Mangoes",
       "author": "Mohammed Hanif",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Asia & the Pacific",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Asia & the Pacific",
-        "War & Military Strategy",
-        "Nationalism & Authoritarianism",
-        "Grief, Trauma & Recovery"
+        "Families & Generations",
+        "Political Upheaval & Resistance",
+        "War & Its Aftermath",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -236,12 +207,12 @@
       "title": "A Case of Knives",
       "author": "Peter Rose",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Literature & Writers",
-        "Art, Music & Performance",
-        "Family, Childhood & Adoption",
-        "Crime, Policing & Violence"
+        "Love & Marriage",
+        "Artists & Writers",
+        "Families & Generations",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -252,59 +223,63 @@
       "title": "A Child's Book of True Crime",
       "author": "Chloe Hooper",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Crime, Policing & Violence",
-        "Gender & Feminism",
-        "Literature & Writers",
-        "Grief, Trauma & Recovery"
+        "Love & Marriage",
+        "Crime & Justice",
+        "Trauma & Mental Illness",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-children-s-bible-lydia-millet",
-      "title": "A Children's Bible",
-      "author": "Lydia Millet",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Climate, Weather & Disaster",
-        "Environment, Conservation & Pollution",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-choice-of-gods-clifford-d-simak",
-      "title": "A Choice of Gods",
-      "author": "Clifford D. Simak",
+      "bookId": "book-a-clash-of-kings-george-r-r-martin",
+      "title": "A Clash of Kings",
+      "author": "George R. R. Martin",
       "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Science & Discovery",
-        "Technology, Computing & AI"
+        "Political Upheaval & Resistance",
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Myth & the Ancient World"
       ],
       "reasons": [
-        "generic_primary_topic"
+        "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-confederacy-of-dunces-john-kennedy-toole",
-      "title": "A Confederacy of Dunces",
-      "author": "John Kennedy Toole",
+      "bookId": "book-a-concise-chinese-english-dictionary-for-lovers-xiaolu-guo",
+      "title": "A Concise Chinese-English Dictionary for Lovers",
+      "author": "Xiaolu Guo",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Regional & Local History",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Regional & Local History",
-        "Literature & Writers"
+        "Migration & Exile",
+        "Love & Marriage",
+        "Women's Lives & Gender",
+        "Set in Britain"
       ],
       "reasons": [
-        "generic_primary_topic"
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-constellation-of-vital-phenomena-anthony-marra",
+      "title": "A Constellation of Vital Phenomena",
+      "author": "Anthony Marra",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Friendship",
+        "Trauma & Mental Illness",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
       ]
     },
     {
@@ -312,76 +287,29 @@
       "title": "A Country Road, a Tree",
       "author": "Jo Baker",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "World War II",
-        "Europe & Russia",
-        "Literature & Writers",
-        "Grief, Trauma & Recovery"
+        "War & Its Aftermath",
+        "Artists & Writers",
+        "Love & Marriage",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-dangerous-road-kris-nelscott",
-      "title": "A Dangerous Road",
-      "author": "Kris Nelscott",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Civil Rights & Racial Justice",
-      "topics": [
-        "Civil Rights & Racial Justice",
-        "Black History & Culture",
-        "Crime, Policing & Violence",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-death-in-the-family-james-agee",
-      "title": "A Death in the Family",
-      "author": "James Agee",
+      "bookId": "book-a-distant-shore-caryl-phillips",
+      "title": "A Distant Shore",
+      "author": "Caryl Phillips",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Regional & Local History",
-        "Death, Memory & Commemoration"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-dictator-calls-ismail-kadare",
-      "title": "A Dictator Calls",
-      "author": "Ismail Kadare",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Europe & Russia",
-      "topics": [
-        "Europe & Russia",
-        "Literature & Writers",
-        "Nationalism & Authoritarianism",
-        "Intellectual History & Ideas"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-disaffection-james-kelman",
-      "title": "A Disaffection",
-      "author": "James Kelman",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Mental Health & Psychology",
-      "topics": [
-        "Mental Health & Psychology",
-        "Education & Universities",
-        "Art, Music & Performance",
-        "Regional & Local History"
+        "Migration & Exile",
+        "Trauma & Mental Illness",
+        "Women's Lives & Gender",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -392,42 +320,13 @@
       "title": "A Domestic Animal",
       "author": "Francis King",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Gender & Feminism",
-        "LGBTQ History & Life",
-        "Grief, Trauma & Recovery",
-        "Literature & Writers"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-fall-of-moondust-arthur-c-clarke",
-      "title": "A Fall of Moondust",
-      "author": "Arthur C. Clarke",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Travel, Exploration & Place"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-a-far-country-daniel-mason",
-      "title": "A Far Country",
-      "author": "Daniel Mason",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Travel, Exploration & Place",
-      "topics": [
-        "Travel, Exploration & Place",
-        "War & Military Strategy",
-        "Family, Childhood & Adoption",
-        "Class, Poverty & Inequality"
+        "Love & Marriage",
+        "LGBTQ Lives",
+        "Artists & Writers",
+        "Set in Britain",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -438,93 +337,44 @@
       "title": "A Fine Balance",
       "author": "Rohinton Mistry",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Asia & the Pacific",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Asia & the Pacific",
-        "Nationalism & Authoritarianism",
-        "Class, Poverty & Inequality",
-        "Civil Rights & Racial Justice"
+        "Political Upheaval & Resistance",
+        "Class, Work & Money",
+        "Migration & Exile",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-funeral-for-the-eyes-of-fire-michael-bishop",
-      "title": "A Funeral for the Eyes of Fire",
-      "author": "Michael Bishop",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Religion & Religious Movements",
-        "Gender & Feminism",
-        "Business, Capitalism & Corporations"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-garden-of-earthly-delights-joyce-carol-oates",
-      "title": "A Garden of Earthly Delights",
-      "author": "Joyce Carol Oates",
+      "bookId": "book-a-gentleman-in-moscow-amor-towles",
+      "title": "A Gentleman in Moscow",
+      "author": "Amor Towles",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Class, Poverty & Inequality",
+      "primaryTopic": "Survival & Captivity",
       "topics": [
-        "Class, Poverty & Inequality",
-        "Labor, Work & Organizing",
-        "Family, Childhood & Adoption",
-        "Gender & Feminism"
+        "Survival & Captivity",
+        "Class, Work & Money",
+        "Political Upheaval & Resistance",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-garden-of-sand-earl-thompson",
-      "title": "A Garden of Sand",
-      "author": "Earl Thompson",
+      "bookId": "book-a-gesture-life-chang-rae-lee",
+      "title": "A Gesture Life",
+      "author": "Chang-Rae Lee",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Class, Poverty & Inequality",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption",
-        "Travel, Exploration & Place",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-gate-at-the-stairs-lorrie-moore",
-      "title": "A Gate at the Stairs",
-      "author": "Lorrie Moore",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "War & Military Strategy",
-        "Civil Rights & Racial Justice"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-general-theory-of-oblivion-jose-eduardo-agualusa",
-      "title": "A General Theory of Oblivion",
-      "author": "José Eduardo Agualusa",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
-      "topics": [
-        "Literature & Writers",
-        "Africa & the African Diaspora",
-        "War & Military Strategy",
-        "Grief, Trauma & Recovery"
+        "War & Its Aftermath",
+        "Grief & Loss",
+        "Trauma & Mental Illness",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -534,13 +384,13 @@
       "bookId": "book-a-girl-made-of-dust-nathalie-abi-ezzi",
       "title": "A Girl Made of Dust",
       "author": "Nathalie Abi-Ezzi",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "War & Military Strategy",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "War & Military Strategy",
-        "Middle East & North Africa",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Coming of Age",
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Set in the Middle East"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -551,12 +401,14 @@
       "title": "A God in Every Stone",
       "author": "Kamila Shamsie",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War I",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "World War I",
-        "Empire & Colonialism",
-        "Asia & the Pacific",
-        "Europe & Russia"
+        "War & Its Aftermath",
+        "Love & Marriage",
+        "Colonialism & Its Legacies",
+        "Set in South Asia",
+        "Set in Europe & Russia",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -566,29 +418,30 @@
       "bookId": "book-a-god-in-ruins-kate-atkinson",
       "title": "A God in Ruins",
       "author": "Kate Atkinson",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "World War II",
-        "Soldiers, Veterans & Combat Experience",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Aging & Mortality",
+        "Set in Britain",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-golden-age-tahmima-anam",
-      "title": "A Golden Age",
-      "author": "Tahmima Anam",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "War & Military Strategy",
+      "bookId": "book-a-good-house-bonnie-burnard",
+      "title": "A Good House",
+      "author": "Bonnie Burnard",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "War & Military Strategy",
-        "Asia & the Pacific",
-        "Family, Childhood & Adoption",
-        "Migration & Diaspora"
+        "Families & Generations",
+        "Love & Marriage",
+        "Aging & Mortality",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -599,28 +452,44 @@
       "title": "A Good Man",
       "author": "Guy Vanderhaeghe",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Indigenous History",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Indigenous History",
-        "Settler Colonialism",
-        "War & Military Strategy",
-        "Regional & Local History"
+        "Coming of Age",
+        "Political Upheaval & Resistance",
+        "Indigenous Lives",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-good-scent-from-a-strange-mountain-robert-olen-butler",
-      "title": "A Good Scent from a Strange Mountain",
-      "author": "Robert Olen Butler",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Vietnam War",
+      "bookId": "book-a-good-man-in-africa-william-boyd",
+      "title": "A Good Man in Africa",
+      "author": "William Boyd",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Vietnam War",
-        "Asia & the Pacific",
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption"
+        "Political Upheaval & Resistance",
+        "Class, Work & Money",
+        "Addiction & Recovery",
+        "Set in Africa"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-good-man-is-hard-to-find-and-other-stories-flannery-o-connor",
+      "title": "A Good Man Is Hard to Find and Other Stories",
+      "author": "Flannery O'Connor",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Faith & Religion",
+      "topics": [
+        "Faith & Religion",
+        "Small Towns & Rural Life",
+        "Families & Generations",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -631,12 +500,12 @@
       "title": "A Green Equinox",
       "author": "Elizabeth Mavor",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Gender & Feminism",
-        "LGBTQ History & Life",
-        "Art, Music & Performance",
-        "Travel, Exploration & Place"
+        "Love & Marriage",
+        "Women's Lives & Gender",
+        "LGBTQ Lives",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -647,12 +516,28 @@
       "title": "A Guardian and a Thief",
       "author": "Megha Majumdar",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Immigration, Refugees & Borderlands",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Immigration, Refugees & Borderlands",
-        "Climate, Weather & Disaster",
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption"
+        "Families & Generations",
+        "Migration & Exile",
+        "Class, Work & Money",
+        "Set in South Asia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-guide-for-the-perplexed-dara-horn",
+      "title": "A Guide for the Perplexed",
+      "author": "Dara Horn",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Survival & Captivity",
+        "Science & Technology",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -663,28 +548,29 @@
       "title": "A Guide to Animal Behaviour",
       "author": "Douglas Glover",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Literature & Writers",
-        "Religion & Religious Movements",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery"
+        "Love & Marriage",
+        "Faith & Religion",
+        "Grief & Loss",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-heart-so-white-javier-marias",
-      "title": "A Heart So White",
-      "author": "Javier Marías",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "bookId": "book-a-harlot-s-progress-david-dabydeen",
+      "title": "A Harlot's Progress",
+      "author": "David Dabydeen",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Colonialism & Its Legacies",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Crime, Policing & Violence",
-        "Literature & Writers"
+        "Colonialism & Its Legacies",
+        "Race & Racism",
+        "Survival & Captivity",
+        "Set in Britain",
+        "Slavery & Its Legacies"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -694,30 +580,14 @@
       "bookId": "book-a-history-of-burning-janika-oza",
       "title": "A History of Burning",
       "author": "Janika Oza",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Empire & Colonialism",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Empire & Colonialism",
-        "Migration & Diaspora",
-        "Africa & the African Diaspora",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-hologram-for-the-king-dave-eggers",
-      "title": "A Hologram for the King",
-      "author": "Dave Eggers",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Business, Capitalism & Corporations",
-      "topics": [
-        "Business, Capitalism & Corporations",
-        "Class, Poverty & Inequality",
-        "Middle East & North Africa",
-        "Family, Childhood & Adoption"
+        "Families & Generations",
+        "Migration & Exile",
+        "Colonialism & Its Legacies",
+        "Set in Africa",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -728,60 +598,13 @@
       "title": "A Horse Walks Into a Bar",
       "author": "David Grossman",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Literature & Writers",
-        "Holocaust",
-        "Grief, Trauma & Recovery",
-        "Soldiers, Veterans & Combat Experience"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-house-for-alice-diana-evans",
-      "title": "A House for Alice",
-      "author": "Diana Evans",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Migration & Diaspora",
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-jest-of-god-margaret-laurence",
-      "title": "A Jest of God",
-      "author": "Margaret Laurence",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Education & Universities",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-leopard-skin-hat-anne-serre",
-      "title": "A Leopard-Skin Hat",
-      "author": "Anne Serre",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Mental Health & Psychology",
-      "topics": [
-        "Mental Health & Psychology",
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Literature & Writers"
+        "Coming of Age",
+        "Trauma & Mental Illness",
+        "War & Its Aftermath",
+        "Set in the Middle East",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -792,28 +615,62 @@
       "title": "A Lesson Before Dying",
       "author": "Ernest J. Gaines",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Black History & Culture",
+      "primaryTopic": "Race & Racism",
       "topics": [
-        "Black History & Culture",
-        "Civil Rights & Racial Justice",
-        "Courts & Trials",
-        "Grief, Trauma & Recovery"
+        "Race & Racism",
+        "Crime & Justice",
+        "Class, Work & Money",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-little-life-hanya-yanagihara",
-      "title": "A Little Life",
-      "author": "Hanya Yanagihara",
+      "bookId": "book-a-line-made-by-walking-sara-baume",
+      "title": "A Line Made by Walking",
+      "author": "Sara Baume",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primaryTopic": "Trauma & Mental Illness",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Housing, Cities & Urban Life",
-        "Literature & Writers"
+        "Trauma & Mental Illness",
+        "Artists & Writers",
+        "Small Towns & Rural Life",
+        "Set in Ireland"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-little-trickerie-rosanna-pike",
+      "title": "A Little Trickerie",
+      "author": "Rosanna Pike",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Women's Lives & Gender",
+        "Friendship",
+        "Set in Britain",
+        "Myth & the Ancient World"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-long-long-time-ago-and-essentially-true-brigid-pasulka",
+      "title": "A Long Long Time Ago and Essentially True",
+      "author": "Brigid Pasulka",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Love & Marriage",
+        "War & Its Aftermath",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -823,13 +680,13 @@
       "bookId": "book-a-long-way-down-nick-hornby",
       "title": "A Long Way Down",
       "author": "Nick Hornby",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Mental Health & Psychology",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Trauma & Mental Illness",
       "topics": [
-        "Mental Health & Psychology",
-        "Grief, Trauma & Recovery",
-        "Crime, Policing & Violence",
-        "Europe & Russia"
+        "Trauma & Mental Illness",
+        "Friendship",
+        "Grief & Loss",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -839,65 +696,64 @@
       "bookId": "book-a-long-way-from-home-peter-carey",
       "title": "A Long Way From Home",
       "author": "Peter Carey",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Regional & Local History",
-      "topics": [
-        "Regional & Local History",
-        "Indigenous History",
-        "Settler Colonialism",
-        "Travel, Exploration & Place"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-loving-faithful-animal-josephine-rowe",
-      "title": "A Loving, Faithful Animal",
-      "author": "Josephine Rowe",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Vietnam War",
+      "primaryTopic": "Race & Racism",
       "topics": [
-        "Vietnam War",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Natural History & Animals"
+        "Race & Racism",
+        "Women's Lives & Gender",
+        "Class, Work & Money",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-lucky-man-jamel-brinkley",
-      "title": "A Lucky Man",
-      "author": "Jamel Brinkley",
+      "bookId": "book-a-lover-s-discourse-xiaolu-guo",
+      "title": "A Lover's Discourse",
+      "author": "Xiaolu Guo",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Migration & Exile",
+        "Women's Lives & Gender",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-madman-dreams-of-turing-machines-janna-levin",
+      "title": "A Madman Dreams of Turing Machines",
+      "author": "Janna Levin",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Trauma & Mental Illness",
+      "topics": [
+        "Trauma & Mental Illness",
+        "Science & Technology",
+        "LGBTQ Lives",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-manual-for-cleaning-women-lucia-berlin",
+      "title": "A Manual for Cleaning Women",
+      "author": "Lucia Berlin",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Black History & Culture",
+      "primaryTopic": "Women's Lives & Gender",
       "topics": [
-        "Black History & Culture",
-        "Gender & Feminism",
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption"
+        "Women's Lives & Gender",
+        "Class, Work & Money",
+        "Addiction & Recovery",
+        "Set in Latin America & the Caribbean"
       ],
       "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-man-in-full-tom-wolfe",
-      "title": "A Man in Full",
-      "author": "Tom Wolfe",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Regional & Local History",
-      "topics": [
-        "Regional & Local History",
-        "Business, Capitalism & Corporations",
-        "Class, Poverty & Inequality",
-        "Crime, Policing & Violence"
-      ],
-      "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
@@ -906,31 +762,14 @@
       "title": "A Master of Djinn",
       "author": "P. Djèlí Clark",
       "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Crime, Policing & Violence",
-        "Travel, Exploration & Place",
-        "Gender & Feminism",
-        "LGBTQ History & Life"
+        "Crime & Justice",
+        "Political Upheaval & Resistance",
+        "Women's Lives & Gender",
+        "Set in the Middle East"
       ],
       "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-memory-called-empire-arkady-martine",
-      "title": "A Memory Called Empire",
-      "author": "Arkady Martine",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Empire & Colonialism",
-      "topics": [
-        "Empire & Colonialism",
-        "Crime, Policing & Violence",
-        "Nationalism & Authoritarianism",
-        "Technology, Computing & AI"
-      ],
-      "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
@@ -938,31 +777,16 @@
       "bookId": "book-a-mercy-toni-morrison",
       "title": "A Mercy",
       "author": "Toni Morrison",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Slavery & Emancipation",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Colonialism & Its Legacies",
       "topics": [
-        "Slavery & Emancipation",
-        "Settler Colonialism",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery"
+        "Colonialism & Its Legacies",
+        "Women's Lives & Gender",
+        "Race & Racism",
+        "Slavery & Its Legacies"
       ],
       "reasons": [
         "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-million-open-doors-john-barnes",
-      "title": "A Million Open Doors",
-      "author": "John Barnes",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Technology, Computing & AI",
-        "Travel, Exploration & Place"
-      ],
-      "reasons": [
-        "generic_primary_topic"
       ]
     },
     {
@@ -970,12 +794,12 @@
       "title": "A Minor Chorus",
       "author": "Billy-Ray Belcourt",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Indigenous History",
+      "primaryTopic": "Indigenous Lives",
       "topics": [
-        "Indigenous History",
-        "Literature & Writers",
-        "Grief, Trauma & Recovery",
-        "LGBTQ History & Life"
+        "Indigenous Lives",
+        "Artists & Writers",
+        "Small Towns & Rural Life",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -985,13 +809,30 @@
       "bookId": "book-a-month-in-the-country-j-l-carr",
       "title": "A Month in the Country",
       "author": "J. L. Carr",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War I",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "World War I",
-        "Soldiers, Veterans & Combat Experience",
-        "Grief, Trauma & Recovery",
-        "Art, Music & Performance"
+        "War & Its Aftermath",
+        "Trauma & Mental Illness",
+        "Friendship",
+        "Set in Britain",
+        "First World War"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-mother-and-two-daughters-gail-godwin",
+      "title": "A Mother and Two Daughters",
+      "author": "Gail Godwin",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Grief & Loss",
+        "Women's Lives & Gender",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1002,12 +843,28 @@
       "title": "A New Name: Septology VI-VII",
       "author": "Jon Fosse",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primaryTopic": "Artists & Writers",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Art, Music & Performance",
-        "Religion & Religious Movements",
-        "Europe & Russia"
+        "Artists & Writers",
+        "Aging & Mortality",
+        "Love & Marriage",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-partial-history-of-lost-causes-jennifer-dubois",
+      "title": "A Partial History of Lost Causes",
+      "author": "Jennifer duBois",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Aging & Mortality",
+        "Political Upheaval & Resistance",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1018,12 +875,13 @@
       "title": "A Partisan's Daughter",
       "author": "Louis de Bernières",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Europe & Russia",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Europe & Russia",
-        "Migration & Diaspora",
-        "Gender & Feminism",
-        "Literature & Writers"
+        "Love & Marriage",
+        "Migration & Exile",
+        "War & Its Aftermath",
+        "Set in Britain",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1034,12 +892,12 @@
       "title": "A Passage North",
       "author": "Anuk Arudpragasam",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Asia & the Pacific",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "Asia & the Pacific",
-        "War & Military Strategy",
-        "Grief, Trauma & Recovery",
-        "Travel, Exploration & Place"
+        "War & Its Aftermath",
+        "Love & Marriage",
+        "Grief & Loss",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1050,29 +908,28 @@
       "title": "A Passage to India",
       "author": "E. M. Forster",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Empire & Colonialism",
+      "primaryTopic": "Colonialism & Its Legacies",
       "topics": [
-        "Empire & Colonialism",
-        "Asia & the Pacific",
-        "Crime, Policing & Violence",
-        "Literature & Writers"
+        "Colonialism & Its Legacies",
+        "Political Upheaval & Resistance",
+        "Race & Racism",
+        "Set in South Asia"
       ],
       "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-pigeon-and-a-boy-meir-shalev",
-      "title": "A Pigeon and a Boy",
-      "author": "Meir Shalev",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "War & Military Strategy",
+      "bookId": "book-a-place-called-winter-patrick-gale",
+      "title": "A Place Called Winter",
+      "author": "Patrick Gale",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "LGBTQ Lives",
       "topics": [
-        "War & Military Strategy",
-        "Europe & Russia",
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption"
+        "LGBTQ Lives",
+        "Migration & Exile",
+        "Love & Marriage",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1083,12 +940,13 @@
       "title": "A Play for the End of the World",
       "author": "Jai Chakrabarti",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Holocaust",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Holocaust",
-        "World War II",
-        "Art, Music & Performance",
-        "Europe & Russia"
+        "Love & Marriage",
+        "War & Its Aftermath",
+        "Political Upheaval & Resistance",
+        "Set in South Asia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1098,13 +956,13 @@
       "bookId": "book-a-private-man-malcolm-knox",
       "title": "A Private Man",
       "author": "Malcolm Knox",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Sports & Athletes",
-        "Gender & Feminism"
+        "Families & Generations",
+        "Grief & Loss",
+        "Women's Lives & Gender",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1115,12 +973,29 @@
       "title": "A Private Man",
       "author": "Stephanie Sy-Quia",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Religion & Religious Movements",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Religion & Religious Movements",
-        "Gender & Feminism",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Love & Marriage",
+        "Faith & Religion",
+        "Families & Generations",
+        "Set in Europe & Russia",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-private-state-charlotte-bacon",
+      "title": "A Private State",
+      "author": "Charlotte Bacon",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Women's Lives & Gender",
+      "topics": [
+        "Women's Lives & Gender",
+        "Love & Marriage",
+        "Coming of Age",
+        "Set in Latin America & the Caribbean"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1130,13 +1005,13 @@
       "bookId": "book-a-recipe-for-bees-gail-anderson-dargatz",
       "title": "A Recipe for Bees",
       "author": "Gail Anderson-Dargatz",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Aging & Mortality",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism",
-        "Regional & Local History"
+        "Aging & Mortality",
+        "Love & Marriage",
+        "Friendship",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1147,12 +1022,14 @@
       "title": "A Registry of My Passage upon the Earth",
       "author": "Daniel Mason",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Survival & Captivity",
       "topics": [
-        "Literature & Writers",
-        "Travel, Exploration & Place",
-        "Medicine, Health & the Body",
-        "Grief, Trauma & Recovery"
+        "Survival & Captivity",
+        "Science & Technology",
+        "Aging & Mortality",
+        "Set in Britain",
+        "Set in Latin America & the Caribbean",
+        "Myth & the Ancient World"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1162,13 +1039,14 @@
       "bookId": "book-a-rising-man-abir-mukherjee",
       "title": "A Rising Man",
       "author": "Abir Mukherjee",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primarySubject": "Mystery, Crime & Thriller",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "Crime, Policing & Violence",
-        "Empire & Colonialism",
-        "Asia & the Pacific",
-        "War & Military Strategy"
+        "War & Its Aftermath",
+        "Political Upheaval & Resistance",
+        "Crime & Justice",
+        "Set in South Asia",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1179,12 +1057,28 @@
       "title": "A River Called Time",
       "author": "Courttia Newland",
       "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Africa & the African Diaspora",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Africa & the African Diaspora",
-        "Empire & Colonialism",
-        "Travel, Exploration & Place",
-        "Family, Childhood & Adoption"
+        "Political Upheaval & Resistance",
+        "Love & Marriage",
+        "Grief & Loss",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-season-in-abyssinia-paul-strathern",
+      "title": "A Season in Abyssinia",
+      "author": "Paul Strathern",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Artists & Writers",
+      "topics": [
+        "Artists & Writers",
+        "Migration & Exile",
+        "Set in Africa",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1195,44 +1089,12 @@
       "title": "A Season on Earth",
       "author": "Gerald Murnane",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Literature & Writers",
-        "Religion & Religious Movements",
-        "Gender & Feminism",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-separate-peace-john-knowles",
-      "title": "A Separate Peace",
-      "author": "John Knowles",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "World War II",
-      "topics": [
-        "World War II",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Education & Universities"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-ship-made-of-paper-scott-spencer",
-      "title": "A Ship Made of Paper",
-      "author": "Scott Spencer",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
-      "topics": [
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism",
-        "Black History & Culture",
-        "Family, Childhood & Adoption"
+        "Coming of Age",
+        "Faith & Religion",
+        "Artists & Writers",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1243,12 +1105,12 @@
       "title": "A Shock",
       "author": "Keith Ridgway",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Class, Work & Money",
       "topics": [
-        "Literature & Writers",
-        "Housing, Cities & Urban Life",
-        "Mental Health & Psychology",
-        "Drugs, Addiction & Treatment"
+        "Class, Work & Money",
+        "Trauma & Mental Illness",
+        "Addiction & Recovery",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1268,16 +1130,16 @@
       ]
     },
     {
-      "bookId": "book-a-short-history-of-tractors-in-ukrainian-marina-lewycka",
-      "title": "A Short History of Tractors in Ukrainian",
-      "author": "Marina Lewycka",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "bookId": "book-a-shower-of-summer-days-may-sarton",
+      "title": "A Shower of Summer Days",
+      "author": "May Sarton",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Europe & Russia",
-        "Migration & Diaspora"
+        "Families & Generations",
+        "Love & Marriage",
+        "Coming of Age",
+        "Set in Ireland"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1288,12 +1150,12 @@
       "title": "A Sin of Omission",
       "author": "Marguerite Poland",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Religion & Religious Movements",
+      "primaryTopic": "Colonialism & Its Legacies",
       "topics": [
-        "Religion & Religious Movements",
-        "Empire & Colonialism",
-        "Africa & the African Diaspora",
-        "Grief, Trauma & Recovery"
+        "Colonialism & Its Legacies",
+        "Faith & Religion",
+        "Families & Generations",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1304,28 +1166,13 @@
       "title": "A Son of War",
       "author": "Melvyn Bragg",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "World War II",
-        "Soldiers, Veterans & Combat Experience",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-song-for-issy-bradley-carys-bray",
-      "title": "A Song for Issy Bradley",
-      "author": "Carys Bray",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Religion & Religious Movements",
-      "topics": [
-        "Religion & Religious Movements",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism"
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Coming of Age",
+        "Set in Britain",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1335,13 +1182,45 @@
       "bookId": "book-a-spell-of-good-things-ayobami-adebayo",
       "title": "A Spell of Good Things",
       "author": "Ayobami Adebayo",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Class, Poverty & Inequality",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Class, Work & Money",
       "topics": [
-        "Class, Poverty & Inequality",
-        "Africa & the African Diaspora",
-        "American Politics",
-        "Crime, Policing & Violence"
+        "Class, Work & Money",
+        "Political Upheaval & Resistance",
+        "Love & Marriage",
+        "Set in Africa"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-spell-of-winter-helen-dunmore",
+      "title": "A Spell of Winter",
+      "author": "Helen Dunmore",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Love & Marriage",
+        "Trauma & Mental Illness",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-sport-of-nature-nadine-gordimer",
+      "title": "A Sport of Nature",
+      "author": "Nadine Gordimer",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Families & Generations",
+        "Political Upheaval & Resistance",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1352,28 +1231,12 @@
       "title": "A Strangeness in My Mind",
       "author": "Orhan Pamuk",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Migration & Diaspora",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Migration & Diaspora",
-        "Regional & Local History",
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-stranger-in-olondria-sofia-samatar",
-      "title": "A Stranger in Olondria",
-      "author": "Sofia Samatar",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Literature & Writers",
-      "topics": [
-        "Literature & Writers",
-        "Religion & Religious Movements",
-        "Empire & Colonialism",
-        "Grief, Trauma & Recovery"
+        "Migration & Exile",
+        "Families & Generations",
+        "Love & Marriage",
+        "Set in the Middle East"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1384,44 +1247,45 @@
       "title": "A Student of Weather",
       "author": "Elizabeth Hay",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Art, Music & Performance",
-        "Regional & Local History"
+        "Families & Generations",
+        "Love & Marriage",
+        "Artists & Writers",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-sudden-country-karen-fisher",
-      "title": "A Sudden Country",
-      "author": "Karen Fisher",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Migration & Diaspora",
+      "bookId": "book-a-sunny-place-for-shady-people-mariana-enriquez",
+      "title": "A Sunny Place for Shady People",
+      "author": "Mariana Enriquez",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Trauma & Mental Illness",
       "topics": [
-        "Migration & Diaspora",
-        "Indigenous History",
-        "Travel, Exploration & Place",
-        "Grief, Trauma & Recovery"
+        "Trauma & Mental Illness",
+        "Crime & Justice",
+        "Grief & Loss",
+        "Set in Latin America & the Caribbean"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-tale-for-the-time-being-ruth-ozeki",
-      "title": "A Tale for the Time Being",
-      "author": "Ruth Ozeki",
+      "bookId": "book-a-system-so-magnificent-it-is-blinding-amanda-svensson",
+      "title": "A System So Magnificent It Is Blinding",
+      "author": "Amanda Svensson",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Asia & the Pacific",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Asia & the Pacific",
-        "Mental Health & Psychology",
-        "Grief, Trauma & Recovery",
-        "Travel, Exploration & Place"
+        "Families & Generations",
+        "Love & Marriage",
+        "Science & Technology",
+        "Set in Britain",
+        "Set in Latin America & the Caribbean"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1432,89 +1296,61 @@
       "title": "A Thousand Ships",
       "author": "Natalie Haynes",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "War & Military Strategy",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "War & Military Strategy",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery",
-        "Europe & Russia"
+        "War & Its Aftermath",
+        "Women's Lives & Gender",
+        "Set in Europe & Russia",
+        "Myth & the Ancient World"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-a-time-of-changes-robert-silverberg",
-      "title": "A Time of Changes",
-      "author": "Robert Silverberg",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
+      "bookId": "book-a-thousand-years-of-good-prayers-yiyun-li",
+      "title": "A Thousand Years of Good Prayers",
+      "author": "Yiyun Li",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Science & Discovery"
+        "Families & Generations",
+        "Love & Marriage",
+        "Migration & Exile",
+        "Set in East Asia"
       ],
       "reasons": [
-        "generic_primary_topic"
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-a-tortoise-for-the-queen-of-tonga-julia-whitty",
+      "title": "A Tortoise for the Queen of Tonga",
+      "author": "Julia Whitty",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Survival & Captivity",
+      "topics": [
+        "Survival & Captivity",
+        "Women's Lives & Gender",
+        "Science & Technology",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
       ]
     },
     {
       "bookId": "book-a-wall-of-light-edeet-ravel",
       "title": "A Wall of Light",
       "author": "Edeet Ravel",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Europe & Russia",
-        "Middle East & North Africa"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-way-in-the-world-v-s-naipaul",
-      "title": "A Way in the World",
-      "author": "V. S. Naipaul",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Migration & Diaspora",
-      "topics": [
-        "Migration & Diaspora",
-        "Literature & Writers",
-        "Intellectual History & Ideas",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-way-to-be-happy-caroline-adderson",
-      "title": "A Way to Be Happy",
-      "author": "Caroline Adderson",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Grief, Trauma & Recovery",
-      "topics": [
-        "Grief, Trauma & Recovery",
-        "Mental Health & Psychology",
-        "Drugs, Addiction & Treatment",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-a-world-elsewhere-wayne-johnston",
-      "title": "A World Elsewhere",
-      "author": "Wayne Johnston",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Family, Childhood & Adoption",
-        "Regional & Local History",
-        "Literature & Writers"
+        "Families & Generations",
+        "Grief & Loss",
+        "Artists & Writers",
+        "Set in the Middle East",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1524,29 +1360,13 @@
       "bookId": "book-abomination-ashley-goldberg",
       "title": "Abomination",
       "author": "Ashley Goldberg",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Religion & Religious Movements",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Friendship",
       "topics": [
-        "Religion & Religious Movements",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-about-schmidt-louis-begley",
-      "title": "About Schmidt",
-      "author": "Louis Begley",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Class, Poverty & Inequality",
-        "Gender & Feminism"
+        "Friendship",
+        "Faith & Religion",
+        "Jewish Life",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1557,12 +1377,29 @@
       "title": "Absolutely and Forever",
       "author": "Rose Tremain",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Gender & Feminism",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Europe & Russia"
+        "Love & Marriage",
+        "Friendship",
+        "Coming of Age",
+        "Set in Britain",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-absolution-patrick-flanery",
+      "title": "Absolution",
+      "author": "Patrick Flanery",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Grief & Loss",
+        "Political Upheaval & Resistance",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1572,13 +1409,13 @@
       "bookId": "book-absolution-alice-mcdermott",
       "title": "Absolution",
       "author": "Alice McDermott",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Vietnam War",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Women's Lives & Gender",
       "topics": [
-        "Vietnam War",
-        "Gender & Feminism",
-        "Asia & the Pacific",
-        "War & Military Strategy"
+        "Women's Lives & Gender",
+        "War & Its Aftermath",
+        "Friendship",
+        "Set in East Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1589,12 +1426,12 @@
       "title": "Academy St",
       "author": "Mary Costello",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Migration & Diaspora",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Migration & Diaspora",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Travel, Exploration & Place"
+        "Migration & Exile",
+        "Families & Generations",
+        "Women's Lives & Gender",
+        "Set in Ireland"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1605,28 +1442,12 @@
       "title": "Academy Street",
       "author": "Mary Costello",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Migration & Diaspora",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Migration & Diaspora",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-accelerando-charles-stross",
-      "title": "Accelerando",
-      "author": "Charles Stross",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Technology, Computing & AI",
-      "topics": [
-        "Technology, Computing & AI",
-        "Science & Discovery",
-        "Family, Childhood & Adoption",
-        "Natural History & Animals"
+        "Migration & Exile",
+        "Families & Generations",
+        "Women's Lives & Gender",
+        "Set in Ireland"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1636,29 +1457,13 @@
       "bookId": "book-according-to-queeney-beryl-bainbridge",
       "title": "According to Queeney",
       "author": "Beryl Bainbridge",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Literature & Writers",
-        "Europe & Russia",
-        "Gender & Feminism",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-accordion-crimes-annie-proulx",
-      "title": "Accordion Crimes",
-      "author": "Annie Proulx",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Immigration, Refugees & Borderlands",
-      "topics": [
-        "Immigration, Refugees & Borderlands",
-        "Migration & Diaspora",
-        "Art, Music & Performance",
-        "Class, Poverty & Inequality"
+        "Love & Marriage",
+        "Artists & Writers",
+        "Families & Generations",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1669,28 +1474,13 @@
       "title": "Act of Grace",
       "author": "Anna Krien",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "War & Military Strategy",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "War & Military Strategy",
-        "Soldiers, Veterans & Combat Experience",
-        "Grief, Trauma & Recovery",
-        "Middle East & North Africa"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-act-of-oblivion-robert-harris",
-      "title": "Act of Oblivion",
-      "author": "Robert Harris",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Europe & Russia",
-      "topics": [
-        "Europe & Russia",
-        "American Politics",
-        "War & Military Strategy",
-        "Crime, Policing & Violence"
+        "War & Its Aftermath",
+        "Trauma & Mental Illness",
+        "Families & Generations",
+        "Set in the Middle East",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1701,28 +1491,45 @@
       "title": "Adam's Breed",
       "author": "Radclyffe Hall",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Migration & Diaspora",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Migration & Diaspora",
-        "Europe & Russia",
-        "World War I",
-        "Family, Childhood & Adoption"
+        "Coming of Age",
+        "Migration & Exile",
+        "War & Its Aftermath",
+        "Set in Britain",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-after-atlas-emma-newman",
-      "title": "After Atlas",
-      "author": "Emma Newman",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
+      "bookId": "book-adrian-mole-the-cappuccino-years-sue-townsend",
+      "title": "Adrian Mole: The Cappuccino Years",
+      "author": "Sue Townsend",
+      "primarySubject": "Comic & Satirical Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Crime, Policing & Violence",
-        "Religion & Religious Movements",
-        "Science & Discovery",
-        "Grief, Trauma & Recovery"
+        "Families & Generations",
+        "Love & Marriage",
+        "Artists & Writers",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-affinity-sarah-waters",
+      "title": "Affinity",
+      "author": "Sarah Waters",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Women's Lives & Gender",
+        "Survival & Captivity",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1733,12 +1540,13 @@
       "title": "After Darkness",
       "author": "Christine Piper",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "World War II",
-        "Prisons & Incarceration",
-        "Asia & the Pacific",
-        "Migration & Diaspora"
+        "War & Its Aftermath",
+        "Survival & Captivity",
+        "Trauma & Mental Illness",
+        "Set in Australia & New Zealand",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1749,44 +1557,12 @@
       "title": "After Disasters",
       "author": "Viet Dinh",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Climate, Weather & Disaster",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "Climate, Weather & Disaster",
-        "Asia & the Pacific",
-        "Grief, Trauma & Recovery",
-        "Medicine, Health & the Body"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-after-many-a-summer-dies-the-swan-aldous-huxley",
-      "title": "After Many a Summer Dies the Swan",
-      "author": "Aldous Huxley",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Film, Television & Popular Culture",
-      "topics": [
-        "Film, Television & Popular Culture",
-        "Mental Health & Psychology",
-        "Science & Discovery",
-        "Death, Memory & Commemoration"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-after-sappho-selby-wynn-schwartz",
-      "title": "After Sappho",
-      "author": "Selby Wynn Schwartz",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Gender & Feminism",
-      "topics": [
-        "Gender & Feminism",
-        "LGBTQ History & Life",
-        "Art, Music & Performance",
-        "Literature & Writers"
+        "War & Its Aftermath",
+        "Love & Marriage",
+        "Survival & Captivity",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1797,12 +1573,12 @@
       "title": "After Story",
       "author": "Larissa Behrendt",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Indigenous History",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Indigenous History",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Literature & Writers"
+        "Families & Generations",
+        "Indigenous Lives",
+        "Grief & Loss",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1813,12 +1589,12 @@
       "title": "After the Fire, A Still Small Voice",
       "author": "Evie Wyld",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Vietnam War",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Vietnam War",
-        "Soldiers, Veterans & Combat Experience",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Love & Marriage",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1829,12 +1605,13 @@
       "title": "After the Party",
       "author": "Cressida Connolly",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Europe & Russia",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Europe & Russia",
-        "World War II",
-        "Nationalism & Authoritarianism",
-        "Crime, Policing & Violence"
+        "Political Upheaval & Resistance",
+        "War & Its Aftermath",
+        "Friendship",
+        "Set in Britain",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1845,12 +1622,12 @@
       "title": "After the Sun",
       "author": "Jonas Eika",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Class, Poverty & Inequality",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Class, Poverty & Inequality",
-        "Technology, Computing & AI",
-        "Grief, Trauma & Recovery",
-        "Migration & Diaspora"
+        "Love & Marriage",
+        "Addiction & Recovery",
+        "Grief & Loss",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -1861,203 +1638,45 @@
       "title": "Afterlives",
       "author": "Abdulrazak Gurnah",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Empire & Colonialism",
+      "primaryTopic": "Colonialism & Its Legacies",
       "topics": [
-        "Empire & Colonialism",
-        "War & Military Strategy",
-        "Africa & the African Diaspora",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-afterparties-anthony-veasna-so",
-      "title": "Afterparties",
-      "author": "Anthony Veasna So",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Migration & Diaspora",
-      "topics": [
-        "Migration & Diaspora",
-        "Asia & the Pacific",
-        "Genocide, Atrocity & Political Violence",
-        "LGBTQ History & Life"
+        "Colonialism & Its Legacies",
+        "War & Its Aftermath",
+        "Love & Marriage",
+        "Set in Africa",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-against-infinity-gregory-benford",
-      "title": "Against Infinity",
-      "author": "Gregory Benford",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
+      "bookId": "book-again-rachel-marian-keyes",
+      "title": "Again, Rachel",
+      "author": "Marian Keyes",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Addiction & Recovery",
       "topics": [
-        "Science & Discovery",
-        "Natural History & Animals"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-air-geoff-ryman",
-      "title": "Air",
-      "author": "Geoff Ryman",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Technology, Computing & AI",
-      "topics": [
-        "Technology, Computing & AI",
-        "Asia & the Pacific",
-        "Regional & Local History",
-        "Grief, Trauma & Recovery"
+        "Addiction & Recovery",
+        "Love & Marriage",
+        "Families & Generations",
+        "Set in Ireland"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-alias-grace-margaret-atwood",
-      "title": "Alias Grace",
-      "author": "Margaret Atwood",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Prisons & Incarceration",
-        "Mental Health & Psychology",
-        "Gender & Feminism"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-alice-adams-booth-tarkington",
-      "title": "Alice Adams",
-      "author": "Booth Tarkington",
+      "bookId": "book-all-our-names-dinaw-mengestu",
+      "title": "All Our Names",
+      "author": "Dinaw Mengestu",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Class, Poverty & Inequality",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Class, Poverty & Inequality",
-        "Gender & Feminism",
-        "Family, Childhood & Adoption",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-alien-clay-adrian-tchaikovsky",
-      "title": "Alien Clay",
-      "author": "Adrian Tchaikovsky",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Prisons & Incarceration",
-        "Technology, Computing & AI",
-        "Natural History & Animals"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-aunt-hagar-s-children-edward-p-jones",
-      "title": "All Aunt Hagar's Children",
-      "author": "Edward P. Jones",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Black History & Culture",
-      "topics": [
-        "Black History & Culture",
-        "Regional & Local History",
-        "Migration & Diaspora",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-flesh-is-grass-clifford-d-simak",
-      "title": "All Flesh is Grass",
-      "author": "Clifford D. Simak",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Natural History & Animals",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-all-i-ask-eva-crocker",
-      "title": "All I Ask",
-      "author": "Eva Crocker",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Intelligence, Secrecy & Surveillance",
-        "Gender & Feminism",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-my-precious-madness-mark-bowles",
-      "title": "All My Precious Madness",
-      "author": "Mark Bowles",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Class, Poverty & Inequality",
-      "topics": [
-        "Class, Poverty & Inequality",
-        "Crime, Policing & Violence",
-        "Education & Universities",
-        "Mental Health & Psychology"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-my-puny-sorrows-miriam-toews",
-      "title": "All My Puny Sorrows",
-      "author": "Miriam Toews",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Mental Health & Psychology",
-      "topics": [
-        "Mental Health & Psychology",
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Art, Music & Performance"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-souls-christine-schutt",
-      "title": "All Souls",
-      "author": "Christine Schutt",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Education & Universities",
-      "topics": [
-        "Education & Universities",
-        "Medicine, Health & the Body",
-        "Family, Childhood & Adoption",
-        "Class, Poverty & Inequality"
+        "Love & Marriage",
+        "Political Upheaval & Resistance",
+        "Migration & Exile",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2068,12 +1687,13 @@
       "title": "All Souls' Rising",
       "author": "Madison Smartt Bell",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Latin America & the Caribbean",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Latin America & the Caribbean",
-        "Slavery & Emancipation",
-        "Genocide, Atrocity & Political Violence",
-        "War & Military Strategy"
+        "Political Upheaval & Resistance",
+        "Race & Racism",
+        "War & Its Aftermath",
+        "Set in Latin America & the Caribbean",
+        "Slavery & Its Legacies"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2084,28 +1704,13 @@
       "title": "All That I Am",
       "author": "Anna Funder",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Europe & Russia",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "Europe & Russia",
-        "World War II",
-        "Nationalism & Authoritarianism",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-that-man-is-david-szalay",
-      "title": "All That Man Is",
-      "author": "David Szalay",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Europe & Russia",
-      "topics": [
-        "Europe & Russia",
-        "Travel, Exploration & Place",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery"
+        "War & Its Aftermath",
+        "Political Upheaval & Resistance",
+        "Friendship",
+        "Set in Australia & New Zealand",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2116,28 +1721,13 @@
       "title": "All the Beloved Ghosts",
       "author": "Alison MacLeod",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Literature & Writers",
-        "Grief, Trauma & Recovery",
-        "Death, Memory & Commemoration",
-        "Art, Music & Performance"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-the-birds-in-the-sky-charlie-jane-anders",
-      "title": "All the Birds in the Sky",
-      "author": "Charlie Jane Anders",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Climate, Weather & Disaster",
-      "topics": [
-        "Climate, Weather & Disaster",
-        "Science & Discovery",
-        "Technology, Computing & AI",
-        "Natural History & Animals"
+        "Love & Marriage",
+        "Trauma & Mental Illness",
+        "Artists & Writers",
+        "Set in Canada",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2147,13 +1737,13 @@
       "bookId": "book-all-the-little-bird-hearts-viktoria-lloyd-barlow",
       "title": "All the Little Bird-Hearts",
       "author": "Viktoria Lloyd-Barlow",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Disability & Difference",
-        "Grief, Trauma & Recovery",
-        "Class, Poverty & Inequality"
+        "Families & Generations",
+        "Friendship",
+        "Trauma & Mental Illness",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2163,13 +1753,30 @@
       "bookId": "book-all-the-lives-we-never-lived-anuradha-roy",
       "title": "All the Lives We Never Lived",
       "author": "Anuradha Roy",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "World War II",
-        "Asia & the Pacific",
-        "Family, Childhood & Adoption",
-        "Gender & Feminism"
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Artists & Writers",
+        "Set in South Asia",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-all-the-living-c-e-morgan",
+      "title": "All the Living",
+      "author": "C. E. Morgan",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Grief & Loss",
+        "Class, Work & Money",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2180,12 +1787,12 @@
       "title": "All the Lovers in the Night",
       "author": "Mieko Kawakami",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
+      "primaryTopic": "Women's Lives & Gender",
       "topics": [
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery",
-        "Mental Health & Psychology",
-        "Regional & Local History"
+        "Women's Lives & Gender",
+        "Trauma & Mental Illness",
+        "Friendship",
+        "Set in East Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2196,12 +1803,12 @@
       "title": "All the Quiet Places",
       "author": "Brian Thomas Isaac",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Indigenous History",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Indigenous History",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Regional & Local History"
+        "Coming of Age",
+        "Indigenous Lives",
+        "Grief & Loss",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2212,12 +1819,12 @@
       "title": "All the Sinners Bleed",
       "author": "S. A. Cosby",
       "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Crime, Policing & Violence",
-        "Black History & Culture",
-        "Regional & Local History",
-        "Nationalism & Authoritarianism"
+        "Crime & Justice",
+        "Race & Racism",
+        "Political Upheaval & Resistance",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2227,31 +1834,16 @@
       "bookId": "book-all-the-water-in-the-world-karen-raney",
       "title": "All the Water in the World",
       "author": "Karen Raney",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Medicine, Health & the Body",
-        "Gender & Feminism"
+        "Families & Generations",
+        "Coming of Age",
+        "Aging & Mortality",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-the-weyrs-of-pern-anne-mccaffrey",
-      "title": "All the Weyrs of Pern",
-      "author": "Anne McCaffrey",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Technology, Computing & AI",
-        "Natural History & Animals"
-      ],
-      "reasons": [
-        "generic_primary_topic"
       ]
     },
     {
@@ -2259,60 +1851,12 @@
       "title": "All Them Dogs",
       "author": "Djamel White",
       "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Crime, Policing & Violence",
-        "LGBTQ History & Life",
-        "Grief, Trauma & Recovery",
-        "Europe & Russia"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-this-could-be-different-sarah-thankam-mathews",
-      "title": "All This Could Be Different",
-      "author": "Sarah Thankam Mathews",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Immigration, Refugees & Borderlands",
-      "topics": [
-        "Immigration, Refugees & Borderlands",
-        "LGBTQ History & Life",
-        "Labor, Work & Organizing",
-        "Class, Poverty & Inequality"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-true-not-a-lie-in-it-alix-hawley",
-      "title": "All True Not a Lie in It",
-      "author": "Alix Hawley",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "War & Military Strategy",
-      "topics": [
-        "War & Military Strategy",
-        "Indigenous History",
-        "Settler Colonialism",
-        "American Civil War"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-all-night-pharmacy-ruth-madievsky",
-      "title": "All-Night Pharmacy",
-      "author": "Ruth Madievsky",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
-      "topics": [
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Crime, Policing & Violence",
-        "Drugs, Addiction & Treatment"
+        "Crime & Justice",
+        "LGBTQ Lives",
+        "Love & Marriage",
+        "Set in Ireland"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2323,12 +1867,12 @@
       "title": "Alligator & Other Stories",
       "author": "Dima Alzayat",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Migration & Diaspora",
+      "primaryTopic": "Race & Racism",
       "topics": [
-        "Migration & Diaspora",
-        "Crime, Policing & Violence",
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism"
+        "Race & Racism",
+        "Families & Generations",
+        "Migration & Exile",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2339,44 +1883,12 @@
       "title": "Alphabet",
       "author": "Kathy Page",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Prisons & Incarceration",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Prisons & Incarceration",
-        "Crime, Policing & Violence",
-        "Mental Health & Psychology",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-always-coming-home-ursula-k-le-guin",
-      "title": "Always Coming Home",
-      "author": "Ursula K. Le Guin",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Environment, Conservation & Pollution",
-      "topics": [
-        "Environment, Conservation & Pollution",
-        "Gender & Feminism",
-        "Class, Poverty & Inequality",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-amberlough-lara-elena-donnelly",
-      "title": "Amberlough",
-      "author": "Lara Elena Donnelly",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Nationalism & Authoritarianism",
-      "topics": [
-        "Nationalism & Authoritarianism",
-        "Intelligence, Secrecy & Surveillance",
-        "LGBTQ History & Life",
-        "Crime, Policing & Violence"
+        "Crime & Justice",
+        "Trauma & Mental Illness",
+        "Women's Lives & Gender",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2387,44 +1899,12 @@
       "title": "American War",
       "author": "Omar El Akkad",
       "primarySubject": "Speculative Fiction",
-      "primaryTopic": "American Civil War",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "American Civil War",
-        "War & Military Strategy",
-        "Climate, Weather & Disaster",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-american-woman-susan-choi",
-      "title": "American Woman",
-      "author": "Susan Choi",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Social Movements & Activism",
-        "Class, Poverty & Inequality",
-        "Gender & Feminism"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-ammonite-nicola-griffith",
-      "title": "Ammonite",
-      "author": "Nicola Griffith",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Gender & Feminism",
-      "topics": [
-        "Gender & Feminism",
-        "Science & Discovery",
-        "Medicine, Health & the Body",
-        "Migration & Diaspora"
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Political Upheaval & Resistance",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2434,13 +1914,13 @@
       "bookId": "book-amnesty-aravind-adiga",
       "title": "Amnesty",
       "author": "Aravind Adiga",
-      "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Immigration, Refugees & Borderlands",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Immigration, Refugees & Borderlands",
-        "Crime, Policing & Violence",
-        "Migration & Diaspora",
-        "Law & Legal Change"
+        "Migration & Exile",
+        "Crime & Justice",
+        "Love & Marriage",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2451,28 +1931,61 @@
       "title": "Among Others",
       "author": "Jo Walton",
       "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Literature & Writers",
-        "Art, Music & Performance",
-        "Family, Childhood & Adoption"
+        "Coming of Age",
+        "Trauma & Mental Illness",
+        "Grief & Loss",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-among-the-missing-dan-chaon",
-      "title": "Among the Missing",
-      "author": "Dan Chaon",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "bookId": "book-amongst-women-john-mcgahern",
+      "title": "Amongst Women",
+      "author": "John McGahern",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Mental Health & Psychology",
-        "Crime, Policing & Violence"
+        "Families & Generations",
+        "Aging & Mortality",
+        "War & Its Aftermath",
+        "Set in Ireland"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-amsterdam-ian-mcewan",
+      "title": "Amsterdam",
+      "author": "Ian McEwan",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Friendship",
+      "topics": [
+        "Friendship",
+        "Love & Marriage",
+        "Aging & Mortality",
+        "Set in Britain",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-an-account-of-the-decline-of-the-great-auk-according-to-one-who-saw-it-jessie-greengrass",
+      "title": "An Account Of The Decline Of The Great Auk, According To One Who Saw It",
+      "author": "Jessie Greengrass",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Trauma & Mental Illness",
+      "topics": [
+        "Trauma & Mental Illness",
+        "Aging & Mortality",
+        "Set in Britain",
+        "Myth & the Ancient World"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2482,13 +1995,14 @@
       "bookId": "book-an-admirable-woman-arthur-a-cohen",
       "title": "An Admirable Woman",
       "author": "Arthur A. Cohen",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Holocaust",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Jewish Life",
       "topics": [
-        "Holocaust",
-        "Europe & Russia",
-        "Migration & Diaspora",
-        "Literature & Writers"
+        "Jewish Life",
+        "Migration & Exile",
+        "War & Its Aftermath",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2498,45 +2012,30 @@
       "bookId": "book-an-angel-in-australia-thomas-keneally",
       "title": "An Angel in Australia",
       "author": "Thomas Keneally",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Faith & Religion",
       "topics": [
-        "World War II",
-        "Crime, Policing & Violence",
-        "Religion & Religious Movements",
-        "Grief, Trauma & Recovery"
+        "Faith & Religion",
+        "Crime & Justice",
+        "War & Its Aftermath",
+        "Set in Australia & New Zealand",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-an-artist-of-the-floating-world-kazuo-ishiguro",
-      "title": "An Artist of the Floating World",
-      "author": "Kazuo Ishiguro",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "bookId": "book-an-awfully-big-adventure-beryl-bainbridge",
+      "title": "An Awfully Big Adventure",
+      "author": "Beryl Bainbridge",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "World War II",
-        "Asia & the Pacific",
-        "Art, Music & Performance",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-an-astonishment-of-stars-kirti-bhadresa",
-      "title": "An Astonishment of Stars",
-      "author": "Kirti Bhadresa",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Gender & Feminism",
-      "topics": [
-        "Gender & Feminism",
-        "Black History & Culture",
-        "Family, Childhood & Adoption",
-        "Class, Poverty & Inequality"
+        "Love & Marriage",
+        "Artists & Writers",
+        "Trauma & Mental Illness",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2546,28 +2045,13 @@
       "bookId": "book-an-evening-of-long-goodbyes-paul-murray",
       "title": "An Evening of Long Goodbyes",
       "author": "Paul Murray",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Regional & Local History",
+      "primarySubject": "Comic & Satirical Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Regional & Local History",
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-an-honest-man-michael-koryta",
-      "title": "An Honest Man",
-      "author": "Michael Koryta",
-      "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "American Politics",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Families & Generations",
+        "Class, Work & Money",
+        "Addiction & Recovery",
+        "Set in Ireland"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2578,28 +2062,28 @@
       "title": "An Ice-Cream War",
       "author": "William Boyd",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War I",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "World War I",
-        "War & Military Strategy",
-        "Africa & the African Diaspora",
-        "Europe & Russia"
+        "War & Its Aftermath",
+        "Love & Marriage",
+        "Set in Africa",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-an-inventory-of-losses-judith-schalansky",
-      "title": "An Inventory of Losses",
-      "author": "Judith Schalansky",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Death, Memory & Commemoration",
+      "bookId": "book-an-instant-in-the-wind-andre-brink",
+      "title": "An Instant in the Wind",
+      "author": "André Brink",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Friendship",
       "topics": [
-        "Death, Memory & Commemoration",
-        "Natural History & Animals",
-        "Art, Music & Performance",
-        "Travel, Exploration & Place"
+        "Friendship",
+        "Survival & Captivity",
+        "Colonialism & Its Legacies",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2610,15 +2094,14 @@
       "title": "An Island",
       "author": "Karen Jennings",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Empire & Colonialism",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Empire & Colonialism",
-        "Nationalism & Authoritarianism",
-        "Genocide, Atrocity & Political Violence",
-        "Migration & Diaspora"
+        "Political Upheaval & Resistance",
+        "Migration & Exile",
+        "War & Its Aftermath",
+        "Set in Africa"
       ],
       "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
@@ -2626,29 +2109,29 @@
       "bookId": "book-an-isolated-incident-emily-maguire",
       "title": "An Isolated Incident",
       "author": "Emily Maguire",
-      "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Crime, Policing & Violence",
-        "Grief, Trauma & Recovery",
-        "Media, Journalism & Public Opinion",
-        "Gender & Feminism"
+        "Crime & Justice",
+        "Grief & Loss",
+        "Trauma & Mental Illness",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-an-ocean-of-minutes-thea-lim",
-      "title": "An Ocean of Minutes",
-      "author": "Thea Lim",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Migration & Diaspora",
+      "bookId": "book-an-obedient-father-akhil-sharma",
+      "title": "An Obedient Father",
+      "author": "Akhil Sharma",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Migration & Diaspora",
-        "Disease, Epidemics & Drugs",
-        "Labor, Work & Organizing",
-        "Class, Poverty & Inequality"
+        "Families & Generations",
+        "Crime & Justice",
+        "Political Upheaval & Resistance",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2659,28 +2142,45 @@
       "title": "An Officer and a Spy",
       "author": "Robert Harris",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Europe & Russia",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Europe & Russia",
-        "Crime, Policing & Violence",
-        "Law & Legal Change",
-        "Nationalism & Authoritarianism"
+        "Crime & Justice",
+        "Jewish Life",
+        "Political Upheaval & Resistance",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-an-unfinished-season-ward-just",
-      "title": "An Unfinished Season",
-      "author": "Ward Just",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Labor, Work & Organizing",
+      "bookId": "book-an-olive-grove-in-ends-moses-mckenzie",
+      "title": "An Olive Grove in Ends",
+      "author": "Moses McKenzie",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Labor, Work & Organizing",
-        "Family, Childhood & Adoption",
-        "Mental Health & Psychology",
-        "Regional & Local History"
+        "Love & Marriage",
+        "Crime & Justice",
+        "Class, Work & Money",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-an-orchestra-of-minorities-chigozie-obioma",
+      "title": "An Orchestra of Minorities",
+      "author": "Chigozie Obioma",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Class, Work & Money",
+        "Migration & Exile",
+        "Set in Africa",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2691,12 +2191,12 @@
       "title": "An Unnecessary Woman",
       "author": "Rabih Alameddine",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Aging & Mortality",
       "topics": [
-        "Literature & Writers",
-        "Middle East & North Africa",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery"
+        "Aging & Mortality",
+        "Women's Lives & Gender",
+        "Artists & Writers",
+        "Set in the Middle East"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2706,44 +2206,13 @@
       "bookId": "book-ancestry-simon-mawer",
       "title": "Ancestry",
       "author": "Simon Mawer",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Class, Poverty & Inequality",
-        "Labor, Work & Organizing",
-        "War & Military Strategy"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-ancient-shores-jack-mcdevitt",
-      "title": "Ancient Shores",
-      "author": "Jack McDevitt",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Technology, Computing & AI",
-        "Travel, Exploration & Place"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-ancillary-justice-ann-leckie",
-      "title": "Ancillary Justice",
-      "author": "Ann Leckie",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "War & Military Strategy",
-      "topics": [
-        "War & Military Strategy",
-        "Empire & Colonialism",
-        "Technology, Computing & AI",
-        "Grief, Trauma & Recovery"
+        "Families & Generations",
+        "Class, Work & Money",
+        "Women's Lives & Gender",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2754,12 +2223,12 @@
       "title": "And All Our Wounds Forgiven",
       "author": "Julius Lester",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Civil Rights & Racial Justice",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Civil Rights & Racial Justice",
-        "Black History & Culture",
-        "American Politics",
-        "Crime, Policing & Violence"
+        "Political Upheaval & Resistance",
+        "Race & Racism",
+        "Love & Marriage",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2770,47 +2239,14 @@
       "title": "And the Mountains Echoed",
       "author": "Khaled Hosseini",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Class, Poverty & Inequality",
-        "Asia & the Pacific"
+        "Families & Generations",
+        "Class, Work & Money",
+        "Love & Marriage",
+        "Set in South Asia"
       ],
       "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-angelmaker-nick-harkaway",
-      "title": "Angelmaker",
-      "author": "Nick Harkaway",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Intelligence, Secrecy & Surveillance",
-        "War & Military Strategy",
-        "Asia & the Pacific"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-angle-of-repose-wallace-stegner",
-      "title": "Angle of Repose",
-      "author": "Wallace Stegner",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Regional & Local History",
-      "topics": [
-        "Regional & Local History",
-        "Family, Childhood & Adoption",
-        "Travel, Exploration & Place",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
@@ -2819,12 +2255,12 @@
       "title": "Anil's Ghost",
       "author": "Michael Ondaatje",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Asia & the Pacific",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Asia & the Pacific",
-        "Genocide, Atrocity & Political Violence",
-        "Human Rights & International Law",
-        "Crime, Policing & Violence"
+        "Political Upheaval & Resistance",
+        "Crime & Justice",
+        "Migration & Exile",
+        "Set in South Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2835,12 +2271,13 @@
       "title": "Anna and the Swallow Man",
       "author": "Gavriel Savit",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War II",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "World War II",
-        "Holocaust",
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption"
+        "Coming of Age",
+        "War & Its Aftermath",
+        "Friendship",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2851,42 +2288,12 @@
       "title": "Annabel",
       "author": "Kathleen Winter",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "LGBTQ History & Life",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "LGBTQ History & Life",
-        "Gender & Feminism",
-        "Family, Childhood & Adoption",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-annihilation-jeff-vandermeer",
-      "title": "Annihilation",
-      "author": "Jeff VanderMeer",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Natural History & Animals"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-another-brooklyn-jacqueline-woodson",
-      "title": "Another Brooklyn",
-      "author": "Jacqueline Woodson",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
-      "topics": [
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Gender & Feminism",
-        "Housing, Cities & Urban Life"
+        "Coming of Age",
+        "LGBTQ Lives",
+        "Women's Lives & Gender",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2897,59 +2304,46 @@
       "title": "Apeirogon",
       "author": "Colum McCann",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Middle East & North Africa",
+      "primaryTopic": "Friendship",
       "topics": [
-        "Middle East & North Africa",
-        "Grief, Trauma & Recovery",
-        "War & Military Strategy",
-        "Migration & Diaspora"
+        "Friendship",
+        "Grief & Loss",
+        "Political Upheaval & Resistance",
+        "Set in the Middle East"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-arcadia-lauren-groff",
-      "title": "Arcadia",
-      "author": "Lauren Groff",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Social Movements & Activism",
-      "topics": [
-        "Social Movements & Activism",
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-archangel-andrea-barrett",
-      "title": "Archangel",
-      "author": "Andrea Barrett",
+      "bookId": "book-arafat-s-elephant-jonathan-tel",
+      "title": "Arafat’s Elephant",
+      "author": "Jonathan Tel",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Science & Discovery",
+      "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
-        "Science & Discovery",
-        "Intellectual History & Ideas",
-        "Grief, Trauma & Recovery"
+        "Political Upheaval & Resistance",
+        "Faith & Religion",
+        "Love & Marriage",
+        "Set in the Middle East"
       ],
       "reasons": [
-        "generic_primary_topic"
+        "too_many_embedding_topics"
       ]
     },
     {
       "bookId": "book-arctic-summer-damon-galgut",
       "title": "Arctic Summer",
       "author": "Damon Galgut",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Artists & Writers",
       "topics": [
-        "Literature & Writers",
-        "LGBTQ History & Life",
-        "Asia & the Pacific",
-        "Gender & Feminism"
+        "Artists & Writers",
+        "LGBTQ Lives",
+        "Love & Marriage",
+        "Set in South Asia",
+        "Set in Britain",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2960,12 +2354,12 @@
       "title": "Arlington Park",
       "author": "Rachel Cusk",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
+      "primaryTopic": "Women's Lives & Gender",
       "topics": [
-        "Gender & Feminism",
-        "Family, Childhood & Adoption",
-        "Mental Health & Psychology",
-        "Regional & Local History"
+        "Women's Lives & Gender",
+        "Families & Generations",
+        "Aging & Mortality",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -2975,62 +2369,46 @@
       "bookId": "book-arthur-and-george-julian-barnes",
       "title": "Arthur & George",
       "author": "Julian Barnes",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Courts & Trials",
-        "Reconstruction",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-arvida-samuel-archibald",
-      "title": "Arvida",
-      "author": "Samuel Archibald",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Regional & Local History",
-      "topics": [
-        "Regional & Local History",
-        "Crime, Policing & Violence",
-        "Grief, Trauma & Recovery",
-        "Literature & Writers"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-as-good-as-gone-larry-watson",
-      "title": "As Good as Gone",
-      "author": "Larry Watson",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primaryTopic": "Crime & Justice",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Crime, Policing & Violence",
-        "Regional & Local History",
-        "Gender & Feminism"
+        "Crime & Justice",
+        "Race & Racism",
+        "Grief & Loss",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-astonishing-splashes-of-colour-clare-morrall",
-      "title": "Astonishing Splashes of Colour",
-      "author": "Clare Morrall",
+      "bookId": "book-as-it-is-on-earth-peter-m-wheelwright",
+      "title": "As It Is On Earth",
+      "author": "Peter M. Wheelwright",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Mental Health & Psychology",
-        "Art, Music & Performance"
+        "Families & Generations",
+        "Love & Marriage",
+        "Indigenous Lives",
+        "Set in Latin America & the Caribbean",
+        "Myth & the Ancient World"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-assembly-natasha-brown",
+      "title": "Assembly",
+      "author": "Natasha Brown",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Race & Racism",
+      "topics": [
+        "Race & Racism",
+        "Class, Work & Money",
+        "Women's Lives & Gender",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3041,12 +2419,12 @@
       "title": "Astra",
       "author": "Cedar Bowers",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Gender & Feminism",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Regional & Local History"
+        "Families & Generations",
+        "Coming of Age",
+        "Women's Lives & Gender",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3057,12 +2435,14 @@
       "title": "Astray",
       "author": "Emma Donoghue",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Migration & Diaspora",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Migration & Diaspora",
-        "Gender & Feminism",
-        "Slavery & Emancipation",
-        "Regional & Local History"
+        "Migration & Exile",
+        "Class, Work & Money",
+        "Love & Marriage",
+        "Set in the American South",
+        "Set in Canada",
+        "Slavery & Its Legacies"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3072,13 +2452,13 @@
       "bookId": "book-asylum-patrick-mcgrath",
       "title": "Asylum",
       "author": "Patrick McGrath",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Mental Health & Psychology",
+      "primarySubject": "Mystery, Crime & Thriller",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Mental Health & Psychology",
-        "Crime, Policing & Violence",
-        "Gender & Feminism",
-        "Family, Childhood & Adoption"
+        "Love & Marriage",
+        "Trauma & Mental Illness",
+        "Crime & Justice",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3089,12 +2469,12 @@
       "title": "At Dusk",
       "author": "Hwang Sok-yong",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Class, Poverty & Inequality",
+      "primaryTopic": "Class, Work & Money",
       "topics": [
-        "Class, Poverty & Inequality",
-        "Housing, Cities & Urban Life",
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism"
+        "Class, Work & Money",
+        "Love & Marriage",
+        "Grief & Loss",
+        "Set in East Asia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3105,12 +2485,12 @@
       "title": "At Lady Molly's",
       "author": "Anthony Powell",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Literature & Writers",
-        "Class, Poverty & Inequality",
-        "Art, Music & Performance",
-        "Gender & Feminism"
+        "Love & Marriage",
+        "Friendship",
+        "Class, Work & Money",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3120,45 +2500,14 @@
       "bookId": "book-at-night-all-blood-is-black-david-diop",
       "title": "At Night All Blood Is Black",
       "author": "David Diop",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War I",
+      "primarySubject": "War Fiction",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "World War I",
-        "Soldiers, Veterans & Combat Experience",
-        "Grief, Trauma & Recovery",
-        "Africa & the African Diaspora"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-at-night-we-walk-in-circles-daniel-alarcon",
-      "title": "At Night We Walk in Circles",
-      "author": "Daniel Alarcón",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Latin America & the Caribbean",
-      "topics": [
-        "Latin America & the Caribbean",
-        "War & Military Strategy",
-        "Art, Music & Performance",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-at-sea-in-a-sieve-cordelia-strube",
-      "title": "At Sea in a Sieve",
-      "author": "Cordelia Strube",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Courts & Trials",
-      "topics": [
-        "Courts & Trials",
-        "Family, Childhood & Adoption",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery"
+        "War & Its Aftermath",
+        "Trauma & Mental Illness",
+        "Friendship",
+        "Set in Europe & Russia",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3169,12 +2518,12 @@
       "title": "At the Bottom of the River",
       "author": "Jamaica Kincaid",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Gender & Feminism",
-        "Latin America & the Caribbean",
-        "Literature & Writers"
+        "Families & Generations",
+        "Coming of Age",
+        "Women's Lives & Gender",
+        "Set in Latin America & the Caribbean"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3185,31 +2534,15 @@
       "title": "At the Edge of the Solid World",
       "author": "Daniel Davis Wood",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primaryTopic": "Grief & Loss",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Crime, Policing & Violence",
-        "Family, Childhood & Adoption",
-        "Europe & Russia"
+        "Grief & Loss",
+        "Families & Generations",
+        "Trauma & Mental Illness",
+        "Set in Europe & Russia",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-atomised-michel-houellebecq",
-      "title": "Atomised",
-      "author": "Michel Houellebecq",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Gender & Feminism",
-        "Mental Health & Psychology",
-        "Family, Childhood & Adoption"
-      ],
-      "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
@@ -3218,12 +2551,13 @@
       "title": "Atonement",
       "author": "Ian McEwan",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Europe & Russia",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Europe & Russia",
-        "World War II",
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption"
+        "Love & Marriage",
+        "War & Its Aftermath",
+        "Class, Work & Money",
+        "Set in Britain",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3234,12 +2568,28 @@
       "title": "Augustown",
       "author": "Kei Miller",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Latin America & the Caribbean",
+      "primaryTopic": "Race & Racism",
       "topics": [
-        "Latin America & the Caribbean",
-        "Class, Poverty & Inequality",
-        "Black History & Culture",
-        "Grief, Trauma & Recovery"
+        "Race & Racism",
+        "Families & Generations",
+        "Class, Work & Money",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-augustus-john-williams",
+      "title": "Augustus",
+      "author": "John Williams",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Political Upheaval & Resistance",
+        "Set in Europe & Russia",
+        "Myth & the Ancient World"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3250,59 +2600,14 @@
       "title": "Austerlitz",
       "author": "W.G. Sebald",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Holocaust",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Holocaust",
-        "Grief, Trauma & Recovery",
-        "Family, Childhood & Adoption",
-        "Migration & Diaspora"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-autonomous-annalee-newitz",
-      "title": "Autonomous",
-      "author": "Annalee Newitz",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Technology, Computing & AI",
-      "topics": [
-        "Technology, Computing & AI",
-        "Business, Capitalism & Corporations",
-        "Drugs, Addiction & Treatment",
-        "LGBTQ History & Life"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-autumn-angels-arthur-byron-cover",
-      "title": "Autumn Angels",
-      "author": "Arthur Byron Cover",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Intellectual History & Ideas",
-        "Film, Television & Popular Culture"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-autumn-laing-alex-miller",
-      "title": "Autumn Laing",
-      "author": "Alex Miller",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Art, Music & Performance",
-      "topics": [
-        "Art, Music & Performance",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery",
-        "Literature & Writers"
+        "Migration & Exile",
+        "Trauma & Mental Illness",
+        "Families & Generations",
+        "Set in Britain",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3313,28 +2618,12 @@
       "title": "Avenue of Champions",
       "author": "Conor Kerr",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Indigenous History",
+      "primaryTopic": "Indigenous Lives",
       "topics": [
-        "Indigenous History",
-        "Settler Colonialism",
-        "Regional & Local History",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-avenue-of-eternal-peace-nicholas-jose",
-      "title": "Avenue of Eternal Peace",
-      "author": "Nicholas Jose",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Asia & the Pacific",
-      "topics": [
-        "Asia & the Pacific",
-        "Medicine, Health & the Body",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Indigenous Lives",
+        "Race & Racism",
+        "Colonialism & Its Legacies",
+        "Set in Canada"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3344,13 +2633,29 @@
       "bookId": "book-away-jane-urquhart",
       "title": "Away",
       "author": "Jane Urquhart",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Migration & Diaspora",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Migration & Diaspora",
-        "Europe & Russia",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Families & Generations",
+        "Migration & Exile",
+        "Set in Ireland",
+        "Set in Canada"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-away-from-the-dead-david-bergen",
+      "title": "Away from the Dead",
+      "author": "David Bergen",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Political Upheaval & Resistance",
+        "Love & Marriage",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3361,12 +2666,12 @@
       "title": "Baba Dunja's Last Love",
       "author": "Alina Bronsky",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primaryTopic": "Aging & Mortality",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Europe & Russia",
-        "Natural History & Animals",
-        "Family, Childhood & Adoption"
+        "Aging & Mortality",
+        "Small Towns & Rural Life",
+        "Friendship",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3377,29 +2682,12 @@
       "title": "Babel: Or the Necessity of Violence: An Arcane History of the Oxford Translators' Revolution",
       "author": "R. F. Kuang",
       "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Empire & Colonialism",
+      "primaryTopic": "Colonialism & Its Legacies",
       "topics": [
-        "Empire & Colonialism",
-        "Asia & the Pacific",
-        "Social Movements & Activism",
-        "Intellectual History & Ideas"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-ballistics-d-w-wilson",
-      "title": "Ballistics",
-      "author": "D. W. Wilson",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Soldiers, Veterans & Combat Experience",
-        "Travel, Exploration & Place"
+        "Colonialism & Its Legacies",
+        "Political Upheaval & Resistance",
+        "Campus & Intellectual Life",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3410,77 +2698,47 @@
       "title": "Band of Angels",
       "author": "Robert Penn Warren",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Slavery & Emancipation",
+      "primaryTopic": "Race & Racism",
       "topics": [
-        "Slavery & Emancipation",
-        "American Civil War",
-        "Gender & Feminism",
-        "Grief, Trauma & Recovery"
+        "Race & Racism",
+        "Survival & Captivity",
+        "Women's Lives & Gender",
+        "Set in the American South",
+        "Slavery & Its Legacies"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-banner-of-souls-liz-williams",
-      "title": "Banner of Souls",
-      "author": "Liz Williams",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
+      "bookId": "book-barkskins-annie-proulx",
+      "title": "Barkskins",
+      "author": "Annie Proulx",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Science & Discovery"
-      ],
-      "reasons": [
-        "generic_primary_topic"
-      ]
-    },
-    {
-      "bookId": "book-barney-s-version-mordecai-richler",
-      "title": "Barney's Version",
-      "author": "Mordecai Richler",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Crime, Policing & Violence",
-        "Regional & Local History"
+        "Families & Generations",
+        "Class, Work & Money",
+        "Migration & Exile",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-barren-island-carol-zoref",
-      "title": "Barren Island",
-      "author": "Carol Zoref",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Regional & Local History",
+      "bookId": "book-barnacle-love-anthony-de-sa",
+      "title": "Barnacle Love",
+      "author": "Anthony De Sa",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Regional & Local History",
-        "Immigration, Refugees & Borderlands",
-        "Labor, Work & Organizing",
-        "Religion & Religious Movements"
+        "Families & Generations",
+        "Migration & Exile",
+        "Set in Europe & Russia",
+        "Set in Canada"
       ],
       "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-barsk-the-elephants-graveyard-lawrence-m-schoen",
-      "title": "Barsk: The Elephants' Graveyard",
-      "author": "Lawrence M. Schoen",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Medicine, Health & the Body",
-        "Crime, Policing & Violence",
-        "Natural History & Animals"
-      ],
-      "reasons": [
-        "generic_primary_topic",
         "too_many_embedding_topics"
       ]
     },
@@ -3489,30 +2747,15 @@
       "title": "Bastard Out of Carolina",
       "author": "Dorothy Allison",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Gender & Feminism",
-        "Regional & Local History"
+        "Families & Generations",
+        "Coming of Age",
+        "Trauma & Mental Illness",
+        "Set in the American South"
       ],
       "reasons": [
         "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-battleborn-claire-vaye-watkins",
-      "title": "Battleborn",
-      "author": "Claire Vaye Watkins",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Regional & Local History",
-      "topics": [
-        "Regional & Local History",
-        "Gender & Feminism",
-        "Crime, Policing & Violence"
-      ],
-      "reasons": [
-        "generic_primary_topic"
       ]
     },
     {
@@ -3520,28 +2763,13 @@
       "title": "Be Near Me",
       "author": "Andrew O'Hagan",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Religion & Religious Movements",
+      "primaryTopic": "Faith & Religion",
       "topics": [
-        "Religion & Religious Movements",
-        "Grief, Trauma & Recovery",
-        "Regional & Local History",
-        "Literature & Writers"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-bear-marian-engel",
-      "title": "Bear",
-      "author": "Marian Engel",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Gender & Feminism",
-      "topics": [
-        "Gender & Feminism",
-        "Travel, Exploration & Place",
-        "Natural History & Animals",
-        "Literature & Writers"
+        "Faith & Religion",
+        "Friendship",
+        "Coming of Age",
+        "Set in Britain",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3551,29 +2779,13 @@
       "bookId": "book-beasts-of-no-nation-uzodinma-iweala",
       "title": "Beasts of No Nation",
       "author": "Uzodinma Iweala",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "War & Military Strategy",
+      "primarySubject": "War Fiction",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "War & Military Strategy",
-        "Soldiers, Veterans & Combat Experience",
-        "Africa & the African Diaspora",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-beatlebone-kevin-barry",
-      "title": "Beatlebone",
-      "author": "Kevin Barry",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Literature & Writers",
-      "topics": [
-        "Literature & Writers",
-        "Grief, Trauma & Recovery",
-        "Travel, Exploration & Place",
-        "Europe & Russia"
+        "War & Its Aftermath",
+        "Coming of Age",
+        "Trauma & Mental Illness",
+        "Set in Africa"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3584,12 +2796,28 @@
       "title": "Beautiful Ruins",
       "author": "Jess Walter",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Art, Music & Performance",
+      "primaryTopic": "Love & Marriage",
       "topics": [
-        "Art, Music & Performance",
-        "Film, Television & Popular Culture",
-        "Travel, Exploration & Place",
-        "Grief, Trauma & Recovery"
+        "Love & Marriage",
+        "Artists & Writers",
+        "Families & Generations",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-beautiful-world-where-are-you-sally-rooney",
+      "title": "Beautiful World, Where Are You",
+      "author": "Sally Rooney",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Friendship",
+        "Artists & Writers",
+        "Set in Europe & Russia"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3599,110 +2827,13 @@
       "bookId": "book-beauty-raphael-selbourne",
       "title": "Beauty",
       "author": "Raphael Selbourne",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Immigration, Refugees & Borderlands",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Immigration, Refugees & Borderlands",
-        "Gender & Feminism",
-        "Family, Childhood & Adoption",
-        "Housing, Cities & Urban Life"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-beautyland-marie-helene-bertino",
-      "title": "Beautyland",
-      "author": "Marie-Helene Bertino",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Science & Discovery",
-        "Travel, Exploration & Place",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-because-it-is-bitter-and-because-it-is-my-heart-joyce-carol-oates",
-      "title": "Because It Is Bitter, and Because It Is My Heart",
-      "author": "Joyce Carol Oates",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Black History & Culture",
-        "Gender & Feminism",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-before-the-earthquake-maria-allen",
-      "title": "Before the Earthquake",
-      "author": "Maria Allen",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Europe & Russia",
-      "topics": [
-        "Europe & Russia",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Natural History & Animals"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-before-the-fall-noah-hawley",
-      "title": "Before the Fall",
-      "author": "Noah Hawley",
-      "primarySubject": "Mystery, Crime & Thriller",
-      "primaryTopic": "Crime, Policing & Violence",
-      "topics": [
-        "Crime, Policing & Violence",
-        "Media, Journalism & Public Opinion",
-        "Business, Capitalism & Corporations",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-beggars-and-choosers-nancy-kress",
-      "title": "Beggars and Choosers",
-      "author": "Nancy Kress",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Science & Discovery",
-      "topics": [
-        "Science & Discovery",
-        "Technology, Computing & AI",
-        "Class, Poverty & Inequality",
-        "American Politics"
-      ],
-      "reasons": [
-        "generic_primary_topic",
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-beggars-in-spain-nancy-kress",
-      "title": "Beggars in Spain",
-      "author": "Nancy Kress",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Technology, Computing & AI",
-      "topics": [
-        "Technology, Computing & AI",
-        "Science & Discovery",
-        "Disability & Difference",
-        "Class, Poverty & Inequality"
+        "Migration & Exile",
+        "Women's Lives & Gender",
+        "Families & Generations",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3713,12 +2844,13 @@
       "title": "Beginning Middle End",
       "author": "Valeria Luiselli",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Travel, Exploration & Place",
-        "Europe & Russia"
+        "Families & Generations",
+        "Coming of Age",
+        "Aging & Mortality",
+        "Set in Europe & Russia",
+        "Myth & the Ancient World"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3741,29 +2873,14 @@
       "bookId": "book-behind-the-scenes-at-the-museum-kate-atkinson",
       "title": "Behind the Scenes at the Museum",
       "author": "Kate Atkinson",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "World War II",
-        "World War I"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-behold-the-dreamers-imbolo-mbue",
-      "title": "Behold the Dreamers",
-      "author": "Imbolo Mbue",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Immigration, Refugees & Borderlands",
-      "topics": [
-        "Immigration, Refugees & Borderlands",
-        "Migration & Diaspora",
-        "Class, Poverty & Inequality",
-        "Family, Childhood & Adoption"
+        "Families & Generations",
+        "Women's Lives & Gender",
+        "Grief & Loss",
+        "Set in Britain",
+        "First World War"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3773,13 +2890,13 @@
       "bookId": "book-beirut-hellfire-society-rawi-hage",
       "title": "Beirut Hellfire Society",
       "author": "Rawi Hage",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "War & Military Strategy",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "War & Its Aftermath",
       "topics": [
-        "War & Military Strategy",
-        "Middle East & North Africa",
-        "LGBTQ History & Life",
-        "Religion & Religious Movements"
+        "War & Its Aftermath",
+        "Faith & Religion",
+        "LGBTQ Lives",
+        "Set in the Middle East"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3790,28 +2907,12 @@
       "title": "Bel Canto",
       "author": "Ann Patchett",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Crime, Policing & Violence",
+      "primaryTopic": "Survival & Captivity",
       "topics": [
-        "Crime, Policing & Violence",
-        "Latin America & the Caribbean",
-        "Art, Music & Performance",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-bellwether-connie-willis",
-      "title": "Bellwether",
-      "author": "Connie Willis",
-      "primarySubject": "Speculative Fiction",
-      "primaryTopic": "Technology, Computing & AI",
-      "topics": [
-        "Technology, Computing & AI",
-        "Science & Discovery",
-        "Business, Capitalism & Corporations",
-        "Art, Music & Performance"
+        "Survival & Captivity",
+        "Love & Marriage",
+        "Friendship",
+        "Set in Latin America & the Caribbean"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3822,12 +2923,14 @@
       "title": "Belomor",
       "author": "Nicolas Rothwell",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Europe & Russia",
+      "primaryTopic": "Artists & Writers",
       "topics": [
-        "Europe & Russia",
-        "Asia & the Pacific",
-        "World War II",
-        "Art, Music & Performance"
+        "Artists & Writers",
+        "Trauma & Mental Illness",
+        "Grief & Loss",
+        "Set in Australia & New Zealand",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3837,13 +2940,13 @@
       "bookId": "book-beloved-toni-morrison",
       "title": "Beloved",
       "author": "Toni Morrison",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Slavery & Emancipation",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Slavery & Emancipation",
-        "Grief, Trauma & Recovery",
-        "Black History & Culture",
-        "Family, Childhood & Adoption"
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Grief & Loss",
+        "Slavery & Its Legacies"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3854,12 +2957,12 @@
       "title": "Benang",
       "author": "Kim Scott",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Indigenous History",
+      "primaryTopic": "Indigenous Lives",
       "topics": [
-        "Indigenous History",
-        "Settler Colonialism",
-        "Genocide, Atrocity & Political Violence",
-        "Family, Childhood & Adoption"
+        "Indigenous Lives",
+        "Families & Generations",
+        "Colonialism & Its Legacies",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3869,61 +2972,29 @@
       "bookId": "book-benbecula-graeme-macrae-burnet",
       "title": "Benbecula",
       "author": "Graeme Macrae Burnet",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "Europe & Russia",
-      "topics": [
-        "Europe & Russia",
-        "Mental Health & Psychology",
-        "Crime, Policing & Violence",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-bereft-chris-womersley",
-      "title": "Bereft",
-      "author": "Chris Womersley",
-      "primarySubject": "Historical Fiction",
-      "primaryTopic": "World War I",
-      "topics": [
-        "World War I",
-        "Soldiers, Veterans & Combat Experience",
-        "Grief, Trauma & Recovery",
-        "Regional & Local History"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-best-boy-eli-gottlieb",
-      "title": "Best Boy",
-      "author": "Eli Gottlieb",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Disability & Difference",
+      "primaryTopic": "Families & Generations",
       "topics": [
-        "Disability & Difference",
-        "Mental Health & Psychology",
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery"
+        "Families & Generations",
+        "Trauma & Mental Illness",
+        "Crime & Justice",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
       ]
     },
     {
-      "bookId": "book-better-living-through-plastic-explosives-zsuzsi-gartner",
-      "title": "Better Living Through Plastic Explosives",
-      "author": "Zsuzsi Gartner",
-      "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Literature & Writers",
+      "bookId": "book-between-beirut-and-the-moon-a-naji-bakhti",
+      "title": "Between Beirut and the Moon",
+      "author": "A. Naji Bakhti",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Coming of Age",
       "topics": [
-        "Literature & Writers",
-        "Family, Childhood & Adoption",
-        "Art, Music & Performance",
-        "Nationalism & Authoritarianism"
+        "Coming of Age",
+        "War & Its Aftermath",
+        "Friendship",
+        "Set in the Middle East"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3934,28 +3005,12 @@
       "title": "Between Friends",
       "author": "Amos Oz",
       "primarySubject": "Short Stories & Novellas",
-      "primaryTopic": "Literature & Writers",
+      "primaryTopic": "Friendship",
       "topics": [
-        "Literature & Writers",
-        "Europe & Russia",
-        "Class, Poverty & Inequality",
-        "Grief, Trauma & Recovery"
-      ],
-      "reasons": [
-        "too_many_embedding_topics"
-      ]
-    },
-    {
-      "bookId": "book-bewilderment-richard-powers",
-      "title": "Bewilderment",
-      "author": "Richard Powers",
-      "primarySubject": "Literary Fiction",
-      "primaryTopic": "Family, Childhood & Adoption",
-      "topics": [
-        "Family, Childhood & Adoption",
-        "Grief, Trauma & Recovery",
-        "Natural History & Animals",
-        "Science & Discovery"
+        "Friendship",
+        "Love & Marriage",
+        "Class, Work & Money",
+        "Set in the Middle East"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3966,12 +3021,12 @@
       "title": "Beyond Black",
       "author": "Hilary Mantel",
       "primarySubject": "Literary Fiction",
-      "primaryTopic": "Grief, Trauma & Recovery",
+      "primaryTopic": "Trauma & Mental Illness",
       "topics": [
-        "Grief, Trauma & Recovery",
-        "Mental Health & Psychology",
-        "Crime, Policing & Violence",
-        "Regional & Local History"
+        "Trauma & Mental Illness",
+        "Women's Lives & Gender",
+        "Crime & Justice",
+        "Set in Britain"
       ],
       "reasons": [
         "too_many_embedding_topics"
@@ -3982,12 +3037,1034 @@
       "title": "Beyond Measure",
       "author": "Pauline Holdstock",
       "primarySubject": "Historical Fiction",
-      "primaryTopic": "Art, Music & Performance",
+      "primaryTopic": "Migration & Exile",
       "topics": [
-        "Art, Music & Performance",
-        "Slavery & Emancipation",
-        "Africa & the African Diaspora",
-        "Europe & Russia"
+        "Migration & Exile",
+        "Artists & Writers",
+        "Survival & Captivity",
+        "Set in Europe & Russia",
+        "Myth & the Ancient World"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-beyond-recall-robert-goddard",
+      "title": "Beyond Recall",
+      "author": "Robert Goddard",
+      "primarySubject": "Mystery, Crime & Thriller",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Crime & Justice",
+        "Class, Work & Money",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-big-girl-small-town-michelle-gallen",
+      "title": "Big Girl, Small Town",
+      "author": "Michelle Gallen",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Addiction & Recovery",
+        "Political Upheaval & Resistance",
+        "Set in Ireland"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-binocular-vision-new-and-selected-stories-edith-pearlman",
+      "title": "Binocular Vision: New and Selected Stories",
+      "author": "Edith Pearlman",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Families & Generations",
+        "Aging & Mortality",
+        "Set in Europe & Russia",
+        "Set in the Middle East",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-birds-without-wings-louis-de-bernieres",
+      "title": "Birds Without Wings",
+      "author": "Louis de Bernières",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "War & Its Aftermath",
+        "Political Upheaval & Resistance",
+        "Set in the Middle East",
+        "First World War"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-birnam-wood-eleanor-catton",
+      "title": "Birnam Wood",
+      "author": "Eleanor Catton",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Class, Work & Money",
+      "topics": [
+        "Class, Work & Money",
+        "Political Upheaval & Resistance",
+        "Friendship",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bitter-fruit-achmat-dangor",
+      "title": "Bitter Fruit",
+      "author": "Achmat Dangor",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Trauma & Mental Illness",
+        "Race & Racism",
+        "Set in Africa"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bitter-orange-tree-jokha-alharthi",
+      "title": "Bitter Orange Tree",
+      "author": "Jokha Alharthi",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Women's Lives & Gender",
+      "topics": [
+        "Women's Lives & Gender",
+        "Families & Generations",
+        "Class, Work & Money",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-black-dogs-ian-mcewan",
+      "title": "Black Dogs",
+      "author": "Ian McEwan",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-black-mamba-boy-nadifa-mohamed",
+      "title": "Black Mamba Boy",
+      "author": "Nadifa Mohamed",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Migration & Exile",
+        "War & Its Aftermath",
+        "Set in Africa",
+        "Set in Britain",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-black-moses-alain-mabanckou",
+      "title": "Black Moses",
+      "author": "Alain Mabanckou",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Political Upheaval & Resistance",
+        "Crime & Justice",
+        "Set in Africa"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-black-rock-white-city-a-s-patric",
+      "title": "Black Rock White City",
+      "author": "A. S. Patrić",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Grief & Loss",
+        "Love & Marriage",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-black-sunday-tola-rotimi-abraham",
+      "title": "Black Sunday",
+      "author": "Tola Rotimi Abraham",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Coming of Age",
+        "Faith & Religion",
+        "Set in Africa"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-black-swan-green-david-mitchell",
+      "title": "Black Swan Green",
+      "author": "David Mitchell",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-blackmoor-edward-hogan",
+      "title": "Blackmoor",
+      "author": "Edward Hogan",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Families & Generations",
+        "Small Towns & Rural Life",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-blackout-all-clear-connie-willis",
+      "title": "Blackout/All Clear",
+      "author": "Connie Willis",
+      "primarySubject": "Speculative Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Survival & Captivity",
+        "Science & Technology",
+        "Set in Britain",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-blackstrap-hawco-kenneth-j-harvey",
+      "title": "Blackstrap Hawco",
+      "author": "Kenneth J. Harvey",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Colonialism & Its Legacies",
+        "Migration & Exile",
+        "Set in Canada"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bleeding-london-geoff-nicholson",
+      "title": "Bleeding London",
+      "author": "Geoff Nicholson",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Crime & Justice",
+      "topics": [
+        "Crime & Justice",
+        "Love & Marriage",
+        "Women's Lives & Gender",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bluebird-bluebird-attica-locke",
+      "title": "Bluebird, Bluebird",
+      "author": "Attica Locke",
+      "primarySubject": "Mystery, Crime & Thriller",
+      "primaryTopic": "Race & Racism",
+      "topics": [
+        "Race & Racism",
+        "Crime & Justice",
+        "Political Upheaval & Resistance",
+        "Set in the American South"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bodies-of-light-jennifer-down",
+      "title": "Bodies of Light",
+      "author": "Jennifer Down",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Trauma & Mental Illness",
+      "topics": [
+        "Trauma & Mental Illness",
+        "Grief & Loss",
+        "Coming of Age",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bolla-pajtim-statovci",
+      "title": "Bolla",
+      "author": "Pajtim Statovci",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "War & Its Aftermath",
+        "LGBTQ Lives",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bournville-jonathan-coe",
+      "title": "Bournville",
+      "author": "Jonathan Coe",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Class, Work & Money",
+        "Set in Britain",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-boy-swallows-universe-trent-dalton",
+      "title": "Boy Swallows Universe",
+      "author": "Trent Dalton",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Families & Generations",
+        "Friendship",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bracelet-honeymyrtle-judith-fox",
+      "title": "Bracelet Honeymyrtle",
+      "author": "Judith Fox",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Women's Lives & Gender",
+      "topics": [
+        "Women's Lives & Gender",
+        "Love & Marriage",
+        "Faith & Religion",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-brasyl-ian-mcdonald",
+      "title": "Brasyl",
+      "author": "Ian McDonald",
+      "primarySubject": "Speculative Fiction",
+      "primaryTopic": "Science & Technology",
+      "topics": [
+        "Science & Technology",
+        "Faith & Religion",
+        "Class, Work & Money",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-breakfast-on-pluto-patrick-mccabe",
+      "title": "Breakfast on Pluto",
+      "author": "Patrick McCabe",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "LGBTQ Lives",
+      "topics": [
+        "LGBTQ Lives",
+        "Migration & Exile",
+        "War & Its Aftermath",
+        "Set in Ireland",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-breaking-the-maya-code-michael-d-coe",
+      "title": "Breaking the Maya Code",
+      "author": "Michael D. Coe",
+      "primarySubject": "History",
+      "primaryTopic": "Regional & Local History",
+      "topics": [
+        "Regional & Local History"
+      ],
+      "reasons": [
+        "generic_primary_topic"
+      ]
+    },
+    {
+      "bookId": "book-breaking-the-tongue-vyvyane-loh",
+      "title": "Breaking the Tongue",
+      "author": "Vyvyane Loh",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Coming of Age",
+        "Set in East Asia",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-briar-rose-jane-yolen",
+      "title": "Briar Rose",
+      "author": "Jane Yolen",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Grief & Loss",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-brick-lane-monica-ali",
+      "title": "Brick Lane",
+      "author": "Monica Ali",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Women's Lives & Gender",
+        "Migration & Exile",
+        "Set in Britain",
+        "Set in South Asia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bricks-and-mortar-clemens-meyer",
+      "title": "Bricks and Mortar",
+      "author": "Clemens Meyer",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Class, Work & Money",
+      "topics": [
+        "Class, Work & Money",
+        "Crime & Justice",
+        "Trauma & Mental Illness",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bring-larks-and-heroes-thomas-keneally",
+      "title": "Bring Larks and Heroes",
+      "author": "Thomas Keneally",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Colonialism & Its Legacies",
+      "topics": [
+        "Colonialism & Its Legacies",
+        "Love & Marriage",
+        "Class, Work & Money",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bring-me-the-head-of-quentin-tarantino-julian-herbert",
+      "title": "Bring Me the Head of Quentin Tarantino",
+      "author": "Julián Herbert",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Political Upheaval & Resistance",
+      "topics": [
+        "Political Upheaval & Resistance",
+        "Artists & Writers",
+        "Crime & Justice",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bring-up-the-bodies-hilary-mantel",
+      "title": "Bring Up the Bodies",
+      "author": "Hilary Mantel",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Political Upheaval & Resistance",
+      "topics": [
+        "Political Upheaval & Resistance",
+        "Love & Marriage",
+        "Women's Lives & Gender",
+        "Set in Britain",
+        "Myth & the Ancient World"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-brooklyn-colm-toibin",
+      "title": "Brooklyn",
+      "author": "Colm Tóibín",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Migration & Exile",
+      "topics": [
+        "Migration & Exile",
+        "Families & Generations",
+        "Class, Work & Money",
+        "Set in Ireland"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-brother-david-chariandy",
+      "title": "Brother",
+      "author": "David Chariandy",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Race & Racism",
+        "Coming of Age",
+        "Set in Canada"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-brotherless-night-v-v-ganeshananthan",
+      "title": "Brotherless Night",
+      "author": "V. V. Ganeshananthan",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Political Upheaval & Resistance",
+        "Set in South Asia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-bucket-of-tongues-duncan-mclean",
+      "title": "Bucket of Tongues",
+      "author": "Duncan McLean",
+      "primarySubject": "Short Stories & Novellas",
+      "primaryTopic": "Class, Work & Money",
+      "topics": [
+        "Class, Work & Money",
+        "Addiction & Recovery",
+        "Coming of Age",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-burial-rites-hannah-kent",
+      "title": "Burial Rites",
+      "author": "Hannah Kent",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Crime & Justice",
+      "topics": [
+        "Crime & Justice",
+        "Faith & Religion",
+        "Women's Lives & Gender",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-burnt-shadows-kamila-shamsie",
+      "title": "Burnt Shadows",
+      "author": "Kamila Shamsie",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Migration & Exile",
+        "Families & Generations",
+        "Set in East Asia",
+        "Set in South Asia",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-burnt-sugar-avni-doshi",
+      "title": "Burnt Sugar",
+      "author": "Avni Doshi",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Aging & Mortality",
+        "Love & Marriage",
+        "Set in South Asia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-burridge-unbound-alan-cumyn",
+      "title": "Burridge Unbound",
+      "author": "Alan Cumyn",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Political Upheaval & Resistance",
+      "topics": [
+        "Political Upheaval & Resistance",
+        "Survival & Captivity",
+        "Trauma & Mental Illness",
+        "Set in Canada"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-butter-honey-pig-bread-francesca-ekwuyasi",
+      "title": "Butter Honey Pig Bread",
+      "author": "Francesca Ekwuyasi",
+      "primarySubject": "Family Saga",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Trauma & Mental Illness",
+        "LGBTQ Lives",
+        "Set in Africa",
+        "Set in Canada"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-by-gaslight-steven-price",
+      "title": "By Gaslight",
+      "author": "Steven Price",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Crime & Justice",
+      "topics": [
+        "Crime & Justice",
+        "Grief & Loss",
+        "Love & Marriage",
+        "Set in Britain",
+        "Set in Africa"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-by-the-sea-abdulrazak-gurnah",
+      "title": "By the Sea",
+      "author": "Abdulrazak Gurnah",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Migration & Exile",
+      "topics": [
+        "Migration & Exile",
+        "Colonialism & Its Legacies",
+        "Families & Generations",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-c-tom-mccarthy",
+      "title": "C",
+      "author": "Tom McCarthy",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "War & Its Aftermath",
+        "Science & Technology",
+        "Set in Britain",
+        "Set in Europe & Russia",
+        "First World War"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-call-me-zebra-azareen-van-der-vliet-oloomi",
+      "title": "Call Me Zebra",
+      "author": "Azareen Van der Vliet Oloomi",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Migration & Exile",
+      "topics": [
+        "Migration & Exile",
+        "Love & Marriage",
+        "Artists & Writers",
+        "Set in Europe & Russia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-canada-richard-ford",
+      "title": "Canada",
+      "author": "Richard Ford",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Families & Generations",
+        "Crime & Justice",
+        "Set in Canada"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-cantoras-carolina-de-robertis",
+      "title": "Cantoras",
+      "author": "Carolina De Robertis",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "LGBTQ Lives",
+      "topics": [
+        "LGBTQ Lives",
+        "Friendship",
+        "Political Upheaval & Resistance",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-caramelo-sandra-cisneros",
+      "title": "Caramelo",
+      "author": "Sandra Cisneros",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Coming of Age",
+        "Women's Lives & Gender",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-careful-he-might-hear-you-sumner-locke-elliott",
+      "title": "Careful, He Might Hear You",
+      "author": "Sumner Locke Elliott",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Coming of Age",
+        "Class, Work & Money",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-carpentaria-alexis-wright",
+      "title": "Carpentaria",
+      "author": "Alexis Wright",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Indigenous Lives",
+      "topics": [
+        "Indigenous Lives",
+        "Families & Generations",
+        "Colonialism & Its Legacies",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-cataract-city-craig-davidson",
+      "title": "Cataract City",
+      "author": "Craig Davidson",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Friendship",
+      "topics": [
+        "Friendship",
+        "Class, Work & Money",
+        "Crime & Justice",
+        "Set in Canada"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-caught-lisa-moore",
+      "title": "Caught",
+      "author": "Lisa Moore",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Crime & Justice",
+      "topics": [
+        "Crime & Justice",
+        "Survival & Captivity",
+        "Friendship",
+        "Set in Canada",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-central-station-lavie-tidhar",
+      "title": "Central Station",
+      "author": "Lavie Tidhar",
+      "primarySubject": "Speculative Fiction",
+      "primaryTopic": "Migration & Exile",
+      "topics": [
+        "Migration & Exile",
+        "Science & Technology",
+        "Families & Generations",
+        "Set in the Middle East"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-cereus-blooms-at-night-shani-mootoo",
+      "title": "Cereus Blooms at Night",
+      "author": "Shani Mootoo",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Trauma & Mental Illness",
+        "Crime & Justice",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-chai-time-at-cinnamon-gardens-shankari-chandran",
+      "title": "Chai Time at Cinnamon Gardens",
+      "author": "Shankari Chandran",
+      "primarySubject": "Contemporary Fiction",
+      "primaryTopic": "Aging & Mortality",
+      "topics": [
+        "Aging & Mortality",
+        "Race & Racism",
+        "Friendship",
+        "Set in Australia & New Zealand"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-chango-s-beads-and-two-tone-shoes-william-kennedy",
+      "title": "Changó's Beads and Two-Tone Shoes",
+      "author": "William Kennedy",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "Political Upheaval & Resistance",
+      "topics": [
+        "Political Upheaval & Resistance",
+        "Race & Racism",
+        "Love & Marriage",
+        "Set in Latin America & the Caribbean"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-charlotte-gray-sebastian-faulks",
+      "title": "Charlotte Gray",
+      "author": "Sebastian Faulks",
+      "primarySubject": "Historical Fiction",
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Love & Marriage",
+        "Political Upheaval & Resistance",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-checkout-19-claire-louise-bennett",
+      "title": "Checkout 19",
+      "author": "Claire-Louise Bennett",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Artists & Writers",
+      "topics": [
+        "Artists & Writers",
+        "Coming of Age",
+        "Friendship",
+        "Set in Britain"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-chernobyl-history-of-a-tragedy-serhii-plokhy",
+      "title": "Chernobyl: History of a Tragedy",
+      "author": "Serhii Plokhy",
+      "primarySubject": "World History",
+      "primaryTopic": "Empire & Colonialism",
+      "topics": [
+        "Empire & Colonialism"
+      ],
+      "reasons": [
+        "generic_primary_topic"
+      ]
+    },
+    {
+      "bookId": "book-chimera-john-barth",
+      "title": "Chimera",
+      "author": "John Barth",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Faith & Religion",
+      "topics": [
+        "Faith & Religion",
+        "Aging & Mortality",
+        "Love & Marriage",
+        "Myth & the Ancient World"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-china-room-sunjeev-sahota",
+      "title": "China Room",
+      "author": "Sunjeev Sahota",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Women's Lives & Gender",
+      "topics": [
+        "Women's Lives & Gender",
+        "Addiction & Recovery",
+        "Love & Marriage",
+        "Set in South Asia"
+      ],
+      "reasons": [
+        "too_many_embedding_topics"
+      ]
+    },
+    {
+      "bookId": "book-chinese-postman-brian-castro",
+      "title": "Chinese Postman",
+      "author": "Brian Castro",
+      "primarySubject": "Literary Fiction",
+      "primaryTopic": "Aging & Mortality",
+      "topics": [
+        "Aging & Mortality",
+        "Migration & Exile",
+        "Friendship",
+        "Set in Australia & New Zealand"
       ],
       "reasons": [
         "too_many_embedding_topics"
