@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { WikipediaBookEvidence } from "../../lib/types";
-import { isTrustedWikipediaBookEvidence } from "./curation";
+import { applyCuration, isTrustedWikipediaBookEvidence } from "./curation";
 
 function makeEvidence(extract: string, overrides: Partial<WikipediaBookEvidence> = {}): WikipediaBookEvidence {
   return {
@@ -37,4 +37,15 @@ test("isTrustedWikipediaBookEvidence rejects non-book entities and low-confidenc
     isTrustedWikipediaBookEvidence(makeEvidence("Beloved is a 1987 novel.", { confidence: "medium", infobox: { author: "Toni Morrison" } })),
     true,
   );
+});
+
+test("applyCuration removes fields curated as null and overrides the rest", () => {
+  const items = new Map<string, { id: string; title: string; publicationYear?: number; summary?: string; sourceIds: string[] }>([
+    ["book-a", { id: "book-a", title: "A", publicationYear: 1983, summary: "Describes another volume.", sourceIds: ["source-1"] }],
+  ]);
+  applyCuration(items, { "book-a": { publicationYear: 2002, summary: null as unknown as string, sourceIds: ["source-2"] } });
+  const book = items.get("book-a")!;
+  assert.equal(book.publicationYear, 2002);
+  assert.equal("summary" in book, false);
+  assert.deepEqual(book.sourceIds, ["source-1", "source-2"]);
 });

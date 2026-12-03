@@ -20,7 +20,7 @@ import { buildBrowseData, buildSurpriseWinners } from "./build/browse-data";
 import { buildLibraryShelf, type LibraryClassDefinition } from "./build/library-shelf";
 import { writePublicCatalogArtifacts } from "./build/public-catalog-artifacts";
 import { writeAggregateQaArtifact, writeRowQaArtifact } from "./build/qa-artifacts";
-import { applyCuration, applySourcePatches, isTrustedWikipediaBookEvidence, mergeObject, readCuration, readEnrichment, type CurationFile } from "./build/curation";
+import { applyCuration, applySourcePatches, isTrustedWikipediaBookEvidence, mergeObject, readCuration, readEnrichment, removeNullFields, type CurationFile } from "./build/curation";
 import { cacheDataDir, publicDataDir, rawAwardRecordsDir, reportsDataDir, sourcesDir, staticBookDetailsDir, staticDataDir } from "./build/paths";
 import { authorPlatformLinksFor } from "../lib/author-platform-links";
 import { createShelfNeighborhoodLookup } from "../lib/library-shelf-neighborhood";
@@ -41,6 +41,7 @@ import {
 } from "./build/taxonomy";
 import { buildCanonicalTitleResolver, distinctPairKey, type CanonicalTitleResolver, type TitleCandidate } from "./build/title-resolver";
 import { clean, slugify } from "./build/text";
+import { isGrosslyImplausiblePublicationYear } from "./build/publication-year";
 import type {
   Award,
   AwardAppearance,
@@ -1045,7 +1046,7 @@ function dropImplausiblePublicationYears(
   for (const book of books.values()) {
     if (curatedBookPublicationYearIds.has(book.id)) continue;
     const firstRecognitionYear = firstRecognitionYearByBookId.get(book.id);
-    if (book.publicationYear && firstRecognitionYear && (book.publicationYear > firstRecognitionYear + 3 || book.publicationYear < firstRecognitionYear - 30)) {
+    if (isGrosslyImplausiblePublicationYear(book.publicationYear, firstRecognitionYear)) {
       delete book.publicationYear;
     }
   }
@@ -1180,7 +1181,7 @@ function applyBookCuration(
       books.set(targetId, normalizeBookPatch(targetId, patch));
       continue;
     }
-    books.set(targetId, mergeObject(current, patch));
+    books.set(targetId, removeNullFields(mergeObject(current, patch), patch));
   }
 }
 

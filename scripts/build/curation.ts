@@ -74,8 +74,18 @@ export function applyCuration<T extends { id: string }>(items: Map<string, T>, p
       items.set(id, { id, ...patch } as T);
       continue;
     }
-    items.set(id, mergeObject(current, patch));
+    items.set(id, removeNullFields(mergeObject(current, patch), patch));
   }
+}
+
+// A null in sources/curation.json removes a field that enrichment set wrongly (for example a year or
+// summary taken from another book) when no source-backed replacement is known.
+export function removeNullFields<T>(item: T, patch: Partial<T>): T {
+  const output = { ...item } as Record<string, unknown>;
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === null) delete output[key];
+  }
+  return output as T;
 }
 
 export function mergeObject<T>(current: T, patch: Partial<T>): T {

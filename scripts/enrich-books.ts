@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appearancesByBookId, data, getBookStats } from "./build/pipeline-data";
+import { firstRecognitionYearOf, isPlausibleEnrichedPublicationYear, predatesFirstRecognition } from "./build/publication-year";
 import type { Book, SourceRef } from "../lib/types";
 import {
   catalogMissingFieldsForBook,
@@ -272,8 +273,8 @@ async function completeBook(
     const openLibrary = openLibraryResult.status === "fulfilled" ? openLibraryResult.value : undefined;
     const google = googleResult.status === "fulfilled" ? googleResult.value : undefined;
     const matches = [
-      google ? matchReport("google_books", book, author, google.item.volumeInfo?.title, google.item.volumeInfo?.authors?.join(" "), google.item.volumeInfo?.canonicalVolumeLink ?? google.item.volumeInfo?.infoLink, google.score, google.via) : undefined,
-      openLibrary ? matchReport("open_library", book, author, openLibrary.doc.title, openLibrary.doc.author_name?.join(" "), openLibrary.doc.edition_key ? `https://openlibrary.org${openLibrary.doc.edition_key}` : openLibrary.doc.key ? `https://openlibrary.org${openLibrary.doc.key}` : undefined, openLibrary.score, openLibrary.doc.matchVia) : undefined,
+      google ? matchReport("google_books", book, author, google.item.volumeInfo?.title, google.item.volumeInfo?.authors?.join(" "), google.item.volumeInfo?.canonicalVolumeLink ?? google.item.volumeInfo?.infoLink, google.score, google.via, googleYear(google.item)) : undefined,
+      openLibrary ? matchReport("open_library", book, author, openLibrary.doc.title, openLibrary.doc.author_name?.join(" "), openLibrary.doc.edition_key ? `https://openlibrary.org${openLibrary.doc.edition_key}` : openLibrary.doc.key ? `https://openlibrary.org${openLibrary.doc.key}` : undefined, openLibrary.score, openLibrary.doc.matchVia, openLibraryYear(openLibrary.doc)) : undefined,
     ].filter(Boolean) as MatchReport[];
     const hasAcceptedMatch = matches.some((match) => match.accepted);
 
@@ -296,8 +297,8 @@ async function completeBook(
 
     const enriched = mergeMetadata(
       book,
-      openLibrary && isAcceptedProviderMatch(book, author, openLibrary.doc.title, openLibrary.doc.author_name?.join(" "), openLibrary.score, openLibrary.doc.matchVia) ? openLibrary.doc : undefined,
-      google && isAcceptedProviderMatch(book, author, google.item.volumeInfo?.title, google.item.volumeInfo?.authors?.join(" "), google.score, google.via) ? google.item : undefined,
+      openLibrary && isAcceptedProviderMatch(book, author, openLibrary.doc.title, openLibrary.doc.author_name?.join(" "), openLibrary.score, openLibrary.doc.matchVia, openLibraryYear(openLibrary.doc)) ? openLibrary.doc : undefined,
+      google && isAcceptedProviderMatch(book, author, google.item.volumeInfo?.title, google.item.volumeInfo?.authors?.join(" "), google.score, google.via, googleYear(google.item)) ? google.item : undefined,
       generatedAt,
       requestedFields,
     );
@@ -909,6 +910,7 @@ function matchReport(
   url: string | undefined,
   score: number,
   via: "isbn" | "search" | undefined,
+  candidateYear: number | undefined,
 ): MatchReport {
   return {
     provider,
@@ -916,20 +918,42 @@ function matchReport(
     author: candidateAuthor,
     url,
     score: Number(score.toFixed(3)),
-    accepted: isAcceptedProviderMatch(book, author, candidateTitle, candidateAuthor, score, via),
+    accepted: isAcceptedProviderMatch(book, author, candidateTitle, candidateAuthor, score, via, candidateYear),
     via,
   };
 }
 
-function isAcceptedProviderMatch(book: Book, author: string, candidateTitle: string | undefined, candidateAuthor: string | undefined, score: number, via: "isbn" | "search" | undefined) {
+function isAcceptedProviderMatch(
+  book: Book,
+  author: string,
+  candidateTitle: string | undefined,
+  candidateAuthor: string | undefined,
+  score: number,
+  via: "isbn" | "search" | undefined,
+  candidateYear: number | undefined,
+) {
+  // A record dated well before the first prize appearance describes an earlier volume, another book with
+  // a similar title, or a polluted work record. Take nothing from it: its ISBN, cover and publisher are as
+  // suspect as its year.
+  if (predatesFirstRecognition(candidateYear, bookFirstRecognitionYear(book))) return false;
   if (via === "isbn" && candidateTitle && !isDisallowedEdition(normalizeForMatch(candidateTitle), normalizeForMatch(book.title))) return true;
   return isAcceptedMatch(book, author, candidateTitle, candidateAuthor, score);
 }
 
+function openLibraryYear(doc: OpenLibraryDoc) {
+  return firstYear([doc.first_publish_year]);
+}
+
+function googleYear(item: GoogleVolume) {
+  return firstYear([item.volumeInfo?.publishedDate]);
+}
+
+function bookFirstRecognitionYear(book: Book) {
+  return firstRecognitionYearOf((appearancesByBookId.get(book.id) ?? []).map((appearance) => appearance.year));
+}
+
 function isPlausiblePublicationYear(book: Book, publicationYear: number) {
-  const firstRecognitionYear = Math.min(...(appearancesByBookId.get(book.id) ?? []).map((appearance) => appearance.year));
-  if (Number.isFinite(firstRecognitionYear) && (publicationYear > firstRecognitionYear + 3 || publicationYear < firstRecognitionYear - 30)) return false;
-  return publicationYear >= 1500 && publicationYear <= new Date().getFullYear() + 1;
+  return isPlausibleEnrichedPublicationYear(publicationYear, bookFirstRecognitionYear(book));
 }
 
 function isAcceptedMatch(book: Book, author: string, candidateTitle: string | undefined, candidateAuthor: string | undefined, score: number) {
