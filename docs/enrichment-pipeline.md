@@ -73,7 +73,10 @@ Commands:
 npm run data:imprints              # rebuild -> normalize imprints -> rebuild
 npm run data:imprints:resolve      # investigate broad-parent rows -> imprints.resolved.generated.json
 npm run report:publishers          # publisher/imprint QA audit
+npm run imprints:enrich-editions -- --book-type fiction --dry-run   # exact-ISBN edition lookups; restrict with --book-type, check counts with --dry-run
 ```
+
+Precedence in `normalize-imprints.ts`: a mapped publisher string from the raw award record beats exact-ISBN edition evidence and imprints set by earlier automated passes, because the award record names the edition that was recognized (edition evidence often describes a reprint or another country's edition). A parent-only award string such as "Macmillan" fills a gap but does not replace a specific imprint. When records from several prizes disagree, the most frequently named imprint wins, then the earliest record. Unmapped evidence goes to the review queue and does not remove an existing imprint. `sources/curation.json` overrides all of this.
 Inspect `data/reports/imprint-review-queue.json` and `data/reports/imprint-resolution-report.json`, add reusable mappings to `sources/imprint-normalization.json`, and put one-off book fixes in `sources/curation.json`.
 
 ## 4. Deferred & Specialized Enrichment Passes

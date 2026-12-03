@@ -2283,6 +2283,20 @@
       "sourceIds": [
         "source-isbn-repair-october-light"
       ]
+    },
+    "book-a-choice-of-enemies-america-confronts-the-middle-east-lawrence-freedman": {
+      "publisherId": "publisher-hachette-book-group",
+      "imprintId": "imprint-publicaffairs",
+      "sourceIds": [
+        "source-imprint-resolution-a-choice-of-enemies-publicaffairs"
+      ]
+    },
+    "book-not-by-fact-alone-essays-on-the-writing-and-reading-of-history-john-clive": {
+      "publisherId": "publisher-penguin-random-house",
+      "imprintId": "imprint-knopf",
+      "sourceIds": [
+        "source-imprint-resolution-not-by-fact-alone-knopf"
+      ]
     }
   },
   "awards": {},
@@ -3581,6 +3595,22 @@
       "url": "https://openlibrary.org/isbn/9780394499123",
       "confidence": "manual",
       "field": "book"
+    },
+    "source-imprint-resolution-a-choice-of-enemies-publicaffairs": {
+      "id": "source-imprint-resolution-a-choice-of-enemies-publicaffairs",
+      "label": "Manual imprint resolution for A Choice of Enemies",
+      "url": "https://openlibrary.org/books/OL12319256M",
+      "confidence": "manual",
+      "field": "publisher",
+      "note": "Keeps PublicAffairs, publisher of the 2008 US edition held in the catalog (ISBN 9781586485184), over a UK André Deutsch string found in edition evidence."
+    },
+    "source-imprint-resolution-not-by-fact-alone-knopf": {
+      "id": "source-imprint-resolution-not-by-fact-alone-knopf",
+      "label": "Manual imprint resolution for Not by Fact Alone",
+      "url": "https://openlibrary.org/works/OL1375740W",
+      "confidence": "manual",
+      "field": "publisher",
+      "note": "Uses Knopf, publisher of the 1989 US first edition, rather than the 1990 Collins Harvill UK edition whose ISBN the catalog holds."
     }
   }
 }

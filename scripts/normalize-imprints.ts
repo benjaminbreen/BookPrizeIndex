@@ -74,6 +74,7 @@ const outputPath = path.join(root, "sources", "enrichment", "imprints.normalized
 const reviewPath = path.join(root, "data", "reports", "imprint-review-queue.json");
 const bookMetadataPath = path.join(root, "sources", "enrichment", "books.generated.json");
 const enrichmentDir = path.join(root, "sources", "enrichment");
+const rawAwardRecordsDir = path.join(root, "data", "raw", "award-records");
 const sourceId = "source-imprint-normalization";
 
 async function main() {
@@ -81,6 +82,7 @@ async function main() {
   const mappingFile = JSON.parse(await fs.readFile(mappingPath, "utf8")) as MappingFile;
   const bookMetadata = await readBookMetadataPatch();
   const publisherEvidenceByBook = await readPublisherEvidence();
+  const awardPublishersByBook = await readAwardRecordPublishers();
   const { mappingsByRawName, validation } = validateMappings(mappingFile.mappings);
   const publishersById = new Map<string, Partial<Publisher>>([
     ...data.publishers.map((publisher) => [publisher.id, publisher] as const),
@@ -91,7 +93,17 @@ async function main() {
 
   for (const book of data.books) {
     const evidence = bestPublisherEvidence(publisherEvidenceByBook.get(book.id));
-    if (evidence && (!book.imprintId || book.sourceIds.includes(sourceId))) {
+    // A publisher named in the source-backed award record describes the recognized edition, so a mapped
+    // award-record string beats automated edition evidence (which may describe a reprint or another
+    // country's edition) and beats imprints set by earlier automated passes. Manual curation still wins.
+    // A parent-only string (e.g. "Macmillan") fills a gap but never replaces a more specific imprint.
+    const awardPick = pickAwardRecordPublisher(awardPublishersByBook.get(book.id), mappingsByRawName);
+    if (awardPick && (!book.imprintId || (book.sourceIds.some(isAutomatedImprintSource) && !awardPick.parentOnly))) {
+      addRawStringBook(booksByRawString, `award-record:${normalizeName(awardPick.raw)}`, awardPick.raw, book);
+      continue;
+    }
+    // Unmapped evidence only goes to the review queue; it must not strip an imprint an earlier pass set.
+    if (evidence && (!book.imprintId || (book.sourceIds.includes(sourceId) && mappingsByRawName.has(normalizeName(evidence.rawName))))) {
       addRawStringBook(booksByRawString, `publisher-evidence:${normalizeName(evidence.rawName)}`, evidence.rawName, book);
       continue;
     }
@@ -222,6 +234,52 @@ async function readBookMetadataPatch(): Promise<BookMetadataPatch> {
   } catch {
     return {};
   }
+}
+
+type AwardRecordPublisher = { publisher: string; year?: number };
+
+async function readAwardRecordPublishers(): Promise<Map<string, AwardRecordPublisher[]>> {
+  const byBook = new Map<string, AwardRecordPublisher[]>();
+  const files = (await fs.readdir(rawAwardRecordsDir).catch(() => [] as string[]))
+    .filter((file) => file.endsWith(".json") && file !== "import-report.json")
+    .sort();
+  for (const file of files) {
+    const parsed = JSON.parse(await fs.readFile(path.join(rawAwardRecordsDir, file), "utf8")) as {
+      records?: Array<{ title?: string; authors?: string[]; publisher?: string; year?: number }>;
+    };
+    for (const record of parsed.records ?? []) {
+      const publisher = record.publisher?.trim();
+      const authors = (record.authors ?? []).map((author) => author.trim()).filter(Boolean);
+      if (!publisher || !record.title || !authors.length) continue;
+      // Matches the build's book ID for records whose title needs no resolver or alias rewrite.
+      const bookId = `book-${slugify(`${record.title.trim()}-${authors.join(" and ")}`)}`;
+      byBook.set(bookId, [...(byBook.get(bookId) ?? []), { publisher, year: record.year }]);
+    }
+  }
+  return byBook;
+}
+
+// When records from several prizes name different editions (e.g. US and UK), prefer a specific imprint over
+// a broad parent-only mapping, then the imprint named by the most records, then the earliest record, so the
+// choice does not depend on earlier runs.
+function pickAwardRecordPublisher(rows: AwardRecordPublisher[] | undefined, mappingsByRawName: Map<string, NormalizationMapping>) {
+  const byImprint = new Map<string, { raw: string; count: number; firstYear: number; parentOnly: boolean }>();
+  for (const row of rows ?? []) {
+    const mapping = mappingsByRawName.get(normalizeName(row.publisher));
+    if (!mapping) continue;
+    const key = normalizeName(mapping.imprint);
+    const year = row.year ?? Number.POSITIVE_INFINITY;
+    const current = byImprint.get(key);
+    const parentOnly = key === normalizeName(mapping.publisher) && isLikelyParentPublisher(key);
+    if (!current) byImprint.set(key, { raw: row.publisher, count: 1, firstYear: year, parentOnly });
+    else byImprint.set(key, { ...current, count: current.count + 1, firstYear: Math.min(current.firstYear, year) });
+  }
+  return [...byImprint.values()]
+    .sort((a, b) => Number(a.parentOnly) - Number(b.parentOnly) || b.count - a.count || a.firstYear - b.firstYear)[0];
+}
+
+function isAutomatedImprintSource(id: string) {
+  return id === sourceId || id.startsWith("source-imprint-edition-");
 }
 
 async function readPublisherEvidence(): Promise<Map<string, PublisherEvidence[]>> {

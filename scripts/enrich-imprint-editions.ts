@@ -137,10 +137,13 @@ async function main() {
   reconcileEvidenceConfidence(patch, existingReport.report ?? []);
   const selected = data.books
     .filter((book) => !book.imprintId && normalizedIsbns(book).length)
+    .filter((book) => !args.bookType || bookTypeOf(book) === args.bookType)
     .filter((book) => args.retryFailures || !isCurrentUnproductiveAttempt(attempts[book.id], book))
     .sort((a, b) => getBookStats(b.id).wins - getBookStats(a.id).wins || getBookStats(b.id).score - getBookStats(a.id).score || a.title.localeCompare(b.title))
     .slice(0, args.limit);
   const report: ReportRow[] = [];
+  const selectedIds = new Set(selected.map((book) => book.id));
+  const priorReport = (existingReport.report ?? []).filter((row) => !selectedIds.has(row.bookId));
   const nextAttempts = { ...attempts };
   let completed = 0;
   let writeChain = Promise.resolve();
@@ -150,6 +153,13 @@ async function main() {
     fs.mkdir(path.dirname(reportPath), { recursive: true }),
     fs.mkdir(path.dirname(cachePath), { recursive: true }),
   ]);
+
+  if (args.dryRun) {
+    const isbnCount = new Set(selected.flatMap(normalizedIsbns)).size;
+    console.log(`Dry run: would resolve ${selected.length} books (${isbnCount} ISBNs)${args.bookType ? ` of type ${args.bookType}` : ""}. Nothing written.`);
+    for (const book of selected.slice(0, 15)) console.log(`  ${book.title} — ${authorText(book)}`);
+    return;
+  }
 
   if (args.reconcileOnly) {
     await Promise.all([
@@ -181,14 +191,14 @@ async function main() {
       applyResult(patch, book, result, generatedAt, mappings);
       completed += 1;
       if (args.checkpointEvery && completed % args.checkpointEvery === 0) {
-        await checkpoint(patch, nextAttempts, report, selected.length, generatedAt);
+        await checkpoint(patch, nextAttempts, [...priorReport, ...report], selected.length, generatedAt);
         console.log(`Checkpointed ${completed}/${selected.length}.`);
       }
     });
     await writeChain;
   });
   await writeChain;
-  await checkpoint(patch, nextAttempts, report, selected.length, generatedAt);
+  await checkpoint(patch, nextAttempts, [...priorReport, ...report], selected.length, generatedAt);
   const summary = summarize(report);
   console.log(`Imprint edition enrichment complete: ${summary.applied ?? 0}/${selected.length} applied.`);
 }
@@ -508,6 +518,10 @@ function isCurrentUnproductiveAttempt(attempt: NonNullable<AttemptFile["attempts
   return Boolean(attempt && ["unmapped", "low_confidence", "ambiguous", "not_found"].includes(attempt.status) && attempt.isbnState === isbnState(book));
 }
 
+function bookTypeOf(book: Book) {
+  return book.bookType === "fiction" ? "fiction" : "nonfiction";
+}
+
 function sortPatch(patch: GeneratedPatch): GeneratedPatch {
   const sort = <T>(value: Record<string, T>) => Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)));
   return { ...patch, books: sort(patch.books), imprints: sort(patch.imprints), publishers: sort(patch.publishers), sources: sort(patch.sources), publisherEvidence: sort(patch.publisherEvidence) };
@@ -557,6 +571,8 @@ function parseArgs() {
   const value = (name: string) => { const index = raw.indexOf(`--${name}`); return index >= 0 ? raw[index + 1] : undefined; };
   const provider = value("provider") ?? "all";
   if (!new Set(["all", "google_books", "open_library"]).has(provider)) throw new Error("--provider must be all, google_books, or open_library");
+  const bookType = value("book-type");
+  if (bookType && !new Set(["fiction", "nonfiction"]).has(bookType)) throw new Error("--book-type must be fiction or nonfiction");
   return {
     limit: positiveNumber(value("limit"), 1500),
     concurrency: positiveNumber(value("concurrency"), 3),
@@ -566,6 +582,8 @@ function parseArgs() {
     reconcileOnly: raw.includes("--reconcile-only"),
     batchOnly: raw.includes("--batch-only"),
     provider: provider as "all" | "google_books" | "open_library",
+    bookType: bookType as "fiction" | "nonfiction" | undefined,
+    dryRun: raw.includes("--dry-run"),
     quiet: raw.includes("--quiet"),
   };
 }
