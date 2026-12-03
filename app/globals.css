@@ -9938,7 +9938,7 @@ a.fun-idea-card:focus-visible {
   white-space: nowrap;
 }
 
-/* Homepage hero layout: copy then search on narrow screens; side by side from 1024px, bottoms aligned. */
+/* Homepage hero layout: copy then search on narrow screens; side by side from 1024px, centered vertically. */
 .home-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -9952,7 +9952,7 @@ a.fun-idea-card:focus-visible {
 @media (min-width: 1024px) {
   .home-hero-grid {
     grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-    align-items: end;
+    align-items: center;
   }
 }
 
