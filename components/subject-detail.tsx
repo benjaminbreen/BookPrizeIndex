@@ -3,12 +3,14 @@
 import { SemanticLoadingState } from "@/components/semantic-loading-state";
 import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
-import { CornerDownLeft, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { CornerDownLeft, Search, X } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
 import type React from "react";
 import { AuthorLinks } from "@/components/author-links";
 import { BrowseTrailWriter } from "@/components/browse-trail-writer";
 import { BookDrawer } from "@/components/book-drawer";
+import { BookHeadline } from "@/components/book-headline";
+import { bookHeadline } from "@/lib/browse-ranking";
 import { SemanticListActions } from "@/components/semantic-list-actions";
 import { SharePageButton } from "@/components/share-page-button";
 import { EntityMetricGrid, SearchModeSelect } from "@/components/ui/design-primitives";
@@ -21,6 +23,8 @@ type BookSortKey = "score" | "year" | "title" | "author" | "wins" | "lists" | "i
 type AwardOption = { id: string; name: string; shortName?: string };
 type RelatedSubjectOption = { id: string; slug: string; name: string };
 type SubjectSubdivisionOption = { label: string; subject: string };
+
+const PAGE_SIZE = 50;
 
 export function SubjectDetail({
   awardOptions,
@@ -41,12 +45,23 @@ export function SubjectDetail({
   const [mode, setMode] = useState<"keyword" | "semantic">("semantic");
   const [activeBookId, setActiveBookId] = useState<string | null>(null);
   const [activeSubdivision, setActiveSubdivision] = useState("");
+  const [topicFilter, setTopicFilter] = useState("");
+  const listPanelRef = useRef<HTMLDivElement>(null);
   const activeQuery = mode === "semantic" ? semanticQuery : query;
   const visibleBooks = useMemo(
     () => activeSubdivision ? books.filter((book) => book.primarySubject === activeSubdivision) : books,
     [activeSubdivision, books],
   );
-  const semanticCandidateBookIds = useMemo(() => visibleBooks.map((book) => book.id), [visibleBooks]);
+  // The topic filter narrows the list only; the page's figures and side panels describe the whole subject view.
+  const listBooks = useMemo(
+    () => topicFilter ? visibleBooks.filter((book) => book.primaryTopic === topicFilter || book.topics.includes(topicFilter)) : visibleBooks,
+    [topicFilter, visibleBooks],
+  );
+  // The number of rows shown resets whenever the list itself changes.
+  const listKey = [mode, activeQuery.trim(), sortKey, topicFilter, activeSubdivision].join("|");
+  const [rowLimit, setRowLimit] = useState({ key: listKey, limit: PAGE_SIZE });
+  const limit = rowLimit.key === listKey ? rowLimit.limit : PAGE_SIZE;
+  const semanticCandidateBookIds = useMemo(() => listBooks.map((book) => book.id), [listBooks]);
   const awardsById = useMemo(() => new Map(awardOptions.map((award) => [award.id, award])), [awardOptions]);
 
   const semanticSearch = useSemanticBookSearch({
@@ -56,18 +71,20 @@ export function SubjectDetail({
     query: semanticQuery,
   });
   const semanticResultByBookId = useMemo(() => new Map(semanticSearch.results.map((result, index) => [result.bookId, index])), [semanticSearch.results]);
-  const rows = useMemo(() => {
+  const matchingRows = useMemo(() => {
     const trimmedQuery = activeQuery.trim();
     const hasCurrentSemanticResponse = mode === "semantic" && trimmedQuery.length >= 3 && semanticSearch.query === trimmedQuery && !semanticSearch.loading && Boolean(semanticSearch.diagnostics);
     if (hasCurrentSemanticResponse && semanticSearch.results.length) {
-      return visibleBooks
+      return listBooks
         .filter((book) => semanticResultByBookId.has(book.id))
-        .sort((a, b) => (semanticResultByBookId.get(a.id) ?? 0) - (semanticResultByBookId.get(b.id) ?? 0))
-        .slice(0, 50);
+        .sort((a, b) => (semanticResultByBookId.get(a.id) ?? 0) - (semanticResultByBookId.get(b.id) ?? 0));
     }
     if (hasCurrentSemanticResponse && !semanticSearch.error) return [];
-    return sortBookRows(filterBookRowsByQuery(visibleBooks, activeQuery), sortKey).slice(0, 50);
-  }, [activeQuery, mode, semanticResultByBookId, semanticSearch.diagnostics, semanticSearch.error, semanticSearch.loading, semanticSearch.query, semanticSearch.results.length, sortKey, visibleBooks]);
+    return sortBookRows(filterBookRowsByQuery(listBooks, activeQuery), sortKey);
+  }, [activeQuery, listBooks, mode, semanticResultByBookId, semanticSearch.diagnostics, semanticSearch.error, semanticSearch.loading, semanticSearch.query, semanticSearch.results.length, sortKey]);
+  const rows = useMemo(() => matchingRows.slice(0, limit), [limit, matchingRows]);
+  const remainingRows = matchingRows.length - rows.length;
+  const listIsNarrowed = Boolean(topicFilter || activeQuery.trim());
   const years = visibleBooks.map((book) => book.firstRecognitionYear).filter((year): year is number => Boolean(year));
   const yearRange = years.length ? `${Math.min(...years)}-${Math.max(...years)}` : "Unknown";
   const uniqueImprints = new Set(visibleBooks.map((book) => book.imprintId).filter(Boolean));
@@ -78,8 +95,23 @@ export function SubjectDetail({
   const hasPendingSemanticQuery = mode === "semantic" && query.trim() !== semanticQuery.trim();
   const semanticSearchPending = semanticActive && (semanticSearch.loading || semanticSearch.query !== semanticQuery.trim());
   const activeSubdivisionLabel = subdivisions.find((item) => item.subject === activeSubdivision)?.label;
-  const contextLine = `${subject.name}${activeSubdivisionLabel ? ` · ${activeSubdivisionLabel}` : ""} · ${semanticActive ? "Sorted by meaning match" : `Sorted by ${subjectSortLabel(sortKey).toLowerCase()}`} · Showing ${rows.length.toLocaleString()} of ${visibleBooks.length.toLocaleString()} books${activeQuery.trim() ? ` · Search: ${activeQuery.trim()}` : ""}`;
+  const contextLine = `${subject.name}${activeSubdivisionLabel ? ` · ${activeSubdivisionLabel}` : ""} · ${semanticActive ? "Sorted by meaning match" : `Sorted by ${subjectSortLabel(sortKey).toLowerCase()}`} · Showing ${rows.length.toLocaleString()} of ${matchingRows.length.toLocaleString()} books${topicFilter ? ` · Topic: ${topicFilter}` : ""}${activeQuery.trim() ? ` · Search: ${activeQuery.trim()}` : ""}`;
   const activeBookIndex = activeBookId ? rows.findIndex((book) => book.id === activeBookId) : -1;
+
+  function chooseSubdivision(subdivision: string) {
+    setActiveSubdivision(subdivision);
+    setTopicFilter("");
+  }
+
+  function chooseTopic(topic: string) {
+    setTopicFilter((current) => (current === topic ? "" : topic));
+    // On narrow screens the topic panel sits below the list, so bring the list back into view.
+    const panel = listPanelRef.current;
+    if (panel && panel.getBoundingClientRect().top < parseFloat(getComputedStyle(panel).scrollMarginTop)) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
 
   function openBookFromLink(event: React.MouseEvent<HTMLAnchorElement>, book: BrowseBookRow) {
     event.stopPropagation();
@@ -153,7 +185,7 @@ export function SubjectDetail({
           <div className="segmented-control">
             <button
               className={`segment-button focus-ring ${activeSubdivision === "" ? "segment-button-active" : ""}`}
-              onClick={() => setActiveSubdivision("")}
+              onClick={() => chooseSubdivision("")}
               type="button"
             >
               All
@@ -162,7 +194,7 @@ export function SubjectDetail({
               <button
                 className={`segment-button focus-ring ${activeSubdivision === item.subject ? "segment-button-active" : ""}`}
                 key={item.subject}
-                onClick={() => setActiveSubdivision(item.subject)}
+                onClick={() => chooseSubdivision(item.subject)}
                 type="button"
               >
                 {item.label}
@@ -173,8 +205,8 @@ export function SubjectDetail({
       ) : null}
 
       <section className={`filter-toolbar border-y hairline px-1 py-2 ${subdivisions.length ? "mt-2" : "mt-5"}`}>
-        <div className="grid gap-2 lg:grid-cols-[minmax(20rem,0.78fr)_auto_minmax(12rem,15rem)_auto] lg:items-center">
-          <div className="subjects-search subject-detail-search focus-within:border-[var(--ink)]">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 lg:grid-cols-[minmax(20rem,0.78fr)_auto_minmax(12rem,15rem)_auto]">
+          <div className="subjects-search subject-detail-search focus-within:border-[var(--ink)] max-lg:col-span-2">
             <Search size={18} className="muted" />
             <input
               className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[var(--muted)]"
@@ -231,7 +263,7 @@ export function SubjectDetail({
             </select>
           </label>
           <SearchModeSelect
-            className="semantic-mode-select justify-self-start lg:justify-self-end"
+            className="semantic-mode-select justify-self-end"
             onChange={(nextMode) => {
               if (nextMode === "semantic") setSemanticQuery("");
               setMode(nextMode);
@@ -253,9 +285,30 @@ export function SubjectDetail({
       </section>
 
       <section className="mt-5 grid gap-6 lg:grid-cols-[1fr_0.5fr] lg:items-start">
-        <div className="overflow-hidden rounded-[2px] border hairline panel">
+        <div className="scroll-mt-28 overflow-hidden rounded-[2px] border hairline panel" ref={listPanelRef}>
+          {topicFilter ? (
+            <div className="subject-topic-filter flex items-center justify-between gap-3 border-b hairline py-1 pl-4 pr-1 text-sm">
+              <p className="min-w-0 truncate">
+                <span className="filter-label mr-2">Topic</span>
+                <span className="font-medium">{topicFilter}</span>
+              </p>
+              <div className="flex shrink-0 items-center">
+                <Link className="touch-target inline-flex items-center px-2 text-xs muted transition hover:text-[var(--accent)]" href={`/topics/${slugify(topicFilter)}`}>
+                  Topic page ›
+                </Link>
+                <button
+                  aria-label={`Clear topic filter: ${topicFilter}`}
+                  className="touch-target focus-ring inline-flex w-11 items-center justify-center muted transition hover:text-[var(--accent)]"
+                  onClick={() => setTopicFilter("")}
+                  type="button"
+                >
+                  <X aria-hidden="true" size={16} strokeWidth={1.75} />
+                </button>
+              </div>
+            </div>
+          ) : null}
           {semanticSearchPending ? (
-            <SemanticLoadingState candidateCount={visibleBooks.length} query={semanticQuery} />
+            <SemanticLoadingState candidateCount={listBooks.length} query={semanticQuery} />
           ) : null}
           {rows.length ? (
             <>
@@ -263,9 +316,11 @@ export function SubjectDetail({
                 {rows.map((book) => {
                   const imprint = book.imprint ?? "";
                   const publisher = book.publisher ?? "";
+                  const firstTopic = topicFilter && book.topics.includes(topicFilter) ? topicFilter : book.primaryTopic ?? book.topics[0];
+                  const otherTopicCount = Math.max(book.topics.length - 1, 0);
                   return (
                     <div
-                      className="book-mobile-card book-mobile-card-compact fade-up block w-full cursor-pointer border-b hairline px-3 py-3 text-left text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)]"
+                      className="book-mobile-card book-mobile-card-compact fade-up block w-full cursor-pointer border-b hairline px-4 py-3 text-left text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)]"
                       key={book.id}
                       onClick={() => setActiveBookId(book.id)}
                       onKeyDown={(event) => {
@@ -278,26 +333,51 @@ export function SubjectDetail({
                       role="button"
                       tabIndex={0}
                     >
-                      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-                        <div className="min-w-0 overflow-hidden">
-                          <Link
-                            className="book-mobile-title-one-line focus-ring block text-base font-medium leading-snug"
-                            href={`/books/${book.slug}`}
-                            onClick={(event) => openBookFromLink(event, book)}
-                            title={book.title}
-                          >
-                            {book.title}
-                          </Link>
-                          <AuthorLinks authors={book.authors} className="mt-0.5 text-sm leading-5 muted" />
-                        </div>
-                        <span className="plain-number shrink-0 font-[var(--font-mono)] text-xs">{book.publicationYear ?? "-"}</span>
-                      </div>
-                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-[var(--font-mono)] text-xs muted">
-                        <span><span className="plain-number text-[var(--ink)]">{book.wins}</span> wins</span>
-                        <span><span className="plain-number text-[var(--ink)]">{book.lists}</span> lists</span>
-                        <span className={`min-w-0 max-w-full truncate font-sans text-sm normal-case tracking-normal ${imprint || publisher ? "text-[var(--ink)]" : "book-missing-value"}`}>
-                          {imprint || publisher || "Not yet sourced"}
+                      <div className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3.5">
+                        <span className="row-span-2 pt-0.5">
+                          <SubjectBookCover book={book} size="large" />
                         </span>
+                        <div className="min-w-0">
+                          <div className="flex items-start justify-between gap-3">
+                            <Link
+                              className="book-mobile-title focus-ring rounded-sm text-base font-medium leading-snug transition hover:text-[var(--accent)]"
+                              href={`/books/${book.slug}`}
+                              onClick={(event) => openBookFromLink(event, book)}
+                              title={book.title}
+                            >
+                              {book.title}
+                            </Link>
+                            <span className="plain-number shrink-0 pt-0.5 font-[var(--font-mono)] text-xs muted">{book.publicationYear ?? ""}</span>
+                          </div>
+                          <AuthorLinks authors={book.authors} className="mt-0.5 text-sm leading-5 muted" />
+                          <BookHeadline className="mt-1" headline={bookHeadline(book, "all")} />
+                          <div className="mt-0.5 flex min-w-0 items-baseline gap-x-2 font-[var(--font-mono)] text-[0.7rem] muted">
+                            {book.wins > 0 ? (
+                              <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{book.wins}</span> {book.wins === 1 ? "win" : "wins"}</span>
+                            ) : null}
+                            {book.lists > 0 ? (
+                              <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{book.lists}</span> {book.lists === 1 ? "list" : "lists"}</span>
+                            ) : null}
+                            {imprint || publisher ? <span className="min-w-0 truncate font-sans text-xs">· {imprint || publisher}</span> : null}
+                          </div>
+                        </div>
+                        {firstTopic ? (
+                          <div className="col-start-2 mt-1.5 flex min-w-0 items-center gap-x-2 overflow-hidden">
+                            <button
+                              aria-pressed={topicFilter === firstTopic}
+                              className={`subject-topic-button topic-tag topic-tag-compact focus-ring min-w-0 ${topicFilter === firstTopic ? "topic-tag-primary" : ""}`}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                chooseTopic(firstTopic);
+                              }}
+                              title={topicFilter === firstTopic ? `Show all topics` : `Show only ${firstTopic}`}
+                              type="button"
+                            >
+                              <span className="min-w-0 truncate">{firstTopic}</span>
+                            </button>
+                            {otherTopicCount > 0 ? <span className="plain-number shrink-0 text-[0.58rem] text-[var(--muted)]">+{otherTopicCount}</span> : null}
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   );
@@ -345,7 +425,10 @@ export function SubjectDetail({
                               title={book.title}
                             >
                               <SubjectBookCover book={book} />
-                              <span className="line-clamp-2">{book.title}</span>
+                              <span className="block min-w-0">
+                                <span className="line-clamp-2">{book.title}</span>
+                                <BookHeadline className="mt-0.5" headline={bookHeadline(book, "all")} />
+                              </span>
                             </Link>
                           </td>
                           <td className="px-4 py-3"><AuthorLinks authors={book.authors} /></td>
@@ -369,14 +452,23 @@ export function SubjectDetail({
           <div className="flex flex-col gap-2 border-t hairline px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>
               {rows.length ? (
-                <>Showing <span className="plain-number">1-{rows.length}</span> of <span className="plain-number">{visibleBooks.length}</span> books</>
+                <>Showing <span className="plain-number">1-{rows.length}</span> of <span className="plain-number">{matchingRows.length}</span> {listIsNarrowed ? "matching books" : "books"}</>
               ) : (
-                <>No matching books out of <span className="plain-number">{visibleBooks.length}</span></>
+                <>No matching books out of <span className="plain-number">{listBooks.length}</span></>
               )}
             </p>
-            <p className="muted">
-              Sorted by {subjectSortLabel(sortKey).toLowerCase()}
-              {visibleBooks.length > 50 ? (
+            {remainingRows > 0 ? (
+              <button
+                className="touch-target focus-ring inline-flex items-center justify-center border hairline px-4 py-2 text-sm transition hover:bg-[var(--accent-soft)] sm:order-last"
+                onClick={() => setRowLimit({ key: listKey, limit: limit + PAGE_SIZE })}
+                type="button"
+              >
+                Show <span className="plain-number mx-1">{Math.min(PAGE_SIZE, remainingRows)}</span> more
+              </button>
+            ) : null}
+            <p className="muted sm:ml-auto">
+              {semanticActive ? "Sorted by meaning match" : `Sorted by ${subjectSortLabel(sortKey).toLowerCase()}`}
+              {!listIsNarrowed && remainingRows > 0 ? (
                 <>
                   <span className="px-2">·</span>
                   <Link className="transition hover:text-[var(--accent)]" href={`/books?q=${encodeURIComponent(subject.name)}`}>View all in Books</Link>
@@ -400,7 +492,15 @@ export function SubjectDetail({
           <Panel title="Topic mix">
             <div className="grid gap-3">
               {topicMix.map((row, index) => (
-                <DistributionRow colorIndex={index} key={row.label} {...row} total={visibleBooks.length} />
+                <DistributionRow
+                  active={topicFilter === row.label}
+                  colorIndex={index}
+                  dimmed={Boolean(topicFilter) && topicFilter !== row.label}
+                  key={row.label}
+                  onSelect={chooseTopic}
+                  {...row}
+                  total={visibleBooks.length}
+                />
               ))}
             </div>
           </Panel>
@@ -449,18 +549,37 @@ function MiniPanel({ title, rows, footer, href }: { title: string; rows: { label
   );
 }
 
-function DistributionRow({ colorIndex, label, value, total }: { colorIndex: number; label: string; value: number; total: number }) {
+function DistributionRow({
+  active,
+  colorIndex,
+  dimmed,
+  label,
+  onSelect,
+  total,
+  value,
+}: {
+  active: boolean;
+  colorIndex: number;
+  dimmed: boolean;
+  label: string;
+  onSelect: (label: string) => void;
+  total: number;
+  value: number;
+}) {
   const pct = total ? Math.round((value / total) * 100) : 0;
   return (
-    <Link
-      className={`topic-mix-row topic-mix-color-${colorIndex % 8} focus-ring`}
-      href={`/topics/${slugify(label)}`}
+    <button
+      aria-pressed={active}
+      className={`topic-mix-row topic-mix-color-${colorIndex % 8} focus-ring ${active ? "topic-mix-row-active" : ""} ${dimmed ? "topic-mix-row-dimmed" : ""}`}
+      onClick={() => onSelect(label)}
       style={{ "--topic-mix-pct": `${pct}%`, "--topic-mix-delay": `${Math.min(colorIndex * 42, 260)}ms` } as React.CSSProperties}
+      title={active ? "Show all topics" : `Show only ${label}`}
+      type="button"
     >
       <span className="topic-mix-label">{label}</span>
       <span className="topic-mix-track"><span className="topic-mix-fill" /></span>
       <span className="plain-number topic-mix-value">{value} ({pct}%)</span>
-    </Link>
+    </button>
   );
 }
 
@@ -483,17 +602,18 @@ function topCounts(values: string[], limit = 5) {
     .slice(0, limit);
 }
 
-function SubjectBookCover({ book }: { book: BrowseBookRow }) {
+function SubjectBookCover({ book, size = "standard" }: { book: BrowseBookRow; size?: "standard" | "large" }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const sizeClass = size === "large" ? " subject-book-cover-large" : "";
   if (book.thumbnailUrl && !imageFailed) {
     return (
-      <span className="subject-book-cover" aria-hidden="true">
+      <span className={`subject-book-cover${sizeClass}`} aria-hidden="true">
         <CoverImg loading="lazy" decoding="async" src={book.thumbnailUrl} onError={() => setImageFailed(true)} />
       </span>
     );
   }
   return (
-    <span className="subject-book-cover subject-book-cover-placeholder" aria-hidden="true">
+    <span className={`subject-book-cover subject-book-cover-placeholder${sizeClass}`} aria-hidden="true">
       {book.title.charAt(0)}
     </span>
   );

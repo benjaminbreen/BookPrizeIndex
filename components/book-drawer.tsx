@@ -307,25 +307,48 @@ export function BookDrawer({
           </div>
         </div>
 
-        <div className="book-drawer-section grid gap-6 border-b hairline pb-5 sm:grid-cols-[8.5rem_1fr]">
-          <div className="grid content-start justify-items-start gap-3">
+        {/* Phones: cover beside title, then summary, then a row of actions. Wider: cover and actions in a left column. */}
+        <div className="book-drawer-section grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 gap-y-4 border-b hairline pb-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+          <div className="col-start-1 row-start-1 w-[5.5rem] sm:w-auto">
             <MiniCover
               title={renderedBook.title}
               author={renderedBook.authors.map((author) => author.name).join(", ")}
               href={`/books/${renderedBook.slug}`}
               thumbnailUrl={renderedBook.thumbnailUrl}
             />
+          </div>
+          <div className="contents sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:block sm:self-center">
+            <div className="col-start-2 row-start-1 self-center">
+              <h2 className="text-[1.35rem] font-medium leading-[1.15] sm:text-[2.2rem] sm:leading-[1.12]">{renderedBook.title}</h2>
+              <p className="mt-1.5 flex flex-wrap gap-x-2 text-base muted sm:mt-2.5 sm:text-lg">
+                {renderedBook.authors.map((author) => (
+                  <Link className="book-detail-text-link" href={`/authors/${author.id.replace(/^person-/, "")}`} key={author.id}>
+                    {author.name}
+                  </Link>
+                ))}
+              </p>
+            </div>
+            {summaryPreview ? (
+              <p className="col-span-2 max-w-2xl font-[var(--font-serif)] text-base italic leading-7 muted sm:mt-3.5">
+                {summaryPreview}{" "}
+                <Link className="book-detail-text-link font-[var(--font-sans)] text-sm not-italic" href={`/books/${renderedBook.slug}`}>
+                  Read more
+                </Link>
+              </p>
+            ) : null}
+          </div>
+          <div className="col-span-2 row-start-3 flex flex-wrap gap-2 sm:col-span-1 sm:col-start-1 sm:row-start-2 sm:grid sm:content-start sm:justify-items-start sm:gap-3">
             <Link
-              className="focus-ring inline-flex w-32 items-center justify-center gap-2 border hairline px-3 py-2 text-sm transition hover:bg-[var(--panel)]"
+              className="focus-ring touch-target inline-flex min-w-[6.5rem] flex-1 items-center justify-center gap-2 whitespace-nowrap border hairline px-3 py-2 text-sm transition hover:bg-[var(--panel)] max-sm:gap-1.5 max-sm:px-2 max-sm:text-[0.8rem] sm:w-32 sm:flex-none"
               href={`/books/${renderedBook.slug}`}
             >
               <FileText size={15} />
               Full record
             </Link>
-            <SaveBookControl book={savedBookInputFromBook(renderedBook)} variant="drawer" />
+            <SaveBookControl book={savedBookInputFromBook(renderedBook)} className="touch-target min-w-[6.5rem] flex-1 whitespace-nowrap max-sm:gap-1.5 max-sm:px-2 max-sm:text-[0.8rem] sm:flex-none" variant="drawer" />
             {wikipediaUrl ? (
               <a
-                className="focus-ring inline-flex w-32 items-center justify-center gap-2 border hairline px-3 py-2 text-sm transition hover:bg-[var(--panel)]"
+                className="focus-ring touch-target inline-flex min-w-[6.5rem] flex-1 items-center justify-center gap-2 whitespace-nowrap border hairline px-3 py-2 text-sm transition hover:bg-[var(--panel)] max-sm:gap-1.5 max-sm:px-2 max-sm:text-[0.8rem] sm:w-32 sm:flex-none"
                 href={wikipediaUrl}
                 rel="noreferrer"
                 target="_blank"
@@ -337,7 +360,7 @@ export function BookDrawer({
             {authorPlatforms.map((platform) => (
               <a
                 aria-label={`Open ${platform.authorName}'s ${platform.title ?? "Substack"}`}
-                className="focus-ring inline-flex w-32 items-center justify-center gap-2 border hairline px-3 py-2 text-sm transition hover:bg-[var(--panel)]"
+                className="focus-ring touch-target inline-flex min-w-[6.5rem] flex-1 items-center justify-center gap-2 whitespace-nowrap border hairline px-3 py-2 text-sm transition hover:bg-[var(--panel)] max-sm:gap-1.5 max-sm:px-2 max-sm:text-[0.8rem] sm:w-32 sm:flex-none"
                 href={platform.url}
                 key={`${platform.personId}-${platform.url}`}
                 rel="noreferrer"
@@ -348,24 +371,6 @@ export function BookDrawer({
                 Substack
               </a>
             ))}
-          </div>
-          <div className="self-center">
-            <h2 className="text-[1.9rem] font-medium leading-[1.12] sm:text-[2.2rem]">{renderedBook.title}</h2>
-            <p className="mt-2.5 flex flex-wrap gap-x-2 text-lg muted">
-              {renderedBook.authors.map((author) => (
-                <Link className="book-detail-text-link" href={`/authors/${author.id.replace(/^person-/, "")}`} key={author.id}>
-                  {author.name}
-                </Link>
-              ))}
-            </p>
-            {summaryPreview ? (
-              <p className="mt-3.5 max-w-2xl font-[var(--font-serif)] text-base italic leading-7 muted">
-                {summaryPreview}{" "}
-                <Link className="book-detail-text-link font-[var(--font-sans)] text-sm not-italic" href={`/books/${renderedBook.slug}`}>
-                  Read more
-                </Link>
-              </p>
-            ) : null}
           </div>
         </div>
 
@@ -620,13 +625,13 @@ function MiniCover({ title, author, href, thumbnailUrl }: { title: string; autho
   const [imageFailed, setImageFailed] = useState(false);
   if (thumbnailUrl && !imageFailed) {
     return (
-      <Link className="book-cover-lift focus-ring block w-32" href={href} aria-label={`Open full record for ${title}`}>
+      <Link className="book-cover-lift focus-ring block w-full sm:w-32" href={href} aria-label={`Open full record for ${title}`}>
         <CoverImg className="book-cover-surface aspect-[0.72] w-full border hairline object-cover" src={thumbnailUrl} alt={`Cover of ${title}`} onError={() => setImageFailed(true)} />
       </Link>
     );
   }
   return (
-    <Link className="book-cover-lift focus-ring block w-32" href={href} aria-label={`Open full record for ${title}`}>
+    <Link className="book-cover-lift focus-ring block w-full sm:w-32" href={href} aria-label={`Open full record for ${title}`}>
       <TypographicCover author={author} className="book-cover-surface" size="medium" title={title} />
     </Link>
   );

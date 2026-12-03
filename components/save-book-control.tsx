@@ -19,9 +19,12 @@ import { showToast } from "@/lib/toast";
 
 export function SaveBookControl({
   book,
+  className = "",
   variant = "page",
 }: {
   book: SavedBookInput;
+  /** Extra classes for the trigger button. */
+  className?: string;
   variant?: "page" | "drawer";
 }) {
   const [open, setOpen] = useState(false);
@@ -117,7 +120,7 @@ export function SaveBookControl({
     <>
       <button
         aria-haspopup="dialog"
-        className={`${triggerClass} ${saved ? "save-book-trigger-active" : ""}`}
+        className={`${triggerClass} ${className} ${saved ? "save-book-trigger-active" : ""}`}
         onClick={() => setOpen(true)}
         type="button"
       >

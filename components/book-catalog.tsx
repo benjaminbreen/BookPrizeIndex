@@ -1,7 +1,8 @@
 "use client";
 
 import { subjectsMatchingQuery } from "@/lib/search-suggestions";
-import { SemanticLoadingState } from "@/components/semantic-loading-state";
+import { BookHeadline } from "@/components/book-headline";
+import { CatalogLoadingState, SemanticLoadingState } from "@/components/semantic-loading-state";
 import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
 import type React from "react";
@@ -22,7 +23,7 @@ import { bookDisplayTitle, bookOriginalTitleAside } from "@/lib/book-language";
 import { bookTypeLabel, matchesBookTypeFilter, normalizeBookTypeFilter, type BookTypeFilter } from "@/lib/book-type";
 import { DEFAULT_REASONING_MODEL, ALTERNATE_REASONING_MODEL } from "@/lib/llm-models";
 import { type AwardRegionFilter, regionLabel } from "@/lib/award-region";
-import { bookRecognition, compareBrowseBookRecognition } from "@/lib/browse-ranking";
+import { bookHeadline, bookRecognition, compareBrowseBookRecognition } from "@/lib/browse-ranking";
 import type { BrowseBookRow } from "@/lib/browse-types";
 import type { LibraryShelfNeighborhood } from "@/lib/library-shelf-types";
 import type { SemanticListDraft } from "@/lib/semantic-list";
@@ -1051,7 +1052,7 @@ export function BookCatalog({
           </div>
         ) : null}
         {semanticSearchPending ? (
-          <SemanticLoadingState query={semanticQuery} />
+          <SemanticLoadingState query={semanticQuery} skeleton />
         ) : remoteLoading ? (
           <CatalogLoadingState />
         ) : remoteError ? (
@@ -1172,12 +1173,17 @@ export function BookCatalog({
                                 title={book.title}
                               >
                                 {showRowCovers ? <BookRowCover book={book} size={coverSize} /> : null}
-                                <span className="book-catalog-title text-base">
-                                  {bookDisplayTitle(book, language)}
-                                  {bookOriginalTitleAside(book, language) ? (
-                                    <span className="ml-1.5 muted text-xs italic">
-                                      ({bookOriginalTitleAside(book, language)})
-                                    </span>
+                                <span className="block min-w-0">
+                                  <span className="book-catalog-title text-base">
+                                    {bookDisplayTitle(book, language)}
+                                    {bookOriginalTitleAside(book, language) ? (
+                                      <span className="ml-1.5 muted text-xs italic">
+                                        ({bookOriginalTitleAside(book, language)})
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                  {density !== "compact" ? (
+                                    <BookHeadline className="mt-0.5" headline={bookHeadline(book, region)} />
                                   ) : null}
                                 </span>
                               </Link>
@@ -1234,7 +1240,7 @@ export function BookCatalog({
             </div>
           </>
         )}
-        <div className={`flex flex-col gap-3 border-t hairline px-4 py-3 font-[var(--font-mono)] text-xs muted md:flex-row md:items-center md:justify-between`}>
+        <div className={`flex flex-col gap-3 border-t hairline px-4 py-3 font-[var(--font-mono)] text-xs muted md:flex-row md:items-center md:justify-between ${semanticSearchPending || remoteLoading ? "hidden" : ""}`}>
           <p>
             {totalRows > 0 ? (
               <>
@@ -1395,7 +1401,7 @@ function BookMobileCard({
 
   return (
     <div
-      className={`book-mobile-card book-mobile-card-compact fade-up border-b hairline px-3 py-3 text-left transition last:border-b-0 hover:bg-[var(--accent-soft)] ${
+      className={`book-mobile-card book-mobile-card-compact fade-up border-b hairline px-4 py-3 text-left transition last:border-b-0 hover:bg-[var(--accent-soft)] ${
         isSelected ? "book-table-row-active" : ""
       }`}
       onClick={onOpen}
@@ -1410,43 +1416,50 @@ function BookMobileCard({
       style={style}
       tabIndex={0}
     >
-      <span className="grid grid-cols-[2.55rem_minmax(0,1fr)_auto] items-start gap-3">
-        <BookRowCover book={book} />
-        <span className="min-w-0 overflow-hidden">
-          <Link
-            className="book-mobile-title focus-ring rounded-sm text-base font-medium leading-snug transition hover:text-[var(--accent)]"
-            href={`/books/${book.slug}`}
-            onClick={onOpenLink}
-            title={book.title}
-          >
-            {book.title}
-          </Link>
+      <span className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3.5">
+        <span className="row-span-2 pt-0.5">
+          <BookRowCover book={book} size="large" />
+        </span>
+        <span className="min-w-0">
+          <span className="flex items-start justify-between gap-3">
+            <Link
+              className="book-mobile-title focus-ring rounded-sm text-base font-medium leading-snug transition hover:text-[var(--accent)]"
+              href={`/books/${book.slug}`}
+              onClick={onOpenLink}
+              title={book.title}
+            >
+              {book.title}
+            </Link>
+            <span className="shrink-0 pt-0.5 font-[var(--font-mono)] text-xs plain-number muted">{displayYear ?? ""}</span>
+          </span>
           <AuthorLinks authors={book.authors} className="mt-0.5 text-sm leading-5 muted" />
-        </span>
-        <span className="grid justify-items-end gap-1 font-[var(--font-mono)] text-xs">
-          <span className="plain-number text-[var(--ink)]">{displayYear ?? "-"}</span>
-          <span className="plain-number muted">{stats.score} pts</span>
-        </span>
-      </span>
-      <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-[var(--font-mono)] text-xs muted">
-        <span><span className="plain-number text-[var(--ink)]">{stats.wins}</span> wins</span>
-        <span><span className="plain-number text-[var(--ink)]">{stats.lists}</span> lists</span>
-        <span className={`min-w-0 max-w-full truncate font-sans text-sm normal-case tracking-normal ${imprint ? "text-[var(--ink)]" : "book-missing-value"}`}>{imprint || "Unknown imprint"}</span>
-      </span>
-      <span className="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-        {book.primarySubject ? (
-          <span className={`subject-chip ${subjectChipClass(book.primarySubject)} rounded-full border hairline px-2 py-[0.18rem] text-[0.68rem]`}>
-            {rollupSubjectName(book.primarySubject)}
+          <BookHeadline className="mt-1" headline={bookHeadline(book, region)} />
+          <span className="mt-0.5 flex min-w-0 items-baseline gap-x-2 font-[var(--font-mono)] text-[0.7rem] muted">
+            {stats.wins > 0 ? (
+              <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{stats.wins}</span> {stats.wins === 1 ? "win" : "wins"}</span>
+            ) : null}
+            {stats.lists > 0 ? (
+              <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{stats.lists}</span> {stats.lists === 1 ? "list" : "lists"}</span>
+            ) : null}
+            <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{stats.score}</span> pts</span>
+            {imprint ? <span className="min-w-0 truncate font-sans text-xs">· {imprint}</span> : null}
           </span>
-        ) : null}
-        {firstTopic ? (
-          <span className={`topic-tag topic-tag-compact ${firstTopic === book.primaryTopic ? "topic-tag-primary" : ""}`}>
-            {titleCaseLabel(firstTopic)}
-          </span>
-        ) : null}
-        {book.topics.length > 1 ? (
-          <span className="plain-number text-[0.58rem] text-[var(--muted)]">+{Math.max(book.topics.length - 1, 0)}</span>
-        ) : null}
+        </span>
+        <span className="col-start-2 mt-1.5 flex min-w-0 items-center gap-x-2 overflow-hidden">
+          {book.primarySubject ? (
+            <span className={`subject-chip ${subjectChipClass(book.primarySubject)} shrink-0 rounded-full border hairline px-2 py-[0.18rem] text-[0.68rem]`}>
+              {rollupSubjectName(book.primarySubject)}
+            </span>
+          ) : null}
+          {firstTopic ? (
+            <span className={`topic-tag topic-tag-compact min-w-0 ${firstTopic === book.primaryTopic ? "topic-tag-primary" : ""}`}>
+              <span className="min-w-0 truncate">{titleCaseLabel(firstTopic)}</span>
+            </span>
+          ) : null}
+          {book.topics.length > 1 ? (
+            <span className="plain-number shrink-0 text-[0.58rem] text-[var(--muted)]">+{Math.max(book.topics.length - 1, 0)}</span>
+          ) : null}
+        </span>
       </span>
       {book.hasLibraryShelfPlacement ? (
         <button
@@ -1833,18 +1846,6 @@ function EmptyResultSuggestions({
           </div>
         </div>
       ) : null}
-    </div>
-  );
-}
-
-function CatalogLoadingState() {
-  return (
-    <div className="semantic-loading-state" aria-live="polite" role="status">
-      <span className="semantic-loading-mark" aria-hidden="true" />
-      <div>
-        <p className="semantic-loading-title">Updating the catalog</p>
-        <p className="semantic-loading-copy">Loading this page of books.</p>
-      </div>
     </div>
   );
 }

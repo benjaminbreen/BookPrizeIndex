@@ -13,6 +13,10 @@ type TimeWindow = "recent" | "all";
 
 const RECENT_YEARS = 30;
 
+// Phones: label beside control, one filter per row. Tablet: filters wrap side by side. Desktop: label above control.
+const FILTER_GROUP = "flex min-w-0 items-center gap-3 max-sm:w-full lg:flex-col lg:items-start lg:gap-2";
+const FILTER_LABEL = "filter-label w-[5.5rem] shrink-0 sm:w-auto";
+
 export function PublisherBrowser({
   analysisView = "imprints",
   bookType = "all",
@@ -80,7 +84,7 @@ export function PublisherBrowser({
   return (
     <main>
       <section className="border-b hairline bg-[var(--paper)]">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-8 lg:py-10 lg:px-8">
           <div>
             <p className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em] muted">Publishers and imprints</p>
             <h1 className="mt-3 font-[var(--font-serif)] text-4xl font-light leading-tight sm:text-5xl">Browse imprints by publisher.</h1>
@@ -101,13 +105,13 @@ export function PublisherBrowser({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <div className="filter-toolbar mb-4 grid gap-3 border-y hairline px-1 py-2 lg:flex lg:flex-wrap lg:items-end lg:gap-x-6 lg:gap-y-4">
-          <div className="filter-group flex-col items-start gap-2">
-            <span className="filter-label">Analyze by</span>
+        <div className="filter-toolbar mb-4 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-y hairline px-1 py-3 lg:items-end lg:gap-y-4 lg:py-2">
+          <div className={FILTER_GROUP}>
+            <span className={FILTER_LABEL}>View</span>
             <div className="segmented-control">
               {(["publishers", "imprints"] as const).map((view) => (
                 <Link
-                  className={`segment-button focus-ring min-w-28 capitalize ${analysisView === view ? "segment-button-active" : ""}`}
+                  className={`segment-button focus-ring inline-flex items-center justify-center sm:min-w-28 capitalize ${analysisView === view ? "segment-button-active" : ""}`}
                   href={publisherBrowserHref(queryState, {
                     analysisView: view,
                     sortKey: view === "imprints" && sortKey === "imprints" ? "major_activity" : sortKey,
@@ -120,12 +124,12 @@ export function PublisherBrowser({
             </div>
           </div>
 
-          <div className="filter-group flex-col items-start gap-2">
-            <span className="filter-label">Book type</span>
+          <div className={FILTER_GROUP}>
+            <span className={FILTER_LABEL}>Book type</span>
             <div className="segmented-control">
               {(["all", "fiction", "nonfiction"] as const).map((item) => (
                 <Link
-                  className={`segment-button focus-ring min-w-20 ${bookType === item ? "segment-button-active" : ""}`}
+                  className={`segment-button focus-ring inline-flex items-center justify-center sm:min-w-20 ${bookType === item ? "segment-button-active" : ""}`}
                   href={publisherBrowserHref(queryState, { bookType: item })}
                   key={item}
                 >
@@ -135,12 +139,12 @@ export function PublisherBrowser({
             </div>
           </div>
 
-          <div className="filter-group flex-col items-start gap-2">
-            <span className="filter-label">Awards</span>
+          <div className={FILTER_GROUP}>
+            <span className={FILTER_LABEL}>Awards</span>
             <div className="segmented-control">
               {(["all", "us", "international"] as const).map((item) => (
                 <Link
-                  className={`segment-button focus-ring min-w-24 ${region === item ? "segment-button-active" : ""}`}
+                  className={`segment-button focus-ring inline-flex items-center justify-center sm:min-w-24 ${region === item ? "segment-button-active" : ""}`}
                   href={publisherBrowserHref(queryState, { region: item })}
                   key={item}
                 >
@@ -150,17 +154,17 @@ export function PublisherBrowser({
             </div>
           </div>
 
-          <div className="filter-group flex-col items-start gap-2">
-            <span className="filter-label">Period</span>
+          <div className={FILTER_GROUP}>
+            <span className={FILTER_LABEL}>Period</span>
             <div className="segmented-control">
               <Link
-                className={`segment-button focus-ring ${timeWindow === "recent" ? "segment-button-active" : ""}`}
+                className={`segment-button focus-ring inline-flex items-center justify-center ${timeWindow === "recent" ? "segment-button-active" : ""}`}
                 href={publisherBrowserHref(queryState, { timeWindow: "recent" })}
               >
                 Last {RECENT_YEARS} yrs
               </Link>
               <Link
-                className={`segment-button focus-ring ${timeWindow === "all" ? "segment-button-active" : ""}`}
+                className={`segment-button focus-ring inline-flex items-center justify-center ${timeWindow === "all" ? "segment-button-active" : ""}`}
                 href={publisherBrowserHref(queryState, { timeWindow: "all" })}
               >
                 All time
@@ -168,8 +172,8 @@ export function PublisherBrowser({
             </div>
           </div>
 
-          <div className="filter-group flex-col items-start gap-2">
-            <span className="filter-label">Sort</span>
+          <div className={FILTER_GROUP}>
+            <span className={FILTER_LABEL}>Sort</span>
             <div className="flex flex-wrap gap-1.5 lg:flex-nowrap">
               {sortOptions(analysisView).map((option) => (
                 <Link
@@ -183,7 +187,7 @@ export function PublisherBrowser({
             </div>
           </div>
 
-          <Link className="filter-action focus-ring inline-flex items-center justify-center gap-2 px-4 py-2 text-sm lg:ml-auto" href="/imprints">
+          <Link className="filter-action focus-ring inline-flex items-center justify-center gap-2 px-4 py-2 text-sm max-sm:w-full sm:ml-auto" href="/imprints">
             All imprints
             <ChevronRight size={15} />
           </Link>
@@ -222,28 +226,28 @@ export function PublisherBrowser({
             ) : (
               imprintRows.length ? imprintRows.map(({ imprint, publisher, stats }, index) => (
                 <Link
-                  className="group paper-surface grid gap-4 border-b hairline p-4 transition last:border-b-0 hover:bg-[var(--accent-soft)] sm:grid-cols-[4rem_1.25fr_12rem_9rem]"
+                  className="group paper-surface grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 gap-y-3 border-b hairline p-4 transition last:border-b-0 hover:bg-[var(--accent-soft)] sm:grid-cols-[2.5rem_minmax(0,1fr)_10rem] sm:gap-4 xl:grid-cols-[3rem_minmax(0,1.25fr)_12rem_9rem]"
                   href={`/imprints/${imprintSlug(imprint)}`}
                   key={imprint.id}
                 >
-                  <p className="font-[var(--font-mono)] text-xs plain-number muted">{String(index + 1).padStart(2, "0")}</p>
-                  <span className="flex min-w-0 items-center gap-4">
-                    <ImprintLogoMark logoPath={getImprintLogo(imprint.id)?.logoPath} name={imprint.name} />
+                  <p className="pt-1 font-[var(--font-mono)] text-xs plain-number muted">{String(index + 1).padStart(2, "0")}</p>
+                  <span className="flex min-w-0 items-center gap-3 sm:gap-4">
+                    <ImprintLogoMark className="h-12 w-14 sm:h-16 sm:w-20" logoPath={getImprintLogo(imprint.id)?.logoPath} name={imprint.name} />
                     <span className="min-w-0">
-                      <span className="block font-[var(--font-serif)] text-2xl font-light group-hover:text-[var(--accent)]">{imprint.shortName ?? imprint.name}</span>
-                      <span className="mt-2 block text-sm muted">
+                      <span className="block font-[var(--font-serif)] text-xl font-light leading-tight group-hover:text-[var(--accent)] sm:text-2xl">{imprint.shortName ?? imprint.name}</span>
+                      <span className="mt-1 block text-sm muted sm:mt-2">
                         {imprint.shortName ? `${imprint.name} / ${publisher?.name ?? "Parent not yet sourced"}` : publisher?.name ?? "Parent not yet sourced"}
                       </span>
                     </span>
                   </span>
-                  <span className="text-sm">
+                  <span className="hidden text-sm xl:block">
                     <span className="block font-[var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] muted">Parent</span>
                     <span className="mt-1 block">{publisher?.name ?? "Not yet sourced"}</span>
                   </span>
-                  <span className="grid content-start gap-1 font-[var(--font-mono)] text-xs muted">
+                  <span className="col-start-2 flex flex-wrap gap-x-3 gap-y-1 font-[var(--font-mono)] text-xs muted sm:col-start-auto sm:grid sm:content-start sm:gap-1">
                     <span><span className="plain-number text-[var(--ink)]">{stats.books}</span> books</span>
-                    <span><span className="plain-number text-[var(--ink)]">{stats.majorAppearances}</span> major appearances</span>
-                    <span><span className="plain-number text-[var(--ink)]">{stats.appearances}</span> appearances</span>
+                    <span><span className="plain-number text-[var(--ink)]">{stats.majorAppearances}</span> major<span className="hidden sm:inline"> appearances</span></span>
+                    <span><span className="plain-number text-[var(--ink)]">{stats.appearances}</span><span className="sm:hidden"> total</span><span className="hidden sm:inline"> appearances</span></span>
                   </span>
                 </Link>
               )) : (
@@ -291,9 +295,9 @@ function PublisherEmptyState({ view }: { view: AnalysisView }) {
 
 function HeroMetric({ value, label }: { value: string | number; label: string }) {
   return (
-    <div className="border-r border-b hairline px-3 py-5 text-center even:border-r-0 sm:border-b-0 sm:px-4 sm:py-6 sm:even:border-r sm:last:border-r-0">
-      <p className="plain-number text-xl sm:text-2xl">{value}</p>
-      <p className="mt-2 font-[var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] muted">{label}</p>
+    <div className="border-r border-b hairline px-3 py-3 text-center even:border-r-0 sm:border-b-0 sm:px-4 sm:py-4 sm:even:border-r sm:last:border-r-0 lg:py-6">
+      <p className="plain-number whitespace-nowrap text-xl lg:text-2xl">{value}</p>
+      <p className="mt-1 font-[var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] muted lg:mt-2">{label}</p>
     </div>
   );
 }

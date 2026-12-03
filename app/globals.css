@@ -2456,6 +2456,96 @@ input {
   line-height: 1.45;
 }
 
+/* Results placeholder shown while a search or page load runs: a hairline progress bar, the status line, and faint book rows. */
+.catalog-loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.catalog-loading-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: var(--ink);
+  opacity: 0.55;
+  animation: catalog-loading-progress 6s cubic-bezier(0.12, 0.7, 0.2, 1) forwards;
+}
+
+.catalog-skeleton {
+  display: grid;
+  -webkit-mask-image: linear-gradient(to bottom, var(--ink) 35%, transparent);
+  mask-image: linear-gradient(to bottom, var(--ink) 35%, transparent);
+}
+
+.catalog-skeleton-row {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  padding: 0.85rem 1.25rem;
+  animation: fade-up 420ms ease both;
+}
+
+.catalog-skeleton-cover,
+.catalog-skeleton-line {
+  display: block;
+  background:
+    linear-gradient(
+      100deg,
+      transparent 20%,
+      color-mix(in srgb, var(--ink) 7%, transparent) 50%,
+      transparent 80%
+    ) 0 0 / 220% 100% no-repeat,
+    color-mix(in srgb, var(--panel) 80%, var(--line));
+  animation: catalog-skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+.catalog-skeleton-cover {
+  aspect-ratio: 0.68;
+  border-radius: 2px;
+}
+
+.catalog-skeleton-lines {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.catalog-skeleton-line {
+  height: 0.55rem;
+  border-radius: 2px;
+}
+
+.catalog-skeleton-title {
+  height: 0.8rem;
+}
+
+.catalog-skeleton-meta {
+  width: 18%;
+  height: 0.45rem;
+  opacity: 0.7;
+}
+
+@keyframes catalog-loading-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 92%;
+  }
+}
+
+@keyframes catalog-skeleton-shimmer {
+  from {
+    background-position: 120% 0, 0 0;
+  }
+  to {
+    background-position: -120% 0, 0 0;
+  }
+}
+
 @keyframes semantic-loading-in {
   from {
     opacity: 0;
@@ -2786,6 +2876,59 @@ input {
   color: var(--ink);
   font-size: 0.83rem;
   text-align: right;
+}
+
+button.topic-mix-row {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topic-mix-row-active::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.topic-mix-row-active .topic-mix-label {
+  color: var(--ink);
+  font-weight: 500 !important;
+}
+
+.topic-mix-row-dimmed {
+  opacity: 0.5;
+}
+
+.topic-mix-row-dimmed:hover,
+.topic-mix-row-dimmed:focus-visible {
+  opacity: 1;
+}
+
+/* The topic tag on subject-page cards is a filter button; widen its hit area without moving the layout. */
+.subject-topic-button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.subject-topic-button::after {
+  position: absolute;
+  inset: -0.75rem -0.5rem;
+  content: "";
+}
+
+.subject-topic-button[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.subject-topic-filter {
+  background: var(--accent-soft);
+  animation: fade-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .experiment-chart {
@@ -3660,6 +3803,44 @@ time,
   line-clamp: 3;
 }
 
+/* A book's leading honour: small status word, prize name, year. Wins carry the accent colour. */
+.book-headline {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.book-headline-status {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.book-headline-win .book-headline-status {
+  color: var(--accent);
+}
+
+.book-headline-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-headline-year {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+}
+
 .book-author-links {
   display: block;
   min-width: 0;
@@ -3871,6 +4052,11 @@ time,
     border-color 160ms ease,
     box-shadow 180ms ease,
     transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.subject-book-cover-large {
+  width: 3rem;
+  font-size: 1.15rem;
 }
 
 .subject-book-cover img {
@@ -6832,6 +7018,7 @@ a.fun-idea-card:focus-visible {
   }
 
   .fade-up,
+  .subject-topic-filter,
   .subjects-row,
   .topic-mix-fill {
     animation: none !important;
@@ -6858,6 +7045,10 @@ a.fun-idea-card:focus-visible {
 
   .semantic-loading-state,
   .semantic-loading-mark,
+  .catalog-loading-progress,
+  .catalog-skeleton-row,
+  .catalog-skeleton-cover,
+  .catalog-skeleton-line,
   .not-found-copy,
   .not-found-drawer,
   .not-found-card-one,

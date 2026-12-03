@@ -1,6 +1,7 @@
 import type { AwardRegionFilter } from "@/lib/award-region";
 import type { AwardSubmission } from "@/lib/award-submission";
 import type { BookType } from "@/lib/book-type";
+import type { AwardStatus } from "@/lib/types";
 
 export type BrowseBookRow = {
   id: string;
@@ -50,9 +51,18 @@ export type BrowseBookRow = {
   recognitionByRegion?: Record<AwardRegionFilter, BrowseBookRecognitionStats>;
 };
 
+/** The single honour that best sums up a book's record, e.g. "Booker Prize" winner, 2019. */
+export type BrowseBookHeadline = {
+  label: string;
+  status: AwardStatus;
+  year: number;
+};
+
 export type BrowseBookRecognitionStats = {
   awardIds: string[];
   firstRecognitionYear?: number;
+  /** Absent on a regional entry when it matches the overall headline; null when the region has none. Read it with `bookHeadline`. */
+  headline?: BrowseBookHeadline | null;
   lists: number;
   majorLonglists: number;
   majorShortlists: number;

@@ -1,7 +1,7 @@
 import { isReadableInEnglish } from "@/lib/book-language";
 import { effectiveBookType, matchesBookTypeFilter } from "@/lib/book-type";
 import type { Award, AwardAppearance, AwardProgram, Book, BookStats, PublicData, SubjectSummary } from "../../lib/types";
-import type { BrowseAwardRow, BrowseBookRecognitionStats, BrowseData, BrowseFilterKey, BrowseSubjectRow, RecentWinner, SurpriseWinners } from "../../lib/browse-types";
+import type { BrowseAwardRow, BrowseBookHeadline, BrowseBookRecognitionStats, BrowseData, BrowseFilterKey, BrowseSubjectRow, RecentWinner, SurpriseWinners } from "../../lib/browse-types";
 import { HISTORY_SUBJECT, HISTORY_SUBJECTS, rollupSubjectName, rollupSubjectSlug } from "../../lib/subject-rollup";
 import { PROGRAM_PUBLIC_DESCRIPTIONS } from "./award-descriptions";
 
@@ -102,9 +102,17 @@ function buildBookRecognitionByRegion(
   awardsById: Map<string, Award>,
   programsById: Map<string, AwardProgram>,
 ): Record<RegionFilter, BrowseBookRecognitionStats> {
-  return Object.fromEntries(
+  const byRegion = Object.fromEntries(
     regionFilters.map((region) => [region, buildBookRecognitionStats(appearances, awardsById, programsById, region)]),
   ) as Record<RegionFilter, BrowseBookRecognitionStats>;
+  // Store a regional headline only when it differs from the overall one; null means the region has none.
+  const overall = byRegion.all.headline;
+  for (const region of ["us", "international"] as const) {
+    const regional = byRegion[region].headline;
+    if (regional && overall && JSON.stringify(regional) === JSON.stringify(overall)) delete byRegion[region].headline;
+    else if (!regional && overall) byRegion[region].headline = null;
+  }
+  return byRegion;
 }
 
 function buildBookRecognitionStats(
@@ -130,6 +138,8 @@ function buildBookRecognitionStats(
   };
   const years = matched.map((appearance) => appearance.year);
   if (years.length) stats.firstRecognitionYear = Math.min(...years);
+  const headline = bookHeadline(matched, awardsById, programsById);
+  if (headline) stats.headline = headline;
   for (const appearance of matched) {
     const award = awardsById.get(appearance.awardId);
     const isMajorAward = award?.awardType === "major_award";
@@ -472,6 +482,68 @@ function appearanceScore(statusRank: number) {
   if (statusRank <= 1) return 10;
   if (statusRank <= 3) return 5;
   return 2;
+}
+
+/**
+ * Flagship prize programs, in the order they lead a book's card when it has more than one.
+ * An editorial choice: these are the prizes most readers recognize by name.
+ */
+const HEADLINE_FLAGSHIP_PROGRAMS = [
+  "pulitzer-prize",
+  "booker-prize",
+  "national-book-awards",
+  "international-booker-prize",
+  "national-book-critics-circle-awards",
+  "womens-prize-for-fiction",
+  "womens-prize-nonfiction",
+];
+
+function headlineProgramRank(award: Award) {
+  const index = award.programId ? HEADLINE_FLAGSHIP_PROGRAMS.indexOf(award.programId) : -1;
+  return index === -1 ? HEADLINE_FLAGSHIP_PROGRAMS.length : index;
+}
+
+/**
+ * Picks the honour to name on a book's card: wins before shortlists before longlists, then
+ * flagship prizes, then other major prizes, then general prizes before subject prizes, then the earliest year.
+ */
+export function bookHeadline(
+  appearances: AwardAppearance[],
+  awardsById: Map<string, Award>,
+  programsById: Map<string, AwardProgram>,
+): BrowseBookHeadline | undefined {
+  const ranked = appearances
+    .map((appearance) => ({ appearance, award: awardsById.get(appearance.awardId) }))
+    .filter((item): item is { appearance: AwardAppearance; award: Award } => Boolean(item.award) && headlineStatusRank(item.appearance.status) < 9)
+    .sort((a, b) =>
+      headlineStatusRank(a.appearance.status) - headlineStatusRank(b.appearance.status)
+      || headlineProgramRank(a.award) - headlineProgramRank(b.award)
+      || Number(b.award.awardType === "major_award") - Number(a.award.awardType === "major_award")
+      || Number((b.award.scope ?? "general") === "general") - Number((a.award.scope ?? "general") === "general")
+      || a.appearance.year - b.appearance.year
+      || a.award.name.localeCompare(b.award.name));
+  const best = ranked[0];
+  if (!best) return undefined;
+  return {
+    label: headlineAwardLabel(best.award, best.award.programId ? programsById.get(best.award.programId) : undefined),
+    status: best.appearance.status,
+    year: best.appearance.year,
+  };
+}
+
+function headlineStatusRank(status: AwardAppearance["status"]) {
+  if (status === "winner" || status === "co_winner") return 0;
+  if (status === "finalist" || status === "shortlist") return 1;
+  if (status === "longlist") return 2;
+  if (status === "honorable_mention" || status === "commended") return 3;
+  return 9;
+}
+
+/** "Booker Prize: Fiction" reads as "Booker Prize"; names like "Pulitzer Prize in Fiction" stay whole. */
+export function headlineAwardLabel(award: Award, program?: AwardProgram) {
+  const separator = award.name.match(/:\s| — /);
+  if (separator?.index) return award.name.slice(0, separator.index).trim();
+  return award.name || program?.name || award.id;
 }
 
 function recognitionWeight(status: AwardAppearance["status"], isMajorAward: boolean) {

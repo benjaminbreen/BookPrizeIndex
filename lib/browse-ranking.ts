@@ -42,6 +42,13 @@ export function compareBrowseBookRecognition(
   );
 }
 
+/** A book's leading honour within an award region (see `BrowseBookRecognitionStats.headline`). */
+export function bookHeadline(book: RecognitionRankableBook, region: AwardRegionFilter) {
+  const regional = book.recognitionByRegion?.[region]?.headline;
+  if (regional === null) return undefined;
+  return regional ?? book.recognitionByRegion?.all?.headline ?? undefined;
+}
+
 export function bookRecognition(
   book: RecognitionRankableBook,
   region: AwardRegionFilter,
