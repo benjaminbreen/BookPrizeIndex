@@ -175,10 +175,20 @@ export default function MethodologyPage() {
             subject-specific prizes.
           </p>
           <p>
-            In the current scoring helper, a major-award win or co-win receives 10 points, a major finalist or shortlist
-            receives 4, and a major longlist receives 2. Non-major wins receive 4 points, non-major finalists or
-            shortlists receive 2, and non-major longlists receive 1. Tie-breakers favor major wins, total wins,
-            shortlists, longlists, publication year, and then title.
+            Each prize appearance is worth points. A major-award win or co-win is worth 10, a major finalist or
+            shortlist 4, and a major longlist 2. Non-major wins are worth 4, non-major finalists or shortlists 2, and
+            non-major longlists 1.
+          </p>
+          <p>
+            A book&apos;s best appearance counts in full. Each further appearance counts for less: the second at 0.6 of
+            its points, the third at 0.36, and so on. The total is rounded to a whole number. So a book that won the
+            Pulitzer and was a finalist for the National Book Critics Circle Award scores 10 + 2.4, or 12. Ties are
+            broken by major wins, total wins, shortlists, longlists, publication year, and then title.
+          </p>
+          <p>
+            The discount exists because the number of prizes has grown. Our records hold thirteen to twenty major
+            prize categories a year in the 1970s and forty to fifty since 2010, and longlists were rare before 2000. A plain
+            sum would rank recent books higher mainly because they had more prizes to collect.
           </p>
           <p>
             Regional filters can recalculate stats for U.S., international, or all-award views. Publisher and imprint

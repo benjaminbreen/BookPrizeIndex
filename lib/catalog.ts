@@ -13,7 +13,8 @@ import {
   publishersById,
 } from "@/lib/data";
 import { matchesAwardRegion, awardRequiredPublicationRegion, type AwardRegionFilter } from "@/lib/award-region";
-import type { AwardStatus, Book, BookStats, Imprint, Publisher } from "@/lib/types";
+import { combineRecognitionWeights, recognitionWeight } from "@/lib/recognition-score";
+import type { Book, BookStats, Imprint, Publisher } from "@/lib/types";
 
 export type BookSortKey = "score" | "year" | "title" | "author" | "wins" | "lists" | "imprint" | "publisher" | "subject";
 const regionStatsCache = new Map<AwardRegionFilter, Map<string, BookStats>>();
@@ -123,6 +124,7 @@ function getRegionStats(region: AwardRegionFilter) {
   if (cached) return cached;
 
   const statsByBookId = new Map<string, BookStats>();
+  const weightsByBookId = new Map<string, number[]>();
   for (const appearance of data.appearances) {
     const award = awardsById.get(appearance.awardId);
     if (!award || !matchesAwardRegion(award, region, awardProgramsById)) continue;
@@ -132,7 +134,9 @@ function getRegionStats(region: AwardRegionFilter) {
 
     const isMajorAward = award.awardType === "major_award";
     stats.lists += 1;
-    stats.score += awardRecognitionWeight(appearance.status, isMajorAward);
+    const weights = weightsByBookId.get(appearance.bookId) ?? [];
+    weights.push(recognitionWeight(appearance.status, isMajorAward));
+    weightsByBookId.set(appearance.bookId, weights);
     stats.statuses[appearance.status] = (stats.statuses[appearance.status] ?? 0) + 1;
 
     if (appearance.status === "winner" || appearance.status === "co_winner") {
@@ -146,6 +150,11 @@ function getRegionStats(region: AwardRegionFilter) {
       if (isMajorAward) stats.majorLonglists += 1;
       else stats.normalLonglists += 1;
     }
+  }
+
+  for (const [bookId, weights] of weightsByBookId) {
+    const stats = statsByBookId.get(bookId);
+    if (stats) stats.score = combineRecognitionWeights(weights);
   }
 
   regionStatsCache.set(region, statsByBookId);
@@ -176,13 +185,6 @@ function emptyBookStats(bookId: string): BookStats {
       unknown: 0,
     },
   };
-}
-
-function awardRecognitionWeight(status: AwardStatus, isMajorAward: boolean) {
-  if (status === "winner" || status === "co_winner") return isMajorAward ? 10 : 4;
-  if (status === "finalist" || status === "shortlist") return isMajorAward ? 4 : 2;
-  if (status === "longlist") return isMajorAward ? 2 : 1;
-  return 0;
 }
 
 export function filterBooksByQuery(books: Book[], query: string) {

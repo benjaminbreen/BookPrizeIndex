@@ -3,6 +3,7 @@ import { effectiveBookType, matchesBookTypeFilter } from "@/lib/book-type";
 import type { Award, AwardAppearance, AwardProgram, Book, BookStats, PublicData, SubjectSummary } from "../../lib/types";
 import type { BrowseAwardRow, BrowseBookHeadline, BrowseBookRecognitionStats, BrowseData, BrowseFilterKey, BrowseSubjectRow, RecentWinner, SurpriseWinners } from "../../lib/browse-types";
 import { HISTORY_SUBJECT, HISTORY_SUBJECTS, rollupSubjectName, rollupSubjectSlug } from "../../lib/subject-rollup";
+import { combineRecognitionWeights, recognitionWeight } from "../../lib/recognition-score";
 import { PROGRAM_PUBLIC_DESCRIPTIONS } from "./award-descriptions";
 
 type TypeFilter = "all" | "fiction" | "nonfiction";
@@ -140,11 +141,12 @@ function buildBookRecognitionStats(
   if (years.length) stats.firstRecognitionYear = Math.min(...years);
   const headline = bookHeadline(matched, awardsById, programsById);
   if (headline) stats.headline = headline;
+  const weights: number[] = [];
   for (const appearance of matched) {
     const award = awardsById.get(appearance.awardId);
     const isMajorAward = award?.awardType === "major_award";
     stats.lists += 1;
-    stats.score += recognitionWeight(appearance.status, isMajorAward);
+    weights.push(recognitionWeight(appearance.status, isMajorAward));
     if (appearance.status === "winner" || appearance.status === "co_winner") {
       stats.wins += 1;
       if (isMajorAward) stats.majorWins += 1;
@@ -156,6 +158,7 @@ function buildBookRecognitionStats(
       else stats.normalLonglists += 1;
     }
   }
+  stats.score = combineRecognitionWeights(weights);
   return stats;
 }
 
@@ -544,13 +547,6 @@ export function headlineAwardLabel(award: Award, program?: AwardProgram) {
   const separator = award.name.match(/:\s| — /);
   if (separator?.index) return award.name.slice(0, separator.index).trim();
   return award.name || program?.name || award.id;
-}
-
-function recognitionWeight(status: AwardAppearance["status"], isMajorAward: boolean) {
-  if (status === "winner" || status === "co_winner") return isMajorAward ? 10 : 4;
-  if (status === "finalist" || status === "shortlist") return isMajorAward ? 4 : 2;
-  if (status === "longlist") return isMajorAward ? 2 : 1;
-  return 0;
 }
 
 function unique(values: string[]) {

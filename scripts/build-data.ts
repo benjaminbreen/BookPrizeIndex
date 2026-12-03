@@ -24,6 +24,7 @@ import { applyCuration, applySourcePatches, isTrustedWikipediaBookEvidence, merg
 import { cacheDataDir, publicDataDir, rawAwardRecordsDir, reportsDataDir, sourcesDir, staticBookDetailsDir, staticDataDir } from "./build/paths";
 import { authorPlatformLinksFor } from "../lib/author-platform-links";
 import { createShelfNeighborhoodLookup } from "../lib/library-shelf-neighborhood";
+import { combineRecognitionWeights, recognitionWeight } from "../lib/recognition-score";
 import { cleanCatalogSummary, cleanDisplaySummary } from "./build/summary-cleaning";
 import {
   applySubjectEvidenceDecisions,
@@ -129,13 +130,6 @@ function normalizeRawStatus(status: RawAwardRecordStatus): { status: AwardStatus
   if (status === "honorable_mention") return { status, rank: 5, isTie: false };
   if (status === "commended") return { status, rank: 6, isTie: false };
   return { status: "unknown", rank: 99, isTie: false };
-}
-
-function awardRecognitionWeight(status: AwardStatus, isMajorAward: boolean) {
-  if (status === "winner" || status === "co_winner") return isMajorAward ? 10 : 4;
-  if (status === "finalist" || status === "shortlist") return isMajorAward ? 4 : 2;
-  if (status === "longlist") return isMajorAward ? 2 : 1;
-  return 0;
 }
 
 function compareBookStats(a: BookStats, b: BookStats) {
@@ -807,6 +801,7 @@ async function main() {
     });
   }
 
+  const weightsByBookId = new Map<string, number[]>();
   for (const appearance of appearances.values()) {
     const stat = stats.get(appearance.bookId);
     if (!stat) continue;
@@ -814,7 +809,9 @@ async function main() {
     const isMajorAward = award?.awardType === "major_award";
     stat.lists += 1;
     stat.statuses[appearance.status] += 1;
-    stat.score += awardRecognitionWeight(appearance.status, isMajorAward);
+    const weights = weightsByBookId.get(appearance.bookId) ?? [];
+    weights.push(recognitionWeight(appearance.status, isMajorAward));
+    weightsByBookId.set(appearance.bookId, weights);
     if (appearance.status === "winner" || appearance.status === "co_winner") {
       stat.wins += 1;
       if (isMajorAward) stat.majorWins += 1;
@@ -826,6 +823,10 @@ async function main() {
       if (isMajorAward) stat.majorLonglists += 1;
       else stat.normalLonglists += 1;
     }
+  }
+  for (const [bookId, weights] of weightsByBookId) {
+    const stat = stats.get(bookId);
+    if (stat) stat.score = combineRecognitionWeights(weights);
   }
 
   const subjectDefinitionsByName = new Map(subjectDefinitions.map((subject) => [subject.name, subject]));
