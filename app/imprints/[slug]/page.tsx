@@ -133,7 +133,7 @@ function ImprintLogo({ logoPath, name, sourceTitle }: { logoPath?: string; name:
     <figure className="grid h-32 place-items-center overflow-hidden px-2 py-4 sm:h-44 lg:h-56 lg:justify-items-start lg:overflow-visible xl:h-64" title={sourceTitle}>
       <img
         alt={`${name} logo`}
-        className="max-h-28 max-w-full object-contain grayscale sm:max-h-44 lg:max-h-56 lg:max-w-[18rem] xl:max-h-64 xl:max-w-[22rem]"
+        className="imprint-logo-img max-h-28 max-w-full object-contain grayscale sm:max-h-44 lg:max-h-56 lg:max-w-[18rem] xl:max-h-64 xl:max-w-[22rem]"
         src={logoPath}
       />
     </figure>

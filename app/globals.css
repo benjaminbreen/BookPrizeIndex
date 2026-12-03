@@ -103,6 +103,11 @@ html.dark {
   color-scheme: dark;
 }
 
+/* Imprint logos are mostly dark marks on transparent backgrounds; flip them so they read on the dark page. */
+html.dark .imprint-logo-img {
+  filter: grayscale(1) invert(1) brightness(0.92);
+}
+
 body {
   min-height: 100vh;
   margin: 0;
