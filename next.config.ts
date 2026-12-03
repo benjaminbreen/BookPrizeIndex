@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import { LEGACY_SITE_HOSTS, PRODUCTION_SITE_URL } from "./lib/site";
 
 type BookRedirectFile = {
   redirects?: Array<{
@@ -51,7 +52,17 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return loadBookRedirects();
+    return [
+      // A backstop for the domain redirect set in Vercel: the old address sends each
+      // page to the same path on the new one, so existing links and rankings carry over.
+      ...LEGACY_SITE_HOSTS.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: `${PRODUCTION_SITE_URL}/:path*`,
+        permanent: true,
+      })),
+      ...loadBookRedirects(),
+    ];
   },
   // Book detail files and covers are served as static assets from the CDN. Keep them out
   // of every server function: /books/[slug] reads them from disk during the
