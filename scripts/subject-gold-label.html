@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject gold set</title>
+<style>
+  :root {
+    --paper: #f7f5ef; --ink: #1d1d1b; --muted: #6b675e; --rule: #dcd7cb;
+    --accent: #8c2f2b; --accent-soft: #efe0dc; --chip: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Georgia, "Times New Roman", serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 12px 24px; display: flex; gap: 16px; align-items: center; }
+  header .label { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .bar { flex: 1; height: 4px; background: var(--rule); }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .count { font: 14px system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .book { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-content: start; }
+  .book img { width: 96px; box-shadow: 0 1px 4px rgba(0,0,0,.2); background: var(--chip); }
+  .book .nocover { width: 96px; height: 140px; border: 1px solid var(--rule); }
+  .type { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 4px; font-weight: normal; }
+  .byline { color: var(--muted); }
+  .awards { grid-column: 1 / -1; font: 13px/1.5 system-ui, sans-serif; color: var(--muted); margin: 0; padding-left: 18px; }
+  .summary { grid-column: 1 / -1; margin: 0; }
+  h2 { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 20px 0 10px; }
+  h2:first-child { margin-top: 0; }
+  .hint { font: 13px system-ui, sans-serif; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: normal; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { font: 14px system-ui, sans-serif; padding: 7px 11px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); cursor: pointer; }
+  .chips button:hover { border-color: var(--muted); }
+  .chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chips button.second { background: var(--accent-soft); border-color: var(--accent); }
+  .chips button:disabled { opacity: .35; cursor: default; }
+  label.check { display: flex; gap: 8px; align-items: baseline; font: 14px system-ui, sans-serif; margin: 6px 0; }
+  input[type=text], textarea, select { width: 100%; font: 14px system-ui, sans-serif; padding: 8px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); }
+  textarea { min-height: 54px; resize: vertical; }
+  .actions { display: flex; gap: 8px; margin-top: 20px; align-items: center; }
+  .actions button { font: 600 14px system-ui, sans-serif; padding: 10px 16px; border: 1px solid var(--ink); background: var(--chip); cursor: pointer; }
+  .actions button.primary { background: var(--ink); color: var(--paper); }
+  .actions button:disabled { opacity: .4; cursor: default; }
+  .status { font: 13px system-ui, sans-serif; color: var(--muted); margin-left: auto; }
+  details { font: 13px/1.45 system-ui, sans-serif; margin-top: 20px; }
+  details dt { font-weight: 600; margin-top: 8px; }
+  details dd { margin: 0; color: var(--muted); }
+  .done { max-width: 640px; margin: 80px auto; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <span class="label">Subject gold set</span>
+  <div class="bar"><div id="bar"></div></div>
+  <span class="count" id="count"></span>
+</header>
+<main id="main"><p>Loading…</p></main>
+<script>
+const state = { items: [], subjects: {}, labels: {}, index: 0, draft: null };
+const BOOK_TYPES = { "": "Book type is right", fiction: "Actually fiction", nonfiction: "Actually nonfiction", poetry: "Actually poetry", drama: "Actually drama", young_people: "Actually a young people's book" };
+const CANT_TELL = "Can't tell";
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+async function load() {
+  const res = await fetch(`/api/state${location.search.includes("all") ? "?all" : ""}`);
+  Object.assign(state, await res.json());
+  const first = state.items.findIndex((item) => !state.labels[item.key]);
+  state.index = first === -1 ? 0 : first;
+  render();
+}
+
+function emptyDraft() {
+  return { primary: "", secondary: [], tags: [], unsure: false, needsMore: false, bookType: "", missingCategory: "", note: "" };
+}
+
+function subjectsFor(item) {
+  const type = state.draft.bookType || item.bookType;
+  return state.subjects[type === "fiction" ? "fiction" : "nonfiction"];
+}
+
+function render() {
+  const done = state.items.filter((item) => state.labels[item.key]).length;
+  $("#bar").style.width = `${(100 * done) / state.items.length}%`;
+  $("#count").textContent = `${done} of ${state.items.length} labelled · item ${state.index + 1}`;
+  const item = state.items[state.index];
+  if (!item) return;
+  const saved = state.labels[item.key];
+  state.draft = saved ? { ...emptyDraft(), ...saved, secondary: [...(saved.secondary ?? [])], tags: [...(saved.tags ?? [])] } : emptyDraft();
+  draw();
+}
+
+function draw() {
+  const item = state.items[state.index];
+  const d = state.draft;
+  const subjects = subjectsFor(item);
+  const typeOverride = d.bookType && !["fiction", "nonfiction"].includes(d.bookType);
+  $("#main").innerHTML = `
+    <section class="book">
+      ${item.thumbnailUrl ? `<img src="${esc(item.thumbnailUrl)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'nocover'}))">` : `<div class="nocover"></div>`}
+      <div>
+        <div class="type">${esc(item.bookType)}</div>
+        <h1>${esc(item.title)}</h1>
+        <div class="byline">${esc(item.authors.join(", "))}${item.year ? ` · ${item.year}` : ""}</div>
+      </div>
+      ${item.awards.length ? `<ul class="awards">${item.awards.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+      <p class="summary">${esc(item.summary)}</p>
+    </section>
+    <section>
+      <h2>Primary subject</h2>
+      <div class="chips" id="primary">
+        ${subjects.map((s) => `<button type="button" data-name="${esc(s.name)}" title="${esc(s.description)}" class="${d.primary === s.name ? "on" : ""}" ${typeOverride ? "disabled" : ""}>${esc(s.name)}</button>`).join("")}
+        <button type="button" data-name="${CANT_TELL}" class="${d.primary === CANT_TELL ? "on" : ""}" ${typeOverride ? "disabled" : ""}>${CANT_TELL}</button>
+      </div>
+      <h2>Secondary <span class="hint">optional, up to two</span></h2>
+      <div class="chips" id="secondary">
+        ${subjects.map((s) => `<button type="button" data-name="${esc(s.name)}" title="${esc(s.description)}" class="${d.secondary.includes(s.name) ? "second" : ""}" ${!d.primary || d.primary === CANT_TELL || d.primary === s.name || typeOverride || (d.secondary.length >= 2 && !d.secondary.includes(s.name)) ? "disabled" : ""}>${esc(s.name)}</button>`).join("")}
+      </div>
+      ${(state.draft.bookType || item.bookType) === "fiction" && state.subjects.fictionTags.length ? `
+      <h2>Tags <span class="hint">optional, any that apply</span></h2>
+      <div class="chips" id="tags">
+        ${state.subjects.fictionTags.map((t) => `<button type="button" data-name="${esc(t.name)}" title="${esc(t.description)}" class="${d.tags.includes(t.name) ? "second" : ""}">${esc(t.name)}</button>`).join("")}
+      </div>` : ""}
+      <h2>Notes</h2>
+      <label class="check"><input type="checkbox" id="unsure" ${d.unsure ? "checked" : ""}> Torn: the secondary would be just as right as the primary</label>
+      <label class="check"><input type="checkbox" id="needsMore" ${d.needsMore ? "checked" : ""}> I used what I know about the book; the summary alone wasn't enough</label>
+      <select id="bookType" style="margin:8px 0">${Object.entries(BOOK_TYPES).map(([v, l]) => `<option value="${v}" ${d.bookType === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <input type="text" id="missingCategory" placeholder="Missing category, if nothing above fits" value="${esc(d.missingCategory)}">
+      <textarea id="note" placeholder="Anything else (optional)" style="margin-top:8px">${esc(d.note)}</textarea>
+      <div class="actions">
+        <button type="button" id="back" ${state.index === 0 ? "disabled" : ""}>← Back</button>
+        <button type="button" class="primary" id="save" ${canSave() ? "" : "disabled"}>Save &amp; next →</button>
+        <button type="button" id="skip">Skip</button>
+        <span class="status" id="status">${state.labels[item.key] ? "Saved" : ""}</span>
+      </div>
+      <details>
+        <summary>Definitions</summary>
+        <dl>${[...subjects, ...((state.draft.bookType || item.bookType) === "fiction" ? state.subjects.fictionTags : [])].map((s) => `<dt>${esc(s.name)}</dt><dd>${esc(s.description)}</dd>`).join("")}</dl>
+      </details>
+    </section>`;
+  wire();
+}
+
+function canSave() {
+  const d = state.draft;
+  return Boolean(d.primary) || Boolean(d.bookType && !["fiction", "nonfiction"].includes(d.bookType));
+}
+
+function readFields() {
+  const d = state.draft;
+  d.unsure = $("#unsure").checked;
+  d.needsMore = $("#needsMore").checked;
+  d.missingCategory = $("#missingCategory").value.trim();
+  d.note = $("#note").value.trim();
+}
+
+function wire() {
+  $("#primary").onclick = (e) => {
+    const name = e.target.dataset?.name;
+    if (!name) return;
+    readFields();
+    state.draft.primary = state.draft.primary === name ? "" : name;
+    state.draft.secondary = state.draft.secondary.filter((s) => s !== name);
+    if (name === CANT_TELL) state.draft.secondary = [];
+    draw();
+  };
+  $("#secondary").onclick = (e) => {
+    const name = e.target.dataset?.name;
+    if (!name || e.target.disabled) return;
+    readFields();
+    const s = state.draft.secondary;
+    state.draft.secondary = s.includes(name) ? s.filter((x) => x !== name) : [...s, name].slice(0, 2);
+    draw();
+  };
+  if ($("#tags")) $("#tags").onclick = (e) => {
+    const name = e.target.dataset?.name;
+    if (!name) return;
+    readFields();
+    const t = state.draft.tags;
+    state.draft.tags = t.includes(name) ? t.filter((x) => x !== name) : [...t, name];
+    draw();
+  };
+  $("#bookType").onchange = (e) => {
+    readFields();
+    const previous = state.draft.bookType || state.items[state.index].bookType;
+    state.draft.bookType = e.target.value;
+    const next = state.draft.bookType || state.items[state.index].bookType;
+    if ((previous === "fiction") !== (next === "fiction")) { state.draft.primary = ""; state.draft.secondary = []; }
+    draw();
+  };
+  $("#back").onclick = () => { state.index = Math.max(0, state.index - 1); render(); };
+  $("#skip").onclick = () => go(1);
+  $("#save").onclick = save;
+}
+
+async function save() {
+  readFields();
+  if (!canSave()) return;
+  const item = state.items[state.index];
+  const d = state.draft;
+  const label = { primary: d.primary || null, secondary: d.secondary, unsure: d.unsure, needsMore: d.needsMore };
+  if (d.tags.length) label.tags = d.tags;
+  if (d.bookType) label.bookType = d.bookType;
+  if (d.missingCategory) label.missingCategory = d.missingCategory;
+  if (d.note) label.note = d.note;
+  $("#status").textContent = "Saving…";
+  const res = await fetch("/api/labels", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: item.key, label }) });
+  if (!res.ok) { $("#status").textContent = `Not saved: ${(await res.json()).error}`; return; }
+  state.labels[item.key] = label;
+  go(1);
+}
+
+function go(step) {
+  if (state.index + step >= state.items.length) {
+    const left = state.items.findIndex((item) => !state.labels[item.key]);
+    if (left === -1) {
+      $("#main").innerHTML = `<div class="done"><h1>All ${state.items.length} labelled.</h1><p>Your answers are in sources/gold/subject-labels.json. Tell Claude you're done.</p></div>`;
+      $("#bar").style.width = "100%";
+      return;
+    }
+    state.index = left;
+  } else state.index += step;
+  render();
+}
+
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) && e.target.type !== "checkbox") return;
+  if (e.key === "Enter" && canSave()) { e.preventDefault(); save(); }
+  if (e.key === "ArrowLeft" && state.index > 0) { state.index -= 1; render(); }
+  if (e.key === "ArrowRight") go(1);
+});
+
+load();
+</script>
+</body>
+</html>

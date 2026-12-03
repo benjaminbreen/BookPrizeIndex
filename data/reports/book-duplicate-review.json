@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-02T11:39:16.983Z",
-  "totalBooks": 14168,
-  "candidateGroups": 11,
-  "candidateBooks": 22,
+  "generatedAt": "2026-12-03T02:02:26.432Z",
+  "totalBooks": 14700,
+  "candidateGroups": 12,
+  "candidateBooks": 24,
   "unresolvedGroups": 0,
   "unresolvedBooks": 0,
   "actionSummary": {
-    "ignore": 11
+    "ignore": 12
   },
   "groups": [
     {
@@ -70,6 +70,72 @@
           "authorSimilarity": 1,
           "sharedIsbn": false,
           "sharedTitlePrefix": false
+        }
+      ]
+    },
+    {
+      "action": "ignore",
+      "confidence": "high",
+      "reason": "Reviewed as distinct works: Separate novels in Helen Fielding's Bridget Jones series.",
+      "recommendedCanonicalBookId": "book-bridget-jones-the-edge-of-reason-helen-fielding",
+      "score": 0.65,
+      "books": [
+        {
+          "id": "book-bridget-jones-the-edge-of-reason-helen-fielding",
+          "title": "Bridget Jones: The Edge of Reason",
+          "authors": [
+            "Helen Fielding"
+          ],
+          "publicationYear": 1999,
+          "isbn13": [
+            "9780330367349"
+          ],
+          "publisherId": "publisher-penguin-random-house",
+          "imprintId": "imprint-viking",
+          "sourceCount": 5,
+          "appearanceCount": 1,
+          "awards": [
+            {
+              "awardId": "award-bollinger-everyman-wodehouse-prize-comic-fiction",
+              "awardName": "Bollinger Everyman Wodehouse Prize: Comic Fiction",
+              "year": 2000,
+              "status": "shortlist"
+            }
+          ],
+          "completenessScore": 8
+        },
+        {
+          "id": "book-bridget-jones-mad-about-the-boy-helen-fielding",
+          "title": "Bridget Jones: Mad About the Boy",
+          "authors": [
+            "Helen Fielding"
+          ],
+          "isbn13": [],
+          "publisherId": "publisher-penguin-random-house",
+          "imprintId": "imprint-jonathan-cape",
+          "sourceCount": 3,
+          "appearanceCount": 1,
+          "awards": [
+            {
+              "awardId": "award-bollinger-everyman-wodehouse-prize-comic-fiction",
+              "awardName": "Bollinger Everyman Wodehouse Prize: Comic Fiction",
+              "year": 2014,
+              "status": "shortlist"
+            }
+          ],
+          "completenessScore": 3
+        }
+      ],
+      "pairSignals": [
+        {
+          "bookIds": [
+            "book-bridget-jones-mad-about-the-boy-helen-fielding",
+            "book-bridget-jones-the-edge-of-reason-helen-fielding"
+          ],
+          "titleSimilarity": 0.5,
+          "authorSimilarity": 1,
+          "sharedIsbn": false,
+          "sharedTitlePrefix": true
         }
       ]
     },

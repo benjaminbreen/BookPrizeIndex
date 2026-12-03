@@ -244,6 +244,19 @@
         "importStrategy": "mediawiki-wikitable",
         "activeYears": "2014-present",
         "coverageNotes": "Covers nonfiction winners and finalists listed in the Kirkus Prize nonfiction table."
+      },
+      {
+        "id": "kirkus-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "officialUrl": "https://www.kirkusreviews.com/prize/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kirkus_Prize",
+        "sourceLabel": "Wikipedia: Kirkus Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2014-present",
+        "publicDescription": "The Kirkus Prize for Fiction is awarded each year by Kirkus Reviews to a work of fiction that received a Kirkus Star review, chosen by a panel of judges from six finalists.",
+        "coverageNotes": "Winners and finalists for every year from 2014 onward (one winner and five other finalists a year), taken from the Kirkus Prize for Fiction table on Wikipedia. Translators named in the table are recorded on the row; one 2015 finalist also names an editor, which is kept in the row's notes rather than as an author. The source lists no nominees beyond the finalists, so none are included."
       }
     ]
   },
@@ -3293,5 +3306,221 @@
         "coverageNotes": "Winners and shortlists from 1994 onward and longlists from 2006, when the prize introduced them. The 2000 prize was shared, so both books are recorded as co-winners. Years are award years."
       }
     ]
+  },
+  {
+    "id": "shirley-jackson-award",
+    "name": "Shirley Jackson Award",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Shirley Jackson Award, Inc.",
+    "geography": "United States / International",
+    "foundedYear": 2007,
+    "officialUrl": "https://www.shirleyjacksonawards.org/",
+    "categories": [
+      {
+        "id": "shirley-jackson-award-novel",
+        "name": "Novel",
+        "bookType": "fiction",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shirley_Jackson_Award_for_Best_Novel",
+        "sourceLabel": "Wikipedia: Shirley Jackson Award for Best Novel",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2007-present",
+        "coverageNotes": "Novel category only, award years 2007-2025: winners and finalists from the Wikipedia table, with publishers. The year is the award's own year label, which is the publication year; the awards are presented the following summer at Readercon. 2022 had two winners (The Devil Takes You Home and Where I End), recorded as co-winners. The novella, novelette, short fiction, single-author collection and edited anthology categories are not included. One author cell on the source is miswritten as a sort template ({{sort|Kevin|Wilson|dab=writer}}), so the rendered page shows only 'Wilson'; the importer reads it as Kevin Wilson from the same cell."
+      }
+    ],
+    "publicDescription": "An annual award for the year's best novel of psychological suspense, horror and the dark fantastic, named for Shirley Jackson and presented at Readercon."
+  },
+  {
+    "id": "wodehouse-prize",
+    "name": "Bollinger Everyman Wodehouse Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Bollinger and Everyman's Library",
+    "geography": "United Kingdom",
+    "foundedYear": 2000,
+    "officialUrl": "http://www.everymanslibrary.co.uk/wodehouse.aspx",
+    "categories": [
+      {
+        "id": "wodehouse-prize",
+        "name": "Comic Fiction",
+        "bookType": "fiction",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bollinger_Everyman_Wodehouse_Prize",
+        "sourceLabel": "Wikipedia: Bollinger Everyman Wodehouse Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2000-present",
+        "coverageNotes": "Winners and shortlists from the Wikipedia 'Winners and shortlists' table, 2000-2026, with publishers. The prize was not awarded in 2018, so that year has no rows. The source lists only the winner for 2001, with no shortlist. 2016 had a tied win (The Mark and the Void and The Improbability of Love), recorded as co-winners. For 2026 the source lists the shortlist only, with no winner yet. The source does not state each book's form. Rows are recorded as fiction, following the prize's comic-fiction remit, unless the title's own Wikipedia article, or the author's article where the title has none, clearly calls the book nonfiction; those rows are set to nonfiction and cite the article in their notes (one row: Terry Eagleton's memoir The Gatekeeper, 2002 shortlist). Books whose articles say nothing clear about form stay as fiction. The 2025 Vintage Bollinger prize, given to a past winner (A Short History of Tractors in Ukrainian) for the 25th anniversary, is not a new appearance and is not recorded."
+      }
+    ],
+    "publicDescription": "An annual British prize for comic fiction, named after P. G. Wodehouse, for the novel that best captures the spirit of his writing."
+  },
+  {
+    "id": "goldsmiths-prize",
+    "name": "Goldsmiths Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "Goldsmiths, University of London and the New Statesman",
+    "geography": "United Kingdom / Ireland",
+    "foundedYear": 2013,
+    "officialUrl": "https://www.gold.ac.uk/goldsmiths-prize/",
+    "categories": [
+      {
+        "id": "goldsmiths-prize",
+        "name": "Goldsmiths Prize",
+        "bookType": "fiction",
+        "officialUrl": "https://www.gold.ac.uk/goldsmiths-prize/",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Goldsmiths_Prize",
+        "sourceLabel": "Wikipedia: Goldsmiths Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2013-present",
+        "coverageNotes": "Winners and shortlists for every year from 2013 onward (one winner and five other shortlisted novels a year), with publishers, taken from the Shortlisted and winning books table on Wikipedia. The 2022 winner, Diego Garcia, has two co-authors. Titles keep the lower-case styling the source gives (tapestry, little scratch, there are more things). Longlists are not included because the source does not list them."
+      }
+    ],
+    "publicDescription": "The Goldsmiths Prize, run by Goldsmiths, University of London with the New Statesman, is awarded each year to a work of fiction by a British or Irish writer that breaks the mould or extends the possibilities of the novel form."
+  },
+  {
+    "id": "writers-prize",
+    "name": "The Writers' Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "mixed",
+    "organization": "The Literature Prize Foundation",
+    "geography": "United Kingdom / International",
+    "foundedYear": 2014,
+    "dormantYears": [
+      [
+        2016,
+        2016
+      ]
+    ],
+    "officialUrl": "https://thewritersprize.com/",
+    "categories": [
+      {
+        "id": "writers-prize-overall",
+        "name": "Overall prize",
+        "bookType": "mixed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Writers'_Prize",
+        "sourceLabel": "Wikipedia: The Writers' Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2014-2015, 2017-present",
+        "coverageNotes": "Winners and shortlists from the Wikipedia recipients table. 2014-2015 (Folio Prize): all 16 rows, as fiction, because the page says the prize was then for a book of fiction. 2017-2022 (Rathbones Folio Prize, open to fiction, non-fiction and poetry, with no form given per row): each row's form comes from its title link (novel, short story collection or memoir), else from the book's own Wikipedia article (which must name the author), else from a form word next to the title in the author's article; records whose form came from an article carry 'Form from: <url>' in notes. That keeps 28 of 48 rows (21 fiction, 7 non-fiction), including the 2017, 2018, 2020 and 2021 winners. Left out: 1 poetry row (2021, Poor) and 19 rows whose form no source made clear, including the 2019 and 2022 winners. No row was dropped for disagreement between the table and an article. 2023-2024: the overall winner is recorded here as well as in its genre category; the 2024 overall winner was a poetry book and is left out. No 2025 or later rows on the page at import time."
+      },
+      {
+        "id": "writers-prize-fiction",
+        "name": "Fiction",
+        "bookType": "fiction",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Writers'_Prize",
+        "sourceLabel": "Wikipedia: The Writers' Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2023-present",
+        "coverageNotes": "Fiction winner and fiction shortlist for 2023 and 2024 from the Wikipedia recipients table. No 2025 or later rows on the page at import time."
+      },
+      {
+        "id": "writers-prize-nonfiction",
+        "name": "Non-fiction",
+        "bookType": "nonfiction",
+        "sourceUrl": "https://en.wikipedia.org/wiki/The_Writers'_Prize",
+        "sourceLabel": "Wikipedia: The Writers' Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2023-present",
+        "coverageNotes": "Non-fiction winner and non-fiction shortlist for 2023 and 2024 from the Wikipedia recipients table. No 2025 or later rows on the page at import time."
+      }
+    ],
+    "publicDescription": "A UK prize, formerly the Folio Prize and the Rathbones Folio Prize, chosen by an academy of writers for the year's best book in English, with fiction, non-fiction and poetry categories since 2023.",
+    "notes": "Founded as the Folio Prize (2014-2015, fiction only, sponsored by the Folio Society; called The Literature Prize before launch). Not awarded in 2016. Rathbones Folio Prize 2017-2023, open to all forms. Renamed The Writers' Prize from 2024 after Rathbones ended its sponsorship. Separate fiction, non-fiction and poetry shortlists since 2023, with the three genre winners judged for an overall prize. Poetry is not imported because this catalogue covers fiction and non-fiction only, so there is no poetry category: 9 poetry rows are left out (8 in the 2023-2024 poetry category, 1 in 2021). Form lookups use scripts/import-award-records/wiki-book-form.ts."
+  },
+  {
+    "id": "dylan-thomas-prize",
+    "name": "Dylan Thomas Prize",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "mixed",
+    "organization": "Swansea University",
+    "geography": "United Kingdom / International",
+    "foundedYear": 2006,
+    "officialUrl": "https://www.swansea.ac.uk/dylan-thomas-prize/",
+    "categories": [
+      {
+        "id": "dylan-thomas-prize",
+        "name": "Dylan Thomas Prize",
+        "bookType": "mixed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dylan_Thomas_Prize",
+        "sourceLabel": "Wikipedia: Dylan Thomas Prize",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "2006, 2008, 2010-2014, 2016-present",
+        "coverageNotes": "Winners and shortlists 2006-2026 from the Wikipedia recipients table, which has no form column. Each row's form comes from the row itself (a title link that says novel, or a title ending in 'Stories'), else from the book's own Wikipedia article (which must name the author), else from a form word next to the title in the author's article; records whose form came from an article carry 'Form from: <url>' in notes. That keeps 64 of 107 winner and shortlist rows, all fiction (novels and story collections), including 14 of the 18 winners. Left out: 3 poetry rows, 1 drama row, 38 rows whose form no source made clear (including the 2010, 2018, 2024 and 2026 winners), and one 2006 row that lists two books. No row was dropped for disagreement between the table and an article. Longlists, given only for 2017 and 2019-2022, are left out (31 rows). The page has no 2007, 2009 or 2015 rows; the prize was biennial before 2010 and the page does not explain 2015."
+      }
+    ],
+    "publicDescription": "An annual Swansea University prize for a published work in English by a writer under 40, open to novels, short stories, poetry and drama.",
+    "notes": "Officially the Swansea University Dylan Thomas Prize (earlier the International Dylan Thomas Prize). An earlier Dylan Thomas Award ran in the 1980s; the prize was revived in 2004 and first awarded in 2006, biennially until 2010 and annually since. The Wikipedia table gives no form, so forms come from Wikipedia articles about each book or author (scripts/import-award-records/wiki-book-form.ts); poetry and drama shortlistees are not imported."
+  },
+  {
+    "id": "pen-hemingway-award",
+    "name": "PEN/Hemingway Award for Debut Novel",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "fiction",
+    "organization": "PEN America and the Ernest Hemingway Foundation/Society",
+    "geography": "United States",
+    "foundedYear": 1976,
+    "officialUrl": "https://www.hemingwaysociety.org/penhemingway-award",
+    "categories": [
+      {
+        "id": "pen-hemingway-award",
+        "name": "Debut Novel",
+        "bookType": "fiction",
+        "sourceUrl": "https://en.wikipedia.org/wiki/PEN/Hemingway_Award_for_Debut_Novel",
+        "sourceLabel": "Wikipedia: PEN/Hemingway Award for Debut Novel",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1976-present",
+        "coverageNotes": "Imported from the two Winners tables on the Wikipedia page. Winners 1976-2026; the source lists only the winner for 1976-2000. Finalists 2001-2026 and honorable mentions 2011-2019 as the source labels them. The source's Runner-Up rows (2001-2010 and 2020) are recorded as finalist with \"Source result: Runner-Up.\" in notes, since the catalog has no runner-up status. The Wikipedia row for the 2024 winner, Countries of Origin, renders its author with first and last name swapped, so that one row is taken instead from PEN America's own award page (read from its Wayback Machine capture of 21 December 2024, since pen.org refuses scripted requests) and marked as an official source; the importer goes back to the Wikipedia row once it is corrected. All rows are fiction; early winners include story collections. Publishers are not given by the source."
+      }
+    ],
+    "publicDescription": "An annual award for the best first book of fiction, a novel or a story collection, by an American writer who has not yet published a full-length book of fiction."
+  },
+  {
+    "id": "somerset-maugham-award",
+    "name": "Somerset Maugham Award",
+    "awardType": "award",
+    "scope": "general",
+    "bookType": "mixed",
+    "organization": "Society of Authors",
+    "geography": "United Kingdom",
+    "foundedYear": 1947,
+    "dormantYears": [
+      [
+        1975,
+        1975
+      ],
+      [
+        2012,
+        2012
+      ]
+    ],
+    "officialUrl": "https://societyofauthors.org/prizes/the-soa-awards/somerset-maugham-awards/",
+    "categories": [
+      {
+        "id": "somerset-maugham-award",
+        "name": "Somerset Maugham Award",
+        "bookType": "mixed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Somerset_Maugham_Award",
+        "sourceLabel": "Wikipedia: Somerset Maugham Award",
+        "sourceConfidence": "secondary",
+        "importStrategy": "mediawiki-wikitable",
+        "activeYears": "1947-present",
+        "coverageNotes": "Winners only; the award has no shortlist, and each of several winners in a year is recorded as winner. The Wikipedia list of winners covers 1947-2025 with 194 winning books (no award in 1975 or 2012). The award goes to fiction, nonfiction and poetry, but the list has no form column, so form is read, in order, from: (1) the list row itself (a title link to an article disambiguated as a novel, a title that names its form, or a poetry imprint); (2) the Wikipedia article the title links to (its infobox genre and the first sentence of its lead, which must name the author); (3) only when the title has no article of its own, the author's Wikipedia article, if it puts a form word directly beside this exact title (for example \"her debut novel\"). A row is left out when these disagree or none is clear. Each record's notes give the article used (\"Form from: ...\"). This gives 87 records: 75 fiction and 12 nonfiction (form from the row 14, from the title's article 29, from the author's article 44). Left out: 17 poetry books and 90 books whose form no source makes clear. Publishers are included as the list gives them."
+      }
+    ],
+    "publicDescription": "An annual Society of Authors award, set up by W. Somerset Maugham in 1947, for writers under 35 to spend on travel abroad, given for a book of fiction, nonfiction or poetry."
   }
 ]
