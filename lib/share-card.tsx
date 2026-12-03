@@ -47,7 +47,7 @@ export function previewText(value: string, maxLength: number) {
 export function renderShareCard(input: ShareCardInput) {
   const title = previewText(input.title, 96);
   const titleSize = title.length <= 28 ? 70 : title.length <= 56 ? 58 : 46;
-  const host = getSiteUrl().host;
+  const host = getSiteUrl().host.replace(/^www\./, "");
 
   return new ImageResponse(
     (
