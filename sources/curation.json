@@ -2297,6 +2297,20 @@
       "sourceIds": [
         "source-imprint-resolution-not-by-fact-alone-knopf"
       ]
+    },
+    "book-love-and-industry-a-midwestern-workbook-sonya-huber": {
+      "imprintId": "imprint-belt-publishing",
+      "publisherId": "publisher-belt-publishing",
+      "sourceIds": [
+        "source-imprint-resolution-love-and-industry-belt"
+      ]
+    },
+    "book-when-there-are-wolves-again-e-j-swift": {
+      "imprintId": "imprint-arcadia-quercus",
+      "publisherId": "publisher-hachette-uk",
+      "sourceIds": [
+        "source-imprint-resolution-when-there-are-wolves-again-arcadia"
+      ]
     }
   },
   "awards": {},
@@ -2740,6 +2754,21 @@
       "publisherId": "publisher-melville-house",
       "sourceIds": [
         "source-prime-metadata-fourth-time"
+      ]
+    },
+    "imprint-belt-publishing": {
+      "name": "Belt Publishing",
+      "publisherId": "publisher-belt-publishing",
+      "sourceIds": [
+        "source-imprint-resolution-love-and-industry-belt"
+      ]
+    },
+    "imprint-arcadia-quercus": {
+      "name": "Arcadia (Quercus)",
+      "shortName": "Arcadia",
+      "publisherId": "publisher-hachette-uk",
+      "sourceIds": [
+        "source-imprint-resolution-when-there-are-wolves-again-arcadia"
       ]
     }
   },
@@ -3611,6 +3640,22 @@
       "confidence": "manual",
       "field": "publisher",
       "note": "Uses Knopf, publisher of the 1989 US first edition, rather than the 1990 Collins Harvill UK edition whose ISBN the catalog holds."
+    },
+    "source-imprint-resolution-love-and-industry-belt": {
+      "id": "source-imprint-resolution-love-and-industry-belt",
+      "label": "Manual imprint resolution for Love and Industry",
+      "url": "https://pen.org/2024-pen-america-literary-awards-finalists/",
+      "confidence": "manual",
+      "field": "publisher",
+      "note": "The PEN America finalist list and the Open Library edition (OL46801787M) both name Belt Publishing. Google Books lists its distributor, Arcadia Publishing, which the bare \"Arcadia\" mapping wrongly sent to the UK press Arcadia Books."
+    },
+    "source-imprint-resolution-when-there-are-wolves-again-arcadia": {
+      "id": "source-imprint-resolution-when-there-are-wolves-again-arcadia",
+      "label": "Manual imprint resolution for When There Are Wolves Again",
+      "url": "https://openlibrary.org/books/OL62084378M",
+      "confidence": "manual",
+      "field": "publisher",
+      "note": "The edition (ISBN 9781529436471, a Quercus ISBN prefix) is published by Arcadia, the Quercus imprint within Hachette UK, not the UK press Arcadia Books."
     }
   }
 }
