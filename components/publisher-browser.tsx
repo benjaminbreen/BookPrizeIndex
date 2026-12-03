@@ -3,8 +3,8 @@ import { ChevronRight } from "lucide-react";
 import { ImprintLogoMark } from "@/components/imprint-logo-mark";
 import type { AwardRegionFilter } from "@/lib/award-region";
 import { regionLabel } from "@/lib/award-region";
-import { imprintSlug, imprintsForPublisher, imprintStats, publisherSlug, publisherStats } from "@/lib/catalog";
-import { data } from "@/lib/data";
+import { type BookTypeFilter, imprintSlug, imprintsForPublisher, imprintStats, publisherSlug, publisherStats } from "@/lib/catalog";
+import { booksById, data } from "@/lib/data";
 import { getImprintLogo } from "@/lib/imprint-logos";
 
 type SortKey = "major_activity" | "all_activity" | "name" | "imprints";
@@ -15,44 +15,53 @@ const RECENT_YEARS = 30;
 
 export function PublisherBrowser({
   analysisView = "imprints",
+  bookType = "all",
   letter = null,
   region,
   sortKey = "major_activity",
   timeWindow = "recent",
 }: {
   analysisView?: AnalysisView;
+  bookType?: BookTypeFilter;
   letter?: string | null;
   region: AwardRegionFilter;
   sortKey?: SortKey;
   timeWindow?: TimeWindow;
 }) {
   const sinceYear = timeWindow === "recent" ? new Date().getFullYear() - RECENT_YEARS : undefined;
-  const queryState = { analysisView, letter, region, sortKey, timeWindow };
+  const queryState = { analysisView, bookType, letter, region, sortKey, timeWindow };
   const allRows = data.publishers
     .map((publisher) => ({
       publisher,
-      stats: publisherStats(publisher.id, sinceYear, region),
-      imprints: imprintsForPublisher(publisher.id),
+      stats: publisherStats(publisher.id, sinceYear, region, bookType),
+      imprints: imprintsForPublisher(publisher.id)
+        .map((imprint) => ({ imprint, stats: imprintStats(imprint.id, sinceYear, region, bookType) }))
+        .filter((row) => row.stats.books > 0)
+        .sort((a, b) => compareImprintRows(a, b, "major_activity")),
     }))
     .filter((row) => row.stats.books > 0);
   const publishersById = new Map(data.publishers.map((publisher) => [publisher.id, publisher]));
   const publisherRows = allRows
     .filter((row) => matchesLetter(row.publisher.name, letter))
     .sort((a, b) => comparePublisherRows(a, b, sortKey));
-  const imprintRows = data.imprints
+  const allImprintRows = data.imprints
     .map((imprint) => ({
       imprint,
       publisher: imprint.publisherId ? publishersById.get(imprint.publisherId) : undefined,
-      stats: imprintStats(imprint.id, sinceYear, region),
+      stats: imprintStats(imprint.id, sinceYear, region, bookType),
     }))
-    .filter((row) => row.stats.books > 0)
+    .filter((row) => row.stats.books > 0);
+  const imprintRows = allImprintRows
     .filter((row) => matchesLetter(row.imprint.shortName ?? row.imprint.name, letter))
     .sort((a, b) => compareImprintRows(a, b, sortKey));
 
-  const totalAppearances = data.appearances.length;
-  const years = data.appearances.map((appearance) => appearance.year);
+  const formAppearances = bookType === "all"
+    ? data.appearances
+    : data.appearances.filter((appearance) => (booksById.get(appearance.bookId)?.bookType ?? "nonfiction") === bookType);
+  const totalAppearances = formAppearances.length;
+  const years = formAppearances.map((appearance) => appearance.year);
   const topPublishers = [...allRows].sort((a, b) => b.stats.majorAppearances - a.stats.majorAppearances || b.stats.majorScore - a.stats.majorScore || b.stats.score - a.stats.score || a.publisher.name.localeCompare(b.publisher.name)).slice(0, 5);
-  const topImprints = [...data.imprints].sort((a, b) => imprintStats(b.id, sinceYear, region).majorAppearances - imprintStats(a.id, sinceYear, region).majorAppearances || imprintStats(b.id, sinceYear, region).majorScore - imprintStats(a.id, sinceYear, region).majorScore || imprintStats(b.id, sinceYear, region).score - imprintStats(a.id, sinceYear, region).score || a.name.localeCompare(b.name)).slice(0, 5);
+  const topImprints = [...allImprintRows].sort((a, b) => compareImprintRows(a, b, "major_activity")).slice(0, 5);
   const topPublisherRows = topPublishers
     .map((row) => ({
       label: row.publisher.name,
@@ -61,9 +70,9 @@ export function PublisherBrowser({
     }))
     .filter((row) => row.value > 0);
   const topImprintRows = topImprints
-    .map((imprint) => ({
+    .map(({ imprint, stats }) => ({
       label: imprint.name,
-      value: imprintStats(imprint.id, sinceYear, region).majorAppearances,
+      value: stats.majorAppearances,
       href: `/imprints/${imprintSlug(imprint)}`,
     }))
     .filter((row) => row.value > 0);
@@ -84,7 +93,7 @@ export function PublisherBrowser({
           </div>
           <div className="grid grid-cols-2 border-l hairline sm:grid-cols-4">
             <HeroMetric value={allRows.length} label="Publishers" />
-            <HeroMetric value={data.imprints.length} label="Imprints" />
+            <HeroMetric value={bookType === "all" ? data.imprints.length : allImprintRows.length} label="Imprints" />
             <HeroMetric value={totalAppearances.toLocaleString()} label="Appearances" />
             <HeroMetric value={`${Math.min(...years)}-${Math.max(...years)}`} label="Year range" />
           </div>
@@ -92,7 +101,7 @@ export function PublisherBrowser({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <div className="filter-toolbar mb-4 grid gap-3 border-y hairline px-1 py-2 xl:grid-cols-[auto_auto_auto_minmax(18rem,1fr)_auto] xl:items-end">
+        <div className="filter-toolbar mb-4 grid gap-3 border-y hairline px-1 py-2 lg:flex lg:flex-wrap lg:items-end lg:gap-x-6 lg:gap-y-4">
           <div className="filter-group flex-col items-start gap-2">
             <span className="filter-label">Analyze by</span>
             <div className="segmented-control">
@@ -106,6 +115,21 @@ export function PublisherBrowser({
                   key={view}
                 >
                   {view}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="filter-group flex-col items-start gap-2">
+            <span className="filter-label">Book type</span>
+            <div className="segmented-control">
+              {(["all", "fiction", "nonfiction"] as const).map((item) => (
+                <Link
+                  className={`segment-button focus-ring min-w-20 ${bookType === item ? "segment-button-active" : ""}`}
+                  href={publisherBrowserHref(queryState, { bookType: item })}
+                  key={item}
+                >
+                  {bookTypeLabel(item)}
                 </Link>
               ))}
             </div>
@@ -146,7 +170,7 @@ export function PublisherBrowser({
 
           <div className="filter-group flex-col items-start gap-2">
             <span className="filter-label">Sort</span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 lg:flex-nowrap">
               {sortOptions(analysisView).map((option) => (
                 <Link
                   className={`filter-chip focus-ring px-3 py-1.5 ${sortKey === option.value ? "segment-button-active" : ""}`}
@@ -159,7 +183,7 @@ export function PublisherBrowser({
             </div>
           </div>
 
-          <Link className="filter-action focus-ring inline-flex items-center justify-center gap-2 px-4 text-sm" href="/imprints">
+          <Link className="filter-action focus-ring inline-flex items-center justify-center gap-2 px-4 py-2 text-sm lg:ml-auto" href="/imprints">
             All imprints
             <ChevronRight size={15} />
           </Link>
@@ -179,8 +203,7 @@ export function PublisherBrowser({
                     </p>
                   </Link>
                   <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-                    {imprints.slice(0, 6).map((imprint) => {
-                      const itemStats = imprintStats(imprint.id, sinceYear, region);
+                    {imprints.slice(0, 6).map(({ imprint, stats: itemStats }) => {
                       return (
                         <Link className="group grid grid-cols-[1fr_auto] items-center gap-3 border hairline px-4 py-3 transition hover:bg-[var(--accent-soft)]" href={`/imprints/${imprintSlug(imprint)}`} key={imprint.id}>
                           <span>
@@ -258,7 +281,7 @@ function PublisherEmptyState({ view }: { view: AnalysisView }) {
   return (
     <div className="px-4 py-14 text-center sm:px-6">
       <p className="text-lg">No {view} match the current filters.</p>
-      <p className="mt-2 text-sm muted">Try another letter, award region, or period.</p>
+      <p className="mt-2 text-sm muted">Try another letter, book type, award region, or period.</p>
       <Link className="filter-action focus-ring mt-5 inline-flex items-center gap-2 px-4 py-3 text-sm" href="/publishers">
         Reset publisher view
       </Link>
@@ -300,13 +323,29 @@ function RankingPanel({ title, rows, href }: { title: string; href: string; rows
   );
 }
 
+type QueryState = {
+  analysisView: AnalysisView;
+  bookType: BookTypeFilter;
+  letter: string | null;
+  region: AwardRegionFilter;
+  sortKey: SortKey;
+  timeWindow: TimeWindow;
+};
+
+function bookTypeLabel(bookType: BookTypeFilter) {
+  if (bookType === "fiction") return "Fiction";
+  if (bookType === "nonfiction") return "Nonfiction";
+  return "All";
+}
+
 function publisherBrowserHref(
-  current: { analysisView: AnalysisView; letter: string | null; region: AwardRegionFilter; sortKey: SortKey; timeWindow: TimeWindow },
-  updates: Partial<{ analysisView: AnalysisView; letter: string | null; region: AwardRegionFilter; sortKey: SortKey; timeWindow: TimeWindow }>,
+  current: QueryState,
+  updates: Partial<QueryState>,
 ) {
   const next = { ...current, ...updates };
   const params = new URLSearchParams();
   if (next.analysisView !== "imprints") params.set("view", next.analysisView);
+  if (next.bookType !== "all") params.set("type", next.bookType);
   if (next.region !== "all") params.set("awards", next.region);
   if (next.timeWindow !== "recent") params.set("period", next.timeWindow);
   if (next.sortKey !== "major_activity") params.set("sort", next.sortKey);

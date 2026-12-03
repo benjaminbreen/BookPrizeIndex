@@ -19,7 +19,9 @@ export default async function PublishersPage({ searchParams }: PageProps) {
   const sort = normalizeSort(stringParam(params.sort), view);
   const letter = normalizeLetter(stringParam(params.letter));
   const region = normalizeAwardRegion(stringParam(params.awards) ?? "all");
-  return <PublisherBrowser analysisView={view} letter={letter} region={region} sortKey={sort} timeWindow={period} />;
+  const typeParam = stringParam(params.type);
+  const bookType = typeParam === "fiction" || typeParam === "nonfiction" ? typeParam : "all";
+  return <PublisherBrowser analysisView={view} bookType={bookType} letter={letter} region={region} sortKey={sort} timeWindow={period} />;
 }
 
 function stringParam(value: string | string[] | undefined) {

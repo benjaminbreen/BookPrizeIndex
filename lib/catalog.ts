@@ -232,13 +232,20 @@ type PublisherStats = {
 
 type ImprintStats = Omit<PublisherStats, "imprints">;
 
-export function publisherStats(publisherId: string, sinceYear?: number, region: AwardRegionFilter = "all") {
-  const cacheKey = `${publisherId}:${sinceYear ?? "all"}:${region}`;
+/** Limits publisher and imprint stats to books of one primary form. */
+export type BookTypeFilter = "all" | "fiction" | "nonfiction";
+
+function matchesBookType(book: Book, bookType: BookTypeFilter) {
+  return bookType === "all" || (book.bookType ?? "nonfiction") === bookType;
+}
+
+export function publisherStats(publisherId: string, sinceYear?: number, region: AwardRegionFilter = "all", bookType: BookTypeFilter = "all") {
+  const cacheKey = `${publisherId}:${sinceYear ?? "all"}:${region}:${bookType}`;
   const cached = publisherStatsCache.get(cacheKey);
   if (cached) return cached;
 
   const publisherRegion = publishersById.get(publisherId)?.region;
-  const books = booksForPublisher(publisherId);
+  const books = booksForPublisher(publisherId).filter((book) => matchesBookType(book, bookType));
   const allAppearances = books.flatMap((book) => appearancesByBookId.get(book.id) ?? []).filter((appearance) => {
     if (publisherRegion) {
       const required = awardRequiredPublicationRegion(awardsById.get(appearance.awardId)?.geography);
@@ -250,7 +257,9 @@ export function publisherStats(publisherId: string, sinceYear?: number, region: 
   const majorAppearances = appearances.filter((appearance) => isGlobalMajorAward(appearance.awardId, region));
   const stats = {
     books: books.length,
-    imprints: imprintsForPublisher(publisherId).length,
+    imprints: bookType === "all"
+      ? imprintsForPublisher(publisherId).length
+      : new Set(books.map((book) => book.imprintId).filter(Boolean)).size,
     appearances: appearances.length,
     majorAppearances: majorAppearances.length,
     score: books.reduce((sum, book) => sum + getBookStats(book.id).score, 0),
@@ -262,14 +271,14 @@ export function publisherStats(publisherId: string, sinceYear?: number, region: 
   return stats;
 }
 
-export function imprintStats(imprintId: string, sinceYear?: number, region: AwardRegionFilter = "all") {
-  const cacheKey = `${imprintId}:${sinceYear ?? "all"}:${region}`;
+export function imprintStats(imprintId: string, sinceYear?: number, region: AwardRegionFilter = "all", bookType: BookTypeFilter = "all") {
+  const cacheKey = `${imprintId}:${sinceYear ?? "all"}:${region}:${bookType}`;
   const cached = imprintStatsCache.get(cacheKey);
   if (cached) return cached;
 
   const imprint = imprintsById.get(imprintId);
   const publisherRegion = imprint?.publisherId ? publishersById.get(imprint.publisherId)?.region : undefined;
-  const books = booksForImprint(imprintId);
+  const books = booksForImprint(imprintId).filter((book) => matchesBookType(book, bookType));
   const allAppearances = books.flatMap((book) => appearancesByBookId.get(book.id) ?? []).filter((appearance) => {
     if (publisherRegion) {
       const required = awardRequiredPublicationRegion(awardsById.get(appearance.awardId)?.geography);
