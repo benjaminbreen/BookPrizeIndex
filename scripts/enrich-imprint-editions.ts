@@ -138,6 +138,7 @@ async function main() {
   const selected = data.books
     .filter((book) => !book.imprintId && normalizedIsbns(book).length)
     .filter((book) => !args.bookType || bookTypeOf(book) === args.bookType)
+    .filter((book) => !args.bookIds.size || args.bookIds.has(book.id) || args.bookIds.has(book.slug))
     .filter((book) => args.retryFailures || !isCurrentUnproductiveAttempt(attempts[book.id], book))
     .sort((a, b) => getBookStats(b.id).wins - getBookStats(a.id).wins || getBookStats(b.id).score - getBookStats(a.id).score || a.title.localeCompare(b.title))
     .slice(0, args.limit);
@@ -583,6 +584,7 @@ function parseArgs() {
     batchOnly: raw.includes("--batch-only"),
     provider: provider as "all" | "google_books" | "open_library",
     bookType: bookType as "fiction" | "nonfiction" | undefined,
+    bookIds: new Set((value("book-ids") ?? "").split(",").map((item) => item.trim()).filter(Boolean)),
     dryRun: raw.includes("--dry-run"),
     quiet: raw.includes("--quiet"),
   };

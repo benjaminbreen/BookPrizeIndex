@@ -67,6 +67,12 @@ npm run covers:cache
 ```
 Caches acceptable remote cover thumbnails locally under `public/book-covers/` and records outcomes in `data/reports/cover-cache-report.json`.
 
+To fill covers for a known set of books (for example a new prize wave), restrict the online lookups and the cache step with `--book-ids`:
+```bash
+npm run covers:discover -- --book-ids id1,id2 --openlibrary-isbn --google-isbn --openlibrary-title --google-title
+npm run covers:cache -- --book-ids id1,id2
+```
+
 ## 3. Publishers & Imprints
 
 Catalog APIs return raw publisher strings that mix imprints, parent conglomerates, and edition noise. Imprint normalization is deliberately separate from generic book enrichment:
@@ -80,7 +86,7 @@ Commands:
 npm run data:imprints              # rebuild -> normalize imprints -> rebuild
 npm run data:imprints:resolve      # investigate broad-parent rows -> imprints.resolved.generated.json
 npm run report:publishers          # publisher/imprint QA audit
-npm run imprints:enrich-editions -- --book-type fiction --dry-run   # exact-ISBN edition lookups; restrict with --book-type, check counts with --dry-run
+npm run imprints:enrich-editions -- --book-type fiction --dry-run   # exact-ISBN edition lookups; restrict with --book-type or --book-ids, check counts with --dry-run
 ```
 
 Precedence in `normalize-imprints.ts`: a mapped publisher string from the raw award record beats exact-ISBN edition evidence and imprints set by earlier automated passes, because the award record names the edition that was recognized (edition evidence often describes a reprint or another country's edition). A parent-only award string such as "Macmillan" fills a gap but does not replace a specific imprint. When records from several prizes disagree, the most frequently named imprint wins, then the earliest record. Unmapped evidence goes to the review queue and does not remove an existing imprint. `sources/curation.json` overrides all of this.
@@ -102,7 +108,9 @@ All classifier outputs are **evidence, not ground truth**. Always inspect review
 - **Subjects** (`sources/subjects.json`, `sources/subject-map.json`): Primary browse taxonomy; build-time evidence scoring picks one `primarySubject`. Refresh raw catalog labels with `npm run data:subjects` and LLM classifications with `npm run data:subjects:classify` (requires `OPENAI_API_KEY`, honors `--dry-run` and `--budget-usd`).
 - **Topics** (`sources/topics.json`): Granular book-level tags. Run `npm run data:topics`; generated rows can be rejected via `reviewStatus: "rejected"`.
 - **Reader traits** (`sources/reader-traits.json`): Deterministic UX signals (`npm run data:reader-traits`).
-- **Semantic profiles & renown** (`npm run semantic-profiles:pilot`, `npm run renown:promote`): LLM-extracted profiles and renown signals. Respect model pricing in `lib/llm-models.ts` and budget ceilings before running.
+- **Semantic profiles & renown** (`npm run semantic-profiles:pilot`, `npm run renown:promote`): LLM-extracted profiles and renown signals. Respect model pricing in `lib/llm-models.ts` and budget ceilings before running. For new books, run `npx tsx scripts/enrich-semantic-profiles-pilot.ts --book-ids id1,id2 --run-label <label> --max-spend-usd <usd>`: it profiles only those nonfiction books with summaries and merges them into `semantic-profiles.generated.json` instead of replacing the file. A very small `--max-spend-usd` prints the projected cost and stops before any call.
+- `topics:classify -- --dry-run` estimates spend without making embedding or LLM calls. `classify-fiction.ts` and `subjects:classify` take `--book-ids`.
+- `reader-traits:classify` recomputes every nonfiction book. After catalog-wide changes such as scoring, many existing rows shift slightly; review the diff before committing it with a targeted enrichment run.
 
 ## 6. Semantic Search Index & Evaluation
 

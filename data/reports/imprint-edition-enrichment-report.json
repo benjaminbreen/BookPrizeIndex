@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-03T04:46:39.196Z",
-  "selectedCount": 876,
+  "generatedAt": "2026-12-04T18:51:11.147Z",
+  "selectedCount": 147,
   "summary": {
-    "unmapped": 1750,
-    "applied": 1944,
-    "not_found": 70,
-    "low_confidence": 615,
+    "unmapped": 1780,
+    "applied": 2018,
+    "not_found": 73,
+    "low_confidence": 641,
     "ambiguous": 43,
-    "error": 82
+    "error": 90
   },
   "report": [
     {
@@ -60149,20 +60149,6 @@
       "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9780241646069&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
     },
     {
-      "bookId": "book-a-passage-to-india-e-m-forster",
-      "slug": "a-passage-to-india-e-m-forster",
-      "title": "A Passage to India",
-      "author": "E. M. Forster",
-      "year": 1924,
-      "evidenceSourceUrl": "http://openlibrary.org/books/OL43318989M/A_Passage_To_India",
-      "evidenceIsbn": "9782382261880",
-      "status": "unmapped",
-      "rawPublishers": [
-        "Sahara Publisher Books"
-      ],
-      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
-    },
-    {
       "bookId": "book-a-prayer-for-travelers-ruchika-tomar",
       "slug": "a-prayer-for-travelers-ruchika-tomar",
       "title": "A Prayer for Travelers",
@@ -60242,19 +60228,6 @@
         "Vintage International"
       ],
       "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
-    },
-    {
-      "bookId": "book-allegro-postillions-jonathan-keates",
-      "slug": "allegro-postillions-jonathan-keates",
-      "title": "Allegro Postillions",
-      "author": "Jonathan Keates",
-      "evidenceSourceUrl": "http://openlibrary.org/books/OL2891941M/Allegro_postillions",
-      "evidenceIsbn": "9780907540366",
-      "status": "unmapped",
-      "rawPublishers": [
-        "Salamander Press"
-      ],
-      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
     },
     {
       "bookId": "book-an-admirable-woman-arthur-a-cohen",
@@ -60536,20 +60509,6 @@
         "Harper & Row"
       ],
       "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
-    },
-    {
-      "bookId": "book-lady-into-fox-david-garnett",
-      "slug": "lady-into-fox-david-garnett",
-      "title": "Lady into Fox",
-      "author": "David Garnett",
-      "year": 1922,
-      "evidenceSourceUrl": "http://openlibrary.org/books/OL30153287M/La_femme_changée_en_renard",
-      "evidenceIsbn": "9782246121640",
-      "status": "low_confidence",
-      "rawPublishers": [
-        "Bernard Grasset"
-      ],
-      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
     },
     {
       "bookId": "book-langrishe-go-down-aidan-higgins",
@@ -61572,20 +61531,6 @@
       "status": "unmapped",
       "rawPublishers": [
         "Penguin Random House"
-      ],
-      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
-    },
-    {
-      "bookId": "book-nora-webster-colm-toibin",
-      "slug": "nora-webster-colm-toibin",
-      "title": "Nora Webster",
-      "author": "Colm Tóibín",
-      "year": 2015,
-      "evidenceSourceUrl": "http://openlibrary.org/books/OL31948204M/Nora_Webster",
-      "evidenceIsbn": "9781471286681",
-      "status": "unmapped",
-      "rawPublishers": [
-        "WF Howes Ltd"
       ],
       "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
     },
@@ -67197,16 +67142,6 @@
       "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
     },
     {
-      "bookId": "book-black-mamba-boy-nadifa-mohamed",
-      "slug": "black-mamba-boy-nadifa-mohamed",
-      "title": "Black Mamba Boy",
-      "author": "Nadifa Mohamed",
-      "year": 2010,
-      "status": "error",
-      "rawPublishers": [],
-      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9781441754943&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
-    },
-    {
       "bookId": "book-beyond-the-break-sandra-hall",
       "slug": "beyond-the-break-sandra-hall",
       "title": "Beyond the Break",
@@ -67736,20 +67671,6 @@
       "status": "unmapped",
       "rawPublishers": [
         "Little, Brown Book Group Limited"
-      ],
-      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
-    },
-    {
-      "bookId": "book-gem-squash-tokoloshe-rachel-zadok",
-      "slug": "gem-squash-tokoloshe-rachel-zadok",
-      "title": "Gem Squash Tokoloshe",
-      "author": "Rachel Zadok",
-      "year": 2005,
-      "evidenceSourceUrl": "http://openlibrary.org/books/OL32101437M/Gem_squash_tokoloshe",
-      "evidenceIsbn": "9781405614450",
-      "status": "unmapped",
-      "rawPublishers": [
-        "Windsor"
       ],
       "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
     },
@@ -70105,6 +70026,2299 @@
       "status": "error",
       "rawPublishers": [],
       "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9781632860583&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-allegro-postillions-jonathan-keates",
+      "slug": "allegro-postillions-jonathan-keates",
+      "title": "Allegro Postillions",
+      "author": "Jonathan Keates",
+      "year": 1983,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2891941M/Allegro_postillions",
+      "evidenceIsbn": "9780907540366",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Salamander Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-a-passage-to-india-e-m-forster",
+      "slug": "a-passage-to-india-e-m-forster",
+      "title": "A Passage to India",
+      "author": "E. M. Forster",
+      "year": 1924,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL43318989M/A_Passage_To_India",
+      "evidenceIsbn": "9782382261880",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Sahara Publisher Books"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-stricken-deer-or-the-life-of-cowper-lord-david-cecil",
+      "slug": "the-stricken-deer-or-the-life-of-cowper-lord-david-cecil",
+      "title": "The Stricken Deer: Or The Life Of Cowper",
+      "author": "Lord David Cecil",
+      "year": 1929,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL11456636M/Stricken_Deer_or_the_Life_of_Cowper",
+      "evidenceIsbn": "9780827435285",
+      "status": "unmapped",
+      "rawPublishers": [
+        "West Richard"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-lady-into-fox-david-garnett",
+      "slug": "lady-into-fox-david-garnett",
+      "title": "Lady into Fox",
+      "author": "David Garnett",
+      "year": 1922,
+      "evidenceSourceUrl": "https://books.google.com/books/about/La_femme_chang%C3%A9e_en_renard.html?hl=&id=TW9pPQAACAAJ",
+      "evidenceIsbn": "9782246121640",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Grasset & Fasquelle",
+        "Bernard Grasset"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-an-experiment-in-love-hilary-mantel",
+      "slug": "an-experiment-in-love-hilary-mantel",
+      "title": "An Experiment in Love",
+      "author": "Hilary Mantel",
+      "year": 1995,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL25892717M/Experimento_de_amor",
+      "evidenceIsbn": "9788423350131",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Destino"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-nora-webster-colm-toibin",
+      "slug": "nora-webster-colm-toibin",
+      "title": "Nora Webster",
+      "author": "Colm Tóibín",
+      "year": 2015,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL31948204M/Nora_Webster",
+      "evidenceIsbn": "9781471286681",
+      "status": "unmapped",
+      "rawPublishers": [
+        "WF Howes Ltd"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-adam-s-breed-radclyffe-hall",
+      "slug": "adam-s-breed-radclyffe-hall",
+      "title": "Adam's Breed",
+      "author": "Radclyffe Hall",
+      "status": "applied",
+      "selectedImprint": "Virago",
+      "selectedPublisher": "Hachette UK",
+      "selectedSourceUrl": "https://books.google.com/books/about/Adam_s_Breed.html?hl=&id=J2y3QgAACAAJ",
+      "selectedIsbn": "9780860686170",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Adam_s_Breed.html?hl=&id=J2y3QgAACAAJ",
+      "evidenceIsbn": "9780860686170",
+      "rawPublishers": [
+        "Virago Press"
+      ],
+      "notes": "Google Books exact ISBN 9780860686170: Virago Press"
+    },
+    {
+      "bookId": "book-poor-lazarus-maurice-leitch",
+      "slug": "poor-lazarus-maurice-leitch",
+      "title": "Poor Lazarus",
+      "author": "Maurice Leitch",
+      "year": 1969,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL21217195M/Poor_Lazarus",
+      "evidenceIsbn": "9780261618305",
+      "status": "unmapped",
+      "rawPublishers": [
+        "MacGibbon & Kee"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-sweet-desserts-lucy-ellmann",
+      "slug": "sweet-desserts-lucy-ellmann",
+      "title": "Sweet Desserts",
+      "author": "Lucy Ellmann",
+      "status": "applied",
+      "selectedImprint": "Bloomsbury",
+      "selectedPublisher": "Bloomsbury Publishing",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL38685362M/Sweet_Desserts",
+      "selectedIsbn": "9781408850602",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL38685362M/Sweet_Desserts",
+      "evidenceIsbn": "9781408850602",
+      "rawPublishers": [
+        "A&C Black",
+        "Bloomsbury Publishing Plc"
+      ],
+      "notes": "Open Library exact ISBN 9781408850602: Bloomsbury Publishing Plc"
+    },
+    {
+      "bookId": "book-in-the-country-of-the-skin-peter-redgrove",
+      "slug": "in-the-country-of-the-skin-peter-redgrove",
+      "title": "In the Country of the Skin",
+      "author": "Peter Redgrove",
+      "year": 1973,
+      "status": "applied",
+      "selectedImprint": "Routledge",
+      "selectedPublisher": "Taylor & Francis",
+      "selectedSourceUrl": "https://books.google.com/books/about/In_the_Country_of_the_Skin.html?hl=&id=S8w9AAAAIAAJ",
+      "selectedIsbn": "9780710075147",
+      "evidenceSourceUrl": "https://books.google.com/books/about/In_the_Country_of_the_Skin.html?hl=&id=S8w9AAAAIAAJ",
+      "evidenceIsbn": "9780710075147",
+      "rawPublishers": [
+        "Routledge"
+      ],
+      "notes": "Google Books exact ISBN 9780710075147: Routledge"
+    },
+    {
+      "bookId": "book-rosehill-portrait-from-a-midlands-city-carol-lake",
+      "slug": "rosehill-portrait-from-a-midlands-city-carol-lake",
+      "title": "Rosehill: Portrait from a Midlands City",
+      "author": "Carol Lake",
+      "year": 1991,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL9462653M/Rosehill",
+      "evidenceIsbn": "9780747505785",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Bloomsbury Pub Ltd"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-mimic-men-v-s-naipaul",
+      "slug": "the-mimic-men-v-s-naipaul",
+      "title": "The Mimic Men",
+      "author": "V. S. Naipaul",
+      "year": 1967,
+      "status": "applied",
+      "selectedImprint": "Penguin Books",
+      "selectedPublisher": "Penguin Random House",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL19845515M/The_Mimic_men",
+      "selectedIsbn": "9780140029406",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL19845515M/The_Mimic_men",
+      "evidenceIsbn": "9780140029406",
+      "rawPublishers": [
+        "Penguin Books"
+      ],
+      "notes": "Open Library exact ISBN 9780140029406: Penguin Books"
+    },
+    {
+      "bookId": "book-the-levels-peter-benson",
+      "slug": "the-levels-peter-benson",
+      "title": "The Levels",
+      "author": "Peter Benson",
+      "year": 1987,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7315849M/The_Levels",
+      "evidenceIsbn": "9780094676800",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Constable and Company Ltd"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-murderer-roy-heath",
+      "slug": "the-murderer-roy-heath",
+      "title": "The Murderer",
+      "author": "Roy Heath",
+      "year": 1978,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL4287914M/The_murderer",
+      "evidenceIsbn": "9780850312287",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Allison & Busby",
+        "Brand: Allison n Busby"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-past-tessa-hadley",
+      "slug": "the-past-tessa-hadley",
+      "title": "The Past",
+      "author": "Tessa Hadley",
+      "year": 2015,
+      "status": "applied",
+      "selectedImprint": "Random House Canada",
+      "selectedPublisher": "Penguin Random House Canada",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL28817225M/The_past",
+      "selectedIsbn": "9780345816122",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL28817225M/The_past",
+      "evidenceIsbn": "9780345816122",
+      "rawPublishers": [
+        "National Geographic Books",
+        "Random House of Canada"
+      ],
+      "notes": "Open Library exact ISBN 9780345816122: Random House of Canada"
+    },
+    {
+      "bookId": "book-walter-david-cook",
+      "slug": "walter-david-cook",
+      "title": "Walter",
+      "author": "David Cook",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2843166M/Walter",
+      "evidenceIsbn": "9780879512057",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Overlook Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-pork-butcher-david-hughes",
+      "slug": "the-pork-butcher-david-hughes",
+      "title": "The Pork Butcher",
+      "author": "David Hughes",
+      "year": 1984,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2630328M/The_pork_butcher",
+      "evidenceIsbn": "9780094655102",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Constable"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-power-and-the-glory-graham-greene",
+      "slug": "the-power-and-the-glory-graham-greene",
+      "title": "The Power and the Glory",
+      "author": "Graham Greene",
+      "year": 1940,
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Power_and_the_Glory.html?hl=&id=E0kdvgAACAAJ",
+      "evidenceIsbn": "9781537785615",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Createspace Independent Publishing Platform",
+        "CreateSpace Independent Publishing Platform"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-where-i-used-to-play-on-the-green-glyn-hughes",
+      "slug": "where-i-used-to-play-on-the-green-glyn-hughes",
+      "title": "Where I Used to Play on the Green",
+      "author": "Glyn Hughes",
+      "year": 1982,
+      "status": "applied",
+      "selectedImprint": "Gollancz",
+      "selectedPublisher": "Hachette UK",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL15178343M/Where_I_used_to_play_on_the_green",
+      "selectedIsbn": "9780575029972",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL15178343M/Where_I_used_to_play_on_the_green",
+      "evidenceIsbn": "9780575029972",
+      "rawPublishers": [
+        "David & Charles Publishers",
+        "Gollancz"
+      ],
+      "notes": "Open Library exact ISBN 9780575029972: Gollancz"
+    },
+    {
+      "bookId": "book-wide-sargasso-sea-jean-rhys",
+      "slug": "wide-sargasso-sea-jean-rhys",
+      "title": "Wide Sargasso Sea",
+      "author": "Jean Rhys",
+      "year": 1966,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL11039985M/La_Prisonniere_de_Sargasses",
+      "evidenceIsbn": "9780785940838",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "French & European Pubns"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-we-think-the-world-of-you-j-r-ackerley",
+      "slug": "we-think-the-world-of-you-j-r-ackerley",
+      "title": "We Think the World of You",
+      "author": "J. R. Ackerley",
+      "year": 1960,
+      "evidenceSourceUrl": "https://books.google.com/books/about/We_Think_the_World_of_You.html?hl=&id=7i-QEAAAQBAJ",
+      "evidenceIsbn": "9781590173954",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "National Geographic Books",
+        "New York Review Books"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-a-forest-on-the-sea-environmental-expertise-in-renaissance-venice-karl-appuhn",
+      "slug": "a-forest-on-the-sea-environmental-expertise-in-renaissance-venice-karl-appuhn",
+      "title": "A Forest on the Sea: Environmental Expertise in Renaissance Venice",
+      "author": "Karl Appuhn",
+      "year": 2009,
+      "status": "applied",
+      "selectedImprint": "Johns Hopkins University Press",
+      "selectedPublisher": "Johns Hopkins University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL23169890M/A_forest_on_the_sea",
+      "selectedIsbn": "9780801892615",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL23169890M/A_forest_on_the_sea",
+      "evidenceIsbn": "9780801892615",
+      "rawPublishers": [
+        "JHU Press",
+        "Johns Hopkins University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780801892615: Johns Hopkins University Press"
+    },
+    {
+      "bookId": "book-winter-journey-eva-figes",
+      "slug": "winter-journey-eva-figes",
+      "title": "Winter Journey",
+      "author": "Eva Figes",
+      "year": 1967,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL40350510M/Winter_Journey",
+      "evidenceIsbn": "9780586028650",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Penguin Random House"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-a-common-stage-theater-and-public-life-in-medieval-arras-carol-symes",
+      "slug": "a-common-stage-theater-and-public-life-in-medieval-arras-carol-symes",
+      "title": "A Common Stage: Theater and Public Life in Medieval Arras",
+      "author": "Carol Symes",
+      "year": 2007,
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/A_Common_Stage.html?hl=&id=YH-OIV0hhTAC",
+      "selectedIsbn": "9780801445811",
+      "evidenceSourceUrl": "https://books.google.com/books/about/A_Common_Stage.html?hl=&id=YH-OIV0hhTAC",
+      "evidenceIsbn": "9780801445811",
+      "rawPublishers": [
+        "Cornell University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780801445811: Cornell University Press"
+    },
+    {
+      "bookId": "book-a-global-enlightenment-western-progress-and-chinese-science-alexander-statman",
+      "slug": "a-global-enlightenment-western-progress-and-chinese-science-alexander-statman",
+      "title": "A Global Enlightenment: Western Progress and Chinese Science",
+      "author": "Alexander Statman",
+      "year": 2023,
+      "status": "applied",
+      "selectedImprint": "University of Chicago Press",
+      "selectedPublisher": "University of Chicago Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL39965462M/Global_Enlightenment",
+      "selectedIsbn": "9780226825762",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL39965462M/Global_Enlightenment",
+      "evidenceIsbn": "9780226825762",
+      "rawPublishers": [
+        "University of Chicago Press"
+      ],
+      "notes": "Open Library exact ISBN 9780226825762: University of Chicago Press"
+    },
+    {
+      "bookId": "book-a-historical-atlas-of-south-asia-joseph-e-schwartzberg",
+      "slug": "a-historical-atlas-of-south-asia-joseph-e-schwartzberg",
+      "title": "A Historical Atlas of South Asia",
+      "author": "Joseph E. Schwartzberg",
+      "status": "applied",
+      "selectedImprint": "Oxford University Press",
+      "selectedPublisher": "Oxford University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL10132853M/A_Historical_Atlas_of_South_Asia",
+      "selectedIsbn": "9780195068696",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL10132853M/A_Historical_Atlas_of_South_Asia",
+      "evidenceIsbn": "9780195068696",
+      "rawPublishers": [
+        "Oxford University Press, USA"
+      ],
+      "notes": "Open Library exact ISBN 9780195068696: Oxford University Press, USA"
+    },
+    {
+      "bookId": "book-a-history-of-witchcraft-in-england-from-1558-to-1718-wallace-notestein",
+      "slug": "a-history-of-witchcraft-in-england-from-1558-to-1718-wallace-notestein",
+      "title": "A History of Witchcraft in England from 1558 to 1718",
+      "author": "Wallace Notestein",
+      "evidenceSourceUrl": "https://books.google.com/books/about/A_History_of_Witchcraft_in_England_from.html?hl=&id=65FqtAEACAAJ",
+      "evidenceIsbn": "9781545154304",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Createspace Independent Publishing Platform",
+        "CreateSpace Independent Publishing Platform"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-american-nietzsche-a-history-of-an-icon-and-his-ideas-jennifer-ratner-rosenhagen",
+      "slug": "american-nietzsche-a-history-of-an-icon-and-his-ideas-jennifer-ratner-rosenhagen",
+      "title": "American Nietzsche: A History of an Icon and His Ideas",
+      "author": "Jennifer Ratner-Rosenhagen",
+      "year": 2011,
+      "status": "applied",
+      "selectedImprint": "University of Chicago Press",
+      "selectedPublisher": "University of Chicago Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL38272167M/American_Nietzsche",
+      "selectedIsbn": "9781283317085",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL38272167M/American_Nietzsche",
+      "evidenceIsbn": "9781283317085",
+      "rawPublishers": [
+        "University of Chicago Press"
+      ],
+      "notes": "Open Library exact ISBN 9781283317085: University of Chicago Press"
+    },
+    {
+      "bookId": "book-andrew-johnson-and-reconstruction-eric-mckitrick",
+      "slug": "andrew-johnson-and-reconstruction-eric-mckitrick",
+      "title": "Andrew Johnson and Reconstruction",
+      "author": "Eric McKitrick",
+      "year": 1960,
+      "status": "applied",
+      "selectedImprint": "University of Chicago Press",
+      "selectedPublisher": "University of Chicago Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL14968275M/Andrew_Johnson_and_reconstruction",
+      "selectedIsbn": "9780226560465",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL14968275M/Andrew_Johnson_and_reconstruction",
+      "evidenceIsbn": "9780226560465",
+      "rawPublishers": [
+        "University of Chicago Press"
+      ],
+      "notes": "Open Library exact ISBN 9780226560465: University of Chicago Press"
+    },
+    {
+      "bookId": "book-agrarian-reform-and-peasant-revolution-in-spain-origins-of-the-civil-war-edward-malefakis",
+      "slug": "agrarian-reform-and-peasant-revolution-in-spain-origins-of-the-civil-war-edward-malefakis",
+      "title": "Agrarian Reform and Peasant Revolution in Spain, Origins of the Civil War",
+      "author": "Edward Malefakis",
+      "year": 1970,
+      "status": "applied",
+      "selectedImprint": "Yale University Press",
+      "selectedPublisher": "Yale University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL10317572M/Agrarian_Reform_and_Peasant_Revolution_in_Spain",
+      "selectedIsbn": "9780300012101",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL10317572M/Agrarian_Reform_and_Peasant_Revolution_in_Spain",
+      "evidenceIsbn": "9780300012101",
+      "rawPublishers": [
+        "New Haven : Yale University Press",
+        "Yale University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780300012101: Yale University Press"
+    },
+    {
+      "bookId": "book-at-fever-pitch-david-caute",
+      "slug": "at-fever-pitch-david-caute",
+      "title": "At Fever Pitch",
+      "author": "David Caute",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL12398599M/Le_jardin_aux_betteraves",
+      "evidenceIsbn": "9782070766802",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Gallimard"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-asian-ideas-of-east-and-west-tagore-and-his-critics-in-japan-china-and-india-stephen-n-hay",
+      "slug": "asian-ideas-of-east-and-west-tagore-and-his-critics-in-japan-china-and-india-stephen-n-hay",
+      "title": "Asian Ideas of East and West: Tagore and His Critics in Japan, China, and India",
+      "author": "Stephen N. Hay",
+      "year": 1970,
+      "status": "applied",
+      "selectedImprint": "Harvard University Press",
+      "selectedPublisher": "Harvard University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL29182811M/Asian_Ideas_of_East_and_West",
+      "selectedIsbn": "9780674492387",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL29182811M/Asian_Ideas_of_East_and_West",
+      "evidenceIsbn": "9780674492387",
+      "rawPublishers": [
+        "Harvard University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780674492387: Harvard University Press"
+    },
+    {
+      "bookId": "book-asylum-for-mankind-america-1607-1800-marilyn-baseler",
+      "slug": "asylum-for-mankind-america-1607-1800-marilyn-baseler",
+      "title": "Asylum for Mankind: America, 1607-1800",
+      "author": "Marilyn Baseler",
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Asylum_for_Mankind.html?hl=&id=QC5zDwAAQBAJ",
+      "selectedIsbn": "9781501722097",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Asylum_for_Mankind.html?hl=&id=QC5zDwAAQBAJ",
+      "evidenceIsbn": "9781501722097",
+      "rawPublishers": [
+        "Cornell University Press"
+      ],
+      "notes": "Google Books exact ISBN 9781501722097: Cornell University Press"
+    },
+    {
+      "bookId": "book-british-orientalism-and-the-bengal-renaissance-the-dynamics-of-indian-modernization-1773-1835-da",
+      "slug": "british-orientalism-and-the-bengal-renaissance-the-dynamics-of-indian-modernization-1773-1835-da",
+      "title": "British Orientalism and the Bengal Renaissance: The Dynamics of Indian Modernization, 1773–1835",
+      "author": "David Kopf",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL47735427M/British_Orientalism_and_the_Bengal_Renaissance",
+      "evidenceIsbn": "9780520006652",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Univ of California Pr"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-bengal-the-nationalist-movement-1876-1940-leonard-a-gordon",
+      "slug": "bengal-the-nationalist-movement-1876-1940-leonard-a-gordon",
+      "title": "Bengal: The Nationalist Movement, 1876–1940",
+      "author": "Leonard A. Gordon",
+      "year": 1974,
+      "status": "applied",
+      "selectedImprint": "Columbia University Press",
+      "selectedPublisher": "Columbia University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL10195397M/Bengal",
+      "selectedIsbn": "9780231037532",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL10195397M/Bengal",
+      "evidenceIsbn": "9780231037532",
+      "rawPublishers": [
+        "New York : Columbia University Press, 1974 [c1973]",
+        "Columbia University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780231037532: Columbia University Press"
+    },
+    {
+      "bookId": "book-brokering-empire-trans-imperial-subjects-between-venice-and-istanbul-e-natalie-rothman",
+      "slug": "brokering-empire-trans-imperial-subjects-between-venice-and-istanbul-e-natalie-rothman",
+      "title": "Brokering Empire: Trans-Imperial Subjects Between Venice and Istanbul",
+      "author": "E. Natalie Rothman",
+      "year": 2012,
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL26812707M/Brokering_Empire_Trans-Imperial_Subjects_between_Venice_and_Istanbul_(Lera_Research_Volume)",
+      "selectedIsbn": "9780801463129",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL26812707M/Brokering_Empire_Trans-Imperial_Subjects_between_Venice_and_Istanbul_(Lera_Research_Volume)",
+      "evidenceIsbn": "9780801463129",
+      "rawPublishers": [
+        "Cornell University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780801463129: Cornell University Press"
+    },
+    {
+      "bookId": "book-burnham-of-chicago-architect-and-planner-thomas-hines",
+      "slug": "burnham-of-chicago-architect-and-planner-thomas-hines",
+      "title": "Burnham of Chicago: Architect and Planner",
+      "author": "Thomas Hines",
+      "year": 1974,
+      "status": "applied",
+      "selectedImprint": "Oxford University Press",
+      "selectedPublisher": "Oxford University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL5070611M/Burnham_of_Chicago_architect_and_planner",
+      "selectedIsbn": "9780195018363",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL5070611M/Burnham_of_Chicago_architect_and_planner",
+      "evidenceIsbn": "9780195018363",
+      "rawPublishers": [
+        "Oxford University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780195018363: Oxford University Press"
+    },
+    {
+      "bookId": "book-cities-in-the-wilderness-the-first-century-of-urban-life-in-america-1625-1742-carl-bridenbaugh",
+      "slug": "cities-in-the-wilderness-the-first-century-of-urban-life-in-america-1625-1742-carl-bridenbaugh",
+      "title": "Cities in the Wilderness: The First Century of Urban Life in America, 1625–1742",
+      "author": "Carl Bridenbaugh",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Cities_in_the_Wilderness.html?hl=&id=pgBLnwEACAAJ",
+      "evidenceIsbn": "9781406758931",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Bridenbaugh Press",
+        "Read Books"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-city-of-courts-socializing-justice-in-progressive-era-chicago-michael-willrich",
+      "slug": "city-of-courts-socializing-justice-in-progressive-era-chicago-michael-willrich",
+      "title": "City of Courts: Socializing Justice in Progressive Era Chicago",
+      "author": "Michael Willrich",
+      "year": 2003,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL3328385M/City_of_courts",
+      "selectedIsbn": "9780521794039",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL3328385M/City_of_courts",
+      "evidenceIsbn": "9780521794039",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780521794039: Cambridge University Press"
+    },
+    {
+      "bookId": "book-civic-ritual-in-renaissance-venice-edward-muir-jr",
+      "slug": "civic-ritual-in-renaissance-venice-edward-muir-jr",
+      "title": "Civic Ritual in Renaissance Venice",
+      "author": "Edward Muir, Jr.",
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL34136569M/Civic_Ritual_in_Renaissance_Venice",
+      "selectedIsbn": "9780691201351",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL34136569M/Civic_Ritual_in_Renaissance_Venice",
+      "evidenceIsbn": "9780691201351",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780691201351: Princeton University Press"
+    },
+    {
+      "bookId": "book-class-formation-and-urban-industrial-society-bradford-1750-1850-theodore-koditschek",
+      "slug": "class-formation-and-urban-industrial-society-bradford-1750-1850-theodore-koditschek",
+      "title": "Class Formation and Urban-Industrial Society: Bradford, 1750-1850",
+      "author": "Theodore Koditschek",
+      "year": 1990,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Class_Formation_and_Urban_Industrial_Soc.html?hl=&id=o74Qn5KxqpcC",
+      "selectedIsbn": "9780521327718",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Class_Formation_and_Urban_Industrial_Soc.html?hl=&id=o74Qn5KxqpcC",
+      "evidenceIsbn": "9780521327718",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780521327718: Cambridge University Press"
+    },
+    {
+      "bookId": "book-communities-of-violence-persecution-of-minorities-in-the-middle-ages-david-nirenberg",
+      "slug": "communities-of-violence-persecution-of-minorities-in-the-middle-ages-david-nirenberg",
+      "title": "Communities of Violence: Persecution of Minorities in the Middle Ages",
+      "author": "David Nirenberg",
+      "year": 1996,
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL797611M/Communities_of_violence",
+      "selectedIsbn": "9780691033754",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL797611M/Communities_of_violence",
+      "evidenceIsbn": "9780691033754",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780691033754: Princeton University Press"
+    },
+    {
+      "bookId": "book-console-and-classify-the-french-psychiatric-profession-in-the-19th-century-jan-goldstein",
+      "slug": "console-and-classify-the-french-psychiatric-profession-in-the-19th-century-jan-goldstein",
+      "title": "Console and Classify: The French Psychiatric Profession in the 19th Century",
+      "author": "Jan Goldstein",
+      "year": 1987,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL2732653M/Console_and_classify",
+      "selectedIsbn": "9780521322799",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2732653M/Console_and_classify",
+      "evidenceIsbn": "9780521322799",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780521322799: Cambridge University Press"
+    },
+    {
+      "bookId": "book-benjamin-h-hill-secession-and-reconstruction-haywood-pearce-jr",
+      "slug": "benjamin-h-hill-secession-and-reconstruction-haywood-pearce-jr",
+      "title": "Benjamin H. Hill: Secession and Reconstruction",
+      "author": "Haywood Pearce, Jr.",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Benjamin_H_Hill_Secession_and_Reconstruc.html?hl=&id=S0yzzgEACAAJ",
+      "evidenceIsbn": "9781014369550",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Hassell Street Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-count-belisarius-robert-graves",
+      "slug": "count-belisarius-robert-graves",
+      "title": "Count Belisarius",
+      "author": "Robert Graves",
+      "year": 1938,
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9785553667337&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-death-and-redemption-the-gulag-and-the-shaping-of-soviet-society-steven-barnes",
+      "slug": "death-and-redemption-the-gulag-and-the-shaping-of-soviet-society-steven-barnes",
+      "title": "Death and Redemption: The Gulag and the Shaping of Soviet Society",
+      "author": "Steven Barnes",
+      "year": 2011,
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL25042585M/Death_and_redemption",
+      "selectedIsbn": "9780691151083",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL25042585M/Death_and_redemption",
+      "evidenceIsbn": "9780691151083",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780691151083: Princeton University Press"
+    },
+    {
+      "bookId": "book-divine-institutions-religions-and-community-in-the-middle-roman-republic-dan-el-padilla-peralta",
+      "slug": "divine-institutions-religions-and-community-in-the-middle-roman-republic-dan-el-padilla-peralta",
+      "title": "Divine Institutions: Religions and Community in the Middle Roman Republic",
+      "author": "Dan-el Padilla Peralta",
+      "year": 2020,
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Divine_Institutions.html?hl=&id=w3mgEAAAQBAJ",
+      "selectedIsbn": "9780691247632",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Divine_Institutions.html?hl=&id=w3mgEAAAQBAJ",
+      "evidenceIsbn": "9780691247632",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780691247632: Princeton University Press"
+    },
+    {
+      "bookId": "book-diderot-the-testing-years-arthur-wilson",
+      "slug": "diderot-the-testing-years-arthur-wilson",
+      "title": "Diderot: The Testing Years",
+      "author": "Arthur Wilson",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Diderot_the_Testing_Years_1713_1759.html?hl=&id=HrewwgEACAAJ",
+      "evidenceIsbn": "9780353225855",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Franklin Classics Trade Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-dreamland-of-humanists-warburg-cassirer-panofsky-and-the-hamburg-school-emily-j-levine",
+      "slug": "dreamland-of-humanists-warburg-cassirer-panofsky-and-the-hamburg-school-emily-j-levine",
+      "title": "Dreamland of Humanists: Warburg, Cassirer, Panofsky, and the Hamburg School",
+      "author": "Emily J. Levine",
+      "year": 2013,
+      "status": "applied",
+      "selectedImprint": "University of Chicago Press",
+      "selectedPublisher": "University of Chicago Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL34604447M/Dreamland_of_Humanists",
+      "selectedIsbn": "9780226061719",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL34604447M/Dreamland_of_Humanists",
+      "evidenceIsbn": "9780226061719",
+      "rawPublishers": [
+        "University of Chicago Press"
+      ],
+      "notes": "Open Library exact ISBN 9780226061719: University of Chicago Press"
+    },
+    {
+      "bookId": "book-empire-of-nations-ethnographic-knowledge-and-the-making-of-the-soviet-union-francine-hirsch",
+      "slug": "empire-of-nations-ethnographic-knowledge-and-the-making-of-the-soviet-union-francine-hirsch",
+      "title": "Empire of Nations: Ethnographic Knowledge and the Making of the Soviet Union",
+      "author": "Francine Hirsch",
+      "year": 2005,
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Empire_of_Nations.html?hl=&id=2oeRI84e13QC",
+      "selectedIsbn": "9780801442735",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Empire_of_Nations.html?hl=&id=2oeRI84e13QC",
+      "evidenceIsbn": "9780801442735",
+      "rawPublishers": [
+        "Cornell University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780801442735: Cornell University Press"
+    },
+    {
+      "bookId": "book-exclusive-revolutionaries-liberal-politics-social-experience-and-national-identity-in-the-austri",
+      "slug": "exclusive-revolutionaries-liberal-politics-social-experience-and-national-identity-in-the-austri",
+      "title": "Exclusive Revolutionaries: Liberal Politics, Social Experience, and National Identity in the Austrian Empire, 1848-1914",
+      "author": "Pieter Judson",
+      "year": 1996,
+      "status": "applied",
+      "selectedImprint": "University of Michigan Press",
+      "selectedPublisher": "University of Michigan Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL7633849M/Exclusive_Revolutionaries",
+      "selectedIsbn": "9780472107407",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7633849M/Exclusive_Revolutionaries",
+      "evidenceIsbn": "9780472107407",
+      "rawPublishers": [
+        "University of Michigan Press"
+      ],
+      "notes": "Open Library exact ISBN 9780472107407: University of Michigan Press"
+    },
+    {
+      "bookId": "book-farmers-and-fishermen-two-centuries-of-work-in-essex-county-massachusetts-1630-1850-daniel-vicke",
+      "slug": "farmers-and-fishermen-two-centuries-of-work-in-essex-county-massachusetts-1630-1850-daniel-vicke",
+      "title": "Farmers and Fishermen: Two Centuries of Work in Essex County, Massachusetts, 1630-1850",
+      "author": "Daniel Vickers",
+      "evidenceSourceUrl": "https://play.google.com/store/books/details?id=dPTGDwAAQBAJ",
+      "evidenceIsbn": "9780807839959",
+      "status": "unmapped",
+      "rawPublishers": [
+        "UNC Press Books",
+        "Omohundro Institute of Early American History & Culture"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-francisco-de-miranda-and-the-revolutionizing-of-spanish-america-william-robertson",
+      "slug": "francisco-de-miranda-and-the-revolutionizing-of-spanish-america-william-robertson",
+      "title": "Francisco de Miranda and the Revolutionizing of Spanish America",
+      "author": "William Robertson",
+      "year": 1909,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL32606791M/Francisco_De_Miranda_And_The_Revolutionizing_Of_Spanish_America",
+      "evidenceIsbn": "9780343335984",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Franklin Classics"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-forging-global-fordism-nazi-germany-soviet-russia-and-the-contest-over-the-industrial-order-stef",
+      "slug": "forging-global-fordism-nazi-germany-soviet-russia-and-the-contest-over-the-industrial-order-stef",
+      "title": "Forging Global Fordism: Nazi Germany, Soviet Russia, and the Contest over the Industrial Order",
+      "author": "Stefan J. Link",
+      "year": 2020,
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL29879162M/Forging_Global_Fordism",
+      "selectedIsbn": "9780691207988",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL29879162M/Forging_Global_Fordism",
+      "evidenceIsbn": "9780691207988",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780691207988: Princeton University Press"
+    },
+    {
+      "bookId": "book-ghostwritten-david-mitchell",
+      "slug": "ghostwritten-david-mitchell",
+      "title": "Ghostwritten",
+      "author": "David Mitchell",
+      "year": 1999,
+      "status": "applied",
+      "selectedImprint": "Random House",
+      "selectedPublisher": "Penguin Random House",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL40290570M/Ghostwritten",
+      "selectedIsbn": "9780965098151",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL40290570M/Ghostwritten",
+      "evidenceIsbn": "9780965098151",
+      "rawPublishers": [
+        "Random House"
+      ],
+      "notes": "Open Library exact ISBN 9780965098151: Random House"
+    },
+    {
+      "bookId": "book-germany-s-drive-to-the-west-hans-gatzke",
+      "slug": "germany-s-drive-to-the-west-hans-gatzke",
+      "title": "Germany’s Drive to the West",
+      "author": "Hans Gatzke",
+      "year": 1950,
+      "status": "applied",
+      "selectedImprint": "Johns Hopkins University Press",
+      "selectedPublisher": "Johns Hopkins University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL38247856M/Germany's_Drive_to_the_West",
+      "selectedIsbn": "9780801802126",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL38247856M/Germany's_Drive_to_the_West",
+      "evidenceIsbn": "9780801802126",
+      "rawPublishers": [
+        "Johns Hopkins University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780801802126: Johns Hopkins University Press"
+    },
+    {
+      "bookId": "book-good-wives-nasty-wenches-and-anxious-patriarchs-gender-race-and-power-in-colonial-virginia-kathl",
+      "slug": "good-wives-nasty-wenches-and-anxious-patriarchs-gender-race-and-power-in-colonial-virginia-kathl",
+      "title": "Good Wives, Nasty Wenches, and Anxious Patriarchs: Gender, Race, and Power in Colonial Virginia",
+      "author": "Kathleen Brown",
+      "year": 1996,
+      "status": "applied",
+      "selectedImprint": "University of North Carolina Press",
+      "selectedPublisher": "University of North Carolina Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL979222M/Good_wives_nasty_wenches_and_anxious_patriarchs",
+      "selectedIsbn": "9780807823071",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL979222M/Good_wives_nasty_wenches_and_anxious_patriarchs",
+      "evidenceIsbn": "9780807823071",
+      "rawPublishers": [
+        "Published for the Institute of Early American History and Culture by the University of North Carolina Press",
+        "The University of North Carolina Press",
+        "University of North Carolina Press"
+      ],
+      "notes": "Open Library exact ISBN 9780807823071: University of North Carolina Press"
+    },
+    {
+      "bookId": "book-harriet-elizabeth-jenkins",
+      "slug": "harriet-elizabeth-jenkins",
+      "title": "Harriet",
+      "author": "Elizabeth Jenkins",
+      "year": 1934,
+      "evidenceSourceUrl": "https://books.google.com/books/about/Harriet.html?hl=&id=69muLwEACAAJ",
+      "evidenceIsbn": "9781903155875",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Persephone Books",
+        "Persephone"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-his-majesty-s-opposition-1714-1830-archibald-foord",
+      "slug": "his-majesty-s-opposition-1714-1830-archibald-foord",
+      "title": "His Majesty’s Opposition, 1714-1830",
+      "author": "Archibald Foord",
+      "year": 1964,
+      "status": "applied",
+      "selectedImprint": "Oxford University Press",
+      "selectedPublisher": "Oxford University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL17422150M/His_Majesty's_Opposition_1714-1830.",
+      "selectedIsbn": "9780198213116",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL17422150M/His_Majesty's_Opposition_1714-1830.",
+      "evidenceIsbn": "9780198213116",
+      "rawPublishers": [
+        "Oxford University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780198213116: Oxford University Press"
+    },
+    {
+      "bookId": "book-hoover-dam-an-american-adventure-joseph-stevens",
+      "slug": "hoover-dam-an-american-adventure-joseph-stevens",
+      "title": "Hoover Dam: An American Adventure",
+      "author": "Joseph Stevens",
+      "year": 1988,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2407183M/Hoover_Dam",
+      "evidenceIsbn": "9780585168975",
+      "status": "unmapped",
+      "rawPublishers": [
+        "University of Oklahoma Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-imaginary-cartographies-possession-and-identity-in-late-medieval-marseille-daniel-smail",
+      "slug": "imaginary-cartographies-possession-and-identity-in-late-medieval-marseille-daniel-smail",
+      "title": "Imaginary Cartographies: Possession and Identity in Late Medieval Marseille",
+      "author": "Daniel Smail",
+      "year": 1999,
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL45153M/Imaginary_cartographies",
+      "selectedIsbn": "9780801436260",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL45153M/Imaginary_cartographies",
+      "evidenceIsbn": "9780801436260",
+      "rawPublishers": [
+        "Cornell University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780801436260: Cornell University Press"
+    },
+    {
+      "bookId": "book-indian-nationalism-and-the-early-congress-john-r-mclane",
+      "slug": "indian-nationalism-and-the-early-congress-john-r-mclane",
+      "title": "Indian Nationalism and the Early Congress",
+      "author": "John R. McLane",
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL29269788M/Indian_Nationalism_and_the_Early_Congress",
+      "selectedIsbn": "9781400870233",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL29269788M/Indian_Nationalism_and_the_Early_Congress",
+      "evidenceIsbn": "9781400870233",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Open Library exact ISBN 9781400870233: Princeton University Press"
+    },
+    {
+      "bookId": "book-inescapable-ecologies-a-history-of-environment-disease-and-knowledge-linda-nash",
+      "slug": "inescapable-ecologies-a-history-of-environment-disease-and-knowledge-linda-nash",
+      "title": "Inescapable Ecologies: A History of Environment, Disease, and Knowledge",
+      "author": "Linda Nash",
+      "year": 2007,
+      "status": "applied",
+      "selectedImprint": "University of California Press",
+      "selectedPublisher": "University of California Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL17155310M/Inescapable_ecologies",
+      "selectedIsbn": "9780520248915",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL17155310M/Inescapable_ecologies",
+      "evidenceIsbn": "9780520248915",
+      "rawPublishers": [
+        "University of California Press"
+      ],
+      "notes": "Open Library exact ISBN 9780520248915: University of California Press"
+    },
+    {
+      "bookId": "book-indians-settlers-and-slaves-in-a-frontier-exchange-economy-the-lower-mississippi-before-1783-dan",
+      "slug": "indians-settlers-and-slaves-in-a-frontier-exchange-economy-the-lower-mississippi-before-1783-dan",
+      "title": "Indians, Settlers, and Slaves in a Frontier Exchange Economy: The Lower Mississippi Before 1783",
+      "author": "Daniel Usner",
+      "year": 1992,
+      "evidenceSourceUrl": "https://books.google.com/books/about/Indians_Settlers_Slaves_in_a_Frontier_Ex.html?hl=&id=iWmRq0Mx3AoC",
+      "evidenceIsbn": "9780807820148",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Omohundro Institute and Unc Press",
+        "Published for the Institute of Early American History and Culture, Williamsburg, Virginia, by the University of North Carolina Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-land-liberties-and-lordship-in-a-late-medieval-countryside-agrarian-structures-and-change-in-the",
+      "slug": "land-liberties-and-lordship-in-a-late-medieval-countryside-agrarian-structures-and-change-in-the",
+      "title": "Land, Liberties, and Lordship in a Late Medieval Countryside. Agrarian Structures and Change in the Duchy of Wroclaw",
+      "author": "Richard Hoffmann",
+      "year": 1990,
+      "status": "applied",
+      "selectedImprint": "University of Pennsylvania Press",
+      "selectedPublisher": "University of Pennsylvania Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL11345736M/Land_Liberties_and_Lordship_in_a_Late_Medieval_Countryside",
+      "selectedIsbn": "9780812280906",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL11345736M/Land_Liberties_and_Lordship_in_a_Late_Medieval_Countryside",
+      "evidenceIsbn": "9780812280906",
+      "rawPublishers": [
+        "University of Pennsylvania Press"
+      ],
+      "notes": "Open Library exact ISBN 9780812280906: University of Pennsylvania Press"
+    },
+    {
+      "bookId": "book-jared-ingersoll-a-study-of-american-loyalism-in-relation-to-british-colonial-government-lawrence",
+      "slug": "jared-ingersoll-a-study-of-american-loyalism-in-relation-to-british-colonial-government-lawrence",
+      "title": "Jared Ingersoll: A Study of American Loyalism in Relation to British Colonial Government",
+      "author": "Lawrence Henry Gipson",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Jared_Ingersoll_A_Study_of_American_Loya.html?hl=&id=fTOFzwEACAAJ",
+      "evidenceIsbn": "9781017949025",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Legare Street Press",
+        "Creative Media Partners, LLC"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-landlords-and-farmers-in-the-hudson-mohawk-region-david-ellis",
+      "slug": "landlords-and-farmers-in-the-hudson-mohawk-region-david-ellis",
+      "title": "Landlords and Farmers in the Hudson Mohawk Region",
+      "author": "David Ellis",
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL33769000M/Landlords_and_Farmers_in_the_Hudson-Mohawk_Region_1790-1850",
+      "selectedIsbn": "9781501721274",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL33769000M/Landlords_and_Farmers_in_the_Hudson-Mohawk_Region_1790-1850",
+      "evidenceIsbn": "9781501721274",
+      "rawPublishers": [
+        "Cornell University Press"
+      ],
+      "notes": "Open Library exact ISBN 9781501721274: Cornell University Press"
+    },
+    {
+      "bookId": "book-listening-in-paris-a-cultural-history-james-johnson",
+      "slug": "listening-in-paris-a-cultural-history-james-johnson",
+      "title": "Listening in Paris: A Cultural History",
+      "author": "James Johnson",
+      "year": 1995,
+      "status": "applied",
+      "selectedImprint": "University of California Press",
+      "selectedPublisher": "University of California Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Listening_in_Paris.html?hl=&id=6LBTDwAAQBAJ",
+      "selectedIsbn": "9780520206489",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Listening_in_Paris.html?hl=&id=6LBTDwAAQBAJ",
+      "evidenceIsbn": "9780520206489",
+      "rawPublishers": [
+        "Univ of California Press"
+      ],
+      "notes": "Google Books exact ISBN 9780520206489: Univ of California Press"
+    },
+    {
+      "bookId": "book-maidens-trip-emma-smith",
+      "slug": "maidens-trip-emma-smith",
+      "title": "Maidens' Trip",
+      "author": "Emma Smith",
+      "year": 1948,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL22330124M/Maidens'_trip.",
+      "evidenceIsbn": "9780947712051",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "M&M Baldwin"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-mahan-on-sea-power-william-livezey",
+      "slug": "mahan-on-sea-power-william-livezey",
+      "title": "Mahan on Sea Power",
+      "author": "William Livezey",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7939440M/Mahan_on_Sea_Power",
+      "evidenceIsbn": "9780806119182",
+      "status": "unmapped",
+      "rawPublishers": [
+        "University of Oklahoma Press",
+        "Distributed by Eurospan"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-business-enterprise-in-the-american-revolutionary-era-robert-east",
+      "slug": "business-enterprise-in-the-american-revolutionary-era-robert-east",
+      "title": "Business Enterprise in the American Revolutionary Era",
+      "author": "Robert East",
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9780844611631&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-munich-and-theatrical-modernism-politics-playwriting-and-performances-1890-1914-peter-jelavich",
+      "slug": "munich-and-theatrical-modernism-politics-playwriting-and-performances-1890-1914-peter-jelavich",
+      "title": "Munich and Theatrical Modernism: Politics, Playwriting, and Performances, 1890-1914",
+      "author": "Peter Jelavich",
+      "year": 1985,
+      "status": "applied",
+      "selectedImprint": "Harvard University Press",
+      "selectedPublisher": "Harvard University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL2865813M/Munich_and_theatrical_modernism",
+      "selectedIsbn": "9780674588356",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2865813M/Munich_and_theatrical_modernism",
+      "evidenceIsbn": "9780674588356",
+      "rawPublishers": [
+        "Harvard University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780674588356: Harvard University Press"
+    },
+    {
+      "bookId": "book-merchants-and-rulers-in-gujarat-the-response-of-the-portuguese-in-the-sixteenth-century-michael-",
+      "slug": "merchants-and-rulers-in-gujarat-the-response-of-the-portuguese-in-the-sixteenth-century-michael-",
+      "title": "Merchants and Rulers in Gujarat: The Response of the Portuguese in the Sixteenth Century",
+      "author": "Michael Pearson",
+      "year": 1976,
+      "status": "applied",
+      "selectedImprint": "University of California Press",
+      "selectedPublisher": "University of California Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Merchants_and_Rulers_in_Gujarat.html?hl=&id=yVPn43u846AC",
+      "selectedIsbn": "9780520028098",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Merchants_and_Rulers_in_Gujarat.html?hl=&id=yVPn43u846AC",
+      "evidenceIsbn": "9780520028098",
+      "rawPublishers": [
+        "Univ of California Press"
+      ],
+      "notes": "Google Books exact ISBN 9780520028098: Univ of California Press"
+    },
+    {
+      "bookId": "book-pioneers-for-profit-foreign-entrepreneurship-and-russian-industrialization-1885-1913-john-mckay",
+      "slug": "pioneers-for-profit-foreign-entrepreneurship-and-russian-industrialization-1885-1913-john-mckay",
+      "title": "Pioneers for Profit: Foreign Entrepreneurship and Russian Industrialization, 1885-1913",
+      "author": "John McKay",
+      "year": 1970,
+      "status": "applied",
+      "selectedImprint": "University of Chicago Press",
+      "selectedPublisher": "University of Chicago Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL17954109M/Pioneers_for_profit",
+      "selectedIsbn": "9780226559902",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL17954109M/Pioneers_for_profit",
+      "evidenceIsbn": "9780226559902",
+      "rawPublishers": [
+        "University of Chicago Press"
+      ],
+      "notes": "Open Library exact ISBN 9780226559902: University of Chicago Press"
+    },
+    {
+      "bookId": "book-politics-and-power-in-a-slave-society-alabama-1800-1861-j-mills-thornton-iii",
+      "slug": "politics-and-power-in-a-slave-society-alabama-1800-1861-j-mills-thornton-iii",
+      "title": "Politics and Power in a Slave Society: Alabama, 1800-1861",
+      "author": "J. Mills Thornton, III",
+      "status": "applied",
+      "selectedImprint": "LSU Press",
+      "selectedPublisher": "Louisiana State University Press",
+      "selectedSourceUrl": "https://play.google.com/store/books/details?id=fniOAwAAQBAJ",
+      "selectedIsbn": "9780807159163",
+      "evidenceSourceUrl": "https://play.google.com/store/books/details?id=fniOAwAAQBAJ",
+      "evidenceIsbn": "9780807159163",
+      "rawPublishers": [
+        "LSU Press"
+      ],
+      "notes": "Google Books exact ISBN 9780807159163: LSU Press"
+    },
+    {
+      "bookId": "book-nehru-a-political-biography-michael-brecher",
+      "slug": "nehru-a-political-biography-michael-brecher",
+      "title": "Nehru: A Political Biography",
+      "author": "Michael Brecher",
+      "year": 1957,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7944932M/Nehru_a_Political_Biography",
+      "evidenceIsbn": "9780807059838",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Beacon Press"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-rival-ambassadors-at-the-court-of-queen-mary-e-harris-harbison",
+      "slug": "rival-ambassadors-at-the-court-of-queen-mary-e-harris-harbison",
+      "title": "Rival Ambassadors at the Court of Queen Mary",
+      "author": "E. Harris Harbison",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL9461934M/Rival_Ambassadors_at_the_Court_of_Queen_Mary",
+      "evidenceIsbn": "9780829008210",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Irvington Publishers"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-robert-dale-owen-richard-leopold",
+      "slug": "robert-dale-owen-richard-leopold",
+      "title": "Robert Dale Owen",
+      "author": "Richard Leopold",
+      "year": 1938,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL33971636M/Robert_Dale_Owen",
+      "evidenceIsbn": "9780374949402",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Hippocrene Books, Incorporated"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-popular-politics-and-the-english-reformation-ethan-shagan",
+      "slug": "popular-politics-and-the-english-reformation-ethan-shagan",
+      "title": "Popular Politics and the English Reformation",
+      "author": "Ethan Shagan",
+      "year": 2003,
+      "status": "not_found",
+      "rawPublishers": [],
+      "notes": "No usable exact-ISBN edition record was found."
+    },
+    {
+      "bookId": "book-reclaiming-the-sacred-religious-and-popular-politics-in-revolutionary-france-suzanne-desan",
+      "slug": "reclaiming-the-sacred-religious-and-popular-politics-in-revolutionary-france-suzanne-desan",
+      "title": "Reclaiming the Sacred: Religious and Popular Politics in Revolutionary France",
+      "author": "Suzanne Desan",
+      "year": 1990,
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL1890263M/Reclaiming_the_sacred",
+      "selectedIsbn": "9780801424045",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL1890263M/Reclaiming_the_sacred",
+      "evidenceIsbn": "9780801424045",
+      "rawPublishers": [
+        "Cornell University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780801424045: Cornell University Press"
+    },
+    {
+      "bookId": "book-slavery-and-freedom-on-the-middle-ground-maryland-during-the-19th-century-barbara-fields",
+      "slug": "slavery-and-freedom-on-the-middle-ground-maryland-during-the-19th-century-barbara-fields",
+      "title": "Slavery and Freedom on the Middle Ground: Maryland during the 19th Century",
+      "author": "Barbara Fields",
+      "year": 1985,
+      "status": "applied",
+      "selectedImprint": "Yale University Press",
+      "selectedPublisher": "Yale University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL2858291M/Slavery_and_freedom_on_the_middle_ground",
+      "selectedIsbn": "9780300023404",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2858291M/Slavery_and_freedom_on_the_middle_ground",
+      "evidenceIsbn": "9780300023404",
+      "rawPublishers": [
+        "Yale University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780300023404: Yale University Press"
+    },
+    {
+      "bookId": "book-soviet-women-in-combat-a-history-of-violence-on-the-eastern-front-anna-krylova",
+      "slug": "soviet-women-in-combat-a-history-of-violence-on-the-eastern-front-anna-krylova",
+      "title": "Soviet Women in Combat: A History of Violence on the Eastern Front",
+      "author": "Anna Krylova",
+      "year": 2011,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Soviet_Women_in_Combat.html?hl=&id=Bc5eygAACAAJ",
+      "selectedIsbn": "9781107699403",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Soviet_Women_in_Combat.html?hl=&id=Bc5eygAACAAJ",
+      "evidenceIsbn": "9781107699403",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Google Books exact ISBN 9781107699403: Cambridge University Press"
+    },
+    {
+      "bookId": "book-steamboats-on-the-western-rivers-an-economic-and-technological-history-louis-hunter-and-beatrice",
+      "slug": "steamboats-on-the-western-rivers-an-economic-and-technological-history-louis-hunter-and-beatrice",
+      "title": "Steamboats on the Western Rivers: An Economic and Technological History",
+      "author": "Louis Hunter, Beatrice Hunter",
+      "year": 1949,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL1421315M/Steamboats_on_the_western_rivers",
+      "evidenceIsbn": "9780486278636",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Dover Publications"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-south-carolina-during-reconstruction-francis-simkins-and-robert-woody",
+      "slug": "south-carolina-during-reconstruction-francis-simkins-and-robert-woody",
+      "title": "South Carolina During Reconstruction",
+      "author": "Francis Simkins, Robert Woody",
+      "year": 1932,
+      "status": "not_found",
+      "rawPublishers": [],
+      "notes": "No usable exact-ISBN edition record was found."
+    },
+    {
+      "bookId": "book-strangers-in-the-land-patterns-of-american-nativism-john-higham",
+      "slug": "strangers-in-the-land-patterns-of-american-nativism-john-higham",
+      "title": "Strangers in the Land: Patterns of American Nativism",
+      "author": "John Higham",
+      "status": "applied",
+      "selectedImprint": "Rutgers University Press",
+      "selectedPublisher": "Rutgers University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL39225734M/Strangers_in_the_Land",
+      "selectedIsbn": "9780813513119",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL39225734M/Strangers_in_the_Land",
+      "evidenceIsbn": "9780813513119",
+      "rawPublishers": [
+        "Rutgers University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780813513119: Rutgers University Press"
+    },
+    {
+      "bookId": "book-technology-and-society-under-lenin-and-stalin-kendall-bailes",
+      "slug": "technology-and-society-under-lenin-and-stalin-kendall-bailes",
+      "title": "Technology and Society under Lenin and Stalin",
+      "author": "Kendall Bailes",
+      "year": 1978,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL29269949M/Technology_and_Society_under_Lenin_and_Stalin",
+      "evidenceIsbn": "9780691605753",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-aftermath-of-revolt-india-1857-1970-thomas-r-metcalf",
+      "slug": "the-aftermath-of-revolt-india-1857-1970-thomas-r-metcalf",
+      "title": "The Aftermath of Revolt: India, 1857–1970",
+      "author": "Thomas R. Metcalf",
+      "year": 1964,
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL36721825M/Aftermath_of_Revolt",
+      "selectedIsbn": "9780691030005",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL36721825M/Aftermath_of_Revolt",
+      "evidenceIsbn": "9780691030005",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780691030005: Princeton University Press"
+    },
+    {
+      "bookId": "book-the-albatross-susan-hill",
+      "slug": "the-albatross-susan-hill",
+      "title": "The Albatross",
+      "author": "Susan Hill",
+      "year": 1974,
+      "status": "applied",
+      "selectedImprint": "Penguin Books",
+      "selectedPublisher": "Penguin Random House",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL7346254M/The_Albatross",
+      "selectedIsbn": "9780140036497",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7346254M/The_Albatross",
+      "evidenceIsbn": "9780140036497",
+      "rawPublishers": [
+        "Penguin Books Ltd"
+      ],
+      "notes": "Open Library exact ISBN 9780140036497: Penguin Books Ltd"
+    },
+    {
+      "bookId": "book-the-affirmative-action-empire-nations-and-nationalism-in-the-soviet-union-1923-39-terry-martin",
+      "slug": "the-affirmative-action-empire-nations-and-nationalism-in-the-soviet-union-1923-39-terry-martin",
+      "title": "The Affirmative Action Empire: Nations and Nationalism in the Soviet Union, 1923-39",
+      "author": "Terry Martin",
+      "year": 2001,
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9781501713316&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-the-cambridge-economic-history-of-india-volume-1-c-1200-c-1750-tapan-raychaudhuri-and-irfan-habi",
+      "slug": "the-cambridge-economic-history-of-india-volume-1-c-1200-c-1750-tapan-raychaudhuri-and-irfan-habi",
+      "title": "The Cambridge Economic History of India, Volume 1: c. 1200–c. 1750",
+      "author": "Tapan Raychaudhuri, Irfan Habib",
+      "year": 1982,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL4115598M/The_Cambridge_economic_history_of_India",
+      "selectedIsbn": "9780521226929",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL4115598M/The_Cambridge_economic_history_of_India",
+      "evidenceIsbn": "9780521226929",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780521226929: Cambridge University Press"
+    },
+    {
+      "bookId": "book-the-capital-order-how-economists-invented-austerity-and-paved-the-way-to-fascism-clara-e-mattei",
+      "slug": "the-capital-order-how-economists-invented-austerity-and-paved-the-way-to-fascism-clara-e-mattei",
+      "title": "The Capital Order: How Economists Invented Austerity and Paved the Way to Fascism",
+      "author": "Clara E. Mattei",
+      "year": 2022,
+      "status": "applied",
+      "selectedImprint": "University of Chicago Press",
+      "selectedPublisher": "University of Chicago Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL37985761M/The_Capital_Order",
+      "selectedIsbn": "9780226818399",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL37985761M/The_Capital_Order",
+      "evidenceIsbn": "9780226818399",
+      "rawPublishers": [
+        "University of Chicago Press"
+      ],
+      "notes": "Open Library exact ISBN 9780226818399: University of Chicago Press"
+    },
+    {
+      "bookId": "book-the-county-courts-of-medieval-england-1150-1350-robert-palmer",
+      "slug": "the-county-courts-of-medieval-england-1150-1350-robert-palmer",
+      "title": "The County Courts of Medieval England, 1150-1350",
+      "author": "Robert Palmer",
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "https://play.google.com/store/books/details?id=U2aHDwAAQBAJ",
+      "selectedIsbn": "9780691198149",
+      "evidenceSourceUrl": "https://play.google.com/store/books/details?id=U2aHDwAAQBAJ",
+      "evidenceIsbn": "9780691198149",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780691198149: Princeton University Press"
+    },
+    {
+      "bookId": "book-the-crisis-of-the-old-order-in-russia-gentry-and-government-roberta-manning",
+      "slug": "the-crisis-of-the-old-order-in-russia-gentry-and-government-roberta-manning",
+      "title": "The Crisis of the Old Order in Russia: Gentry and Government",
+      "author": "Roberta Manning",
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/The_Crisis_of_the_Old_Order_in_Russia.html?hl=&id=pVmYDwAAQBAJ",
+      "selectedIsbn": "9780691657066",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Crisis_of_the_Old_Order_in_Russia.html?hl=&id=pVmYDwAAQBAJ",
+      "evidenceIsbn": "9780691657066",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780691657066: Princeton University Press"
+    },
+    {
+      "bookId": "book-the-dialectical-imagination-a-history-of-the-frankfurt-school-and-the-institute-for-social-resea",
+      "slug": "the-dialectical-imagination-a-history-of-the-frankfurt-school-and-the-institute-for-social-resea",
+      "title": "The Dialectical Imagination: A History of the Frankfurt School and the Institute for Social Research, 1923-50",
+      "author": "Martin Jay",
+      "year": 1973,
+      "status": "applied",
+      "selectedImprint": "Little, Brown",
+      "selectedPublisher": "Hachette Book Group",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL21161903M/The_dialectical_imagination",
+      "selectedIsbn": "9780316460491",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL21161903M/The_dialectical_imagination",
+      "evidenceIsbn": "9780316460491",
+      "rawPublishers": [
+        "Little, Brown"
+      ],
+      "notes": "Open Library exact ISBN 9780316460491: Little, Brown"
+    },
+    {
+      "bookId": "book-the-education-of-laura-bridgman-first-deaf-and-blind-person-to-learn-language-ernest-freeberg",
+      "slug": "the-education-of-laura-bridgman-first-deaf-and-blind-person-to-learn-language-ernest-freeberg",
+      "title": "The Education of Laura Bridgman: First Deaf and Blind Person to Learn Language",
+      "author": "Ernest Freeberg",
+      "year": 2001,
+      "status": "applied",
+      "selectedImprint": "Harvard University Press",
+      "selectedPublisher": "Harvard University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL24746101M/The_education_of_Laura_Bridgman",
+      "selectedIsbn": "9780674005891",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL24746101M/The_education_of_Laura_Bridgman",
+      "evidenceIsbn": "9780674005891",
+      "rawPublishers": [
+        "Harvard University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780674005891: Harvard University Press"
+    },
+    {
+      "bookId": "book-the-glassworkers-of-carmaux-french-craftsmen-and-political-action-in-a-19th-century-city-joan-sc",
+      "slug": "the-glassworkers-of-carmaux-french-craftsmen-and-political-action-in-a-19th-century-city-joan-sc",
+      "title": "The Glassworkers of Carmaux: French Craftsmen and Political Action in a 19th-Century City",
+      "author": "Joan Scott",
+      "year": 1974,
+      "status": "applied",
+      "selectedImprint": "Harvard University Press",
+      "selectedPublisher": "Harvard University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL5435337M/The_glassworkers_of_Carmaux",
+      "selectedIsbn": "9780674354401",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL5435337M/The_glassworkers_of_Carmaux",
+      "evidenceIsbn": "9780674354401",
+      "rawPublishers": [
+        "Harvard University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780674354401: Harvard University Press"
+    },
+    {
+      "bookId": "book-the-danegeld-in-france-einar-joranson",
+      "slug": "the-danegeld-in-france-einar-joranson",
+      "title": "The Danegeld in France",
+      "author": "Einar Joranson",
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9781025469010&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-the-eighteenth-century-commonwealthman-caroline-robbins",
+      "slug": "the-eighteenth-century-commonwealthman-caroline-robbins",
+      "title": "The Eighteenth Century Commonwealthman",
+      "author": "Caroline Robbins",
+      "year": 1959,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7692424M/The_Eighteenth_Century_Commonwealth_Man",
+      "evidenceIsbn": "9780674242005",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Harvard University Press"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-humiliation-of-sinners-public-penance-in-13th-century-france-mary-mansfield",
+      "slug": "the-humiliation-of-sinners-public-penance-in-13th-century-france-mary-mansfield",
+      "title": "The Humiliation of Sinners: Public Penance in 13th-Century France",
+      "author": "Mary Mansfield",
+      "year": 1995,
+      "status": "applied",
+      "selectedImprint": "Cornell University Press",
+      "selectedPublisher": "Cornell University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL1102851M/The_humiliation_of_sinners",
+      "selectedIsbn": "9780801429392",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL1102851M/The_humiliation_of_sinners",
+      "evidenceIsbn": "9780801429392",
+      "rawPublishers": [
+        "Cornell University Press",
+        "Cornell Univ Pr"
+      ],
+      "notes": "Open Library exact ISBN 9780801429392: Cornell Univ Pr"
+    },
+    {
+      "bookId": "book-the-hapsburg-monarchy-1867-1914-arthur-may",
+      "slug": "the-hapsburg-monarchy-1867-1914-arthur-may",
+      "title": "The Hapsburg Monarchy, 1867-1914",
+      "author": "Arthur May",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL52244214M/Hapsburg_Monarchy_1867-1914",
+      "evidenceIsbn": "9780835791625",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Books on Demand"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-just-war-in-the-middle-ages-frederick-russell",
+      "slug": "the-just-war-in-the-middle-ages-frederick-russell",
+      "title": "The Just War in the Middle Ages",
+      "author": "Frederick Russell",
+      "year": 1975,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL5061167M/The_just_war_in_the_middle_ages",
+      "selectedIsbn": "9780521206907",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL5061167M/The_just_war_in_the_middle_ages",
+      "evidenceIsbn": "9780521206907",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780521206907: Cambridge University Press"
+    },
+    {
+      "bookId": "book-the-interdict-its-history-and-its-operation-with-especial-attention-to-the-time-of-pope-innocent",
+      "slug": "the-interdict-its-history-and-its-operation-with-especial-attention-to-the-time-of-pope-innocent",
+      "title": "The Interdict: Its History and Its Operation with Especial Attention to the Time of Pope Innocent III",
+      "author": "Edward Krehbiel",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Interdict_Its_History_and_Its_Operat.html?hl=&id=hznmtAEACAAJ",
+      "evidenceIsbn": "9781340473280",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Sagwan Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-leveller-movement-theodore-pease",
+      "slug": "the-leveller-movement-theodore-pease",
+      "title": "The Leveller Movement",
+      "author": "Theodore Pease",
+      "year": 1916,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL32960275M/The_Leveller_Movement",
+      "evidenceIsbn": "9780342016136",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Franklin Classics"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-the-last-of-the-fathers-james-madison-and-the-republican-legacy-drew-mccoy",
+      "slug": "the-last-of-the-fathers-james-madison-and-the-republican-legacy-drew-mccoy",
+      "title": "The Last of the Fathers: James Madison and the Republican Legacy",
+      "author": "Drew McCoy",
+      "year": 1989,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL2043529M/The_last_of_the_fathers",
+      "selectedIsbn": "9780521364072",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL2043529M/The_last_of_the_fathers",
+      "evidenceIsbn": "9780521364072",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780521364072: Cambridge University Press"
+    },
+    {
+      "bookId": "book-the-land-and-the-people-of-19th-century-cork-james-donnelly-jr",
+      "slug": "the-land-and-the-people-of-19th-century-cork-james-donnelly-jr",
+      "title": "The Land and the People of 19th-Century Cork",
+      "author": "James Donnelly, Jr.",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Land_and_the_People_of_Nineteenth_Ce.html?hl=&id=UkgrDwAAQBAJ",
+      "evidenceIsbn": "9781351728225",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Taylor & Francis",
+        "Taylor & Francis Group"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-life-of-mahatma-gandhi-louis-fischer",
+      "slug": "the-life-of-mahatma-gandhi-louis-fischer",
+      "title": "The Life of Mahatma Gandhi",
+      "author": "Louis Fischer",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Life_of_Mahatma_Gandhi.html?hl=&id=U7yiLOTzgvwC",
+      "evidenceIsbn": "9780006388876",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "HarperCollins UK",
+        "HarperCollins Publishers Ltd"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-medici-state-and-the-ghetto-of-florence-the-construction-of-an-early-modern-jewish-community",
+      "slug": "the-medici-state-and-the-ghetto-of-florence-the-construction-of-an-early-modern-jewish-community",
+      "title": "The Medici State and the Ghetto of Florence: The Construction of an Early Modern Jewish Community",
+      "author": "Stefanie Siegmund",
+      "year": 2006,
+      "status": "applied",
+      "selectedImprint": "Stanford University Press",
+      "selectedPublisher": "Stanford University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/The_Medici_State_and_the_Ghetto_of_Flore.html?hl=&id=AAAGuJ_Hc8MC",
+      "selectedIsbn": "9780804750783",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Medici_State_and_the_Ghetto_of_Flore.html?hl=&id=AAAGuJ_Hc8MC",
+      "evidenceIsbn": "9780804750783",
+      "rawPublishers": [
+        "Stanford University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780804750783: Stanford University Press"
+    },
+    {
+      "bookId": "book-the-making-of-the-slavs-history-and-archaeology-of-the-lower-danube-region-c-500-700-florin-curt",
+      "slug": "the-making-of-the-slavs-history-and-archaeology-of-the-lower-danube-region-c-500-700-florin-curt",
+      "title": "The Making of the Slavs: History and Archaeology of the Lower Danube Region, c. 500-700",
+      "author": "Florin Curta",
+      "year": 2001,
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9781139428880&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-the-millstone-margaret-drabble",
+      "slug": "the-millstone-margaret-drabble",
+      "title": "The Millstone",
+      "author": "Margaret Drabble",
+      "status": "applied",
+      "selectedImprint": "Penguin Books",
+      "selectedPublisher": "Penguin Random House",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL28609556M/Millstone",
+      "selectedIsbn": "9780241979174",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL28609556M/Millstone",
+      "evidenceIsbn": "9780241979174",
+      "rawPublishers": [
+        "Penguin Books, Limited"
+      ],
+      "notes": "Open Library exact ISBN 9780241979174: Penguin Books, Limited"
+    },
+    {
+      "bookId": "book-the-mercenary-mediterranean-sovereignty-religion-and-violence-in-the-medieval-crown-of-aragon-hu",
+      "slug": "the-mercenary-mediterranean-sovereignty-religion-and-violence-in-the-medieval-crown-of-aragon-hu",
+      "title": "The Mercenary Mediterranean: Sovereignty, Religion, and Violence in the Medieval Crown of Aragon",
+      "author": "Hussein Fancy",
+      "year": 2016,
+      "status": "applied",
+      "selectedImprint": "University of Chicago Press",
+      "selectedPublisher": "University of Chicago Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL28586873M/Mercenary_Mediterranean",
+      "selectedIsbn": "9780226329642",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL28586873M/Mercenary_Mediterranean",
+      "evidenceIsbn": "9780226329642",
+      "rawPublishers": [
+        "University of Chicago Press"
+      ],
+      "notes": "Open Library exact ISBN 9780226329642: University of Chicago Press"
+    },
+    {
+      "bookId": "book-the-mystic-masseur-v-s-naipaul",
+      "slug": "the-mystic-masseur-v-s-naipaul",
+      "title": "The Mystic Masseur",
+      "author": "V. S. Naipaul",
+      "year": 1957,
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Mystic_Masseur.html?hl=&id=sKSOEAAAQBAJ",
+      "evidenceIsbn": "9780676975086",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "National Geographic Books",
+        "Vintage Books"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-nootka-sound-controversy-william-r-manning",
+      "slug": "the-nootka-sound-controversy-william-r-manning",
+      "title": "The Nootka Sound Controversy",
+      "author": "William R. Manning",
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A8596547047063&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-the-norman-conquest-of-the-north-the-region-and-its-transformation-1000-1135-william-kapelle",
+      "slug": "the-norman-conquest-of-the-north-the-region-and-its-transformation-1000-1135-william-kapelle",
+      "title": "The Norman Conquest of the North: The Region and Its Transformation, 1000-1135",
+      "author": "William Kapelle",
+      "year": 1979,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL29570525M/Norman_Conquest_of_the_North",
+      "evidenceIsbn": "9780807863381",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "University of North Carolina Press"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-negro-in-pennsylvania-slavery-servitude-freedom-1639-1861-edward-raymond-turner",
+      "slug": "the-negro-in-pennsylvania-slavery-servitude-freedom-1639-1861-edward-raymond-turner",
+      "title": "The Negro in Pennsylvania; Slavery—Servitude—Freedom, 1639–1861",
+      "author": "Edward Raymond Turner",
+      "evidenceSourceUrl": "https://play.google.com/store/books/details?id=qgYLEgAAQBAJ",
+      "evidenceIsbn": "9781779797698",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Paeroa House"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-old-country-store-gerald-carson",
+      "slug": "the-old-country-store-gerald-carson",
+      "title": "The Old Country Store",
+      "author": "Gerald Carson",
+      "year": 1954,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL17880165M/The_old_country_store",
+      "evidenceIsbn": "9780525471691",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "E.P. Dutton"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-plains-across-the-overland-emigrants-and-the-transmississippi-west-1840-60-john-unruh-jr",
+      "slug": "the-plains-across-the-overland-emigrants-and-the-transmississippi-west-1840-60-john-unruh-jr",
+      "title": "The Plains Across: The Overland Emigrants and the TransMississippi West, 1840-60",
+      "author": "John Unruh, Jr.",
+      "year": 1975,
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Plains_Across.html?hl=&id=hM2_IXMY3jQC",
+      "evidenceIsbn": "9780252063602",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "University of Illinois Press"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-political-activities-of-the-baptists-and-fifth-monarchy-men-in-england-during-the-interregnu",
+      "slug": "the-political-activities-of-the-baptists-and-fifth-monarchy-men-in-england-during-the-interregnu",
+      "title": "The Political Activities of the Baptists and Fifth-Monarchy Men in England during the Interregnum",
+      "author": "Louise Brown",
+      "year": 1911,
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Political_Activities_of_the_Baptists.html?hl=&id=IpY-0QEACAAJ",
+      "evidenceIsbn": "9781597400206",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "ACLS History E-Book Project"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-the-radiance-of-france-nuclear-power-and-national-identity-after-world-war-ii-gabrielle-hecht",
+      "slug": "the-radiance-of-france-nuclear-power-and-national-identity-after-world-war-ii-gabrielle-hecht",
+      "title": "The Radiance of France: Nuclear Power and National Identity after World War II",
+      "author": "Gabrielle Hecht",
+      "year": 1998,
+      "status": "applied",
+      "selectedImprint": "MIT Press",
+      "selectedPublisher": "MIT Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL353896M/The_radiance_of_France",
+      "selectedIsbn": "9780262082662",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL353896M/The_radiance_of_France",
+      "evidenceIsbn": "9780262082662",
+      "rawPublishers": [
+        "MIT Press"
+      ],
+      "notes": "Open Library exact ISBN 9780262082662: MIT Press"
+    },
+    {
+      "bookId": "book-the-power-of-the-purse-a-history-of-american-public-finance-1776-90-e-james-ferguson",
+      "slug": "the-power-of-the-purse-a-history-of-american-public-finance-1776-90-e-james-ferguson",
+      "title": "The Power of the Purse: A History of American Public Finance, 1776-90",
+      "author": "E. James Ferguson",
+      "year": 1961,
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Power_of_the_Purse.html?hl=&id=h8q9AQAACAAJ",
+      "evidenceIsbn": "9780807808047",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Omohundro Institute and University of North Carolina Press",
+        "Published for the Institute of Early American History and Culture by the University of North Carolina Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-rise-and-fall-of-the-choctaw-republic-angie-debo",
+      "slug": "the-rise-and-fall-of-the-choctaw-republic-angie-debo",
+      "title": "The Rise and Fall of the Choctaw Republic",
+      "author": "Angie Debo",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7939241M/The_Rise_and_Fall_of_the_Choctaw_Republic._(Civilization_of_the_American_Indian)",
+      "evidenceIsbn": "9780806112473",
+      "status": "unmapped",
+      "rawPublishers": [
+        "University of Oklahoma Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-republic-of-arabic-letters-islam-and-the-european-enlightenment-alexander-bevilacqua",
+      "slug": "the-republic-of-arabic-letters-islam-and-the-european-enlightenment-alexander-bevilacqua",
+      "title": "The Republic of Arabic Letters: Islam and the European Enlightenment",
+      "author": "Alexander Bevilacqua",
+      "year": 2018,
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9780674975927&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-the-room-on-the-roof-ruskin-bond",
+      "slug": "the-room-on-the-roof-ruskin-bond",
+      "title": "The Room on the Roof",
+      "author": "Ruskin Bond",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Room_on_the_Roof.html?hl=&id=yyrsBWBRxOoC",
+      "evidenceIsbn": "9780143332305",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Penguin Books India"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-russian-fur-trade-1550-1700-raymond-fisher",
+      "slug": "the-russian-fur-trade-1550-1700-raymond-fisher",
+      "title": "The Russian Fur Trade, 1550-1700",
+      "author": "Raymond Fisher",
+      "year": 1943,
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Russian_Fur_Trade_1550_1700.html?hl=&id=Lnj30AEACAAJ",
+      "evidenceIsbn": "9781597400442",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "ACLS History E-Book Project"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-the-spanish-republic-and-the-civil-war-1931-39-gabriel-jackson",
+      "slug": "the-spanish-republic-and-the-civil-war-1931-39-gabriel-jackson",
+      "title": "The Spanish Republic and the Civil War, 1931-39",
+      "author": "Gabriel Jackson",
+      "year": 1965,
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/The_Spanish_Republic_and_the_Civil_War_1.html?hl=&id=kcxsb_6XjyYC",
+      "selectedIsbn": "9780691007571",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Spanish_Republic_and_the_Civil_War_1.html?hl=&id=kcxsb_6XjyYC",
+      "evidenceIsbn": "9780691007571",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780691007571: Princeton University Press"
+    },
+    {
+      "bookId": "book-the-state-drug-theriac-pharmacy-and-politics-in-early-modern-italy-barbara-di-gennaro-splendore",
+      "slug": "the-state-drug-theriac-pharmacy-and-politics-in-early-modern-italy-barbara-di-gennaro-splendore",
+      "title": "The State Drug: Theriac, Pharmacy, and Politics in Early Modern Italy",
+      "author": "Barbara Di Gennaro Splendore",
+      "year": 2025,
+      "status": "applied",
+      "selectedImprint": "Harvard University Press",
+      "selectedPublisher": "Harvard University Press",
+      "selectedSourceUrl": "https://play.google.com/store/books/details?id=qxpsEQAAQBAJ",
+      "selectedIsbn": "9780674300569",
+      "evidenceSourceUrl": "https://play.google.com/store/books/details?id=qxpsEQAAQBAJ",
+      "evidenceIsbn": "9780674300569",
+      "rawPublishers": [
+        "Harvard University Press"
+      ],
+      "notes": "Google Books exact ISBN 9780674300569: Harvard University Press"
+    },
+    {
+      "bookId": "book-the-whig-party-in-the-south-arthur-charles-cole",
+      "slug": "the-whig-party-in-the-south-arthur-charles-cole",
+      "title": "The Whig Party in the South",
+      "author": "Arthur Charles Cole",
+      "year": 1914,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL32714655M/The_Whig_Party_In_The_South",
+      "evidenceIsbn": "9780343497729",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Franklin Classics"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-the-spiritual-franciscans-david-muzzey",
+      "slug": "the-spiritual-franciscans-david-muzzey",
+      "title": "The Spiritual Franciscans",
+      "author": "David Muzzey",
+      "evidenceSourceUrl": "https://books.google.com/books/about/The_Spiritual_Franciscans.html?hl=&id=f7HAngEACAAJ",
+      "evidenceIsbn": "9781314978780",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Hardpress Publishing"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-the-united-states-and-india-and-pakistan-w-norman-brown",
+      "slug": "the-united-states-and-india-and-pakistan-w-norman-brown",
+      "title": "The United States and India and Pakistan",
+      "author": "W. Norman Brown",
+      "status": "applied",
+      "selectedImprint": "Harvard University Press",
+      "selectedPublisher": "Harvard University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL39577123M/United_States_and_India_Pakistan_Bangladesh",
+      "selectedIsbn": "9780674492882",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL39577123M/United_States_and_India_Pakistan_Bangladesh",
+      "evidenceIsbn": "9780674492882",
+      "rawPublishers": [
+        "Harvard University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780674492882: Harvard University Press"
+    },
+    {
+      "bookId": "book-tilak-and-gokhale-revolution-and-reform-in-the-making-of-modern-india-stanley-a-wolpert",
+      "slug": "tilak-and-gokhale-revolution-and-reform-in-the-making-of-modern-india-stanley-a-wolpert",
+      "title": "Tilak and Gokhale: Revolution and Reform in the Making of Modern India",
+      "author": "Stanley A. Wolpert",
+      "year": 1961,
+      "evidenceSourceUrl": "https://books.google.com/books/about/Tilak_and_Gokhale.html?hl=&id=cmV6KLzEZNAC",
+      "evidenceIsbn": "9780520033399",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Univ of California Press"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-white-umbrella-indian-political-thought-from-manu-to-gandhi-d-mackenzie-brown",
+      "slug": "the-white-umbrella-indian-political-thought-from-manu-to-gandhi-d-mackenzie-brown",
+      "title": "The White Umbrella: Indian Political Thought from Manu to Gandhi",
+      "author": "D. Mackenzie Brown",
+      "status": "applied",
+      "selectedImprint": "University of California Press",
+      "selectedPublisher": "University of California Press",
+      "selectedSourceUrl": "https://play.google.com/store/books/details?id=-GrfEAAAQBAJ",
+      "selectedIsbn": "9780520312012",
+      "evidenceSourceUrl": "https://play.google.com/store/books/details?id=-GrfEAAAQBAJ",
+      "evidenceIsbn": "9780520312012",
+      "rawPublishers": [
+        "Univ of California Press"
+      ],
+      "notes": "Google Books exact ISBN 9780520312012: Univ of California Press"
+    },
+    {
+      "bookId": "book-this-vast-southern-empire-slaveholders-at-the-helm-of-american-foreign-policy-matthew-karp",
+      "slug": "this-vast-southern-empire-slaveholders-at-the-helm-of-american-foreign-policy-matthew-karp",
+      "title": "This Vast Southern Empire: Slaveholders at the Helm of American Foreign Policy",
+      "author": "Matthew Karp",
+      "year": 2016,
+      "status": "not_found",
+      "rawPublishers": [],
+      "notes": "No usable exact-ISBN edition record was found."
+    },
+    {
+      "bookId": "book-tobacco-and-slaves-the-development-of-southern-cultures-in-the-chesapeake-1680-1800-allan-kuliko",
+      "slug": "tobacco-and-slaves-the-development-of-southern-cultures-in-the-chesapeake-1680-1800-allan-kuliko",
+      "title": "Tobacco and Slaves: The Development of Southern Cultures in the Chesapeake, 1680-1800",
+      "author": "Allan Kulikoff",
+      "year": 1986,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL3027984M/Tobacco_and_slaves",
+      "evidenceIsbn": "9780807816714",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Published for the Institute of Early American History and Culture, Williamsburg, Virginia by the University of North Carolina Press"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-to-the-lighthouse-virginia-woolf",
+      "slug": "to-the-lighthouse-virginia-woolf",
+      "title": "To the Lighthouse",
+      "author": "Virginia Woolf",
+      "year": 1927,
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9781095913475&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-transatlantic-industrial-revolution-the-diffusion-of-textile-technologies-between-britain-and-am",
+      "slug": "transatlantic-industrial-revolution-the-diffusion-of-textile-technologies-between-britain-and-am",
+      "title": "Transatlantic Industrial Revolution: The Diffusion of Textile Technologies between Britain and America, 1770-1830s",
+      "author": "David Jeremy",
+      "status": "applied",
+      "selectedImprint": "MIT Press",
+      "selectedPublisher": "MIT Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL21218224M/Transatlantic_industrial_revolution",
+      "selectedIsbn": "9780262100229",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL21218224M/Transatlantic_industrial_revolution",
+      "evidenceIsbn": "9780262100229",
+      "rawPublishers": [
+        "North Andover, Mass. : Merrimack Valley Textile Museum ; Cambridge, Mass. : MIT Press",
+        "MIT Press"
+      ],
+      "notes": "Open Library exact ISBN 9780262100229: MIT Press"
+    },
+    {
+      "bookId": "book-toward-lexington-the-role-of-the-british-army-in-the-american-revolution-john-shy",
+      "slug": "toward-lexington-the-role-of-the-british-army-in-the-american-revolution-john-shy",
+      "title": "Toward Lexington: The Role of the British Army in the American Revolution",
+      "author": "John Shy",
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "https://play.google.com/store/books/details?id=XU3WCgAAQBAJ",
+      "selectedIsbn": "9781400879342",
+      "evidenceSourceUrl": "https://play.google.com/store/books/details?id=XU3WCgAAQBAJ",
+      "evidenceIsbn": "9781400879342",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Google Books exact ISBN 9781400879342: Princeton University Press"
+    },
+    {
+      "bookId": "book-venice-s-hidden-enemies-italian-heretics-in-a-renaissance-city-john-martin",
+      "slug": "venice-s-hidden-enemies-italian-heretics-in-a-renaissance-city-john-martin",
+      "title": "Venice’s Hidden Enemies: Italian Heretics in a Renaissance City",
+      "author": "John Martin",
+      "year": 1993,
+      "status": "applied",
+      "selectedImprint": "University of California Press",
+      "selectedPublisher": "University of California Press",
+      "selectedSourceUrl": "https://books.google.com/books/about/Venice_s_Hidden_Enemies.html?hl=&id=w0_tnQEACAAJ",
+      "selectedIsbn": "9780520077430",
+      "evidenceSourceUrl": "https://books.google.com/books/about/Venice_s_Hidden_Enemies.html?hl=&id=w0_tnQEACAAJ",
+      "evidenceIsbn": "9780520077430",
+      "rawPublishers": [
+        "University of California Press"
+      ],
+      "notes": "Google Books exact ISBN 9780520077430: University of California Press"
+    },
+    {
+      "bookId": "book-vienna-and-the-fall-of-the-habsburg-empire-total-war-and-everyday-life-in-world-war-i-maureen-he",
+      "slug": "vienna-and-the-fall-of-the-habsburg-empire-total-war-and-everyday-life-in-world-war-i-maureen-he",
+      "title": "Vienna and the Fall of the Habsburg Empire: Total War and Everyday Life in World War I",
+      "author": "Maureen Healy",
+      "year": 2004,
+      "status": "applied",
+      "selectedImprint": "Cambridge University Press",
+      "selectedPublisher": "Cambridge University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL3691917M/Vienna_and_the_fall_of_the_Habsburg_Empire",
+      "selectedIsbn": "9780521831246",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL3691917M/Vienna_and_the_fall_of_the_Habsburg_Empire",
+      "evidenceIsbn": "9780521831246",
+      "rawPublishers": [
+        "Cambridge University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780521831246: Cambridge University Press"
+    },
+    {
+      "bookId": "book-william-an-englishman-cicely-hamilton",
+      "slug": "william-an-englishman-cicely-hamilton",
+      "title": "William - an Englishman",
+      "author": "Cicely Hamilton",
+      "year": 1919,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL35301797M/William_an_Englishman",
+      "evidenceIsbn": "9780342723768",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Franklin Classics"
+      ],
+      "notes": "Exact-ISBN publisher evidence was found, but title, author, or year compatibility was not strong enough."
+    },
+    {
+      "bookId": "book-waterfront-worker-of-new-orleans-race-class-and-politics-1863-1923-eric-arnesen",
+      "slug": "waterfront-worker-of-new-orleans-race-class-and-politics-1863-1923-eric-arnesen",
+      "title": "Waterfront Worker of New Orleans: Race, Class, and Politics, 1863-1923",
+      "author": "Eric Arnesen",
+      "year": 1991,
+      "status": "applied",
+      "selectedImprint": "Oxford University Press",
+      "selectedPublisher": "Oxford University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL1879274M/Waterfront_workers_of_New_Orleans",
+      "selectedIsbn": "9780195053807",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL1879274M/Waterfront_workers_of_New_Orleans",
+      "evidenceIsbn": "9780195053807",
+      "rawPublishers": [
+        "Oxford University Press"
+      ],
+      "notes": "Open Library exact ISBN 9780195053807: Oxford University Press"
+    },
+    {
+      "bookId": "book-up-the-junction-nell-dunn",
+      "slug": "up-the-junction-nell-dunn",
+      "title": "Up the Junction",
+      "author": "Nell Dunn",
+      "year": 1963,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL14975015M/Up_the_junction",
+      "evidenceIsbn": "9780261617902",
+      "status": "unmapped",
+      "rawPublishers": [
+        "MacGibbon & Kee"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-workers-strikes-and-pogroms-the-donbass-dnepr-bend-in-late-imperial-russia-1870-1905-charters-wy",
+      "slug": "workers-strikes-and-pogroms-the-donbass-dnepr-bend-in-late-imperial-russia-1870-1905-charters-wy",
+      "title": "Workers, Strikes, and Pogroms: The Donbass-Dnepr Bend in Late Imperial Russia, 1870-1905",
+      "author": "Charters Wynn",
+      "status": "applied",
+      "selectedImprint": "Princeton University Press",
+      "selectedPublisher": "Princeton University Press",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL29235988M/Workers_Strikes_and_Pogroms",
+      "selectedIsbn": "9781400862894",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL29235988M/Workers_Strikes_and_Pogroms",
+      "evidenceIsbn": "9781400862894",
+      "rawPublishers": [
+        "Princeton University Press"
+      ],
+      "notes": "Open Library exact ISBN 9781400862894: Princeton University Press"
+    },
+    {
+      "bookId": "book-a-child-s-book-of-true-crime-chloe-hooper",
+      "slug": "a-child-s-book-of-true-crime-chloe-hooper",
+      "title": "A Child's Book of True Crime",
+      "author": "Chloe Hooper",
+      "year": 2002,
+      "status": "applied",
+      "selectedImprint": "Vintage Books",
+      "selectedPublisher": "Penguin Random House",
+      "selectedSourceUrl": "http://openlibrary.org/books/OL28954905M/A_child's_book_of_true_crime",
+      "selectedIsbn": "9780099428954",
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL28954905M/A_child's_book_of_true_crime",
+      "evidenceIsbn": "9780099428954",
+      "rawPublishers": [
+        "Vintage"
+      ],
+      "notes": "Open Library exact ISBN 9780099428954: Vintage"
+    },
+    {
+      "bookId": "book-gem-squash-tokoloshe-rachel-zadok",
+      "slug": "gem-squash-tokoloshe-rachel-zadok",
+      "title": "Gem Squash Tokoloshe",
+      "author": "Rachel Zadok",
+      "year": 2005,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL32101437M/Gem_squash_tokoloshe",
+      "evidenceIsbn": "9781405614450",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Windsor"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-black-mamba-boy-nadifa-mohamed",
+      "slug": "black-mamba-boy-nadifa-mohamed",
+      "title": "Black Mamba Boy",
+      "author": "Nadifa Mohamed",
+      "year": 2010,
+      "status": "error",
+      "rawPublishers": [],
+      "notes": "429  for https://www.googleapis.com/books/v1/volumes?q=isbn%3A9781441754943&maxResults=10&printType=books&fields=items%28id%2CvolumeInfo%28title%2Cauthors%2Cpublisher%2CpublishedDate%2CindustryIdentifiers%2CcanonicalVolumeLink%2CinfoLink%29%29&key=[REDACTED]"
+    },
+    {
+      "bookId": "book-kartography-kamila-shamsie",
+      "slug": "kartography-kamila-shamsie",
+      "title": "Kartography",
+      "author": "Kamila Shamsie",
+      "year": 2002,
+      "evidenceSourceUrl": "https://books.google.com/books/about/Kartography.html?hl=&id=O5iAPgAACAAJ",
+      "evidenceIsbn": "9780151010103",
+      "status": "low_confidence",
+      "rawPublishers": [
+        "Harvest Books",
+        "Harcourt"
+      ],
+      "notes": "A known mapping was found but title, author, year, or confidence gates did not all pass."
+    },
+    {
+      "bookId": "book-the-hunter-julia-leigh",
+      "slug": "the-hunter-julia-leigh",
+      "title": "The Hunter",
+      "author": "Julia Leigh",
+      "year": 1999,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7352242M/The_Hunter",
+      "evidenceIsbn": "9780140283518",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Penguin Books Australia Ltd"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
+    },
+    {
+      "bookId": "book-thursday-s-child-sonya-hartnett",
+      "slug": "thursday-s-child-sonya-hartnett",
+      "title": "Thursday's Child",
+      "author": "Sonya Hartnett",
+      "year": 2002,
+      "evidenceSourceUrl": "http://openlibrary.org/books/OL7954166M/Thursday's_Child",
+      "evidenceIsbn": "9780744559965",
+      "status": "unmapped",
+      "rawPublishers": [
+        "Walker Books Ltd"
+      ],
+      "notes": "A strong exact-ISBN edition match returned publisher strings that are not yet mapped to an imprint."
     }
   ]
 }
