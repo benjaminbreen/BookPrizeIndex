@@ -56,3 +56,17 @@ test("bookHeadline lets a flagship prize lead over an earlier major win", () => 
     { label: "Pulitzer Prize in Fiction", status: "winner", year: 2025 },
   );
 });
+
+test("bookHeadline does not lead with a National Book Award paperback category", () => {
+  const awards = new Map([
+    ["nba-pb", award("nba-pb", "National Book Award for Autobiography and Biography Paperback", { programId: "national-book-awards" })],
+    ["nbcc", award("nbcc", "National Book Critics Circle Award for Nonfiction", { programId: "national-book-critics-circle-awards" })],
+    ["minor", award("minor", "Small Prize", { awardType: "award" })],
+  ]);
+  assert.deepEqual(
+    bookHeadline([appearance("nba-pb", "winner", 1982), appearance("nbcc", "winner", 1980)], awards, new Map()),
+    { label: "National Book Critics Circle Award for Nonfiction", status: "winner", year: 1980 },
+  );
+  // With no other major win, the paperback award still leads over a minor prize.
+  assert.equal(bookHeadline([appearance("minor", "winner", 1981), appearance("nba-pb", "winner", 1982)], awards, new Map())?.year, 1982);
+});

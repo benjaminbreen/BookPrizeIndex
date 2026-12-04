@@ -502,6 +502,9 @@ const HEADLINE_FLAGSHIP_PROGRAMS = [
 ];
 
 function headlineProgramRank(award: Award) {
+  // The 1980-83 paperback categories mostly went to reissues of books already out in hardcover,
+  // so they don't lead over the book's other honours, though they still count as a major prize.
+  if (/\bpaperback\b/i.test(award.name)) return HEADLINE_FLAGSHIP_PROGRAMS.length;
   const index = award.programId ? HEADLINE_FLAGSHIP_PROGRAMS.indexOf(award.programId) : -1;
   return index === -1 ? HEADLINE_FLAGSHIP_PROGRAMS.length : index;
 }
