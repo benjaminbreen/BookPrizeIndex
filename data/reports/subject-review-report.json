@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-04T19:13:03.941Z",
-  "rowCount": 14173,
+  "generatedAt": "2026-12-04T23:29:48.647Z",
+  "rowCount": 14172,
   "counts": {
     "confidence": {
-      "medium": 11072,
-      "high": 2270,
-      "low": 831
+      "medium": 11108,
+      "high": 2273,
+      "low": 791
     },
     "primarySubject": {
-      "Literary Fiction": 1844,
+      "Literary Fiction": 1863,
       "Biography": 1465,
       "American History": 1219,
       "World History": 984,
       "Memoir & Autobiography": 983,
-      "General Fiction": 723,
+      "General Fiction": 688,
       "Politics & Government": 669,
       "Science": 546,
-      "Speculative Fiction": 528,
+      "Speculative Fiction": 527,
       "Society & Culture": 504,
-      "Historical Fiction": 490,
-      "Contemporary Fiction": 454,
+      "Historical Fiction": 499,
+      "Contemporary Fiction": 455,
       "Nature & Environment": 414,
       "True Crime & Justice": 386,
       "Arts & Criticism": 380,
-      "Short Stories & Novellas": 315,
+      "Short Stories & Novellas": 317,
       "Journalism & Reportage": 283,
-      "Mystery, Crime & Thriller": 281,
+      "Mystery, Crime & Thriller": 282,
       "Race & Ethnicity": 272,
       "War & Military": 220,
       "Medicine & Public Health": 214,
@@ -35,7 +35,7 @@
       "Gender & Sexuality": 94,
       "Travel & Place": 77,
       "Horror & Gothic": 69,
-      "Comic & Satirical Fiction": 63,
+      "Comic & Satirical Fiction": 66,
       "Technology": 53,
       "Family Saga": 51,
       "War Fiction": 34,
@@ -45,11 +45,11 @@
     }
   },
   "issueCounts": {
-    "catalog evidence conflicts with selected primary subject": 11507,
-    "medium confidence subject decision": 11072,
-    "low confidence subject decision": 831,
-    "no catalog/BISAC/Open Library/Google/publisher subject evidence": 825,
-    "still filed as General Fiction": 723,
+    "catalog evidence conflicts with selected primary subject": 11549,
+    "medium confidence subject decision": 11108,
+    "low confidence subject decision": 791,
+    "no catalog/BISAC/Open Library/Google/publisher subject evidence": 785,
+    "still filed as General Fiction": 688,
     "title looks biographical but primary subject is not biography/memoir": 84,
     "close candidate scores: Mystery, Crime & Thriller 7 vs Literary Fiction 6": 4,
     "close candidate scores: Philosophy & Ideas 6 vs Society & Culture 6": 4,
@@ -176,18 +176,6 @@
       "bookId": "book-a-careless-widow-and-other-stories-v-s-pritchett",
       "title": "A Careless Widow and Other Stories",
       "author": "V. S. Pritchett",
-      "primarySubject": "General Fiction",
-      "confidence": "low",
-      "reasons": [
-        "low confidence subject decision",
-        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
-        "still filed as General Fiction"
-      ]
-    },
-    {
-      "bookId": "book-a-case-of-need-jeffery-hudson",
-      "title": "A Case of Need",
-      "author": "Jeffery Hudson",
       "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
@@ -380,6 +368,18 @@
       "bookId": "book-a-new-life-bernard-malamud",
       "title": "A New Life",
       "author": "Bernard Malamud",
+      "primarySubject": "General Fiction",
+      "confidence": "low",
+      "reasons": [
+        "low confidence subject decision",
+        "no catalog/BISAC/Open Library/Google/publisher subject evidence",
+        "still filed as General Fiction"
+      ]
+    },
+    {
+      "bookId": "book-a-parade-of-cockeyed-creatures-george-baxt",
+      "title": "A Parade of Cockeyed Creatures",
+      "author": "George Baxt",
       "primarySubject": "General Fiction",
       "confidence": "low",
       "reasons": [
