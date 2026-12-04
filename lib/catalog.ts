@@ -13,7 +13,7 @@ import {
   publishersById,
 } from "@/lib/data";
 import { matchesAwardRegion, awardRequiredPublicationRegion, type AwardRegionFilter } from "@/lib/award-region";
-import { combineRecognitionWeights, recognitionWeight } from "@/lib/recognition-score";
+import { recognitionScore, recognitionWeight, type RecognitionItem } from "@/lib/recognition-score";
 import type { Book, BookStats, Imprint, Publisher } from "@/lib/types";
 
 export type BookSortKey = "score" | "year" | "title" | "author" | "wins" | "lists" | "imprint" | "publisher" | "subject";
@@ -124,7 +124,7 @@ function getRegionStats(region: AwardRegionFilter) {
   if (cached) return cached;
 
   const statsByBookId = new Map<string, BookStats>();
-  const weightsByBookId = new Map<string, number[]>();
+  const weightsByBookId = new Map<string, RecognitionItem[]>();
   for (const appearance of data.appearances) {
     const award = awardsById.get(appearance.awardId);
     if (!award || !matchesAwardRegion(award, region, awardProgramsById)) continue;
@@ -135,7 +135,7 @@ function getRegionStats(region: AwardRegionFilter) {
     const isMajorAward = award.awardType === "major_award";
     stats.lists += 1;
     const weights = weightsByBookId.get(appearance.bookId) ?? [];
-    weights.push(recognitionWeight(appearance.status, isMajorAward));
+    weights.push({ prizeKey: award.programId ?? award.id, weight: recognitionWeight(appearance.status, isMajorAward) });
     weightsByBookId.set(appearance.bookId, weights);
     stats.statuses[appearance.status] = (stats.statuses[appearance.status] ?? 0) + 1;
 
@@ -154,7 +154,7 @@ function getRegionStats(region: AwardRegionFilter) {
 
   for (const [bookId, weights] of weightsByBookId) {
     const stats = statsByBookId.get(bookId);
-    if (stats) stats.score = combineRecognitionWeights(weights);
+    if (stats) stats.score = recognitionScore(weights);
   }
 
   regionStatsCache.set(region, statsByBookId);

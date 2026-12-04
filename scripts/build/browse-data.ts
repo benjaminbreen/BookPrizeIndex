@@ -3,7 +3,7 @@ import { effectiveBookType, matchesBookTypeFilter } from "@/lib/book-type";
 import type { Award, AwardAppearance, AwardProgram, Book, BookStats, PublicData, SubjectSummary } from "../../lib/types";
 import type { BrowseAwardRow, BrowseBookHeadline, BrowseBookRecognitionStats, BrowseData, BrowseFilterKey, BrowseSubjectRow, RecentWinner, SurpriseWinners } from "../../lib/browse-types";
 import { HISTORY_SUBJECT, HISTORY_SUBJECTS, rollupSubjectName, rollupSubjectSlug } from "../../lib/subject-rollup";
-import { combineRecognitionWeights, recognitionWeight } from "../../lib/recognition-score";
+import { recognitionScore, recognitionWeight, type RecognitionItem } from "../../lib/recognition-score";
 import { PROGRAM_PUBLIC_DESCRIPTIONS } from "./award-descriptions";
 
 type TypeFilter = "all" | "fiction" | "nonfiction";
@@ -141,12 +141,12 @@ function buildBookRecognitionStats(
   if (years.length) stats.firstRecognitionYear = Math.min(...years);
   const headline = bookHeadline(matched, awardsById, programsById);
   if (headline) stats.headline = headline;
-  const weights: number[] = [];
+  const weights: RecognitionItem[] = [];
   for (const appearance of matched) {
     const award = awardsById.get(appearance.awardId);
     const isMajorAward = award?.awardType === "major_award";
     stats.lists += 1;
-    weights.push(recognitionWeight(appearance.status, isMajorAward));
+    weights.push({ prizeKey: award?.programId ?? appearance.awardId, weight: recognitionWeight(appearance.status, isMajorAward) });
     if (appearance.status === "winner" || appearance.status === "co_winner") {
       stats.wins += 1;
       if (isMajorAward) stats.majorWins += 1;
@@ -158,7 +158,7 @@ function buildBookRecognitionStats(
       else stats.normalLonglists += 1;
     }
   }
-  stats.score = combineRecognitionWeights(weights);
+  stats.score = recognitionScore(weights);
   return stats;
 }
 

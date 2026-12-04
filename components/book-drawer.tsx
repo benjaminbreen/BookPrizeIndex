@@ -12,6 +12,7 @@ import { useSupportPrompt } from "@/components/support-prompt";
 import type { BookDrawerAppearance, BookDrawerPayload } from "@/lib/book-drawer-types";
 import { ShelfNeighborhood } from "@/components/shelf-neighborhood";
 import { bookDetailUrl } from "@/lib/book-detail-url";
+import { recognitionContributions, recognitionWeight, winsLabel } from "@/lib/recognition-score";
 import { rollupSubjectName, rollupSubjectSlug } from "@/lib/subject-rollup";
 import { savedBookInputFromBook } from "@/lib/saved-library-types";
 import type { Book, WikipediaBookEvidence } from "@/lib/types";
@@ -257,6 +258,11 @@ export function BookDrawer({
   const semanticProfile = renderedBook.experimentalSemanticProfile;
   const sortedAppearances = sortAwardAppearances(renderedAppearances);
   const winsCount = sortedAppearances.filter((appearance) => isWinningStatus(appearance.status)).length;
+  const majorWinsCount = sortedAppearances.filter((appearance) => isWinningStatus(appearance.status) && appearance.award?.awardType === "major_award").length;
+  // Each appearance's share of the score; the list is already in descending weight order.
+  const pointContributions = recognitionContributions(
+    sortedAppearances.map((appearance) => ({ prizeKey: appearance.award?.programId ?? appearance.awardId, weight: appearanceWeight(appearance) })),
+  );
   const citation = formatCitation(renderedBook, publisher);
   const summaryPreview = renderedBook.displaySummary ?? renderedBook.summary ? makeSummaryPreview(renderedBook.displaySummary ?? renderedBook.summary ?? "") : "";
 
@@ -375,7 +381,7 @@ export function BookDrawer({
         </div>
 
         <div className="book-drawer-section grid grid-cols-4 border-b hairline py-3 font-[var(--font-mono)] text-center text-xs">
-          <Metric label="Wins" value={stats.wins} />
+          <Metric detail={stats.majorWins ? `${stats.majorWins === stats.wins ? "all" : stats.majorWins} major` : undefined} label="Wins" value={stats.wins} />
           <Metric label="Lists" value={stats.lists} />
           <Metric label="Score" value={stats.score} />
           <Metric label="Year" value={renderedBook.publicationYear ?? 0} />
@@ -425,25 +431,29 @@ export function BookDrawer({
           <div className="flex items-center justify-between">
             <h3 className="font-[var(--font-mono)] text-xs uppercase tracking-[0.18em]">Award history</h3>
             <p className="font-[var(--font-mono)] text-xs muted">
-              <span className="plain-number">{winsCount}</span> wins · <span className="plain-number">{sortedAppearances.length}</span> total
+              <span className="plain-number">{winsLabel(winsCount, majorWinsCount)}</span> · <span className="plain-number">{sortedAppearances.length}</span> total
             </p>
           </div>
           <div className="mt-4 border hairline">
-            {sortedAppearances.map((appearance) => {
+            {sortedAppearances.map((appearance, index) => {
               const award = appearance.award;
+              const points = pointContributions[index];
               const isMajor = award?.awardType === "major_award";
               const isWinner = isWinningStatus(appearance.status);
               return (
                 <div
-                  className={`award-history-link grid grid-cols-[1fr_auto_auto_auto_auto] items-center gap-4 border-b hairline px-4 py-3 text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)] ${isWinner ? "award-history-winner" : ""} ${isMajor ? "award-history-major" : ""}`}
+                  className={`award-history-link grid grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] items-center gap-x-3 gap-y-1 sm:grid-cols-[1fr_auto_auto_auto_auto_auto] sm:gap-4 border-b hairline px-4 py-3 text-sm transition last:border-b-0 hover:bg-[var(--accent-soft)] ${isWinner ? "award-history-winner" : ""} ${isMajor ? "award-history-major" : ""}`}
                   key={appearance.id}
                 >
-                  <Link className="award-history-award-title focus-ring transition hover:text-[var(--accent)]" href={award ? `/awards/${award.slug}` : "#"}>
+                  <Link className="award-history-award-title focus-ring col-span-full transition hover:text-[var(--accent)] sm:col-span-1" href={award ? `/awards/${award.slug}` : "#"}>
                     <span>{award?.name}</span>
                     {isMajor ? <span className="award-major-pill">Major</span> : null}
                   </Link>
                   <span className="plain-number text-xs">{appearance.year}</span>
                   <span className={isWinner ? "award-status-winner" : "award-status-secondary"}>{appearance.statusLabel}</span>
+                  <span className="award-history-points plain-number" title={points ? `${formatPoints(points)} of this book's score` : appearanceWeight(appearance) ? "Already counted: each prize counts once per book" : "Adds no points"}>
+                    {points ? `+${formatPoints(points)}` : "—"}
+                  </span>
                   {appearance.sourceUrl ? (
                     <a
                       aria-label={`Open source for ${award?.name ?? "award record"}`}
@@ -466,6 +476,13 @@ export function BookDrawer({
               );
             })}
           </div>
+          {stats.score ? (
+            <p className="mt-2.5 text-xs leading-5 muted">
+              Score <span className="plain-number text-[var(--ink)]">{stats.score}</span>: the best result counts in full and each further one
+              counts 0.6 of the one before. Each prize counts once.{" "}
+              <Link className="underline decoration-[var(--line)] underline-offset-2 transition hover:text-[var(--accent)]" href="/methodology#ranking">How scoring works</Link>
+            </p>
+          ) : null}
         </div>
 
         <div className="book-drawer-section mt-7">
@@ -603,11 +620,12 @@ function SubstackMark() {
   );
 }
 
-function Metric({ label, value }: { label: string; value: number }) {
+function Metric({ detail, label, value }: { detail?: string; label: string; value: number }) {
   return (
     <div className="border-r hairline px-3 last:border-r-0">
       <p className="uppercase tracking-[0.16em] muted">{label}</p>
       <p className="plain-number mt-1.5 text-2xl text-[var(--ink)]">{value || "—"}</p>
+      {detail ? <p className="mt-0.5 text-[0.65rem] muted">{detail}</p> : null}
     </div>
   );
 }
@@ -689,8 +707,23 @@ function wikipediaExcerpt(evidence: WikipediaBookEvidence) {
   return words.slice(0, 58).join(" ") + (words.length > 58 ? "..." : "");
 }
 
+function appearanceWeight(appearance: BookDrawerAppearance) {
+  return recognitionWeight(appearance.status, appearance.award?.awardType === "major_award");
+}
+
+/** Points with one decimal below 10, e.g. "10", "6", "3.6", "0.4". */
+function formatPoints(value: number) {
+  if (value >= 9.95) return String(Math.round(value));
+  if (value < 0.05) return "<0.1";
+  const rounded = Math.round(value * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+// Highest-scoring results first, so the list reads in the order the score counts them.
 function sortAwardAppearances(appearances: BookDrawerAppearance[]) {
   return [...appearances].sort((a, b) => {
+    const weightDelta = appearanceWeight(b) - appearanceWeight(a);
+    if (weightDelta) return weightDelta;
     const awardA = a.award;
     const awardB = b.award;
     const winnerDelta = Number(isWinningStatus(b.status)) - Number(isWinningStatus(a.status));

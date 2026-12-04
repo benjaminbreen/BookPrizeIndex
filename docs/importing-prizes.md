@@ -42,13 +42,27 @@ npm run award:import -- <prize-id>
 Add or update the `PrizeRegistryEntry` (typed in `lib/award-records.ts`):
 
 - `id`, `name`, `organization`, `geography`: Required.
-- `awardType`: Default to `"award"`. Use `"major_award"` only for site-level major prizes.
+- `awardType`: Default to `"award"`. Use `"major_award"` only for prizes that meet the major-prize criteria below. The registry is the only place major status is decided; a category-level `awardType` overrides the prize-level one.
 - `bookType`: `"nonfiction"`, `"fiction"`, `"poetry"`, `"drama"`, `"young_people"`, or `"mixed"` (set at prize level and/or per category; omitted defaults to `"nonfiction"`). Always set `bookType` explicitly for fiction, poetry, drama, young-people's, or multi-form awards.
 - `scope`: `"general"` (cross-genre), `"subject"` (single subject area like history or science), or `"discipline"` (professional/trade recognition).
 - `foundedYear`, `discontinuedYear`, `dormantYears`: Real-world prize timeline metadata (independent of corpus coverage).
 - `officialUrl`: Canonical award website.
 - `categories`: Enumerate every category ID emitted by the importer (`id`, `name`, `sourceUrl`, `sourceLabel`, `sourceConfidence`, `importStrategy`, `activeYears`, `coverageNotes`).
   - Only set `allowDynamicCategories: true` when an importer intentionally emits historical or discipline subcategories dynamically (currently `national-book-awards` and `prose-awards`). For all other prizes, `data:validate:raw` rejects unregistered `categoryId`s.
+
+#### Major-prize criteria
+
+A major prize's win scores 10 points against 4 for other prizes, so the choice moves rankings. Mark a prize (or category) `major_award` only when it meets all four tests:
+
+1. **Reach:** open to books from a whole country, a language, or internationally. Not regional, members-only, or limited to academic presses.
+2. **Breadth:** covers fiction, general nonfiction, or a broad field such as history, biography or science where it is the leading prize, or is the leading prize of a genre (Hugo, Nebula, Edgar Best Novel, Arthur C. Clarke). Prizes for one discipline or topic, such as Lincoln, Jewish or military history, are not major.
+3. **Standing:** has run for at least 10 years, or is a new category or direct successor of a major prize (Women's Prize for Non-Fiction, Nero Book Awards).
+4. **Main categories only:** not restricted to debuts or young authors (for example, Costa First Novel stays ordinary).
+
+Decisions outside the criteria, recorded so they can be revisited:
+
+- **Andrew Carnegie Medals and Kirkus Prize are not major** (December 2026). Both meet the tests, but they began in 2012 and 2014, when U.S. nonfiction already had many major prizes. Counting them as major let recent books outrank older ones mainly because more prizes were available to win.
+- Prizes under 10 years old that fail the standing test (Deutscher Sachbuchpreis, Kamaladevi Chattopadhyay NIF Book Prize, Premio Strega Saggistica) should be reviewed for promotion once they reach 10 years.
 
 ### 2. Write a deterministic importer in `scripts/import-award-records/`
 

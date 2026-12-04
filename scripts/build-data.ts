@@ -24,7 +24,7 @@ import { applyCuration, applySourcePatches, isTrustedWikipediaBookEvidence, merg
 import { cacheDataDir, publicDataDir, rawAwardRecordsDir, reportsDataDir, sourcesDir, staticBookDetailsDir, staticDataDir } from "./build/paths";
 import { authorPlatformLinksFor } from "../lib/author-platform-links";
 import { createShelfNeighborhoodLookup } from "../lib/library-shelf-neighborhood";
-import { combineRecognitionWeights, recognitionWeight } from "../lib/recognition-score";
+import { recognitionScore, recognitionWeight, type RecognitionItem } from "../lib/recognition-score";
 import { cleanCatalogSummary, cleanDisplaySummary } from "./build/summary-cleaning";
 import {
   applySubjectEvidenceDecisions,
@@ -802,7 +802,7 @@ async function main() {
     });
   }
 
-  const weightsByBookId = new Map<string, number[]>();
+  const weightsByBookId = new Map<string, RecognitionItem[]>();
   for (const appearance of appearances.values()) {
     const stat = stats.get(appearance.bookId);
     if (!stat) continue;
@@ -811,7 +811,7 @@ async function main() {
     stat.lists += 1;
     stat.statuses[appearance.status] += 1;
     const weights = weightsByBookId.get(appearance.bookId) ?? [];
-    weights.push(recognitionWeight(appearance.status, isMajorAward));
+    weights.push({ prizeKey: award?.programId ?? appearance.awardId, weight: recognitionWeight(appearance.status, isMajorAward) });
     weightsByBookId.set(appearance.bookId, weights);
     if (appearance.status === "winner" || appearance.status === "co_winner") {
       stat.wins += 1;
@@ -827,7 +827,7 @@ async function main() {
   }
   for (const [bookId, weights] of weightsByBookId) {
     const stat = stats.get(bookId);
-    if (stat) stat.score = combineRecognitionWeights(weights);
+    if (stat) stat.score = recognitionScore(weights);
   }
 
   const subjectDefinitionsByName = new Map(subjectDefinitions.map((subject) => [subject.name, subject]));

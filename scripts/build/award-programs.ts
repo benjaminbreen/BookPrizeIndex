@@ -91,7 +91,8 @@ export function applyAwardProgramMetadata(awards: Map<string, Award>, prizeRegis
     if (!match) {
       const prize = award.programId ? findPrizeRegistryEntry(prizeRegistry, award.programId) : undefined;
       if (!prize) continue;
-      award.awardType = award.awardType ?? prize.awardType;
+      // The registry decides major status; older generated award patches may carry stale types.
+      award.awardType = prize.awardType ?? award.awardType;
       award.bookType = award.bookType ?? prize.bookType;
       award.organization = award.organization ?? prize.organization;
       award.geography = award.geography ?? prize.geography;
@@ -109,7 +110,7 @@ export function applyAwardProgramMetadata(awards: Map<string, Award>, prizeRegis
     award.programId = award.programId ?? match.prize.id;
     award.categoryName = award.categoryName ?? displayCategoryName(match.category.name);
     award.categoryYears = award.categoryYears ?? match.category.activeYears;
-    award.awardType = award.awardType ?? match.category.awardType ?? match.prize.awardType;
+    award.awardType = match.category.awardType ?? match.prize.awardType ?? award.awardType;
     award.bookType = award.bookType ?? match.category.bookType ?? match.prize.bookType;
     award.organization = award.organization ?? match.prize.organization;
     award.geography = award.geography ?? match.prize.geography;

@@ -181,7 +181,8 @@ export default function MethodologyPage() {
           </p>
           <p>
             A book&apos;s best appearance counts in full. Each further appearance counts for less: the second at 0.6 of
-            its points, the third at 0.36, and so on. The total is rounded to a whole number. So a book that won the
+            its points, the third at 0.36, and so on. Each prize counts once per book, so a book that won a prize in two
+            categories, or in both hardcover and paperback, scores for it once. The total is rounded to a whole number. So a book that won the
             Pulitzer and was a finalist for the National Book Critics Circle Award scores 10 + 2.4, or 12. Ties are
             broken by major wins, total wins, shortlists, longlists, publication year, and then title.
           </p>
@@ -189,6 +190,14 @@ export default function MethodologyPage() {
             The discount exists because the number of prizes has grown. Our records hold thirteen to twenty major
             prize categories a year in the 1970s and forty to fifty since 2010, and longlists were rare before 2000. A plain
             sum would rank recent books higher mainly because they had more prizes to collect.
+          </p>
+          <p>
+            A prize counts as major when it is open to books from a whole country, a language, or internationally;
+            covers fiction, general nonfiction, or a broad field such as history or science, or is the leading prize of
+            a genre; has run for at least ten years, or is a new category or successor of a major prize; and is not
+            limited to debuts or young authors. The Andrew Carnegie Medals and the Kirkus Prize meet these tests but are
+            counted as ordinary prizes. Both began in the 2010s, when American nonfiction already had many major
+            prizes, and counting them as major tilted the rankings toward recent books.
           </p>
           <p>
             Regional filters can recalculate stats for U.S., international, or all-award views. Publisher and imprint

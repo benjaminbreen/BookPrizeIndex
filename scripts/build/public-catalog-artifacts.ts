@@ -96,7 +96,7 @@ export async function writePublicCatalogArtifacts({
           const award = awardsById.get(appearance.awardId);
           return {
             ...appearance,
-            award: award ? { awardType: award.awardType, name: award.name, slug: award.slug } : undefined,
+            award: award ? { awardType: award.awardType, name: award.name, programId: award.programId, slug: award.slug } : undefined,
             statusLabel: statusLabels[appearance.status],
           };
         }),

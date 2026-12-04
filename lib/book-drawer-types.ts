@@ -2,7 +2,7 @@ import type { Award, AwardAppearance, Book, BookStats, WikipediaBookEvidence } f
 import type { LibraryShelfNeighborhood } from "@/lib/library-shelf-types";
 
 export type BookDrawerAppearance = AwardAppearance & {
-  award?: Pick<Award, "awardType" | "name" | "slug">;
+  award?: Pick<Award, "awardType" | "name" | "programId" | "slug">;
   statusLabel: string;
 };
 

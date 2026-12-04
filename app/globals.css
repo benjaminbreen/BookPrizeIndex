@@ -4787,6 +4787,30 @@ time,
   color: color-mix(in srgb, var(--ink) 74%, var(--muted));
 }
 
+.award-history-points {
+  min-width: 2.4rem;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.award-history-major .award-history-points {
+  color: var(--ink);
+}
+
+.wins-count {
+  display: inline-block;
+}
+
+.wins-count-major {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
 .book-award-logo {
   display: grid;
   width: 1.9rem;

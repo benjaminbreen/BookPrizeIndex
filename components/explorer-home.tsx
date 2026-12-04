@@ -1,5 +1,6 @@
 "use client";
 
+import { WinsCount } from "@/components/wins-count";
 import { useBookTypeChoice } from "@/components/use-book-type-choice";
 import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
@@ -433,7 +434,7 @@ export function ExplorerHome({ data, defaultRegion }: { data: HomeBrowseData; de
                       </Link>
                     </td>
                     <td className="px-4 py-4 text-sm"><AuthorLinks authors={book.authors} /></td>
-                    <td className="plain-number px-4 py-4 text-sm">{stats.wins}</td>
+                    <td className="plain-number px-4 py-4 text-sm"><WinsCount majorWins={stats.majorWins} wins={stats.wins} /></td>
                     <td className="plain-number px-4 py-4 text-sm">{stats.lists}</td>
                     <td className={`px-4 py-4 text-sm ${book.imprint ? "" : "book-missing-value"}`}>{book.imprint || "Unknown"}</td>
                     <td className={`px-4 py-4 text-sm ${book.publisher ? "muted" : "book-missing-value"}`}>{book.publisher || "Not yet sourced"}</td>

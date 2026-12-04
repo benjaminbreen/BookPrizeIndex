@@ -1,5 +1,6 @@
 "use client";
 
+import { WinsCount, WinsSummary } from "@/components/wins-count";
 import { subjectsMatchingQuery } from "@/lib/search-suggestions";
 import { BookHeadline } from "@/components/book-headline";
 import { CatalogLoadingState, SemanticLoadingState } from "@/components/semantic-loading-state";
@@ -1209,7 +1210,7 @@ export function BookCatalog({
                             <BookPrimarySubject book={book} />
                           </td>
                           <td className={`plain-number px-3 ${rowPadding} text-xs`}>{stats.score}</td>
-                          <td className={`plain-number px-3 ${rowPadding} text-xs`}>{stats.wins}</td>
+                          <td className={`plain-number px-3 ${rowPadding} text-xs`}><WinsCount majorWins={stats.majorWins} wins={stats.wins} /></td>
                           <td className={`plain-number px-3 ${rowPadding} text-xs`}>{stats.lists}</td>
                           <td className={`hidden px-3 xl:table-cell ${rowPadding}`}>
                             <span className={`line-clamp-2 ${imprint ? "" : "book-missing-value"}`}>{imprint || "Unknown"}</span>
@@ -1436,7 +1437,7 @@ function BookMobileCard({
           <BookHeadline className="mt-1" headline={bookHeadline(book, region)} />
           <span className="mt-0.5 flex min-w-0 items-baseline gap-x-2 font-[var(--font-mono)] text-[0.7rem] muted">
             {stats.wins > 0 ? (
-              <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{stats.wins}</span> {stats.wins === 1 ? "win" : "wins"}</span>
+              <WinsSummary majorWins={stats.majorWins} wins={stats.wins} />
             ) : null}
             {stats.lists > 0 ? (
               <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{stats.lists}</span> {stats.lists === 1 ? "list" : "lists"}</span>

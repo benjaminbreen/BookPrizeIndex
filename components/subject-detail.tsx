@@ -1,5 +1,6 @@
 "use client";
 
+import { WinsCount, WinsSummary } from "@/components/wins-count";
 import { SemanticLoadingState } from "@/components/semantic-loading-state";
 import { CoverImg } from "@/components/cover-image";
 import Link from "next/link";
@@ -353,7 +354,7 @@ export function SubjectDetail({
                           <BookHeadline className="mt-1" headline={bookHeadline(book, "all")} />
                           <div className="mt-0.5 flex min-w-0 items-baseline gap-x-2 font-[var(--font-mono)] text-[0.7rem] muted">
                             {book.wins > 0 ? (
-                              <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{book.wins}</span> {book.wins === 1 ? "win" : "wins"}</span>
+                              <WinsSummary majorWins={book.majorWins} wins={book.wins} />
                             ) : null}
                             {book.lists > 0 ? (
                               <span className="shrink-0"><span className="plain-number text-[var(--ink)]">{book.lists}</span> {book.lists === 1 ? "list" : "lists"}</span>
@@ -432,7 +433,7 @@ export function SubjectDetail({
                             </Link>
                           </td>
                           <td className="px-4 py-3"><AuthorLinks authors={book.authors} /></td>
-                          <td className="plain-number px-4 py-3 text-xs">{book.wins}</td>
+                          <td className="plain-number px-4 py-3 text-xs"><WinsCount majorWins={book.majorWins} wins={book.wins} /></td>
                           <td className="plain-number px-4 py-3 text-xs">{book.lists}</td>
                           <td className={`px-4 py-3 ${imprint || publisher ? "" : "book-missing-value"}`}>{imprint || publisher || "Not yet sourced"}</td>
                           <td className="px-4 py-3" aria-hidden="true" />
