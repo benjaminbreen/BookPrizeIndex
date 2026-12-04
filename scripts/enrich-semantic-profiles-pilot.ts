@@ -11,6 +11,7 @@ import {
 } from "./build/pipeline-data";
 import type { Book, BookReaderProfile, SourceRef } from "../lib/types";
 import { LLM_PRICING } from "../lib/llm-models";
+import { effectiveBookType } from "../lib/book-type";
 import { writeAggregateQaArtifact } from "./build/qa-artifacts";
 
 type Lane = "central_figures" | "central_places" | "argument" | "null_control" | "mixed";
@@ -91,6 +92,7 @@ type Args = {
   maxSpendUsd: number;
   retryErrors: boolean;
   reset: boolean;
+  bookIds?: Set<string>;
 };
 
 type OutputPaths = {
@@ -229,7 +231,9 @@ async function main() {
   const cache = args.reset ? emptyCache(args.model) : await readCache(args.model);
   const selectionLimit = args.additional ?? args.limit;
   const excludedBookIds = args.additional ? new Set(Object.keys(cache.results)) : new Set<string>();
-  const selected = selectBooks(selectionLimit, args.maxSummaryChars, excludedBookIds);
+  const selected = args.bookIds
+    ? selectRequestedBooks(args.bookIds, args.maxSummaryChars)
+    : selectBooks(selectionLimit, args.maxSummaryChars, excludedBookIds);
   const outputPaths = outputPathsFor(args.runLabel);
   const pending = selected.filter(({ book, inputHash }) => {
     const cached = cache.results[book.id];
@@ -319,7 +323,20 @@ function parseArgs(): Args {
     maxSpendUsd: positiveNumber(readArg("--max-spend-usd"), 4.5),
     retryErrors: hasArg("--retry-errors"),
     reset: hasArg("--reset"),
+    bookIds: readArg("--book-ids") ? new Set(readArg("--book-ids")!.split(",").map((id) => id.trim()).filter(Boolean)) : undefined,
   };
+}
+
+// Targeted runs (--book-ids) profile only the named nonfiction books that have a
+// usable summary, and merge the results into the existing generated file.
+function selectRequestedBooks(bookIds: Set<string>, maxSummaryChars: number) {
+  return data.books
+    .filter((book) => bookIds.has(book.id) || bookIds.has(book.slug))
+    .filter((book) => effectiveBookType(book.bookType) === "nonfiction" && cleanSummary(book).length >= 120)
+    .map((book) => {
+      const sourceSummary = cleanSummary(book).slice(0, maxSummaryChars);
+      return { book, lane: "mixed" as Lane, sourceSummary, inputHash: inputHash(book, sourceSummary) };
+    });
 }
 
 function selectBooks(limit: number, maxSummaryChars: number, excludedBookIds = new Set<string>()) {
@@ -776,7 +793,11 @@ async function writeOutputs(
       })),
     }, null, 2)}\n`,
   );
-  if (args.runLabel === "full-corpus" && completed.length === selected.length) {
+  const writeEnrichment = args.bookIds ? completed.length > 0 : args.runLabel === "full-corpus" && completed.length === selected.length;
+  if (writeEnrichment) {
+    const existingBooks = args.bookIds
+      ? ((JSON.parse(await fs.readFile(enrichmentPath, "utf8").catch(() => "{}")) as { books?: Record<string, unknown> }).books ?? {})
+      : {};
     await fs.mkdir(path.dirname(enrichmentPath), { recursive: true });
     await fs.writeFile(
       enrichmentPath,
@@ -785,7 +806,7 @@ async function writeOutputs(
         model: args.model,
         promptVersion: PROMPT_VERSION,
         notes: "Experimental, unverified semantic profiles generated from catalog metadata and descriptions. Public UI must retain an accuracy warning.",
-        books: Object.fromEntries(completed.map((row) => [
+        books: Object.fromEntries([...Object.entries(existingBooks), ...completed.map((row) => [
           row.bookId,
           {
             centralFigures: row.profile!.centralFigures.map((figure) => figure.name),
@@ -799,7 +820,7 @@ async function writeOutputs(
               validationWarnings: row.validationWarnings,
             },
           },
-        ])),
+        ])]),
       }, null, 2)}\n`,
     );
   }

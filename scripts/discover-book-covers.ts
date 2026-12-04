@@ -60,6 +60,7 @@ type CliOptions = {
   requestDelayMs: number;
   checkpointEvery: number;
   retryFailures: boolean;
+  bookIds: Set<string>;
 };
 
 type CandidateFile = {
@@ -307,6 +308,7 @@ async function discoverOpenLibraryIsbnCovers(
   const selected = data.books
     .filter((book) => !book.thumbnailUrl && book.isbn13.length > 0 && candidates[book.id]?.provider !== "openlibrary")
     .filter((book) => options.retryFailures || !attempts[book.id])
+    .filter((book) => isRequestedBook(book, options))
     .slice(0, options.limit);
   const summary = { ...emptyOnlineSummary(), selected: selected.length };
   const batches = chunk(selected, 25);
@@ -402,6 +404,7 @@ async function discoverOpenLibraryTitleCovers(
   const selected = data.books
     .filter((book) => !book.thumbnailUrl && candidates[book.id]?.provider !== "openlibrary")
     .filter((book) => options.retryFailures || !attempts[book.id])
+    .filter((book) => isRequestedBook(book, options))
     .slice(0, options.limit);
   const summary = { ...emptyOnlineSummary(), selected: selected.length };
 
@@ -592,6 +595,7 @@ async function discoverGoogleIsbnCovers(
   const selected = data.books
     .filter((book) => !book.thumbnailUrl && book.isbn13.length > 0 && candidates[book.id]?.provider !== "openlibrary")
     .filter((book) => options.retryFailures || !attempts[book.id])
+    .filter((book) => isRequestedBook(book, options))
     .slice(0, options.limit);
   const summary = { selected: selected.length, completed: 0, found: 0, notFound: 0, noCover: 0, errors: 0 };
   let checkpointChain = Promise.resolve();
@@ -641,6 +645,7 @@ async function discoverGoogleTitleCovers(
   const selected = data.books
     .filter((book) => !book.thumbnailUrl && candidates[book.id]?.provider !== "openlibrary")
     .filter((book) => options.retryFailures || !attempts[book.id])
+    .filter((book) => isRequestedBook(book, options))
     .slice(0, options.limit);
   const summary = { ...emptyOnlineSummary(), selected: selected.length };
 
@@ -815,6 +820,7 @@ function parseArgs(args: string[]): CliOptions {
     requestDelayMs: 250,
     checkpointEvery: 50,
     retryFailures: args.includes("--retry-failures"),
+    bookIds: new Set<string>(),
   };
   for (let index = 0; index < args.length; index += 1) {
     const value = args[index + 1];
@@ -822,8 +828,13 @@ function parseArgs(args: string[]): CliOptions {
     if (args[index] === "--concurrency" && value) options.concurrency = positiveInteger(value, "concurrency");
     if (args[index] === "--request-delay-ms" && value) options.requestDelayMs = nonNegativeInteger(value, "request-delay-ms");
     if (args[index] === "--checkpoint-every" && value) options.checkpointEvery = positiveInteger(value, "checkpoint-every");
+    if (args[index] === "--book-ids" && value) options.bookIds = new Set(value.split(",").map((item) => item.trim()).filter(Boolean));
   }
   return options;
+}
+
+function isRequestedBook(book: { id: string; slug: string }, options: CliOptions) {
+  return !options.bookIds.size || options.bookIds.has(book.id) || options.bookIds.has(book.slug);
 }
 
 function positiveInteger(value: string, label: string) {

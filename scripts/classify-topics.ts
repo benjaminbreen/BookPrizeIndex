@@ -426,7 +426,8 @@ async function main() {
   if (estimatedSpendUsd + missingEmbeddingCost > args.budgetUsd) {
     throw new Error(`Book embeddings would exceed budget: $${(estimatedSpendUsd + missingEmbeddingCost).toFixed(4)} > $${args.budgetUsd}.`);
   }
-  for (const chunk of chunks(missingEmbeddings, 96)) {
+  // A dry run estimates spend only: no book embeddings and no LLM calls.
+  for (const chunk of args.dryRun ? [] : chunks(missingEmbeddings, 96)) {
     const embeddings = await embedBatch(chunk.map((item) => item.text), args);
     for (const [index, item] of chunk.entries()) {
       cache.books[item.book.id] = {
@@ -460,7 +461,14 @@ async function main() {
       continue;
     }
     const bookVector = cache.books[book.id];
-    if (!bookVector) continue;
+    if (!bookVector) {
+      // Dry run without a cached embedding: count the worst case, one LLM review.
+      if (args.dryRun) {
+        estimatedSpendUsd += costMini(estimateTokens(text) + 900, 180);
+        llmCalls += 1;
+      }
+      continue;
+    }
 
     const candidates = rankTopics(bookVector.embedding, topicVectors, 12, book);
     const best = candidates[0];
@@ -490,6 +498,10 @@ async function main() {
       const llmTokenEstimate = estimateTokens(text) + 900;
       estimatedSpendUsd += costMini(llmTokenEstimate, 180);
       if (estimatedSpendUsd > args.budgetUsd) break;
+      if (args.dryRun) {
+        llmCalls += 1;
+        continue;
+      }
       try {
         const selected = await selectTopicsWithLlm({ book, text, candidates, args, topicDefinitions });
         patch = selected.patch;

@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-04T19:09:18.102Z",
+  "rowCounts": {
+    "rows": 95,
+    "completed": 93,
+    "flagged": 28,
+    "review": 30
+  },
+  "summary": {
+    "notes": "Report-only gpt-5.4-nano pilot. No output is applied to catalog or curation files. Model claims are bounded to supplied catalog metadata and summaries and require review before use.",
+    "configuration": {
+      "model": "gpt-5.6-luna",
+      "runLabel": "targeted-2026-12",
+      "selectedBooks": 95,
+      "reviewBooks": 30,
+      "concurrency": 3,
+      "checkpointEvery": 5,
+      "maxSummaryChars": 4200,
+      "maxOutputTokens": 400,
+      "maxSpendUsd": 0.15,
+      "structuredOutput": true,
+      "promptVersion": 8,
+      "confidenceThresholds": {
+        "centralFigures": 0.7,
+        "centralPlaces": 0.75,
+        "argument": 0.6,
+        "lowerConfidenceCandidates": 0.35
+      }
+    },
+    "summary": {
+      "selected": 95,
+      "completed": 93,
+      "errors": 2,
+      "laneCounts": {
+        "mixed": 95
+      },
+      "booksWithCentralFigures": 25,
+      "totalCentralFigures": 38,
+      "booksWithCentralPlaces": 76,
+      "totalCentralPlaces": 122,
+      "booksWithArgument": 75,
+      "averageAcademicOrientation": 63.01,
+      "averageProfileConfidence": 0.93,
+      "rowsWithValidationWarnings": 28,
+      "validationWarningCounts": {
+        "high_confidence_from_short_summary": 12,
+        "central_places_hit_schema_cap": 11,
+        "central_figures_hit_schema_cap": 4,
+        "author_included_for_review": 4
+      }
+    },
+    "tokenUsage": {
+      "inputTokens": 81139,
+      "cachedInputTokens": 0,
+      "outputTokens": 23100,
+      "reasoningTokens": 13682,
+      "totalTokens": 104239
+    },
+    "pricingBasisUsdPerMillionTokens": {
+      "input": 0.2,
+      "cachedInput": 0.020000000000000004,
+      "output": 1.2
+    },
+    "estimatedApiCostUsd": 0.043948
+  }
+}

@@ -1,6 +1,760 @@
 {
-  "generatedAt": "2026-08-20T20:29:12.880Z",
-  "count": 0,
+  "generatedAt": "2026-12-04T18:40:31.993Z",
+  "count": 43,
   "note": "Raw catalog publisher strings found during enrichment but not promoted because they are missing from sources/imprint-normalization.json.",
-  "review": []
+  "review": [
+    {
+      "rawPublisher": "National Geographic Books",
+      "bookCount": 5,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-past-tessa-hadley",
+          "title": "The Past",
+          "author": "Tessa Hadley",
+          "status": "enriched",
+          "matchTitle": "The Past",
+          "matchAuthor": "Tessa Hadley",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-we-think-the-world-of-you-j-r-ackerley",
+          "title": "We Think the World of You",
+          "author": "J. R. Ackerley",
+          "status": "enriched",
+          "matchTitle": "We Think the World of You",
+          "matchAuthor": "J. R. Ackerley",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-wide-sargasso-sea-jean-rhys",
+          "title": "Wide Sargasso Sea",
+          "author": "Jean Rhys",
+          "status": "enriched",
+          "matchTitle": "Wide Sargasso Sea",
+          "matchAuthor": "Jean Rhys",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-the-millstone-margaret-drabble",
+          "title": "The Millstone",
+          "author": "Margaret Drabble",
+          "status": "enriched",
+          "matchTitle": "The Millstone",
+          "matchAuthor": "Margaret Drabble",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-the-mystic-masseur-v-s-naipaul",
+          "title": "The Mystic Masseur",
+          "author": "V. S. Naipaul",
+          "status": "enriched",
+          "matchTitle": "The Mystic Masseur",
+          "matchAuthor": "V. S. Naipaul",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Constable",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-pork-butcher-david-hughes",
+          "title": "The Pork Butcher",
+          "author": "David Hughes",
+          "status": "enriched",
+          "matchTitle": "The Pork Butcher",
+          "matchAuthor": "David Hughes",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-the-levels-peter-benson",
+          "title": "The Levels",
+          "author": "Peter Benson",
+          "status": "enriched",
+          "matchTitle": "The Levels",
+          "matchAuthor": "Peter Benson",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-small-town-bradda-field",
+          "title": "Small Town",
+          "author": "Bradda Field",
+          "status": "enriched",
+          "matchTitle": "Small Town",
+          "matchAuthor": "Bradda Field",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-the-return-home-rachel-trickett",
+          "title": "The Return Home",
+          "author": "Rachel Trickett",
+          "status": "enriched",
+          "matchTitle": "The Return Home",
+          "matchAuthor": "Rachel Trickett",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Franklin Classics",
+      "bookCount": 4,
+      "sampleBooks": [
+        {
+          "bookId": "book-francisco-de-miranda-and-the-revolutionizing-of-spanish-america-william-robertson",
+          "title": "Francisco de Miranda and the Revolutionizing of Spanish America",
+          "author": "William Robertson",
+          "status": "enriched",
+          "matchTitle": "Francisco de Miranda and the Revolutionizing of Spanish America",
+          "matchAuthor": "William Spence Robertson",
+          "matchScore": 0.9
+        },
+        {
+          "bookId": "book-the-leveller-movement-theodore-pease",
+          "title": "The Leveller Movement",
+          "author": "Theodore Pease",
+          "status": "enriched",
+          "matchTitle": "The Vote",
+          "matchAuthor": "Paul Foot",
+          "matchScore": 0.233
+        },
+        {
+          "bookId": "book-the-whig-party-in-the-south-arthur-charles-cole",
+          "title": "The Whig Party in the South",
+          "author": "Arthur Charles Cole",
+          "status": "enriched",
+          "matchTitle": "The Whig Party in the South",
+          "matchAuthor": "Arthur Charles Cole",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-william-an-englishman-cicely-hamilton",
+          "title": "William - an Englishman",
+          "author": "Cicely Hamilton",
+          "status": "enriched",
+          "matchTitle": "William, an Englishman",
+          "matchAuthor": "Cicely Mary Hamilton",
+          "matchScore": 0.9
+        }
+      ]
+    },
+    {
+      "rawPublisher": "American Historical Association",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-connecticut-in-transition-1775-1818-richard-j-purcell",
+          "title": "Connecticut in Transition, 1775–1818",
+          "author": "Richard J. Purcell",
+          "status": "enriched",
+          "matchTitle": "Connecticut in Transition: 1775-1818",
+          "matchAuthor": "Richard Joseph Purcell",
+          "matchScore": 0.9
+        },
+        {
+          "bookId": "book-commercial-policy-in-the-french-revolution-a-study-of-the-career-of-g-j-a-ducher-frederick-nussb",
+          "title": "Commercial Policy in the French Revolution: A Study of the Career of G. J. A. Ducher",
+          "author": "Frederick Nussbaum",
+          "status": "enriched",
+          "matchTitle": "Commercial Policy in the French Revolution ; a Study of the Career of G.J.A. Ducher, by Frederick L. Nussbaum",
+          "matchAuthor": "Frederick Louis Nussbaum G. J. A. Ducher",
+          "matchScore": 0.688
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Createspace Independent Publishing Platform",
+      "bookCount": 2,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-power-and-the-glory-graham-greene",
+          "title": "The Power and the Glory",
+          "author": "Graham Greene",
+          "status": "enriched",
+          "matchTitle": "The Power and the Glory",
+          "matchAuthor": "Graham Greene",
+          "matchScore": 1
+        },
+        {
+          "bookId": "book-a-history-of-witchcraft-in-england-from-1558-to-1718-wallace-notestein",
+          "title": "A History of Witchcraft in England from 1558 to 1718",
+          "author": "Wallace Notestein",
+          "status": "enriched",
+          "matchTitle": "A History of Witchcraft in England from 1558 to 1718",
+          "matchAuthor": "Wallace Notestein",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "A&C Black",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-sweet-desserts-lucy-ellmann",
+          "title": "Sweet Desserts",
+          "author": "Lucy Ellmann",
+          "status": "enriched",
+          "matchTitle": "Sweet Desserts",
+          "matchAuthor": "Lucy Ellmann",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "ACLS History E-Book Project",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-political-activities-of-the-baptists-and-fifth-monarchy-men-in-england-during-the-interregnu",
+          "title": "The Political Activities of the Baptists and Fifth-Monarchy Men in England during the Interregnum",
+          "author": "Louise Brown",
+          "status": "enriched",
+          "matchTitle": "The Political Activities of the Baptists and Fifth Monarchy Men in England During the Interregnum",
+          "matchAuthor": "Louise Fargo Brown",
+          "matchScore": 0.9
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Allison & Busby",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-murderer-roy-heath",
+          "title": "The Murderer",
+          "author": "Roy Heath",
+          "status": "enriched",
+          "matchTitle": "The Murderer",
+          "matchAuthor": "Roy A. K. Heath",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Alpha Edition",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-nootka-sound-controversy-william-r-manning",
+          "title": "The Nootka Sound Controversy",
+          "author": "William R. Manning",
+          "status": "enriched",
+          "matchTitle": "The Nootka Sound Controversy",
+          "matchAuthor": "William R. Manning",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Antioch Press",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-georgia-and-state-rights-ulrich-b-phillips",
+          "title": "Georgia and State Rights",
+          "author": "Ulrich B. Phillips",
+          "status": "enriched",
+          "matchTitle": "Georgia and State Rights",
+          "matchAuthor": "Ulrich Bonnell Phillips",
+          "matchScore": 0.9
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Bernard Grasset",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-lady-into-fox-david-garnett",
+          "title": "Lady into Fox",
+          "author": "David Garnett",
+          "status": "enriched",
+          "matchTitle": "Lady Into Fox",
+          "matchAuthor": "David Garnett",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Boston, Little, Brown",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-sea-eagle-james-aldridge",
+          "title": "The Sea Eagle",
+          "author": "James Aldridge",
+          "status": "enriched",
+          "matchTitle": "The Sea Eagle",
+          "matchAuthor": "James Aldridge",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Da Capo Press, Incorporated",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-sectionalism-and-representation-in-south-carolina-william-a-schaper",
+          "title": "Sectionalism and Representation in South Carolina",
+          "author": "William A. Schaper",
+          "status": "enriched",
+          "matchTitle": "Sectionalism And Representation In South Carolina",
+          "matchAuthor": "William A. Schaper",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "David & Charles Publishers",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-where-i-used-to-play-on-the-green-glyn-hughes",
+          "title": "Where I Used to Play on the Green",
+          "author": "Glyn Hughes",
+          "status": "enriched",
+          "matchTitle": "Where I Used to Play on the Green",
+          "matchAuthor": "Glyn Hughes",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "G. Allen & Unwin, Ltd.",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-last-inspection-alun-lewis",
+          "title": "The Last Inspection",
+          "author": "Alun Lewis",
+          "status": "enriched",
+          "matchTitle": "The Last Inspection",
+          "matchAuthor": "Alun Lewis",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Gallimard",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-at-fever-pitch-david-caute",
+          "title": "At Fever Pitch",
+          "author": "David Caute",
+          "status": "enriched",
+          "matchTitle": "At Fever Pitch",
+          "matchAuthor": "David Caute",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Hachette UK",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-ghostwritten-david-mitchell",
+          "title": "Ghostwritten",
+          "author": "David Mitchell",
+          "status": "enriched",
+          "matchTitle": "Ghostwritten",
+          "matchAuthor": "David Mitchell",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Harcourt, Brace & World",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-sun-doctor-robert-shaw",
+          "title": "The Sun Doctor",
+          "author": "Robert Shaw",
+          "status": "enriched",
+          "matchTitle": "The Sun Doctor",
+          "matchAuthor": "Robert Shaw",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Hardpress Publishing",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-spiritual-franciscans-david-muzzey",
+          "title": "The Spiritual Franciscans",
+          "author": "David Muzzey",
+          "status": "enriched",
+          "matchTitle": "The Spiritual Franciscans...",
+          "matchAuthor": "David Saville Muzzey",
+          "matchScore": 0.9
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Harvest Books",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-kartography-kamila-shamsie",
+          "title": "Kartography",
+          "author": "Kamila Shamsie",
+          "status": "enriched",
+          "matchTitle": "Kartography",
+          "matchAuthor": "Kamila Shamsie",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Holt Paperbacks",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-an-experiment-in-love-hilary-mantel",
+          "title": "An Experiment in Love",
+          "author": "Hilary Mantel",
+          "status": "enriched",
+          "matchTitle": "An Experiment in Love",
+          "matchAuthor": "Hilary Mantel",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Hyperion Books",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-maidens-trip-emma-smith",
+          "title": "Maidens' Trip",
+          "author": "Emma Smith",
+          "status": "enriched",
+          "matchTitle": "Maidens' Trip",
+          "matchAuthor": "Emma Smith",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "London : Cassell",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-count-belisarius-robert-graves",
+          "title": "Count Belisarius",
+          "author": "Robert Graves",
+          "status": "enriched",
+          "matchTitle": "Count Belisarius",
+          "matchAuthor": "Robert Graves",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "London : MacGibbon & Kee",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-up-the-junction-nell-dunn",
+          "title": "Up the Junction",
+          "author": "Nell Dunn",
+          "status": "enriched",
+          "matchTitle": "Up the Junction",
+          "matchAuthor": "Nell Dunn",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "MacGibbon & Kee",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-poor-lazarus-maurice-leitch",
+          "title": "Poor Lazarus",
+          "author": "Maurice Leitch",
+          "status": "enriched",
+          "matchTitle": "Poor Lazarus",
+          "matchAuthor": "Maurice Leitch",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Macmillan + ORM",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-black-mamba-boy-nadifa-mohamed",
+          "title": "Black Mamba Boy",
+          "author": "Nadifa Mohamed",
+          "status": "enriched",
+          "matchTitle": "Black Mamba Boy",
+          "matchAuthor": "Nadifa Mohamed",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "New York : Macmillan",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-mimic-men-v-s-naipaul",
+          "title": "The Mimic Men",
+          "author": "V. S. Naipaul",
+          "status": "enriched",
+          "matchTitle": "The Mimic Men",
+          "matchAuthor": "Vidiadhar Surajprasad Naipaul",
+          "matchScore": 0.8
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Overlook Books",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-walter-david-cook",
+          "title": "Walter",
+          "author": "David Cook",
+          "status": "enriched",
+          "matchTitle": "Walter",
+          "matchAuthor": "David Cook",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Paeroa House",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-negro-in-pennsylvania-slavery-servitude-freedom-1639-1861-edward-raymond-turner",
+          "title": "The Negro in Pennsylvania; Slavery—Servitude—Freedom, 1639–1861",
+          "author": "Edward Raymond Turner",
+          "status": "enriched",
+          "matchTitle": "The Negro in Pennsylvania, slavery-servitude-freedom, 1639-1861",
+          "matchAuthor": "Edward Raymond Turner",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Penguin Books Australia Ltd",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-hunter-julia-leigh",
+          "title": "The Hunter",
+          "author": "Julia Leigh",
+          "status": "enriched",
+          "matchTitle": "The Hunter",
+          "matchAuthor": "Julia Leigh",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Penguin Books India",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-room-on-the-roof-ruskin-bond",
+          "title": "The Room on the Roof",
+          "author": "Ruskin Bond",
+          "status": "enriched",
+          "matchTitle": "The Room on the Roof",
+          "matchAuthor": "Ruskin Bond",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Penguin Random House",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-winter-journey-eva-figes",
+          "title": "Winter Journey",
+          "author": "Eva Figes",
+          "status": "enriched",
+          "matchTitle": "Winter Journey",
+          "matchAuthor": "Eva Figes",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Penguin UK",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-albatross-susan-hill",
+          "title": "The Albatross",
+          "author": "Susan Hill",
+          "status": "enriched",
+          "matchTitle": "The Albatross, and Other Stories",
+          "matchAuthor": "Susan Hill",
+          "matchScore": 0.58
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Persephone Books",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-harriet-elizabeth-jenkins",
+          "title": "Harriet",
+          "author": "Elizabeth Jenkins",
+          "status": "enriched",
+          "matchTitle": "Harriet",
+          "matchAuthor": "Elizabeth Jenkins",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Read Books",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-cities-in-the-wilderness-the-first-century-of-urban-life-in-america-1625-1742-carl-bridenbaugh",
+          "title": "Cities in the Wilderness: The First Century of Urban Life in America, 1625–1742",
+          "author": "Carl Bridenbaugh",
+          "status": "enriched",
+          "matchTitle": "Cities in the Wilderness. The First Century of Urban Life in America 1625-1742. (2. Ed.)",
+          "matchAuthor": "Carl Bridenbaugh",
+          "matchScore": 0.946
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Routledge",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-in-the-country-of-the-skin-peter-redgrove",
+          "title": "In the Country of the Skin",
+          "author": "Peter Redgrove",
+          "status": "enriched",
+          "matchTitle": "In the Country of the Skin",
+          "matchAuthor": "Peter Redgrove",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Sagwan Press",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-interdict-its-history-and-its-operation-with-especial-attention-to-the-time-of-pope-innocent",
+          "title": "The Interdict: Its History and Its Operation with Especial Attention to the Time of Pope Innocent III",
+          "author": "Edward Krehbiel",
+          "status": "enriched",
+          "matchTitle": "The Interdict: Its History and Its Operation: With Especial Attention to the Time of Pope Innocent III, 1198-1216",
+          "matchAuthor": "Edward B. (Edward Benjamin) B. Krehbiel",
+          "matchScore": 0.818
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Sahara Publisher Books",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-passage-to-india-e-m-forster",
+          "title": "A Passage to India",
+          "author": "E. M. Forster",
+          "status": "enriched",
+          "matchTitle": "A Passage to India",
+          "matchAuthor": "Edward Morgan Forster",
+          "matchScore": 0.8
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Scribner Book Company",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-a-child-s-book-of-true-crime-chloe-hooper",
+          "title": "A Child's Book of True Crime",
+          "author": "Chloe Hooper",
+          "status": "enriched",
+          "matchTitle": "A Child's Book of True Crime",
+          "matchAuthor": "Chloe Hooper",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Standard Ebooks",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-adam-s-breed-radclyffe-hall",
+          "title": "Adam's Breed",
+          "author": "Radclyffe Hall",
+          "status": "enriched",
+          "matchTitle": "Adam’s Breed",
+          "matchAuthor": "Radclyffe Hall",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Walker Books Ltd",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-thursday-s-child-sonya-hartnett",
+          "title": "Thursday's Child",
+          "author": "Sonya Hartnett",
+          "status": "enriched",
+          "matchTitle": "Thursday's Child",
+          "matchAuthor": "Sonya Hartnett",
+          "matchScore": 1
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Washington",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-the-history-of-events-resulting-in-indian-consolidation-west-of-the-mississippi-river-annie-helo",
+          "title": "The History of Events Resulting in Indian Consolidation West of the Mississippi River",
+          "author": "Annie Heloise Abel",
+          "status": "enriched",
+          "matchTitle": "The History of Events Resulting in Indian Consolidation West of the Mississippi",
+          "matchAuthor": "Annie Heloise Abel",
+          "matchScore": 0.936
+        }
+      ]
+    },
+    {
+      "rawPublisher": "Windsor",
+      "bookCount": 1,
+      "sampleBooks": [
+        {
+          "bookId": "book-gem-squash-tokoloshe-rachel-zadok",
+          "title": "Gem Squash Tokoloshe",
+          "author": "Rachel Zadok",
+          "status": "enriched",
+          "matchTitle": "Gem Squash Tokoloshe",
+          "matchAuthor": "Rachel Zadok Rachel",
+          "matchScore": 1
+        }
+      ]
+    }
+  ]
 }
