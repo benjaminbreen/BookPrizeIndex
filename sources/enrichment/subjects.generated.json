@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:55:58.991Z",
+  "generatedAt": "2026-12-04T23:26:59.421Z",
   "notes": "Generated subject patches from scripts/classify-subjects.ts. Manual subject corrections belong in sources/curation.json and override this file.",
   "books": {
     "book-10-04-ben-lerner": {
@@ -432,6 +432,19 @@
       "reviewStatus": "generated",
       "inputHash": "747873ac5d6b87cb4940766ba914c8da938e4871af1c49fd29c8349658881d83"
     },
+    "book-419-will-ferguson": {
+      "primarySubject": "Mystery, Crime & Thriller",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book centers on an internet fraud and its consequences, driving a crime and suspense narrative, which classifies it primarily as a Mystery, Crime & Thriller.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "92b54e5e4a01ea3e747a3e0bcde9b63cfd41b2425d5ba76ce5dce69bcc0bd983"
+    },
     "book-438-dagar-var-berattelse-om-storpolitik-vanskap-och-tiden-som-diktaturens-fangar-johan-persson-a": {
       "primarySubject": "Journalism & Reportage",
       "secondarySubjects": [
@@ -840,6 +853,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "45c7a38dce38d2ab9e6cd1597367bdace4df040341497ddaaee78f91ff1c1d64"
+    },
+    "book-a-case-of-need-jeffery-hudson": {
+      "primarySubject": "Mystery, Crime & Thriller",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is primarily a medical mystery centered around a crime investigation, which aligns it with the Mystery, Crime & Thriller genre, while also possessing literary qualities that allow for its classification as Literary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "aeb77f3b24b51c8c0360fc7da552014cf687229aa8f2208e9f1394c731718770"
     },
     "book-a-certain-idea-of-france-the-life-of-charles-de-gaulle-julian-jackson": {
       "primarySubject": "Biography",
@@ -31027,6 +31053,19 @@
       "reviewStatus": "generated",
       "inputHash": "a6380d1e5b463408735479a1666971d1fed930c31b2a000ff6a053e0fbfa4c62"
     },
+    "book-cwen-alice-albinia": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The novel explores a unique community led by women and focuses on themes of power and belonging, with an element of magical realism in its depiction of Cwen, linking it strongly as Literary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "371f550e6ba2c906923fa19a41fd1ceb19ec43ec11cb6e6aa9892784267f10af"
+    },
     "book-cyberwar-how-russian-hackers-and-trolls-helped-elect-a-president-kathleen-hall-jamieson": {
       "primarySubject": "Politics & Government",
       "secondarySubjects": [
@@ -31684,6 +31723,19 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "576e39cd5aa13f30e43ead0b2289396154e1a9e022f4696d6458af11b148077d"
+    },
+    "book-darling-india-knight": {
+      "primarySubject": "Comic & Satirical Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is primarily a comedic retelling of a classic work, fitting squarely within the comic and satirical genre.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "246833dd6fe9c70269442f2dc77f5b72fc5436831b06d01cea366790f26c5a1a"
     },
     "book-darryl-jackie-ess": {
       "primarySubject": "Literary Fiction",
@@ -32442,6 +32494,19 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "77e2f0af985deb548844b6509d59ef024e3f366d710acbdaa5f06d79e5cedb21"
+    },
+    "book-de-niro-s-game-rawi-hage": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "War Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel primarily explores the personal and societal impacts of the Lebanese Civil War, making Historical Fiction the main draw, with War Fiction as a secondary due to its focus on the context of war.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "7fd96e88f8053385c4abe900fde7c7f5b5e8012995fa3ed223b371fc88861a22"
     },
     "book-de-nsb-ontstaan-en-opkomst-van-de-nationaal-socialistische-beweging-1931-1935-robin-te-slaa-en-e": {
       "primarySubject": "World History",
@@ -36700,6 +36765,19 @@
       "reviewStatus": "generated",
       "inputHash": "7d901d1d2fdc43d0f87fa09fe58af6483264923a8d6cb48ce30376543bdf3329"
     },
+    "book-doorways-in-the-sand-roger-zelazny": {
+      "primarySubject": "Speculative Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is primarily read as a science fiction comedy-adventure set in a near-future context, which classifies it as Speculative Fiction, while its literary qualities also allow for the inclusion of Literary Fiction as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "044dde6e9675233157fe19e0be43bec48177be568031e9bd9a35e49d84e5cbfa"
+    },
     "book-dopesick-dealers-doctors-and-the-drug-company-that-addicted-america-beth-macy": {
       "primarySubject": "Medicine & Public Health",
       "secondarySubjects": [
@@ -38348,6 +38426,21 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "ad541984904cc7e27189f0d9f9285b0f71f5ccee9628cbfab3563536fe652df3"
+    },
+    "book-echolalia-briohny-doyle": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [
+        "Nature & Environmental Fiction"
+      ],
+      "confidence": "high",
+      "rationale": "The novel's focus on personal and family struggles amid changing environmental conditions places it firmly in Literary Fiction, with Contemporary Fiction as a secondary due to its realist presentation of current themes.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "19a7e851e3f30bc319e9c03b4e8b086d2e545f84753d3ca565975781cbefde95"
     },
     "book-eclipse-of-the-sun-phil-whitaker": {
       "primarySubject": "Literary Fiction",
@@ -57578,6 +57671,19 @@
       "reviewStatus": "generated",
       "inputHash": "feabd9f41081c2fea213c1466bd02ceb8d4f9ccbe4872ee57d8328e42b10b2b2"
     },
+    "book-hopeless-kingdom-kgshak-akec": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel's focus on family dynamics, personal trauma, and social issues in a contemporary setting aligns it with Literary Fiction, while the realistic narrative style and current themes support its classification as Contemporary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "f6ed201e152d65e440f94017444c2423b3818ee9ddba3b3c7f191ecec4744427"
+    },
     "book-hopscotch-brian-garfield": {
       "primarySubject": "Mystery, Crime & Thriller",
       "secondarySubjects": [],
@@ -59793,6 +59899,21 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "7c93129315e21fa601e40314bd8a26abcda3d216ad6f2ed27f7b7aac36247a5c"
+    },
+    "book-i-live-in-the-slums-can-xue": {
+      "primarySubject": "Short Stories & Novellas",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The book is a collection of short stories and a novella, which points to 'Short Stories & Novellas' as the primary subject, while the surreal and dreamlike nature of the stories aligns with 'Literary Fiction' as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "4fadf6dba4951e3261e5f49dae25a3ed18d16526112556ae5f9189525464dc61"
     },
     "book-i-ll-be-gone-in-the-dark-one-woman-s-obsessive-search-for-the-golden-state-killer-michelle-mcnam": {
       "primarySubject": "True Crime & Justice",
@@ -63445,6 +63566,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "73bb24ba783a187ad56b383c26c58962fa33dfbaa27a14a9ff833ebe0a2c18eb"
+    },
+    "book-intertidal-life-audrey-thomas": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel focuses on Alice Hoye's inner life and relationships, showcasing a layered and non-linear structure typical of Literary Fiction, while also being set in contemporary times.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "7bb3da878571a9694b0314685b28af4f5d6320162d3ffe8749a247d042574d17"
     },
     "book-intertidal-yuvan-aves": {
       "primarySubject": "Nature & Environment",
@@ -67362,6 +67496,22 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "b2d7dbfae5e2ac85e54bd3fcc3fd75f34a7ec9a6e1eef794ad8b3d9c2dd6610c"
+    },
+    "book-kalki-gore-vidal": {
+      "primarySubject": "Speculative Fiction",
+      "secondarySubjects": [
+        "Historical Fiction",
+        "War Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The novel features speculative elements through its cult and apocalyptic themes, with significant historical context related to the Vietnam War and elements of war fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "eb1fb1b19fb1844f49bbfd91124552956a3df31809b03862c0b8230bc78818af"
     },
     "book-kalooki-nights-howard-jacobson": {
       "primarySubject": "Literary Fiction",
@@ -72506,6 +72656,19 @@
       "reviewStatus": "generated",
       "inputHash": "fe6bfe624a2d2ac086da18c18e72963f23cf84a646a55c66f4cf23e7db5bda2d"
     },
+    "book-little-man-g-herbert-sallans": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "War Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel is chiefly about the past, focusing on George Battle's experiences in World War I and his subsequent life, making Historical Fiction the primary classification, with War Fiction as a clear secondary.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "8d967b73354743ce0cf8cc5d06540c5ce1e52c26ad473cba8ae0caceb530d0f5"
+    },
     "book-little-manila-is-in-the-heart-the-making-of-the-filipina-o-american-community-in-stockton-califo": {
       "primarySubject": "American History",
       "secondarySubjects": [
@@ -73534,6 +73697,21 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "59663c6acb1fb3e2e5b7854b044aa1f3336e447a3f13d846f0c26842e53fc739"
+    },
+    "book-lost-futures-lisa-tuttle": {
+      "primarySubject": "Speculative Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The book is primarily a science fiction novel exploring alternate realities, making Speculative Fiction the primary subject, while its literary qualities warrant the secondary classification as Literary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "bce6d36e7e67a194de878b4b8b381083041d5a3e7afd0233eb56f86fc74edc54"
     },
     "book-lost-genius-the-story-of-a-forgotten-musical-maverick-kevin-bazzana": {
       "primarySubject": "Biography",
@@ -77158,6 +77336,19 @@
       "reviewStatus": "generated",
       "inputHash": "f3327a39fca4a2de23d8929bae632b998d9ad8e7b4e8848b22a85c89796b164b"
     },
+    "book-may-contain-nuts-john-o-farrell": {
+      "primarySubject": "Comic & Satirical Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is primarily a comic satire about competitive parenting, fitting comfortably within the genre of Comic & Satirical Fiction, with elements of contemporary life making Contemporary Fiction a suitable secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "2e75630786544120b7a032848abff5576cabcb69b256a092f17dabe7c02cc115"
+    },
     "book-may-god-have-mercy-a-true-story-of-crime-and-punishment-john-c-tucker": {
       "primarySubject": "True Crime & Justice",
       "secondarySubjects": [
@@ -80628,6 +80819,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "484f3a7d4bbcbaf99581d6ff76c8c3d57ebc930604b0a00746aec44fce082ca2"
+    },
+    "book-mother-and-son-ivy-compton-burnett": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is primarily a dialogue-driven exploration of domestic life and family dynamics, fitting the characteristics of Literary Fiction, while its contemporary setting aligns with Contemporary Fiction as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "3369f26f6fcc035a0fb7330d7e4005c9f543682fb96ff3bfb635b50d1c4bbe43"
     },
     "book-mother-archive-a-dominican-family-memoir-erika-morillo": {
       "primarySubject": "Memoir & Autobiography",
@@ -85970,6 +86174,19 @@
       "reviewStatus": "generated",
       "inputHash": "7eed4c3a368cd55855b0c4beac4ee5cf5e0f69db665653deaab6754f58c7c77a"
     },
+    "book-nursery-crimes-b-m-gill": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "Mystery, Crime & Thriller"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel is set during the Second World War and revolves around a significant historical event, while the crime element drives the narrative.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "31f137987f075b1efbccb1c9ecb9d15e6333245a2f92566400f80d5c5f58c91a"
+    },
     "book-nutcracker-money-madness-murder-a-family-album-shana-alexander": {
       "primarySubject": "True Crime & Justice",
       "secondarySubjects": [
@@ -86661,6 +86878,19 @@
       "reviewStatus": "generated",
       "inputHash": "501ff2ed70954fdd02e653e26cb587162715cea98a9e1db4b1703645976f89a1"
     },
+    "book-old-god-s-time-sebastian-barry": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Historical Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel centers on Tom Kettle's personal reflections and memories, which align with the characteristics of Literary Fiction, while also exploring historical themes related to Ireland's past.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "02d9ae60454dc3f483d53f215485e29d4a8e58a06654b52b0bd867e003a93534"
+    },
     "book-old-in-art-school-a-memoir-of-starting-over-nell-painter": {
       "primarySubject": "Memoir & Autobiography",
       "secondarySubjects": [
@@ -87265,6 +87495,21 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "4fb87bbdcf14a40e1caed462803e59979dee2c6bca98e219c70aa00e4dc45a2b"
+    },
+    "book-on-the-calculation-of-volume-book-iii-solvej-balle": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The book's focus on a unique narrative structure and thematic depth related to companionship in a repetitive temporal setting distinguishes it as Literary Fiction, with elements of Contemporary Fiction and Magical Realism evident in the plot.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "45746e2d04948cd71ec6908e64f438efd833e25b390c9070bebc0a0aef05d12a"
     },
     "book-on-the-calculation-of-volume-i-solvej-balle": {
       "primarySubject": "Literary Fiction",
@@ -88751,6 +88996,19 @@
       "reviewStatus": "generated",
       "inputHash": "17119253a7f13f262efb5ad3bada55edbeb58d78405229c012e97bf7c1bc8987"
     },
+    "book-oscar-and-lucinda-peter-carey": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel is set in the 19th century and closely engages with historical elements, making Historical Fiction the primary category, while its literary style and depth place it within Literary Fiction as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "e6a3d54458d65e13d0df22ab5d056c55f19d7a2a98e33c83893cceceba9f2d62"
+    },
     "book-oscar-wilde-richard-ellmann": {
       "primarySubject": "Biography",
       "secondarySubjects": [
@@ -89641,6 +89899,19 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "2d66d3615cbf0596478873e2d6765e20201a73f27a8436839d632bd481c312b1"
+    },
+    "book-out-of-the-shelter-david-lodge": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Historical Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel focuses on Timothy Young's personal and moral development during and after the London Blitz, emphasizing style and character over genre conventions, making it primarily Literary Fiction with a historical context.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "c74d32017b2de93d049bcfe369d05e50fe17bb15d2ee01d676cb9b565462c06a"
     },
     "book-out-of-the-sierra-a-story-of-raramuri-resistance-victoria-blanco": {
       "primarySubject": "Race & Ethnicity",
@@ -102852,6 +103123,19 @@
       "reviewStatus": "generated",
       "inputHash": "bc5f2239a74803c43ee50ecef57e035e3715bf5c9276eadf49d59d4c5ee66f6e"
     },
+    "book-search-party-stories-of-rescue-valerie-trueblood": {
+      "primarySubject": "Short Stories & Novellas",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is a collection of separate short stories, making Short Stories & Novellas the primary category, while its literary qualities allow for Literary Fiction as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "830cbaf59f575cf910a6b9a768db413b5f532c7b772172aef5bebbf031f9eecb"
+    },
     "book-searches-and-seizures-stanley-elkin": {
       "primarySubject": "Short Stories & Novellas",
       "secondarySubjects": [
@@ -112420,6 +112704,21 @@
       "reviewStatus": "generated",
       "inputHash": "cef56581610ec38c91fff3f484a5850eb928922e717982215af9969ce0c17968"
     },
+    "book-tehanu-the-last-book-of-earthsea-ursula-k-le-guin": {
+      "primarySubject": "Speculative Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The book is primarily read as speculative fiction due to its fantasy elements, while its literary qualities elevate it, allowing for a secondary classification of Literary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "6602d2af495ec33b6ed0af156db0e3af64aed5df2bf107954ade715505b69070"
+    },
     "book-telegraph-avenue-michael-chabon": {
       "primarySubject": "Literary Fiction",
       "secondarySubjects": [
@@ -115721,6 +116020,19 @@
       "reviewStatus": "generated",
       "inputHash": "3b3626a4e34a098f9a27631c754ed3779c3dff833d79bc320a2bd5ed8da81cf0"
     },
+    "book-the-bee-sting-paul-murray": {
+      "primarySubject": "Contemporary Fiction",
+      "secondarySubjects": [
+        "Family Saga"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel is set in a recent timeframe and focuses on character relationships and family dynamics, making Contemporary Fiction the primary category, with Family Saga as a secondary due to its emphasis on the Barnes family's generational issues.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "b28d6bc5499d9e2cbe5f9df4c8640fd6980663dc913fbcbdfa13cb1be5a0fc51"
+    },
     "book-the-beechers-milton-rugoff": {
       "primarySubject": "Biography",
       "secondarySubjects": [
@@ -116383,6 +116695,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "a0a4514e03a87d37d9883f9e7d09fb0f3107d24a52dcc212c4c9290c5c9fdf46"
+    },
+    "book-the-bird-of-paradise-lily-powell": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel is set in the late 1920s and revolves around a past historical context with characters reflecting on their experiences during that era, making Historical Fiction the primary subject with Literary Fiction as a secondary.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "39e3fb087be0a6e440b786afd7218fcc105210140013a1fb244e3d1fd19fb3e0"
     },
     "book-the-bird-way-a-new-look-at-how-birds-talk-work-play-parent-and-think-jennifer-ackerman": {
       "primarySubject": "Science",
@@ -117216,6 +117541,19 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "235474f16a4d47b61df3387973a3d068b881e1ff25f9b7e0714aecabb086ac44"
+    },
+    "book-the-bonus-deal-archie-crail": {
+      "primarySubject": "Short Stories & Novellas",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is a collection of short stories focused on daily life under apartheid, making Short Stories & Novellas the primary classification, while its literary qualities warrant Literary Fiction as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "d763d377b7019f9b1b5ac62254fd1d9f82a57adc0ecf2bbf94f20554ab424d41"
     },
     "book-the-book-of-aron-jim-shepard": {
       "primarySubject": "Historical Fiction",
@@ -118973,6 +119311,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "093fea0c33e5d2891f2d0032a376d3940c260b669c4b75928d26ff20a9ee9ade"
+    },
+    "book-the-catherine-wheel-jean-stafford": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The narrative focuses on complex character relationships and internal tensions set in a contemporary setting, classifying it chiefly as Literary Fiction, with a contemporary context.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "5a110db23b421507aa336a9738c4eceac1c80c936291152d7efd6c0a23b1cb86"
     },
     "book-the-cavanaugh-quest-thomas-gifford": {
       "primarySubject": "Mystery, Crime & Thriller",
@@ -121256,6 +121607,19 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "cc18ba4b9fe37e684c254f7abbb3041d6400a132f0efdc4fd01dbd196ea65426"
+    },
+    "book-the-courts-of-memory-frank-rooney": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The narrative focuses on character development and personal relationships within a modern context, emphasizing literary qualities that align with Literary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "0db0f317b7904361bf676e716bfdc2baae7b105da7c5c3ae38469f1fb86a9797"
     },
     "book-the-cousins-wars-religion-politics-and-the-triumph-of-anglo-america-kevin-phillips": {
       "primarySubject": "American History",
@@ -125191,6 +125555,21 @@
       "reviewStatus": "generated",
       "inputHash": "ea96c59a85b70633e382c3b5b1885b53e73a619a5c915efb8010c88c71b5b062"
     },
+    "book-the-eternal-son-cristovao-tezza": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [
+        "Autofiction"
+      ],
+      "confidence": "high",
+      "rationale": "The novel is primarily read as Literary Fiction due to its introspective exploration of the father's emotional journey, with Contemporary Fiction as a secondary subject as it deals with contemporary themes of family and personal struggle.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "ec316ca9d1436edcedce2a387036c0c1393e877cbdcd876c85b99f2475ed07ae"
+    },
     "book-the-ethical-canary-science-society-and-the-human-spirit-margaret-somerville": {
       "primarySubject": "Politics & Government",
       "secondarySubjects": [
@@ -126549,6 +126928,21 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "ca2cd4b0b470c1429f6d77aee1167fa65f9d0611f2ccd01afb4568dadec1d6ad"
+    },
+    "book-the-fisherman-clifford-d-simak": {
+      "primarySubject": "Speculative Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The book is set in a future where exploration is achieved through mental connection rather than physical travel, fitting clearly within the realm of Speculative Fiction, while its depth and prose style suggest literary qualities.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "1bea6167a74128e14cc6ee9850d42af6592968c7a8a96e9ad492cf1d657bd5ef"
     },
     "book-the-fisherman-s-problem-ecology-and-law-in-the-california-fisheries-1850-1980-arthur-f-mcevoy": {
       "primarySubject": "Nature & Environment",
@@ -134389,6 +134783,19 @@
       "reviewStatus": "generated",
       "inputHash": "1c85b25e4a10d1d9e4716598d057f6a052104ab29b42c5ab147f149ae451146b"
     },
+    "book-the-land-of-green-plums-herta-muller": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel's setting in Communist Romania under Ceausescu and its focus on historical events and social conditions make it primarily Historical Fiction, with a secondary emphasis on its literary qualities.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "b4915e14996373fe9a42c674965a1d9c2e5861e4e7282c2ce0e3454c735b350f"
+    },
     "book-the-land-was-ours-african-american-beaches-from-jim-crow-to-the-sunbelt-south-andrew-w-kahrl": {
       "primarySubject": "American History",
       "secondarySubjects": [
@@ -138290,6 +138697,19 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "c7e96d75582b79c9975c5f090bddcdde25faf7a60444ddb409254961ccd8de10"
+    },
+    "book-the-man-who-loved-zoos-malcolm-bosse": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Mystery, Crime & Thriller"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel features a mixture of character-driven narrative and elements of mystery, making it primarily Literary Fiction with a secondary focus on Mystery, Crime & Thriller due to the crime-driven plot.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "be570a0b1f08a560b85f0079ec2127ba90d20511401ab0235a9f116c234bafb7"
     },
     "book-the-man-who-made-vermeers-unvarnishing-the-legend-of-master-forger-hans-van-meegeren-jonathan-lo": {
       "primarySubject": "True Crime & Justice",
@@ -144839,6 +145259,19 @@
       "reviewStatus": "generated",
       "inputHash": "3c1cf13be42f171dec8a5d9e60ca02fa97ed741f6a816f40ebfdd6f49f30dbe8"
     },
+    "book-the-pork-butcher-david-hughes": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book centers on historical events, specifically the wartime massacre at Oradour-sur-Glane, making Historical Fiction the primary classification, while its exploration of inner conflict and moral questions characterizes it as Literary Fiction as well.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "d90da5e60b390be3402148706ad8021bc2aaf4d7707f9ddfafd9150a87a79498"
+    },
     "book-the-porpoise-mark-haddon": {
       "primarySubject": "Literary Fiction",
       "secondarySubjects": [
@@ -147796,6 +148229,19 @@
       "reviewStatus": "generated",
       "inputHash": "85a9720accf0baef96fe97e277504beab7bc9fdf6ccdefe97337872f735136a4"
     },
+    "book-the-ring-master-david-gurr": {
+      "primarySubject": "Comic & Satirical Fiction",
+      "secondarySubjects": [
+        "Historical Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel employs satire and the framework of a memoir to humorously explore serious subjects like Hitler and culture, aligning it primarily with Comic & Satirical Fiction, while also incorporating historical elements.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "d22e5a067b07c36ee6d99e69747e0ade4086e41f7d6a640886b2242dac5a1f51"
+    },
     "book-the-ringworld-engineers-larry-niven": {
       "primarySubject": "Speculative Fiction",
       "secondarySubjects": [],
@@ -148427,6 +148873,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "5625dbd60a13327834246042d7ceed4263506d6c0e8211bbb64256d2236bd547"
+    },
+    "book-the-robots-of-dawn-isaac-asimov": {
+      "primarySubject": "Speculative Fiction",
+      "secondarySubjects": [
+        "Mystery, Crime & Thriller"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is primarily a science fiction story that incorporates mystery elements, positioning it firmly within the speculative fiction genre while also appealing to readers of mystery and crime.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "e004849966f7ace78a9ee9030e3cf2b40f48e517fef9927028e043edbcbf076a"
     },
     "book-the-rockefellers-an-american-dynasty-peter-collier-and-david-horowitz": {
       "primarySubject": "Biography",
@@ -155987,6 +156446,21 @@
       "reviewStatus": "generated",
       "inputHash": "1b6779295b785b7b7154a6bd4b7b06c851a57ecde085f20fc1e292969868e3fd"
     },
+    "book-the-vision-of-elena-silves-nicholas-shakespeare": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Historical Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The novel's focus on character interiority and social commentary aligns with Literary Fiction, while its setting in Peru during the 1980s and exploration of historical themes qualifies it for Historical Fiction as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "6c9e157dd74446784c6275d6fafa7fce88adfa4fd397848c2818f6ee63186270"
+    },
     "book-the-visit-of-the-royal-physician-per-olov-enquist": {
       "primarySubject": "Historical Fiction",
       "secondarySubjects": [
@@ -157779,6 +158253,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "2d504d105607b8ef7b2abc015b38705fddbe6b41d61e363013cd32a478bc1968"
+    },
+    "book-the-women-of-plums-poems-in-the-voices-of-slave-women-dolores-kendrick": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Historical Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The collection of poems uses historical testimony to give voice to enslaved and freed women, which aligns it closely with both Literary Fiction for its expressive depth and Historical Fiction for its basis in specific past experiences.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "5b0907508dcd4b7656ec2111eb03b804cbf914942ff89b26b51fec4834cc1b2e"
     },
     "book-the-women-s-fight-the-civil-war-s-battles-for-home-freedom-and-nation-thavolia-glymph": {
       "primarySubject": "American History",
@@ -164363,6 +164850,19 @@
       "reviewStatus": "generated",
       "inputHash": "e2cf69cd438327b473e92a332117c1a2afc3d1678e7e8f5a3ea1adcb74dcd060"
     },
+    "book-two-solitudes-hugh-maclennan": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book chiefly explores the historical context of Canada during the early 20th century and the dynamics between English and French Canadians, making Historical Fiction the primary genre.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "3c384aa3768a676081d1aa15227e674ccd4892648bef288049531b516e8b9934"
+    },
     "book-two-trees-make-a-forest-travels-among-taiwan-s-mountains-and-coasts-in-search-of-my-family-s-pas": {
       "primarySubject": "Memoir & Autobiography",
       "secondarySubjects": [
@@ -165385,6 +165885,19 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "689f8da0c705e8576682477ad7fab100ca5e45f6573dd953421b6df3a9cd1deb"
+    },
+    "book-union-dues-john-sayles": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel explores complex character interactions and themes in a style that emphasizes dialogue and character development, positioning it firmly within Literary Fiction while being set in a contemporary context.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "e9f2910c710c3a2655ce404e1eff27e849c5dcadba698c2db6a682ff106c4b8d"
     },
     "book-unit-x-how-the-pentagon-and-silicon-valley-are-transforming-the-future-of-war-raj-shah-and-chris": {
       "primarySubject": "War & Military",
@@ -169264,6 +169777,21 @@
       "reviewStatus": "generated",
       "inputHash": "05851ba5f6587a087ce84abf12548b76bab0e1089ce22425e63607f7255e5f18"
     },
+    "book-we-do-not-part-han-kang": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The book focuses on inner life and literary style as key elements, while also exploring contemporary themes and blurring reality with hallucinations, making it primarily Literary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "7f1bd21cdfcc458042f36b38c152d117ae52f60fa54ef3942f2a243a4e13a0ff"
+    },
     "book-we-don-t-know-ourselves-a-personal-history-of-ireland-since-1958-fintan-o-toole": {
       "primarySubject": "World History",
       "secondarySubjects": [
@@ -169340,6 +169868,21 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "0c25c16b8e0bda2ad5979ae7087ba402faed44b2794d938d62214402716b8ef4"
+    },
+    "book-we-live-here-now-cd-rose": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [
+        "Magical Realism"
+      ],
+      "confidence": "high",
+      "rationale": "The book is a composite novel of linked short stories with a surreal tone, best categorized as Literary Fiction, while its contemporary setting and absurd humor suggest Contemporary Fiction as a secondary subject.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "c0b947949128dc2a4ee48749c523e8d04429f87ea42f9a7246dfb9cfb2384bab"
     },
     "book-we-ll-all-be-burnt-in-our-beds-some-night-joel-thomas-hynes": {
       "primarySubject": "Literary Fiction",
@@ -169807,6 +170350,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "266d0aa7cf9faaf31c863a7c23de225b7f468da3f275ea6fbc6b935f6ac49f84"
+    },
+    "book-wedding-band-samuel-yellen": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel's focus on character, social dynamics within a family of mixed heritage, and inner lives aligns it strongly with Literary Fiction, while its setting in a more recent time adds a Contemporary Fiction aspect.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "e378d377d8c84167e4946998287c1407cb9537d3ac83cea50e12638d1080fa3a"
     },
     "book-wednesday-s-child-peter-robinson": {
       "primarySubject": "Mystery, Crime & Thriller",
@@ -171401,6 +171957,19 @@
       "reviewStatus": "generated",
       "inputHash": "591d7746aa14de986ebd77de25bdfa979b31ee4220b19ef73404e997d5b7d98a"
     },
+    "book-where-late-the-sweet-birds-sang-kate-wilhelm": {
+      "primarySubject": "Speculative Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The book is primarily a science fiction narrative focused on themes of cloning and societal collapse, making Speculative Fiction the category under which it is chiefly read, with its literary qualities providing a secondary aspect.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "d0469a18add342f010a2beac9ecfb7268935f3c4e181c82a29ff20a95db042e3"
+    },
     "book-where-poppies-blow-john-lewis-stempel": {
       "primarySubject": "Nature & Environment",
       "secondarySubjects": [
@@ -171524,6 +172093,21 @@
       "model": "gpt-4o-mini",
       "reviewStatus": "generated",
       "inputHash": "9cc8c99abc90aadb60c87112bf55b03d794a7c9881c44e48113e8ad8e7b226a9"
+    },
+    "book-where-the-trees-are-inga-simpson": {
+      "primarySubject": "Literary Fiction",
+      "secondarySubjects": [
+        "Contemporary Fiction"
+      ],
+      "tags": [
+        "Nature & Environmental Fiction"
+      ],
+      "confidence": "high",
+      "rationale": "The novel's focus on characters and their relationships with the natural environment and social issues aligns it primarily with Literary Fiction and secondarily with Contemporary Fiction.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "79e902594d9e252e6fe8be891263ce98f58dc55d94ae53f5e01826c99b62d456"
     },
     "book-where-the-wasteland-ends-theodore-roszak": {
       "primarySubject": "Society & Culture",
@@ -171785,6 +172369,19 @@
       "model": "gpt-6-luna",
       "reviewStatus": "generated",
       "inputHash": "c76840c9d2e9e9787674ce4dc5a0324be92138815bbe93a7ce79f0b0815d35c8"
+    },
+    "book-white-eagle-dark-skies-jean-karsavina": {
+      "primarySubject": "Historical Fiction",
+      "secondarySubjects": [
+        "Literary Fiction"
+      ],
+      "tags": [],
+      "confidence": "high",
+      "rationale": "The novel is set in a specific historical context in early 1900s Warsaw, focusing on the character's experiences during significant events like the Russo-Japanese War and the Polish uprising, which aligns it closely with the Historical Fiction genre.",
+      "method": "llm",
+      "model": "gpt-4o-mini",
+      "reviewStatus": "generated",
+      "inputHash": "a873d2fe8592c0dfdf6993de5f4bc8f728d0c2c6f761d087d0e74b660e38dda3"
     },
     "book-white-freedom-the-racial-history-of-an-idea-tyler-stovall": {
       "primarySubject": "Race & Ethnicity",

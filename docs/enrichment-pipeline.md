@@ -42,6 +42,14 @@ GOOGLE_BOOKS_API_KEY=... npm run summaries:enrich -- --limit 500 --provider goog
 - Unauthenticated Google Books requests may fail with `429 RESOURCE_EXHAUSTED`; set `GOOGLE_BOOKS_API_KEY` in `.env.local`.
 - Inspect `data/reports/summary-enrichment-report.json` after each batch; if most rows are `no_new_fields` or `not_found`, switch provider strategy instead of raising `--limit`.
 
+### Agent-sourced summaries (`sources/enrichment/summaries.sourced.generated.json`)
+For books the catalog APIs cannot describe, an AI agent searches the web for a page about the book (Wikipedia, publisher, prize page, review), checks title, author and year, and writes a 50–110 word summary from that page only, citing it. Instructions: `scripts/prompts/sourced-summary-agent.md`.
+
+- Give each agent a batch of about ten books as JSON (id, title, authors, years, prizes, ISBN). Review the results by hand: drop rows whose source does not describe the book, and remove praise, reception or prize claims.
+- Keep the reviewed results in `sources/sourced-summaries/`, then run `npx tsx scripts/import-sourced-summaries.ts sources/sourced-summaries/*.json`. Only `found` rows that pass the checks (length, no quotations, cited URL, match evidence) are imported. This file loads after `summaries.generated.json`, so it fills gaps and replaces short blurbs.
+- The web fetch tool gives the agent a digest of the page rather than the raw text, so a summary can only be as accurate as that digest.
+- Then rerun `classify-fiction.ts` and `subjects:classify` with `--book-ids` for the new books.
+
 ### General Book Metadata (`sources/enrichment/books.generated.json`)
 Targeted Open Library / Google Books metadata completion (`npm run books:enrich` or `npm run data:enrich`):
 

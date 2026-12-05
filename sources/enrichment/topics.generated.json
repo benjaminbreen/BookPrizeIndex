@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:06:09.113Z",
+  "generatedAt": "2026-12-04T23:26:40.338Z",
   "notes": "Generated topic patches from scripts/classify-topics.ts. Manual topic corrections belong in sources/curation.json and override this file.",
   "books": {
     "book-10-04-ben-lerner": {
@@ -1211,6 +1211,21 @@
       "rationale": "An epic coming-of-age story follows four parallel versions of one boy through divergent family fortunes, relationships, friendships, and passions. Its four simultaneous fictional paths make the structure formally unusual. The summary gives an American setting outside the listed regions, so no settin",
       "inputHash": "3daba002b0fc0282"
     },
+    "book-419-will-ferguson": {
+      "primaryTopic": "Crime & Justice",
+      "topics": [
+        "Crime & Justice",
+        "Grief & Loss",
+        "Migration & Exile",
+        "Set in Africa"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The plot centers on an advance-fee scam, its victims, and Laura’s pursuit of those responsible. Her father’s death brings grief into the story, while the action spans Canada and Nigeria; Nigeria is the setting that matches the listed regions. The criminal network and pursuit support a suspenseful, b",
+      "inputHash": "97789c97e3817063"
+    },
     "book-438-dagar-var-berattelse-om-storpolitik-vanskap-och-tiden-som-diktaturens-fangar-johan-persson-a": {
       "primaryTopic": "Prisons & Incarceration",
       "topics": [
@@ -2194,6 +2209,19 @@
       "reviewStatus": "generated",
       "rationale": "The novel centers on tangled infatuations and an unconventional household, with opera and publishing prominent in the characters’ lives. Its contemporary Australian setting matters, and the summary explicitly describes it as witty, satirical, and full of intrigue. The missing-person mystery adds som",
       "inputHash": "9eb8450214449f3e"
+    },
+    "book-a-case-of-need-jeffery-hudson": {
+      "primaryTopic": "Crime & Justice",
+      "topics": [
+        "Crime & Justice",
+        "Women's Lives & Gender"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The medical mystery centers on an arrest, an investigation to clear the accused doctor, and the consequences of an illegal abortion. The summary supports a suspenseful, broadly accessible mystery; no listed setting matches Boston.",
+      "inputHash": "b8061b9790df2b46"
     },
     "book-a-certain-idea-of-france-the-life-of-charles-de-gaulle-julian-jackson": {
       "primaryTopic": "Africa & the African Diaspora",
@@ -88492,6 +88520,19 @@
       "rationale": "The summary centers on twin brothers orphaned at birth and abandoned by their father, supporting a family theme and a character-focused reading experience. It does not state where or when the story is set.",
       "inputHash": "66fc5a8c383e5970"
     },
+    "book-cwen-alice-albinia": {
+      "primaryTopic": "Women's Lives & Gender",
+      "topics": [
+        "Women's Lives & Gender",
+        "Political Upheaval & Resistance"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The summary centers on a women-led community, female power, and belonging. The archipelago is unnamed, and the summary does not establish a period or describe the prose or reading experience in detail.",
+      "inputHash": "43e0994d2f3cf7d6"
+    },
     "book-cyberwar-how-russian-hackers-and-trolls-helped-elect-a-president-kathleen-hall-jamieson": {
       "primaryTopic": "American Politics",
       "topics": [
@@ -90324,6 +90365,20 @@
         }
       ],
       "inputHash": "d817bf896f3bc0b20a1de7e33543eaa7f3d50d48a51ed8a691eb66657b792337"
+    },
+    "book-darling-india-knight": {
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Families & Generations",
+        "Set in Britain"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "A family-centered retelling built around Linda’s disastrous romances, with the pleasure coming from comic contemporary updates.",
+      "inputHash": "ec2d5f0d93bf3565"
     },
     "book-darryl-jackie-ess": {
       "primaryTopic": "Love & Marriage",
@@ -92902,6 +92957,21 @@
         }
       ],
       "inputHash": "cebceac7da15472334644194dfea6f176b0d3f9aa500cadfe29a7abaf73a1fa7"
+    },
+    "book-de-niro-s-game-rawi-hage": {
+      "primaryTopic": "Friendship",
+      "topics": [
+        "Friendship",
+        "War & Its Aftermath",
+        "Migration & Exile",
+        "Set in the Middle East"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on a lifelong friendship shaped by war and the choice between remaining in Beirut or going into exile. The summary describes a quick-moving plot, but does not explicitly establish a thriller or a distinctive prose style.",
+      "inputHash": "7ce5288aff873b4b"
     },
     "book-de-nsb-ontstaan-en-opkomst-van-de-nationaal-socialistische-beweging-1931-1935-robin-te-slaa-en-e": {
       "primaryTopic": "Nationalism & Authoritarianism",
@@ -105505,6 +105575,20 @@
       "rationale": "The summary foregrounds Mew’s longing for his beloved and the Dublin city’s insurgent, revolutionary atmosphere. Its layered, allusive, wildly original form supports literary and experimental traits; the timeless setting and gathering voices suggest a broad canvas.",
       "inputHash": "9c4977777aa0a230"
     },
+    "book-doorways-in-the-sand-roger-zelazny": {
+      "primaryTopic": "Science & Technology",
+      "topics": [
+        "Science & Technology",
+        "Crime & Justice",
+        "Campus & Intellectual Life"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "A science fiction comedy-adventure centered on a missing alien artifact, its pursuers, and Fred's investigation. The university setting is prominent, but none of the listed settings matches the stated places.",
+      "inputHash": "d7ab7e718d41c321"
+    },
     "book-dopesick-beth-macy": {
       "primaryTopic": "Disease, Epidemics & Drugs",
       "topics": [
@@ -109794,6 +109878,19 @@
         }
       ],
       "inputHash": "45f3ed0fbb54bbf9fde552cd2f4bdeed632ccea0d60cf514fbbcafbe0ac9308f"
+    },
+    "book-echolalia-briohny-doyle": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Class, Work & Money"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The summary centers on a wealthy family, its children, and their changing circumstances across years, with land development and social standing also prominent. Shorehaven is not located in a listed region, so no setting applies. The family’s artist daughter is mentioned, but making art is not shown ",
+      "inputHash": "b66566b6520e1f87"
     },
     "book-eclipse-of-the-sun-phil-whitaker": {
       "primaryTopic": "Science & Technology",
@@ -165503,6 +165600,22 @@
       "rationale": "The summary centers on a love story between a physicist and an anthropologist, set against Hitler's Germany and the approach of the atomic age. Intellectual and scientific ideas are central to the novel. Los Alamos is in the United States, which has no matching setting category; the European setting",
       "inputHash": "d8f1ae09fa870edb"
     },
+    "book-hopeless-kingdom-kgshak-akec": {
+      "primaryTopic": "Migration & Exile",
+      "topics": [
+        "Migration & Exile",
+        "Families & Generations",
+        "Trauma & Mental Illness",
+        "Set in Africa",
+        "Set in Australia & New Zealand"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on a family’s repeated displacement, inherited trauma, strained relationships, and racism as they seek safety and a home across Sudan, Cairo, and Australia.",
+      "inputHash": "804d0a74e5548aa5"
+    },
     "book-hopscotch-brian-garfield": {
       "primaryTopic": "Crime & Justice",
       "topics": [
@@ -171804,6 +171917,19 @@
         }
       ],
       "inputHash": "90b9f6cae9189f3d54f8aba192f87c6c11b4c948e5fd6172eb1e39d84556e5ce"
+    },
+    "book-i-live-in-the-slums-can-xue": {
+      "primaryTopic": "Migration & Exile",
+      "topics": [
+        "Migration & Exile",
+        "Class, Work & Money"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "Displacement, homelessness, migration, and urban class inequality recur across the collection. Its surreal, dreamlike characters and situations support an experimental reading experience; the summary also mentions violence and tenderness but does not establish a strongly dark tone. The city is unnam",
+      "inputHash": "bf46c7d887077493"
     },
     "book-i-ll-be-gone-in-the-dark-one-woman-s-obsessive-search-for-the-golden-state-killer-michelle-mcnam": {
       "primaryTopic": "Crime, Policing & Violence",
@@ -182340,6 +182466,21 @@
       "reviewStatus": "generated",
       "rationale": "The interrelated narratives center on a father's love for his daughters and the consequences of sudden violence, including its imagined forms. The summary describes a stylistic tour de force and a multifaceted, horrific vision, supporting literary and dark traits; the linked narratives suggest a for",
       "inputHash": "e64303a1f7d83653"
+    },
+    "book-intertidal-life-audrey-thomas": {
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Women's Lives & Gender",
+        "Friendship",
+        "Set in Canada"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The novel focuses on Alice’s marriage, her friendships, and her life as a mother and writer. Galiano Island is a significant setting, and the layered, non-linear structure supports an experimental reading trait.",
+      "inputHash": "97b57c2543745720"
     },
     "book-intertidal-yuvan-aves": {
       "primaryTopic": "Travel, Exploration & Place",
@@ -195023,6 +195164,20 @@
       "reviewStatus": "generated",
       "rationale": "The story centers on an intense, violent love affair between a young woman and a married older man, set against the collapse of East Germany and the upheaval after 1989. East Berlin and the political transformation are central; the era does not match a listed historical period.",
       "inputHash": "f54070149abb6bba"
+    },
+    "book-kalki-gore-vidal": {
+      "primaryTopic": "Faith & Religion",
+      "topics": [
+        "Faith & Religion",
+        "Political Upheaval & Resistance",
+        "Set in South Asia"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on a religious cult leader's apocalyptic claims and Teddy's suspicion of a planned nuclear catastrophe. Kathmandu is a significant base for the cult. The summary supports suspense and a dark tone, but does not establish a more specific literary or stylistic experience.",
+      "inputHash": "c8d96a1215ff995d"
     },
     "book-kalooki-nights-howard-jacobson": {
       "primaryTopic": "Jewish Life",
@@ -210373,6 +210528,23 @@
       ],
       "inputHash": "b72cba794467840dbf90e70c57f5b7ba3c649b2cdcc4d785c23d4c836539c5fc"
     },
+    "book-little-man-g-herbert-sallans": {
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "War & Its Aftermath",
+        "Class, Work & Money",
+        "Set in Canada",
+        "Set in Europe & Russia",
+        "First World War"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The novel follows one man's development from farm boy through college, wartime service, and journalism. War and its effects are central; the summary also explicitly identifies the Canadian setting and the French trenches. The Second World War's effect is mentioned, but its direct aftermath is not sp",
+      "inputHash": "edf0326109b325e6"
+    },
     "book-little-manila-is-in-the-heart-the-making-of-the-filipina-o-american-community-in-stockton-califo": {
       "primaryTopic": "Asia & the Pacific",
       "topics": [
@@ -213383,6 +213555,20 @@
       "reviewStatus": "generated",
       "rationale": "A satirical novel about writers and judges competing for a major British literary prize, with romantic entanglements and comic mishaps. The summary explicitly describes it as a hilariously smart send-up.",
       "inputHash": "2e47914f24d53085"
+    },
+    "book-lost-futures-lisa-tuttle": {
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Grief & Loss",
+        "Trauma & Mental Illness"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on Clare’s failed relationships, guilt over her brother’s death, and breakdown. Her alternate lives and competing selves make this a close-focused character story; the summary does not state a real-world place or era.",
+      "inputHash": "ac85222bf2ef7772"
     },
     "book-lost-genius-the-story-of-a-forgotten-musical-maverick-kevin-bazzana": {
       "primaryTopic": "Artistic Biography",
@@ -224005,6 +224191,21 @@
       ],
       "inputHash": "5117cc5f4abf3f6d87f57a0b2dde18851737d14305281718d1738257de79cb89"
     },
+    "book-may-contain-nuts-john-o-farrell": {
+      "primaryTopic": "Class, Work & Money",
+      "topics": [
+        "Class, Work & Money",
+        "Families & Generations",
+        "Coming of Age",
+        "Set in Britain"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "A comic satire centered on competitive parenting, a mother-daughter relationship, and unequal access to education.",
+      "inputHash": "66598ad6d83c1009"
+    },
     "book-may-god-have-mercy-a-true-story-of-crime-and-punishment-john-c-tucker": {
       "primaryTopic": "Prisons & Incarceration",
       "topics": [
@@ -234084,6 +234285,19 @@
       "reviewStatus": "generated",
       "rationale": "The summary centers on an adulterous affair, the characters’ wealth and banking world, and a woman pushing against the constraints of marriage and motherhood. Contemporary Pakistan is central to the portrait of the story’s setting. Literary fiction supports a literary audience, but the summary gives",
       "inputHash": "93d47d2495c6febf"
+    },
+    "book-mother-and-son-ivy-compton-burnett": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Love & Marriage"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "Domestic family life, parentage, and marriage plans are central. The description emphasizes a small cast and dialogue over plot; the era and location are not stated.",
+      "inputHash": "684be5ca0b69b23a"
     },
     "book-mother-archive-a-dominican-family-memoir-erika-morillo": {
       "primaryTopic": "Memoir & Personal History",
@@ -249091,6 +249305,22 @@
       "rationale": "Eiji’s search for his absent father and his struggle toward belonging make family and coming of age central; falling in love is also part of his journey. The summary describes a dangerous, thrilling succession of encounters and dreams colliding with reality. Tokyo is central to the story. The summar",
       "inputHash": "742af3a44410535d"
     },
+    "book-nursery-crimes-b-m-gill": {
+      "primaryTopic": "Crime & Justice",
+      "topics": [
+        "Crime & Justice",
+        "Coming of Age",
+        "War & Its Aftermath",
+        "Set in Britain",
+        "Second World War & the Holocaust"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on a child’s death, suspicion, and the consequences of Zanny’s behavior as the girls grow up. It begins during the Second World War in Britain, and the summary frames it as a crime novel.",
+      "inputHash": "235d0326e3714f44"
+    },
     "book-nutcracker-money-madness-murder-a-family-album-shana-alexander": {
       "primaryTopic": "Crime, Policing & Violence",
       "topics": [
@@ -251025,6 +251255,21 @@
       "rationale": "The summary centers on a lawyer whose life spans London and the Far East, hinting at displacement and a concealed past. Hong Kong is stated as part of his background, though the summary gives little detail about when or how the story unfolds.",
       "inputHash": "5754dc4d0516ab64"
     },
+    "book-old-god-s-time-sebastian-barry": {
+      "primaryTopic": "Grief & Loss",
+      "topics": [
+        "Grief & Loss",
+        "Trauma & Mental Illness",
+        "Crime & Justice",
+        "Set in Ireland"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "Tom's bereavement and preoccupation with death frame the story; the old case brings crime and its consequences to the fore. The summary emphasizes his memories and a small cast, with a brutal tone. Ireland is central, but no listed historical period is specified.",
+      "inputHash": "daaad51154e70bb2"
+    },
     "book-old-in-art-school-a-memoir-of-starting-over-nell-painter": {
       "primaryTopic": "Memoir & Personal History",
       "topics": [
@@ -252645,6 +252890,20 @@
       "reviewStatus": "generated",
       "rationale": "The story centers on twin brothers and their shared life on a farmhouse, with rural isolation and family bonds at its heart. Its English-Welsh border setting matters, while the summary gives no indication of a listed historical period.",
       "inputHash": "ef03d3ab0b6a9747"
+    },
+    "book-on-the-calculation-of-volume-book-iii-solvej-balle": {
+      "primaryTopic": "Friendship",
+      "topics": [
+        "Friendship",
+        "Love & Marriage",
+        "Trauma & Mental Illness"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The volume centers on companionship after Tara's long solitude, her absent husband, and a moral question about responsibility to humanity. The endlessly repeating day supports an experimental, close-focused reading experience. The summary does not specify a setting for the story as a whole.",
+      "inputHash": "542283bb1b886689"
     },
     "book-on-the-calculation-of-volume-i-solvej-balle": {
       "topics": [],
@@ -256738,6 +256997,21 @@
       ],
       "inputHash": "e8be40b16202499968d6a217015518ae9d3b2a5b7fff0fb88eecd8484d9ada49"
     },
+    "book-oscar-and-lucinda-peter-carey": {
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Addiction & Recovery",
+        "Faith & Religion",
+        "Set in Australia & New Zealand"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The novel centers on Oscar and Lucinda’s relationship, their shared gambling compulsions, and Oscar’s religious background. Its Australian locations matter to the glass-church wager and journey. The summary identifies a 19th-century setting but does not support a listed historical period.",
+      "inputHash": "6b4a69e59fccdcfd"
+    },
     "book-oscar-wilde-richard-ellmann": {
       "primaryTopic": "Intellectual Biography",
       "topics": [
@@ -259583,6 +259857,22 @@
         }
       ],
       "inputHash": "12a306ed027165f1a64662137db90f660f40aa7d3f03ed1259f7ebf293e790f1"
+    },
+    "book-out-of-the-shelter-david-lodge": {
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "War & Its Aftermath",
+        "Faith & Religion",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "Timothy's growth, sexual awakening, and changing views of Germany are central, against the effects of wartime loss and strict Catholic family life. The story spans London and postwar Heidelberg; its London setting does not match a listed region, while Heidelberg is in Europe.",
+      "inputHash": "52d462c5b963a9ae"
     },
     "book-out-of-the-sierra-a-story-of-raramuri-resistance-victoria-blanco": {
       "primaryTopic": "Indigenous History",
@@ -298665,6 +298955,20 @@
       ],
       "inputHash": "85f2603d49927abde3fccec78cf71aa1ebcea58185e49030b18951e8631485d4"
     },
+    "book-search-party-stories-of-rescue-valerie-trueblood": {
+      "primaryTopic": "Trauma & Mental Illness",
+      "topics": [
+        "Trauma & Mental Illness",
+        "Families & Generations",
+        "Aging & Mortality"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The stories center on isolated people facing psychological harm, family relationships, illness, and death. The summary gives no locations or time period. Its small-scale focus supports character-driven and intimate traits, while kidnapping, violence, and illness suggest a dark tone.",
+      "inputHash": "495a1910161ce646"
+    },
     "book-searches-and-seizures-stanley-elkin": {
       "primaryTopic": "Crime & Justice",
       "topics": [
@@ -325624,6 +325928,20 @@
       "rationale": "A family’s response to a viral intimate video drives the story, alongside the younger narrator’s coming of age and the conflict between generations. The summary emphasizes bittersweet comedy and contemporary Indian society, supporting a humorous, character-driven reading experience.",
       "inputHash": "b55d64a259fedc88"
     },
+    "book-tehanu-the-last-book-of-earthsea-ursula-k-le-guin": {
+      "primaryTopic": "Coming of Age",
+      "topics": [
+        "Coming of Age",
+        "Women's Lives & Gender",
+        "Survival & Captivity"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on Tenar protecting and caring for an abused child, alongside her return to life with Ged. The summary supports themes of a child in danger and women's lives, but does not establish a real-world setting or period. Hostile men and a vengeful wizard create a threatening tone.",
+      "inputHash": "9ff7b6e89baff171"
+    },
     "book-telegraph-avenue-michael-chabon": {
       "primaryTopic": "Friendship",
       "topics": [
@@ -335128,6 +335446,21 @@
       ],
       "inputHash": "c08a95dea0e34e1c18df5d2688defe1afe8048dd5f5dc9f6c13748a240aa3085"
     },
+    "book-the-bee-sting-paul-murray": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Class, Work & Money",
+        "Addiction & Recovery",
+        "Set in Ireland"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on the Barnes family's financial decline, family secrets, and the pressures shaping each member. Cass's heavy drinking is significant, while the multiple viewpoints and earlier events give the narrative a broad family scope. The summary identifies Ireland as an important setting an",
+      "inputHash": "95ef9dd26ee07f01"
+    },
     "book-the-beechers-milton-rugoff": {
       "primaryTopic": "Business Biography",
       "topics": [
@@ -336949,6 +337282,21 @@
       "reviewStatus": "generated",
       "rationale": "The story centers on the friendship between a poet experiencing madness and the friend who protects him. The summary emphasizes literary craft, psychological turmoil, and a close account of two lives, but does not state a setting or era.",
       "inputHash": "c13be4575dcaa4e7"
+    },
+    "book-the-bird-of-paradise-lily-powell": {
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Women's Lives & Gender",
+        "Addiction & Recovery",
+        "Set in Europe & Russia"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on Marguerite’s dissatisfied marriage and pursuit of love, with women’s choices and Helen’s drug use also prominent. Its European social circle matters to the story. Louise’s childhood recollections span a set period, but the summary does not establish an epic scope.",
+      "inputHash": "1b63cbd2d2078df8"
     },
     "book-the-bird-way-a-new-look-at-how-birds-talk-work-play-parent-and-think-jennifer-ackerman": {
       "primaryTopic": "Natural History & Animals",
@@ -339175,6 +339523,22 @@
         }
       ],
       "inputHash": "795bff3e386f8797fa6b249cd4a2465ca89d9db1322e1254dee8d967e9734979"
+    },
+    "book-the-bonus-deal-archie-crail": {
+      "primaryTopic": "Race & Racism",
+      "topics": [
+        "Race & Racism",
+        "Class, Work & Money",
+        "Political Upheaval & Resistance",
+        "Set in Africa",
+        "Set in Canada"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The collection centers on how apartheid shapes everyday lives, including work, family, church, and community, with racism and economic consequences prominent. Its stories are set mainly in South Africa, with the final story involving a new Canadian citizen. The summary gives no indication of a liste",
+      "inputHash": "377c953ea86ab75c"
     },
     "book-the-book-of-aron-jim-shepard": {
       "primaryTopic": "Coming of Age",
@@ -343682,6 +344046,20 @@
       "reviewStatus": "generated",
       "rationale": "The story centers on Holden’s troubled passage through adolescence and his experiences over a few days. New York City is named, but no listed setting category matches it; the summary does not specify a historical era.",
       "inputHash": "8016a9fac97b039b"
+    },
+    "book-the-catherine-wheel-jean-stafford": {
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Families & Generations",
+        "Coming of Age"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on an old love, John’s marriage and family, and the emotional world of his twelve-year-old son. Secrets and a looming party create tension, while the setting is in the United States outside the listed regional categories.",
+      "inputHash": "05c99055181d2f05"
     },
     "book-the-cavanaugh-quest-thomas-gifford": {
       "primaryTopic": "Crime & Justice",
@@ -350024,6 +350402,20 @@
         }
       ],
       "inputHash": "a8a081aa814be4c6e2dde4522ee9e4b93b4e56ebd1f601f51da3e43a72a5686d"
+    },
+    "book-the-courts-of-memory-frank-rooney": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Love & Marriage",
+        "Addiction & Recovery"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The novel follows a brother and sister through adolescence and adulthood, centering their family bond, marriages, and Dick’s struggle with alcoholism. The summary does not state a setting or era. Its focus on two lives supports a character-driven reading; the general-fiction label alone does not est",
+      "inputHash": "cb424cd6c725b61a"
     },
     "book-the-cousins-wars-religion-politics-and-the-triumph-of-anglo-america-kevin-phillips": {
       "primaryTopic": "American Civil War",
@@ -360511,6 +360903,19 @@
       "rationale": "The novel centers on a widow navigating independence, love, and belief in late nineteenth-century England. The description emphasizes its intimate focus and especially beautiful prose; the period does not match any listed historical period.",
       "inputHash": "4fea0324cc26c91b"
     },
+    "book-the-eternal-son-cristovao-tezza": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Trauma & Mental Illness"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The novel centers on a father and son, family life, and the father's emotional struggle with his son's diagnosis. The summary does not state a setting or time period.",
+      "inputHash": "d2d08a239c6347ef"
+    },
     "book-the-ethical-canary-science-society-and-the-human-spirit-margaret-somerville": {
       "primaryTopic": "Media, Journalism & Public Opinion",
       "topics": [
@@ -364400,6 +364805,20 @@
         }
       ],
       "inputHash": "ac76fbcbd9814ac1eb22940bb0744a1f659cc222184d2083460e0553a613318b"
+    },
+    "book-the-fisherman-clifford-d-simak": {
+      "primaryTopic": "Science & Technology",
+      "topics": [
+        "Science & Technology",
+        "Political Upheaval & Resistance",
+        "Set in Latin America & the Caribbean"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on mind-based exploration of other worlds and paranormal abilities, as well as prejudice and backlash against people who possess them. Fishhook's base in northern Mexico is central to the conflict. The summary suggests tension but does not establish a strongly defined reading style",
+      "inputHash": "1c5c860355a753fe"
     },
     "book-the-fisherman-s-problem-ecology-and-law-in-the-california-fisheries-1850-1980-arthur-f-mcevoy": {
       "primaryTopic": "Oceans, Rivers & Water",
@@ -385821,6 +386240,21 @@
       ],
       "inputHash": "3a45b0279f853c4d24d3f626e740747937e6a92e302e35c487478aead5327388"
     },
+    "book-the-land-of-green-plums-herta-muller": {
+      "primaryTopic": "Political Upheaval & Resistance",
+      "topics": [
+        "Political Upheaval & Resistance",
+        "Friendship",
+        "Migration & Exile",
+        "Set in Europe & Russia"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on students resisting and enduring surveillance under a dictatorship, their friendships and betrayals, and the threat that follows some who flee to Germany. Romania’s political setting is central. The summary supports a dark, tense reading experience and a focus on the characters; ",
+      "inputHash": "322d15687aa70d8f"
+    },
     "book-the-land-was-ours-african-american-beaches-from-jim-crow-to-the-sunbelt-south-andrew-w-kahrl": {
       "primaryTopic": "Africa & the African Diaspora",
       "topics": [
@@ -396551,6 +396985,18 @@
         }
       ],
       "inputHash": "43a6ee48d1d57a8f44072040451f8893a5accb152c0944a25bdec19667e2b275"
+    },
+    "book-the-man-who-loved-zoos-malcolm-bosse": {
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath"
+      ],
+      "confidence": "low",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The summary emphasizes the Vietnam veteran's life after service, but gives no setting or time period for the story. The opening deaths and the characters' lonely, obsessive qualities support a dark, character-focused reading experience; the summary does not establish a crime investigation or other c",
+      "inputHash": "d45c090311b71815"
     },
     "book-the-man-who-made-vermeers-unvarnishing-the-legend-of-master-forger-hans-van-meegeren-jonathan-lo": {
       "primaryTopic": "Courts & Trials",
@@ -414067,6 +414513,22 @@
       ],
       "inputHash": "ea6212659c062af58a059c7300ad0210b68dd35153df902617777b407c971162"
     },
+    "book-the-pork-butcher-david-hughes": {
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Grief & Loss",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "A short, close-focused novel about a former German soldier’s role in a wartime atrocity, his attempt at reparation, and his daughter’s resistance to confronting the past. Guilt, memory, and the lasting effects of the massacre are central.",
+      "inputHash": "f5fecba9cfd86d5b"
+    },
     "book-the-porpoise-mark-haddon": {
       "primaryTopic": "Families & Generations",
       "topics": [
@@ -422253,6 +422715,22 @@
       ],
       "inputHash": "ea3e39eec575c228781f189b1ec3ea076a9588491aa354fa7c17bd4aec0fd8e8"
     },
+    "book-the-ring-master-david-gurr": {
+      "primaryTopic": "War & Its Aftermath",
+      "topics": [
+        "War & Its Aftermath",
+        "Faith & Religion",
+        "Love & Marriage",
+        "Set in Europe & Russia",
+        "Second World War & the Holocaust"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "A satirical memoir framed by a journalist’s interview with an aged Spandau inmate, it follows the narrator’s entanglement with Hitler, Nazi-era figures, Wagner, and the search for the Grail. War and its cultural aftermath are central; the affair with his sister and religious quest are prominent elem",
+      "inputHash": "12d8957b06725d07"
+    },
     "book-the-ringworld-engineers-larry-niven": {
       "topics": [],
       "confidence": "low",
@@ -424130,6 +424608,20 @@
       "reviewStatus": "generated",
       "rationale": "The novel centers on three women whose friendship and relationships are repeatedly damaged by Zenia, with gender and moral responsibility explicitly foregrounded. The summary places the story across three decades beginning in college in the 1960s and describes an entertaining, funny, involving story",
       "inputHash": "5c1a7272be2c8f73"
+    },
+    "book-the-robots-of-dawn-isaac-asimov": {
+      "primaryTopic": "Science & Technology",
+      "topics": [
+        "Science & Technology",
+        "Crime & Justice",
+        "Political Upheaval & Resistance"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "A science-fiction mystery centered on advanced robotics and an investigation into the destruction of a robot's mind. The inquiry has political stakes, but the summary gives no specific historical era or listed setting.",
+      "inputHash": "386d8b66b32edd0d"
     },
     "book-the-rockefellers-an-american-dynasty-peter-collier-and-david-horowitz": {
       "primaryTopic": "Business Biography",
@@ -444207,6 +444699,21 @@
       ],
       "inputHash": "8faced3f5825f419c8001c59115dd786c8ece22ebbf30866d60fff61228f5288"
     },
+    "book-the-vision-of-elena-silves-nicholas-shakespeare": {
+      "primaryTopic": "Love & Marriage",
+      "topics": [
+        "Love & Marriage",
+        "Faith & Religion",
+        "Political Upheaval & Resistance",
+        "Set in Latin America & the Caribbean"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on young lovers divided by religious vocation and revolutionary politics in a declining Peruvian town. Their romance, Elena’s vision and faith, and Gabriel’s involvement with the Shining Path are central; the town’s history matters to the setting.",
+      "inputHash": "3b73c87457f3d547"
+    },
     "book-the-visit-of-the-royal-physician-per-olov-enquist": {
       "primaryTopic": "Political Upheaval & Resistance",
       "topics": [
@@ -448573,6 +449080,21 @@
       "reviewStatus": "generated",
       "rationale": "The story centers on a woman’s choice after her teenage twins leave home and the strain it puts on her relationships. Its comic and satirical-fiction framing supports a humorous, broad-audience reading; the summary does not specify a setting.",
       "inputHash": "4b2a44f66ca9553e"
+    },
+    "book-the-women-of-plums-poems-in-the-voices-of-slave-women-dolores-kendrick": {
+      "primaryTopic": "Women's Lives & Gender",
+      "topics": [
+        "Women's Lives & Gender",
+        "War & Its Aftermath",
+        "Families & Generations",
+        "Slavery & Its Legacies"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The collection centers the lives and voices of enslaved and freed women, including bondage, loneliness, and love for mothers and children. Its distinct speakers and dramatic portraits make it character-driven and intimate; the use of varied poetic voices supports an experimental trait. No specific p",
+      "inputHash": "581dc90536a9cea1"
     },
     "book-the-women-s-fight-the-civil-war-s-battles-for-home-freedom-and-nation-thavolia-glymph": {
       "primaryTopic": "American Civil War",
@@ -466967,6 +467489,22 @@
       "rationale": "The summary foregrounds Everest’s significance to explorers and imperialists alongside two Sherpas in a tense, confined situation. It does not specify a country or historical era, and provides little detail about the novel’s style or scope.",
       "inputHash": "74953dcd9b913fef"
     },
+    "book-two-solitudes-hugh-maclennan": {
+      "primaryTopic": "Political Upheaval & Resistance",
+      "topics": [
+        "Political Upheaval & Resistance",
+        "Race & Racism",
+        "Families & Generations",
+        "Set in Canada",
+        "First World War"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The novel centers on English-French Canadian relations and Paul’s struggle with his dual heritage, against tensions between church, business, and a changing community. Its story spans the First World War through 1939 and follows one character across multiple settings.",
+      "inputHash": "037b56cf3eb9a9f2"
+    },
     "book-two-trees-make-a-forest-travels-among-taiwan-s-mountains-and-coasts-in-search-of-my-family-s-pas": {
       "primaryTopic": "Travel, Exploration & Place",
       "topics": [
@@ -469992,6 +470530,20 @@
         }
       ],
       "inputHash": "52bb28b976269dc7c8e140a753c285bc551dd517224f0e212e93d3fbc394ce6a"
+    },
+    "book-union-dues-john-sayles": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Class, Work & Money",
+        "Political Upheaval & Resistance"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The novel centers on a father searching for his runaway son, working-class life and union conflict, and the son’s involvement with student radicals. The parallel storylines and dialogue in many dialects support a character-driven reading experience and some formal distinctiveness. West Virginia and ",
+      "inputHash": "cf4bc89764d7bc91"
     },
     "book-unit-x-how-the-pentagon-and-silicon-valley-are-transforming-the-future-of-war-raj-shah-and-chris": {
       "primaryTopic": "War & Military Strategy",
@@ -481830,6 +482382,21 @@
       ],
       "inputHash": "82551a742b8c66076f922773483efd03705a756b0c16fd948cae5223ab9fdec4"
     },
+    "book-we-do-not-part-han-kang": {
+      "primaryTopic": "Friendship",
+      "topics": [
+        "Friendship",
+        "Trauma & Mental Illness",
+        "War & Its Aftermath",
+        "Set in East Asia"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on Kyungha and Inseon's friendship, Kyungha's troubled mental state, and the lasting effects of a massacre on Inseon's family. The summary does not identify the massacre or specify its period, so no historical period is selected.",
+      "inputHash": "f1e8b333e1d58117"
+    },
     "book-we-don-t-know-ourselves-a-personal-history-of-ireland-since-1958-fintan-o-toole": {
       "primaryTopic": "Memoir & Personal History",
       "topics": [
@@ -482028,6 +482595,18 @@
         }
       ],
       "inputHash": "fc213ee41c422154318fb6946071cc6a7f0ae2d878bf0c49071ea26ec8690490"
+    },
+    "book-we-live-here-now-cd-rose": {
+      "primaryTopic": "Artists & Writers",
+      "topics": [
+        "Artists & Writers"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The linked stories centre on an experimental artist and her exhibition. Their surreal, eccentric form and absurd humour are explicit, with a menacing atmosphere. No place or era is given.",
+      "inputHash": "6c0da122fdfbdbd8"
     },
     "book-we-ll-all-be-burnt-in-our-beds-some-night-joel-thomas-hynes": {
       "primaryTopic": "Grief & Loss",
@@ -483301,6 +483880,20 @@
       "reviewStatus": "generated",
       "rationale": "The story centers on Lizzie's family responsibilities, including her recovering-addict brother, alongside a polarized national debate about climate change and social decline. The present-day setting is stated, but no specific place is named. The description emphasizes character, calls the book darkl",
       "inputHash": "26863c63bf89aa1a"
+    },
+    "book-wedding-band-samuel-yellen": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Love & Marriage",
+        "Jewish Life"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on a mixed marriage, household tensions across generations, and the family's troubles. The summary gives no specific location or era; the close focus on one family supports character-driven and intimate traits.",
+      "inputHash": "21791e7463d7bc49"
     },
     "book-wednesday-s-child-peter-robinson": {
       "primaryTopic": "Coming of Age",
@@ -487538,6 +488131,20 @@
       ],
       "inputHash": "132bf491ac0d7584396bf0589aeb6a086d072b98d01be51e2b71fadad2f22dae"
     },
+    "book-where-late-the-sweet-birds-sang-kate-wilhelm": {
+      "primaryTopic": "Families & Generations",
+      "topics": [
+        "Families & Generations",
+        "Science & Technology",
+        "Survival & Captivity"
+      ],
+      "confidence": "high",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on a family and its cloned descendants, exploring reproduction, individuality, and the community’s response to social collapse. Virginia is specified, but the instructions exclude most American settings outside the South; no listed period matches the unspecified wars.",
+      "inputHash": "3889c95450d16780"
+    },
     "book-where-poppies-blow-john-lewis-stempel": {
       "primaryTopic": "Travel, Exploration & Place",
       "topics": [
@@ -487891,6 +488498,20 @@
         }
       ],
       "inputHash": "fee9c14e3c33d1610b7c9731367c2734a33557ff30b03cbda2da157518530c92"
+    },
+    "book-where-the-trees-are-inga-simpson": {
+      "primaryTopic": "Friendship",
+      "topics": [
+        "Friendship",
+        "Indigenous Lives",
+        "Coming of Age"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on Jay and childhood friends, their effort to protect a grove marked by Aboriginal people, and Jay’s later attempt to make amends. The summary does not specify a location or historical period, and it describes a close focus on a small group of characters.",
+      "inputHash": "497612ab2247cef4"
     },
     "book-where-the-wasteland-ends-theodore-roszak": {
       "primaryTopic": "Class, Poverty & Inequality",
@@ -488603,6 +489224,21 @@
       "reviewStatus": "generated",
       "rationale": "The summary centers on a longtime group of friends and the strain caused by Frankie’s decision to marry. It gives no specific setting, and the contemporary-fiction framing supports a broad audience.",
       "inputHash": "ffb0adaad741c250"
+    },
+    "book-white-eagle-dark-skies-jean-karsavina": {
+      "primaryTopic": "Jewish Life",
+      "topics": [
+        "Jewish Life",
+        "Political Upheaval & Resistance",
+        "Families & Generations",
+        "Set in Europe & Russia"
+      ],
+      "confidence": "medium",
+      "method": "llm-fiction",
+      "model": "gpt-6-luna",
+      "reviewStatus": "generated",
+      "rationale": "The story centers on a Jewish family and Adam’s divided loyalties amid socialist radicalism and the Polish uprising. Its long historical scope supports a sweeping trait. The summary does not place the story in a listed period category.",
+      "inputHash": "1b443164397ef8fc"
     },
     "book-white-freedom-the-racial-history-of-an-idea-tyler-stovall": {
       "primaryTopic": "Africa & the African Diaspora",
